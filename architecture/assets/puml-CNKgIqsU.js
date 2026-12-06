@@ -2163,7 +2163,7 @@ rectangle "第二层：工程实体" <<ToolkitEntities>> as ToolkitEntities {
 
   rectangle "==Canvas 资源事实读取\\n\\n从显式快照读取资源、伴生元数据、工程设置及文件修订；只持有实体读取接口，视图和渲染共享纹理元数据解析。" <<ToolkitEntitiesCanvas_resources>> as ToolkitEntitiesCanvas_resources
   rectangle "==脚本来源批量读取\\n\\n在同一实体许可和逻辑快照下读取选定的内联与仓库来源；复用 BeScript 解析器交付 AST 及原字节。交付前统一复核正文、清单和伴生身份修订。" <<ToolkitEntitiesScript_sources>> as ToolkitEntitiesScript_sources
-  rectangle "==逻辑来源与单次归属装配\\n\\nLogicalEntitySources 按格式声明读取来源；EntityAssembly 私有拥有同次实体、诊断和归属集合，通过实体目录声明登记父级并生成最终快照，查询仅交付只读集合，不跨快照保留状态。" <<ToolkitEntitiesAssembly>> as ToolkitEntitiesAssembly
+  rectangle "==逻辑来源与单次归属装配\\n\\nLogicalEntitySources 按格式声明读取来源。EntityDeclarations 按输入文件与目录生成实体声明并记录同次归属；EntityAssembly 收集实体和诊断，通过实体目录登记父级并生成最终快照。归属查询交付只读集合，状态仅在本次装配内存续。" <<ToolkitEntitiesAssembly>> as ToolkitEntitiesAssembly
   rectangle "==显式重读与基准交付\\n\\n接受 Host 传入的精确路径批次，在与提交共享的串行许可内分类源与派生事件并重读，交付同次源快照及实际差异。重读失败后由后续文件事件执行完整重读。" <<ToolkitEntitiesRefresh>> as ToolkitEntitiesRefresh
   rectangle "==派生区批次发布\\n\\nProjectEntities 持有发布许可；EntityViewFiles 只对照 Toolkit 派生树，拒绝范围外声明及链接改写，复核实际来源基准后交付。只有发布实际创建源层父目录时，实体层在同一许可内同步该目录事实。" <<ToolkitEntitiesView_delivery>> as ToolkitEntitiesView_delivery
   rectangle "==提交与实际重读\\n\\n内部持有 EntityChange 和磁盘提交，向 Editing 交付只含读取基准、变更 Canvas 和补充实际依赖能力的候选。签发它的实体服务在同一许可内核对身份与完整基准、写入并重读。按提交标识保留写入与重读阶段结果。重读失败时在同一实体服务重建后核对实际文件、目录、资源身份和引用，向 Host 交付实际变化或冲突。" <<ToolkitEntitiesTransaction>> as ToolkitEntitiesTransaction
@@ -2423,7 +2423,7 @@ rectangle "第二层：工程实体" <<ToolkitEntities>> as ToolkitEntities {
 
   rectangle "==Canvas 资源事实读取\\n\\n从显式快照读取资源、伴生元数据、工程设置及文件修订；只持有实体读取接口，视图和渲染共享纹理元数据解析。" <<ToolkitEntitiesCanvas_resources>> as ToolkitEntitiesCanvas_resources
   rectangle "==脚本来源批量读取\\n\\n在同一实体许可和逻辑快照下读取选定的内联与仓库来源；复用 BeScript 解析器交付 AST 及原字节。交付前统一复核正文、清单和伴生身份修订。" <<ToolkitEntitiesScript_sources>> as ToolkitEntitiesScript_sources
-  rectangle "==逻辑来源与单次归属装配\\n\\nLogicalEntitySources 按格式声明读取来源；EntityAssembly 私有拥有同次实体、诊断和归属集合，通过实体目录声明登记父级并生成最终快照，查询仅交付只读集合，不跨快照保留状态。" <<ToolkitEntitiesAssembly>> as ToolkitEntitiesAssembly
+  rectangle "==逻辑来源与单次归属装配\\n\\nLogicalEntitySources 按格式声明读取来源。EntityDeclarations 按输入文件与目录生成实体声明并记录同次归属；EntityAssembly 收集实体和诊断，通过实体目录登记父级并生成最终快照。归属查询交付只读集合，状态仅在本次装配内存续。" <<ToolkitEntitiesAssembly>> as ToolkitEntitiesAssembly
   rectangle "==显式重读与基准交付\\n\\n接受 Host 传入的精确路径批次，在与提交共享的串行许可内分类源与派生事件并重读，交付同次源快照及实际差异。重读失败后由后续文件事件执行完整重读。" <<ToolkitEntitiesRefresh>> as ToolkitEntitiesRefresh
   rectangle "==派生区批次发布\\n\\nProjectEntities 持有发布许可；EntityViewFiles 只对照 Toolkit 派生树，拒绝范围外声明及链接改写，复核实际来源基准后交付。只有发布实际创建源层父目录时，实体层在同一许可内同步该目录事实。" <<ToolkitEntitiesView_delivery>> as ToolkitEntitiesView_delivery
   rectangle "==提交与实际重读\\n\\n内部持有 EntityChange 和磁盘提交，向 Editing 交付只含读取基准、变更 Canvas 和补充实际依赖能力的候选。签发它的实体服务在同一许可内核对身份与完整基准、写入并重读。按提交标识保留写入与重读阶段结果。重读失败时在同一实体服务重建后核对实际文件、目录、资源身份和引用，向 Host 交付实际变化或冲突。" <<ToolkitEntitiesTransaction>> as ToolkitEntitiesTransaction
