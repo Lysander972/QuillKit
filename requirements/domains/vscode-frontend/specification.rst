@@ -519,16 +519,24 @@ VS Code 前端
    1. 正式 VSIX 提供独立打包命令，利用静态 OOP 结构优化运行代码并混淆。
    2. 优化作用于构建与产物，业务源码保持其可读结构，行为测试及性能基线核对效率。
 
+.. source:: 通过 CI 管理 GitHub Release
+   :id: be861aa3-4e8d-4fe5-9166-30e6443bc1ec
+   :status: active
+   :source: 当前会话用户消息
+
+   1. 使用标准 GitHub Release 约定管理版本发布。
+   2. CI 负责发布 VSIX 和 npm 包。
+
 .. interpretation:: 发布优化限定在构建期
    :id: f3997fb5-9934-49fd-b985-c3e122933a7a
    :status: active
-   :implements: b087243a-6d4e-4c71-b06d-773b91905d6b, 30865599-8b9c-479a-8a33-98df83115013, 1509fe22-ce1f-4b88-9fd0-a20a0dffba11
+   :implements: b087243a-6d4e-4c71-b06d-773b91905d6b, be861aa3-4e8d-4fe5-9166-30e6443bc1ec, 30865599-8b9c-479a-8a33-98df83115013, 1509fe22-ce1f-4b88-9fd0-a20a0dffba11
 
    从已有 OOP 业务和两个使用场景出发，日常与发布各用独立命令，共享源码和宿主。发布编译可重写控制流和缩短名称，并整合细碎的 JS 分块。用真实发行包验证功能，在同一宿主对照上一版产物的冷加载和代表性计算。较少使用的路径允许有限退化，热路径与整体运行效率不能显著退化。
 
-   按用户要求的 npm 交付边界，Pi 由自己的 npm 包向 Pi 宿主交付，VSIX 删除内嵌入口、重复资源和只为该入口保留的依赖副本。发行包排除独立的完整 Canvas 渲染源码，工作区交付自包含的接口、规则和关键实现注释参考。渲染从已有编译入口执行，包体继续通过静态压缩和剔除非运行文件缩减。用户要求 CI 提供 npm 发布流程，选择从主分支手动触发并复用同次 CI 结果。
+   按产品交付边界，Pi 通过独立 npm 包交付，VS Code 与 Cursor 使用 VSIX。发行包复用正式构建入口并保留运行资源。新的版本发布要求覆盖此前手动触发 npm 发布的方案，采用指向主分支提交的版本标签触发 Release 工作流，由 CI 验证版本、运行检查和回归测试，再发布两个原生产物。
 
-   发布依赖同一提交的检查。手动事件只指定发布目标，源码比较需要能从检出历史确定的基线，才能在执行工具检查后交付受测包。
+   标签中的语义化版本必须与 VSIX 和 Pi npm 清单的版本一致，标签目标必须已经进入主分支。检查和包测试使用标签对应的同一源码提交，只有成功结果进入发布作业。Pi 包使用 npm provenance，稳定版本写入 latest，预发布版本写入 next 并标记为 GitHub 预发布。
 
 .. decision:: 共享模块二次链接与静态压缩
    :id: ebe75097-c214-448d-9678-4745c865b1d5
@@ -539,14 +547,14 @@ VS Code 前端
 
    Pi 与 VSIX 共用二次链接和压缩。pnpm 打包原生 Pi 清单及资源，npm 解析 TypeScript、CanvasKit 和 Piscina，Pi 宿主提供扩展 API。VSIX 保留 TypeScript 编译器和 Piscina 的实际运行入口及许可证。Canvas 布局、裁剪、绘制和播放规则经 Skill 手册及工作区参考交付。同一 AST 生成器在开发宿主直接执行，在构建期通过 esbuild 模块加载钩子生成参考文本，随运行模块参加二次链接、压缩和词法混淆。
 
-   工作流完整检出提交历史。手动发布取第一父提交，比较发布提交引入的改动，沿用现有 Git 校验和查重入口。事件基线在工作流中选定，源码比较规则保持统一。
+   工作流完整检出提交历史。标签发布取标签提交的第一父提交作为差异检查基线，沿用现有 Git 校验和查重入口。发布版本由两个交付清单声明，CI 校验标签、VSIX 与 npm 版本一致。
 
 .. design:: VSIX 和 Pi npm 独立装配与发布
    :id: c80a8371-8976-4d64-97fd-428df38ccbe5
    :status: active
    :implements: ebe75097-c214-448d-9678-4745c865b1d5
 
-   ``pnpm package:frontend:release <_build 内的 VSIX 路径>`` 在独占的装包目录构建扩展 Host、计算 Worker 和 Webview。Host 与 Worker 启用语法压缩、词法标识符缩短和空白压缩，保留对外导出和属性键，包中不附加源码映射。Webview 沿用既有生产构建。两种命令复用原生 VSIX 装配和包内资源合同，正式构建不覆盖开发构建产物。
+   ``pnpm package:frontend:release <_build 内的 VSIX 路径>`` 在独占的装包目录构建扩展 Host、计算 Worker 和 Webview。Host 与 Worker 启用语法压缩、词法标识符缩短和空白压缩，保留对外导出和属性键，包中不附加源码映射。Webview 沿用既有生产构建。两种命令复用原生 VSIX 装配和包内资源合同，正式构建不覆盖开发构建产物。VSIX 清单显式声明与 Pi npm 清单相同的版本。
 
    VSIX 包含 SDK、字体、CanvasKit WASM、TypeScript API 及标准库、Piscina 运行文件和 Skill。``pnpm build:pi`` 在独占装包目录压缩 Pi 扩展和计算 Worker，共用 ESM 分块，再用 ``pnpm pack`` 交付 ``_build/integration/quillkit-pi.tgz``。Pi npm 清单声明扩展入口及运行依赖，包内保留 SDK、字体、Skill 和许可证。VSIX 和 npm tarball 均排除独立 Canvas 渲染源码和源码映射。VSIX 的 Pi 配置卡只写入工程的 npm 包来源。
 
@@ -554,7 +562,7 @@ VS Code 前端
 
    构建期从真实渲染方法生成自包含参考，将参考正文编入运行模块。实际发行 Host 将 ``CanvasRenderer.ts`` 和 ``canvas.ts`` 交付到 ``temp/quillkit/bescript_reference/``。VSIX 的 ``src`` 区域排除源码，自有 Node 模块逐文件最多 160 行。发行宿主生成的参考正文须与开发生成器完整一致，支持文件逐个核对存在性和行数区间。
 
-   GitHub Actions 在 ``main`` 手动触发 npm 发布。手动事件没有推送前的提交，因此源码与查重检查以检出提交的第一父提交为基线。推送沿用推送前的提交，PR 沿用目标分支基线。tools 作业检查代码，安装并测试本次 npm tarball，成功后上传它。发布作业依赖 tools 和同提交的 audit，下载该 tarball 并用 npm 环境凭据发布至公共 registry。主分支推送继续交付预览站。
+   Release 工作流响应 ``v*`` 标签。验证作业核对两个产品清单的版本和标签提交的主分支祖先关系，以标签提交的第一父提交作为检查基线。它执行 ``pnpm check:ci`` 和 regression 测试，构建并测试实际 VSIX 与 npm tarball，再将两个归档作为同次 Actions artifact 交给发布作业。验证与同提交的需求审计均成功后，发布作业向 npm registry 发布 Pi tarball 并生成 provenance，再在同一 GitHub Release 中交付 VSIX 与 Pi tarball。预发布版本使用 ``next`` dist-tag 并标记为 GitHub prerelease。重跑时核对同版本 npm 归档的 integrity。主分支的常规推送继续交付预览站。
 
    .. code-block:: gherkin
 
@@ -569,7 +577,7 @@ VS Code 前端
    :status: active
    :implements: c80a8371-8976-4d64-97fd-428df38ccbe5
 
-   Cli 分派两种 VSIX 命令和 Pi 装配命令。ExtensionPackage 调用 NodeBundles 前端构建，在本次装包目录生成 Host、Worker 和 Webview，再装配 VSIX 资源和清单。正式 Node 构建将 esbuild 输出保留在内存中，Rollup 重新链接入口并合并候选小块，Terser 在写出各块前执行两轮压缩。Pi 装配用 pnpm 打包固定清单和依赖版本，成功后将归档移至集成产物位置。ci.yml 的 tools 作业上传测试使用的 tarball，publish-pi 在同提交通过 audit 后下载并交给 pnpm publish。
+   Cli 分派两种 VSIX 命令和 Pi 装配命令。ExtensionPackage 调用 NodeBundles 前端构建，在本次装包目录生成 Host、Worker 和 Webview，再装配 VSIX 资源和清单。正式 Node 构建将 esbuild 输出保留在内存中，Rollup 重新链接入口并合并候选小块，Terser 在写出各块前执行两轮压缩。Pi 装配用 pnpm 打包固定清单和依赖版本，成功后将归档移至集成产物位置。release.yml 的 verify 作业构建 VSIX 和 npm tarball，并运行两个发行包的实际测试；publish 作业在验证成功后上传 GitHub Release 资产并通过 npm provenance 发布 Pi tarball。
 
    发布构建直接打包 Canvas 内联格式、文本规范化、TS 视图字符串、补丁区间、九宫格放置、BeScript 字面量转义和 .code 文本行偏移扫描的 TypeScript 实现。UTF-8 文件读写、TS AST 构造、编辑顺序、业务错误和 VS Code API 保持既有边界。
 
@@ -582,8 +590,8 @@ VS Code 前端
 
    使用正式命令的 VSIX 运行扩展集成用例，并以开发构建验证扩展的开发模式启动。解包后导入实际 Worker，检查 TS 修改范围和文字、Canvas 二进制往返及错误码；激活扩展检查包内 SDK、Host 启停、写回和 Canvas 预览。比较性能时，同一 Node 版本下交替以新进程载入上版和本版 Worker，比较冷首帧和预热后的 TS diff、Canvas 转换与 PNG 出图中位数，同时核对产物体积。集成测试直接检查两个归档的模块数量并运行包内入口，功能测试不依赖计时阈值。
 
-   正式包的 Worker 读取内联 Canvas、Host 规范化工程文本、读取与编辑 .code 以及 MCP 编辑现有视图时，集成测试核对真实结果。业务用例覆盖 BeScript 转义表、未知标记、代理对、空行和末行无换行。VSIX 测试检查实际归档成员并通过配置卡写入 npm 来源，Pi 测试从实际 tarball 安装并运行。workflow_rules.test.ts 使用 GitHub 工作流解析与表达式求值核对手动发布的分支、事件和成功依赖。
+   正式包的 Worker 读取内联 Canvas、Host 规范化工程文本、读取与编辑 .code 以及 MCP 编辑现有视图时，集成测试核对真实结果。业务用例覆盖 BeScript 转义表、未知标记、代理对、空行和末行无换行。VSIX 测试检查实际归档成员并通过配置卡写入 npm 来源，Pi 测试从实际 tarball 安装并运行。workflow_rules.test.ts 使用 GitHub 工作流解析器核对版本标签入口、主分支目标校验、同版本清单、发布资产、npm provenance、预发布渠道和验证依赖。
 
-   工作流测试从实际 check:ci 步骤取出比较基线表达式，分别传入推送、PR 和手动事件，核对推送前提交、目标分支基线与第一父提交。
+   工作流测试从实际 check:ci 与 release.yml 验证步骤取出比较基线配置，分别核对主分支推送与 PR 基线，以及版本标签的第一父提交基线。
 
    扩展集成测试枚举真实 VSIX，检查 ``src`` 成员和自有 Node 模块行数。启动包内 Host，逐个读取七份支持文件并核对行数、磁盘正文和读取正文，将实际渲染参考与开发生成器全文比较。

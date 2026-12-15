@@ -178,9 +178,9 @@ model {
     description '拥有仓库配置与开发入口；原生工具负责安装和构建，不承载产品业务。'
     build = container 'mise 工具链与依赖锁定' {
       #build
-      description '声明根依赖、锁定、统一的 TypeScript 配置、构建入口和 CI。GitNexus 作为精确锁定的开发依赖生成仓库原生索引，不接入 MCP 或产品运行时。业务计算只有 TypeScript 实现，静态 OOP 约束由 AST 与 ESLint 门禁执行。StrykerJS core、Vitest runner 与 TypeScript checker 执行变异测试，fast-check 负责属性测试，按需启用 Vitest coverage-v8 进行覆盖率评估；根 scripts 执行模块指标棘轮，精确版本由根包清单和锁文件持有。'
+      description '声明根依赖、锁定、统一的 TypeScript 配置、构建入口和 CI。GitHub Release 工作流响应主分支版本标签，在检查和回归通过后交付 VSIX 与 Pi npm 包。GitNexus 作为精确锁定的开发依赖生成仓库原生索引，不接入 MCP 或产品运行时。业务计算只有 TypeScript 实现，静态 OOP 约束由 AST 与 ESLint 门禁执行。StrykerJS core、Vitest runner 与 TypeScript checker 执行变异测试，fast-check 负责属性测试，按需启用 Vitest coverage-v8 进行覆盖率评估；根 scripts 执行模块指标棘轮，精确版本由根包清单和锁文件持有。'
       metadata {
-        files ['mise.toml', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/*.patch', 'tsconfig.json', 'tools/workspace.mjs', 'tools/pnpm-windows-process.mjs', '.github/workflows/ci.yml', '.github/workflows/audit.yml', '.github/workflows/extended-tests.yml', '.github/pull_request_template.md']
+        files ['mise.toml', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/*.patch', 'tsconfig.json', 'tools/workspace.mjs', 'tools/pnpm-windows-process.mjs', '.github/workflows/ci.yml', '.github/workflows/audit.yml', '.github/workflows/extended-tests.yml', '.github/workflows/release.yml', '.github/pull_request_template.md']
       }
     }
     instructions = container '开发指引' {

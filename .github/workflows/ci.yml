@@ -1,7 +1,6 @@
 name: tools
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
     paths: &relevant-inputs
@@ -36,15 +35,15 @@ on:
     paths: *relevant-inputs
 
 concurrency:
-  group: ci-${{ github.event_name == 'workflow_dispatch' && 'pi-npm-release' || github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   tools:
-    if: github.event.action != 'closed' && (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -81,18 +80,13 @@ jobs:
             tooling-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.mjs', 'src/frontend/ui/vite.config.mjs', 'tools/governance/coding/eslint/workspace.mjs', 'tools/**/*.c4') }}-
       - run: mise exec -- pnpm pull-request:check -- "$GITHUB_EVENT_PATH"
         if: github.event_name == 'pull_request'
-      - name: Resolve manual release baseline
-        if: github.event_name == 'workflow_dispatch'
-        id: release
-        # 根提交没有父节点，手动发布以首个公开快照建立基线。
-        run: echo "base=$(git rev-list --first-parent --max-count=2 HEAD | tail -1)" >> "$GITHUB_OUTPUT"
       - run: mise exec -- pnpm check:ci
         env:
           NODE_OPTIONS: &node-fatal-report >-
             --report-on-fatalerror --report-exclude-env --report-exclude-network
             --report-directory="${{ github.workspace }}/_build"
           # 首次推送前的全零 SHA 不是 Git 对象。
-          TOOLKIT_DUPLICATION_BASE: ${{ github.event_name == 'workflow_dispatch' && steps.release.outputs.base || github.event.pull_request.base.sha || github.event.created && github.sha || github.event.before }}
+          TOOLKIT_DUPLICATION_BASE: ${{ github.event.pull_request.base.sha || github.event.created && github.sha || github.event.before }}
           TOOLKIT_REQUIREMENTS_BASE: ${{ github.event.pull_request.base.sha }}
       - uses: actions/cache@v5
         with:
@@ -103,12 +97,6 @@ jobs:
         run: node tools/workspace.mjs exec -- pnpm --silent test --project=regression
         env:
           NODE_OPTIONS: *node-fatal-report
-      - uses: actions/upload-artifact@v7
-        if: github.event_name == 'workflow_dispatch'
-        with:
-          name: pi-npm-package
-          path: _build/integration/quillkit-pi.tgz
-          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -135,7 +123,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   audit:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    if: github.event_name == 'push'
     uses: ./.github/workflows/audit.yml
   publish:
     needs: [tools, audit]
@@ -160,26 +148,3 @@ jobs:
           force_orphan: false
           keep_files: false
           commit_message: 'docs: publish QuillKit site'
-  publish-pi:
-    needs: [tools, audit]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: npm
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: jdx/mise-action@v5.5.0
-        with:
-          version: '2026.12.0'
-      - uses: actions/download-artifact@v8
-        with:
-          name: pi-npm-package
-          path: _build/integration/
-      - run: |
-          printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
-          node tools/workspace.mjs exec -- pnpm publish _build/integration/quillkit-pi.tgz --access public --ignore-scripts --registry https://registry.npmjs.org/
-        env:
-          NPM_CONFIG_USERCONFIG: ${{ github.workspace }}/_build/integration/npmrc
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

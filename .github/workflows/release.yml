@@ -1,0 +1,140 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate release tag and target
+        id: release
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          release_version="${RELEASE_TAG#v}"
+          for manifest in src/frontend/package.json src/pi_plugin/package.json; do
+            if ! jq -e --arg version "$release_version" '.version == $version' "$manifest" >/dev/null; then
+              echo "::error::$manifest version must match $RELEASE_TAG"
+              exit 1
+            fi
+          done
+          git merge-base --is-ancestor HEAD origin/main
+          echo "base=$(git rev-parse HEAD^)" >> "$GITHUB_OUTPUT"
+      - uses: jdx/mise-action@v5.5.0
+        with:
+          version: '2026.12.0'
+          install: false
+          cache_save_post: true
+          env: false
+          export_path: false
+          add_shims_to_path: false
+      - uses: actions/cache@v5
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/**') }}
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.local/share/uv/python
+          key: uv-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('requirements/uv.lock') }}
+      - run: mise run prepare:requirements
+      - run: mise exec -- pnpm check:ci
+        env:
+          NODE_OPTIONS: >-
+            --report-on-fatalerror --report-exclude-env --report-exclude-network
+            --report-directory="${{ github.workspace }}/_build"
+          TOOLKIT_DUPLICATION_BASE: ${{ steps.release.outputs.base }}
+      - name: Run release regression tests
+        run: node tools/workspace.mjs exec -- pnpm --silent test --project=regression
+        env:
+          NODE_OPTIONS: >-
+            --report-on-fatalerror --report-exclude-env --report-exclude-network
+            --report-directory="${{ github.workspace }}/_build"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-packages
+          path: |
+            _build/integration/quillkit.vsix
+            _build/integration/quillkit-pi.tgz
+          if-no-files-found: error
+
+  audit:
+    uses: ./.github/workflows/audit.yml
+
+  publish:
+    needs: [verify, audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.5.0
+        with:
+          version: '2026.12.0'
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-packages
+          path: _build/integration/
+      - name: Publish Pi package with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/quillkit-npmrc
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          release_version="${RELEASE_TAG#v}"
+          npm_tag=latest
+          if [[ "$release_version" == *-* ]]; then
+            npm_tag=next
+          fi
+          local_integrity="sha512-$(openssl dgst -sha512 -binary _build/integration/quillkit-pi.tgz | openssl base64 -A)"
+          published_integrity="$(mise exec -- npm view "quillkit-pi@${release_version}" dist.integrity --registry https://registry.npmjs.org 2>/dev/null || true)"
+          if [[ -n "$published_integrity" ]]; then
+            test "$published_integrity" = "$local_integrity"
+          else
+            printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+            mise exec -- npm publish _build/integration/quillkit-pi.tgz --registry https://registry.npmjs.org --access public --ignore-scripts --provenance --tag "$npm_tag"
+          fi
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          prerelease=false
+          if [[ "${RELEASE_TAG#v}" == *-* ]]; then
+            prerelease=true
+          fi
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" \
+              _build/integration/quillkit.vsix \
+              _build/integration/quillkit-pi.tgz \
+              --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$RELEASE_TAG" \
+              _build/integration/quillkit.vsix \
+              _build/integration/quillkit-pi.tgz \
+              --generate-notes --verify-tag --prerelease="$prerelease" \
+              --repo "$GITHUB_REPOSITORY"
+          fi

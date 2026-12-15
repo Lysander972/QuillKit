@@ -169,6 +169,10 @@ export class PiExtensionTest {
           await readFile(join(PiExtensionTest.packageFullPath, 'package.json'), 'utf8'),
         )
         expect(manifest).toHaveProperty('name', 'quillkit-pi')
+        expect(manifest).toHaveProperty(
+          'repository.url',
+          'git+https://github.com/Lysander972/QuillKit.git',
+        )
         return (): Promise<void> => rm(installFullPath, { recursive: true })
       } catch (error: unknown) {
         await rm(installFullPath, { recursive: true })

@@ -33,7 +33,13 @@ interface PackageIdentity {
   readonly version: string
 }
 
+interface PackageRepository {
+  readonly type: 'git'
+  readonly url: string
+}
+
 interface PiPackageManifest extends PackageIdentity {
+  readonly repository: PackageRepository
   readonly peerDependencies: Readonly<Record<string, string>>
 }
 
@@ -289,6 +295,7 @@ export class NodeBundles {
     const manifestSchema: z.ZodType<PiPackageManifest> = z.object({
       name: z.string(),
       version: z.string(),
+      repository: z.object({ type: z.literal('git'), url: z.string() }),
       peerDependencies: z.record(z.string(), z.string()),
     })
     // @non-manual-path 扩展清单是 Pi 包名、版本及宿主依赖的唯一来源。

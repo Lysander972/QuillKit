@@ -53,6 +53,10 @@ cursor --list-extensions --show-versions | Select-String '^quillkit\.quillkit@'
 }
 ```
 
+## 发布版本
+
+维护者在 `src/frontend/package.json` 和 `src/pi_plugin/package.json` 中设置相同的语义化版本，将变更合并到 `main` 后，在该提交创建并推送 `v<版本>` 标签。Release 工作流核对版本及主分支归属，运行 CI 检查、回归测试和需求审计，成功后通过 GitHub Release 交付 VSIX 与 Pi npm 包。稳定版发布到 npm `latest`，预发布版本发布到 `next`。npm 发布读取 GitHub Actions 的 `npm` 环境中的 `NPM_TOKEN`。
+
 ## 提示词示例
 
 **追踪计分逻辑**

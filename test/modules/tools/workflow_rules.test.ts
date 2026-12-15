@@ -222,6 +222,23 @@ export class WorkflowRulesTest {
   }
 
   private static async publication(this: void): Promise<void> {
+    const frontendManifest: unknown = JSON.parse(readFileSync('src/frontend/package.json', 'utf8'))
+    const piManifest: unknown = JSON.parse(readFileSync('src/pi_plugin/package.json', 'utf8'))
+    const frontendVersion: string = z
+      .object({ version: z.string() })
+      .parse(frontendManifest).version
+    const pi: {
+      readonly version: string
+      readonly repository: { readonly type: string; readonly url: string }
+    } = z
+      .object({
+        version: z.string(),
+        repository: z.object({ type: z.string(), url: z.string() }),
+      })
+      .parse(piManifest)
+    assert.equal(frontendVersion, pi.version)
+    assert.equal(pi.repository.type, 'git')
+    assert.equal(pi.repository.url, 'git+https://github.com/Lysander972/QuillKit.git')
     const { workflow }: ParsedWorkflow = await WorkflowRulesTest.parse('ci.yml')
     const tools: WorkflowJob = WorkflowRulesTest.job(workflow, 'tools')
     assert.ok('steps' in tools)
@@ -246,13 +263,11 @@ export class WorkflowRulesTest {
     const baselines: readonly [string, object, string][] = [
       ['push', { before: 'previous-tip' }, 'previous-tip'],
       ['pull_request', { pull_request: { base: { sha: 'pr-base' } } }, 'pr-base'],
-      ['workflow_dispatch', {}, 'parent-or-root'],
       ['push', { created: true, before: '0'.repeat(40) }, 'initial-tip'],
     ]
     for (const [eventName, event, expected] of baselines) {
       const context: data.Dictionary = WorkflowRulesTest.dictionary({
         github: { event_name: eventName, event, sha: 'initial-tip' },
-        steps: { release: { outputs: { base: 'parent-or-root' } } },
       })
       assert.equal(
         new Evaluator(revision, context, new Map()).evaluate().coerceString(),
@@ -267,14 +282,7 @@ export class WorkflowRulesTest {
       ),
       ['tools', 'audit'],
     )
-    const publishPi: WorkflowJob = WorkflowRulesTest.job(workflow, 'publish-pi')
-    assert.deepEqual(
-      Option.getOrThrow(Option.fromNullishOr(publishPi.needs)).map(
-        (need: StringToken): string => need.value,
-      ),
-      ['tools', 'audit'],
-    )
-    for (const eventName of ['push', 'pull_request', 'workflow_dispatch']) {
+    for (const eventName of ['push', 'pull_request']) {
       for (const ref of ['refs/heads/main', 'refs/heads/feature']) {
         const context: data.Dictionary = WorkflowRulesTest.dictionary({
           github: { event_name: eventName, ref },
@@ -285,27 +293,83 @@ export class WorkflowRulesTest {
           `${eventName} ${ref}`,
         )
         assert.equal(WorkflowRulesTest.evaluate(publish.if.expression, context, false), false)
-        assert.equal(
-          WorkflowRulesTest.evaluate(publishPi.if.expression, context, true),
-          eventName === 'workflow_dispatch' && ref === 'refs/heads/main',
-          `${eventName} ${ref}`,
-        )
-        assert.equal(WorkflowRulesTest.evaluate(publishPi.if.expression, context, false), false)
       }
     }
+    const { root: releaseRoot, workflow: release }: ParsedWorkflow =
+      await WorkflowRulesTest.parse('release.yml')
+    assert.ok(isMapping(releaseRoot))
+    const events: TemplateToken = Option.getOrThrow(Option.fromNullishOr(releaseRoot.find('on')))
+    assert.ok(isMapping(events))
+    const push: TemplateToken = Option.getOrThrow(Option.fromNullishOr(events.find('push')))
+    assert.ok(isMapping(push))
+    const releaseTags: TemplateToken = Option.getOrThrow(Option.fromNullishOr(push.find('tags')))
+    assert.ok(isSequence(releaseTags))
+    assert.deepEqual(
+      [...releaseTags].map(
+        (tag: TemplateToken): string => z.object({ value: z.string() }).parse(tag).value,
+      ),
+      ['v*'],
+    )
+    assert.deepEqual(
+      release.jobs.map((job: WorkflowJob): string => job.id.value),
+      ['verify', 'audit', 'publish'],
+    )
+    const verify: WorkflowJob = WorkflowRulesTest.job(release, 'verify')
+    const verifyCommands: readonly string[] = WorkflowRulesTest.runs(verify)
+    assert.ok(verifyCommands.includes('mise run prepare:requirements'))
+    assert.ok(verifyCommands.some((command: string): boolean => command.includes('jq -e')))
+    assert.ok(verifyCommands.includes('mise exec -- pnpm check:ci'))
+    assert.ok(
+      verifyCommands.includes(
+        'node tools/workspace.mjs exec -- pnpm --silent test --project=regression',
+      ),
+    )
+    const releaseJob: WorkflowJob = WorkflowRulesTest.job(release, 'publish')
+    const releaseJobs: TemplateToken = Option.getOrThrow(
+      Option.fromNullishOr(releaseRoot.find('jobs')),
+    )
+    assert.ok(isMapping(releaseJobs))
+    const releaseAudit: TemplateToken = Option.getOrThrow(
+      Option.fromNullishOr(releaseJobs.find('audit')),
+    )
+    assert.ok(isMapping(releaseAudit))
+    assert.equal(
+      z.object({ value: z.string() }).parse(releaseAudit.find('uses')).value,
+      './.github/workflows/audit.yml',
+    )
+    assert.deepEqual(
+      Option.getOrThrow(Option.fromNullishOr(releaseJob.needs)).map(
+        (need: StringToken): string => need.value,
+      ),
+      ['verify', 'audit'],
+    )
+    assert.deepEqual(WorkflowRulesTest.actions(releaseJob), [
+      'actions/checkout@v7',
+      'jdx/mise-action@v5.5.0',
+      'actions/download-artifact@v8',
+    ])
+    const publishCommands: readonly string[] = WorkflowRulesTest.runs(releaseJob)
+    assert.ok(publishCommands.some((command: string): boolean => command.includes('npm publish')))
+    assert.ok(
+      publishCommands.some((command: string): boolean => command.includes('gh release create')),
+    )
+    assert.ok(
+      publishCommands.some((command: string): boolean => command.includes('gh release upload')),
+    )
+    assert.ok(publishCommands.some((command: string): boolean => command.includes('--provenance')))
+    assert.ok(publishCommands.some((command: string): boolean => command.includes('npm_tag=next')))
   }
 
   private static async topology(this: void): Promise<void> {
     const { root, workflow }: ParsedWorkflow = await WorkflowRulesTest.parse('ci.yml')
     assert.deepEqual(
       workflow.jobs.map((job: WorkflowJob): string => job.id.value),
-      ['tools', 'audit', 'publish', 'publish-pi'],
+      ['tools', 'audit', 'publish'],
     )
     const toolsJob: WorkflowJob = WorkflowRulesTest.job(workflow, 'tools')
     assert.deepEqual(WorkflowRulesTest.runs(toolsJob), [
       'mise run prepare:requirements',
       'mise exec -- pnpm pull-request:check -- "$GITHUB_EVENT_PATH"',
-      'echo "base=$(git rev-list --first-parent --max-count=2 HEAD | tail -1)" >> "$GITHUB_OUTPUT"',
       'mise exec -- pnpm check:ci',
       'node tools/workspace.mjs exec -- pnpm --silent test --project=regression',
       'mise run report:maintainability',
@@ -321,6 +385,17 @@ export class WorkflowRulesTest {
       'actions/download-artifact@v8',
       'peaceiris/actions-gh-pages@v4.1.0',
     ])
+    const release: ParsedWorkflow = await WorkflowRulesTest.parse('release.yml')
+    const releaseVerify: WorkflowJob = WorkflowRulesTest.job(release.workflow, 'verify')
+    const releaseCommands: readonly string[] = WorkflowRulesTest.runs(releaseVerify)
+    assert.ok(releaseCommands.includes('mise run prepare:requirements'))
+    assert.ok(releaseCommands.some((command: string): boolean => command.includes('jq -e')))
+    assert.ok(releaseCommands.includes('mise exec -- pnpm check:ci'))
+    assert.ok(
+      releaseCommands.includes(
+        'node tools/workspace.mjs exec -- pnpm --silent test --project=regression',
+      ),
+    )
     const extended: ParsedWorkflow = await WorkflowRulesTest.parse('extended-tests.yml')
     const suites: WorkflowJob = WorkflowRulesTest.job(extended.workflow, 'tests')
     assert.deepEqual(WorkflowRulesTest.runs(suites), [
@@ -505,7 +580,10 @@ export class WorkflowRulesTest {
   }
 
   static {
-    test('预览站随 main 推送发布，Pi 仅在 main 手动发布', WorkflowRulesTest.publication)
+    test(
+      '预览站随 main 推送发布，VSIX 和 Pi npm 使用已验证的版本标签',
+      WorkflowRulesTest.publication,
+    )
     test('原有单作业拓扑保持并校验同次静态产物', WorkflowRulesTest.topology)
     test('具体变更文件经 picomatch 求值工作流短路', WorkflowRulesTest.matching)
     test('无关标签独占分组，审计组按 PR 取消', WorkflowRulesTest.cancellation)
