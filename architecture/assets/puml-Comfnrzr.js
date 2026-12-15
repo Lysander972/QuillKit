@@ -508,7 +508,7 @@ skinparam rectangle<<RepositoryQuality>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==mise 工具链与依赖锁定\\n\\n声明根依赖、锁定、统一的 TypeScript 配置、构建入口和 CI。GitNexus 作为精确锁定的开发依赖生成仓库原生索引，不接入 MCP 或产品运行时。业务计算只有 TypeScript 实现，静态 OOP 约束由 AST 与 ESLint 门禁执行。StrykerJS core、Vitest runner 与 TypeScript checker 执行变异测试，fast-check 负责属性测试，按需启用 Vitest coverage-v8 进行覆盖率评估；根 scripts 执行模块指标棘轮，精确版本由根包清单和锁文件持有。" <<RepositoryBuild>> as RepositoryBuild
+rectangle "==mise 工具链与依赖锁定\\n\\n声明根依赖、锁定、统一的 TypeScript 配置、构建入口和 CI。GitHub Release 工作流响应主分支版本标签，在检查和回归通过后交付 VSIX 与 Pi npm 包。GitNexus 作为精确锁定的开发依赖生成仓库原生索引，不接入 MCP 或产品运行时。业务计算只有 TypeScript 实现，静态 OOP 约束由 AST 与 ESLint 门禁执行。StrykerJS core、Vitest runner 与 TypeScript checker 执行变异测试，fast-check 负责属性测试，按需启用 Vitest coverage-v8 进行覆盖率评估；根 scripts 执行模块指标棘轮，精确版本由根包清单和锁文件持有。" <<RepositoryBuild>> as RepositoryBuild
 rectangle "==开发指引\\n\\n提供开发纪律和入口导航；架构事实只引用 C4，不复制模块定义。" <<RepositoryInstructions>> as RepositoryInstructions
 rectangle "==版本控制\\n\\n声明忽略、属性与子模块定位；生命周期由原生 Git 管理。" <<RepositoryGit>> as RepositoryGit
 rectangle "==编辑器配置\\n\\n声明编辑器格式设置。正式 ESLint 检查由根 pnpm scripts 启动。" <<RepositoryEditor>> as RepositoryEditor
