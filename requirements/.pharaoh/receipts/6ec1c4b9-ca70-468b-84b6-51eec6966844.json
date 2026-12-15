@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "6ec1c4b9-ca70-468b-84b6-51eec6966844",
+    "token": "f1055f895a3b72e6741bd7041ecdbe77876cda64e38e7e9075b34a47a5d0d93b",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "686919a449250b995c43478f4a44d623bd87c4a5d60c63a43aa8740a8d4dd6df",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "5fa280ebbf884118c8090c5864de62bd846829d87a2865242db904fda5ab44c4",
+    "subjects": [
+      {
+        "id": "6ec1c4b9-ca70-468b-84b6-51eec6966844",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "686919a449250b995c43478f4a44d623bd87c4a5d60c63a43aa8740a8d4dd6df"
+      },
+      {
+        "id": "e298144a-ecd5-4f23-ad41-8c0856fbaa58",
+        "type": "design",
+        "relation": "implements",
+        "hash": "8430d2c50aaa55659253d5e507e795cfb8fb6c2793ef6bfadf11c31238102ee5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖 npm 包、内存视图、受管正文、保留测试区和 Skill 注入，编辑仍由 Host 控制。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先按工程相对路径分流，再以所属实体基准准备写入，保留测试事务与业务候选各自职责。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"PiViewTools、PiContext、EditingService 和 EntityChange 可定位会话、解析及原始字节保护边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"6ec1c4b9-ca70-468b-84b6-51eec6966844\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"686919a449250b995c43478f4a44d623bd87c4a5d60c63a43aa8740a8d4dd6df\"\n}\n",
+  "recordedAt": "2026-12-13T17:19:47.179Z"
+}

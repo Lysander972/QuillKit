@@ -1,0 +1,7 @@
+begincodeV2
+private:1
+name:UnlockLevel
+lines:
+act 1101.this.BeginOperation(String unlock_ad)
+fun map.showRewardAD(String RewardUnlock:String level_unlock)
+endcode

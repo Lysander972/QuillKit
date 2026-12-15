@@ -1,0 +1,68 @@
+begincodeV2
+private:1
+name:ApplyBoardMotionSamples
+params:Dict context
+lines:
+Dict samples=fun create.dict()
+Dict collisionPulses=fun create.dict()
+List motions=varf Dict.context.readList(String motions:Bool 1)
+Float motionCount=varf List.motions.count()
+Float motionIndex=fun create.float(Float 0)
+while{fun float.lt(var motionIndex:var motionCount)
+  Dict motion=varf List.motions.readDict(var motionIndex)
+  Bool started=varf Dict.motion.readBool(String started:Bool 1)
+  if{fun create.bool(var started)
+    Long targetId=varf Dict.motion.readLong(String targetId:Bool 1)
+    String targetKey=fun create.string(var targetId)
+    Dict sample=varf Dict.motion.readDict(String sample:Bool 1)
+    varf Dict.samples.insert(var targetKey:var sample)
+    Long collisionTarget=varf Dict.sample.readLong(String collisionTarget:Bool 1)
+    Float collisionPulse=varf Dict.sample.readFloat(String collisionPulse:Bool 1)
+    if{fun long.gte(var collisionTarget:Long 0)
+      String collisionKey=fun create.string(var collisionTarget)
+      Float pulse=fun create.float(var collisionPulse)
+      if{varf Dict.collisionPulses.contains(var collisionKey)
+        Float previousPulse=varf Dict.collisionPulses.readFloat(var collisionKey:Bool 1)
+        Float pulse=fun float.max(var pulse:var previousPulse)
+      }
+      varf Dict.collisionPulses.insert(var collisionKey:var pulse)
+    }
+  }
+  varf Float.motionIndex.addEqual(Float 1)
+}
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+List keys=varf Dict.entities.names()
+Float count=varf List.keys.count()
+Float cursor=fun create.float(Float 0)
+while{fun float.lt(var cursor:var count)
+  String key=varf List.keys.readString(var cursor)
+  Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+  String kind=varf Dict.entity.readString(String kind:Bool 1)
+  if{fun string.equal(var kind:String animal)
+    Long entityTarget=varf Dict.entity.readLong(String targetId:Bool 1)
+    String entityKey=fun create.string(var entityTarget)
+    Float actorScale=fun create.float(Float 1.2)
+    Float portalScale=fun create.float(Float 1)
+    Float rotation=fun create.float(Float 0)
+    Color tint=fun create.color(Color 255,255,255,255,贴图原色)
+    if{varf Dict.samples.contains(var entityKey)
+      Dict entitySample=varf Dict.samples.readDict(var entityKey:Bool 1)
+      Float scaleDelta=varf Dict.entitySample.readFloat(String scaleDelta:Bool 1)
+      Float actorScale=fun float.add(var actorScale:var scaleDelta)
+      Float portalScale=varf Dict.entitySample.readFloat(String portalScale:Bool 1)
+      Float rotation=varf Dict.entitySample.readFloat(String rotation:Bool 1)
+      Color tint=varf Dict.entitySample.readColor(String tint:Bool 1)
+    }
+    if{varf Dict.collisionPulses.contains(var entityKey)
+      Float entityPulse=varf Dict.collisionPulses.readFloat(var entityKey:Bool 1)
+      Float actorScale=fun float.minus(var actorScale:var entityPulse)
+    }
+    Float actorScale=fun float.multiply(var actorScale:var portalScale)
+    UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+    varf UIRect.root.scale(var actorScale)
+    varf UIRect.root.rot(var rotation)
+    act 1101.this.TintSceneEntity(var entity:var tint)
+  }
+  varf Float.cursor.addEqual(Float 1)
+}
+endcode

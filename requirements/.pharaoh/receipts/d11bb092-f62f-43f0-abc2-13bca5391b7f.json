@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "d11bb092-f62f-43f0-abc2-13bca5391b7f",
+    "token": "ef7d89e5a9fa9a171bc322b21ce309db8dadb9c3a6f124050a94167a428789a5",
+    "snapshot": {
+      "head": "dc75dfcc3928d4b53a3e2797457321d637262c46",
+      "index": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "tree": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "parents": [
+        "dc75dfcc3928d4b53a3e2797457321d637262c46",
+        "fd9789fb63a283c09955ce617f68ca2228a32550"
+      ]
+    },
+    "fingerprint": "b41150bf39ecd6e1a4c64bfa4ba1a566b5e371bd0a7e617abe92ab4d52c12b96",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f0ebc3488e6ccf9d7884dc4c209ebe0aa470fd9dc2f356f259cfef44bfd97233",
+    "subjects": [
+      {
+        "id": "d11bb092-f62f-43f0-abc2-13bca5391b7f",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "b41150bf39ecd6e1a4c64bfa4ba1a566b5e371bd0a7e617abe92ab4d52c12b96"
+      },
+      {
+        "id": "eead4ab2-293a-4f3b-9361-6fbe15345b76",
+        "type": "design",
+        "relation": "implements",
+        "hash": "7075e1d08829eab2435c090991c0c902947895c96f6090d7b35b5428eba2c670"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现以 Failure 和 FailureGroup 持有稳定分类、上下文及原生原因，正式 Lint 拒绝裸构造。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"LikeC4 界定适用实现，CodebaseConfiguration 迁入治理模块仍使用现有 ESLint 执行。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"BDD 实际校验 Error 实例化失败及具名异常允许，正式 CLI 的嵌套原因验证仍使用同一入口。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d11bb092-f62f-43f0-abc2-13bca5391b7f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b41150bf39ecd6e1a4c64bfa4ba1a566b5e371bd0a7e617abe92ab4d52c12b96\"\n}\n",
+  "recordedAt": "2026-12-11T05:08:07.291Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "磁盘稳定可读后收敛的要求覆盖事件遗漏与同路径保存，决策使用实际的 Node 递归监听。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "仅依赖查询唤醒会漏掉空闲期间变化，核对文件修订能发现目录时间未变的原地覆盖。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ProjectWatcher 使用原生 watch，ProjectFileTree 捕获目录成员与版本，决策保留每个核对周期的元数据工作量。"
+    }
+  },
+  "schema": 2,
+  "need": "e3c5266c-04d9-4aba-8899-79fa62be160b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e7261dc78652e7c51571740f82d390115633cd7b88398e108b28ac710f152b89"
+}

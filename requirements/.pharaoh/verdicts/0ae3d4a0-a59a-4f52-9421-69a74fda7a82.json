@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "同级 MCP、Pi 和 Host 包与上游解除目录环的选型一致，保留合法单向嵌套。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "把目录包含和 pnpm 解析的依赖合并为图，能定位单靠源码导入无法表达的环。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "workspacePackages、workspaceCycles 对应成员及环检查，场景区分同级链接与子包回指。预览依赖 quillkit 解析到同级 frontend。"
+    }
+  },
+  "schema": 2,
+  "need": "0ae3d4a0-a59a-4f52-9421-69a74fda7a82",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "869fe31a8d4b13a9099e618b00010f0a0a3c14e5e8db75f2cf6075621e31afdf"
+}

@@ -1,0 +1,24 @@
+{
+  "agent": "Codex",
+  "model": "unknown",
+  "summary": "决定沿用同代实体与视图数据，在文件代发布时准备并复用语言投影。",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "直接落实每个文件代固定发布的要求，保留同代语义、源码布局和视图映射，并将语言结构随代释放。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "决策明确复用实体语义、调用图和 ViewGeneration，列出发布时准备的布局、链接、着色与零件 TS 结构，均由 LSP 查询需要支撑。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "LanguageQueries.publish 从同代视图生成结构和语言索引；全量回归及语言服务测试验证真实查询和跨请求复用。"
+    }
+  },
+  "schema": 2,
+  "need": "8d2aea13-c4ed-496b-a087-4af7323fbcf3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "0334207437f45eb60868d4fb76a36a404446e6f4bb770400f90b813bc1661f26"
+}

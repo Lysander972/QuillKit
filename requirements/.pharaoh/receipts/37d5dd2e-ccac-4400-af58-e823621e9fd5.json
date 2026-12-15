@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "37d5dd2e-ccac-4400-af58-e823621e9fd5",
+    "token": "e7f9f73d23f555903faf7ed4a444a4881ce0fb6609d77fb4112623ba0791652a",
+    "snapshot": {
+      "head": "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9",
+      "index": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "tree": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "parents": [
+        "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9"
+      ]
+    },
+    "fingerprint": "7c2741f74f707d329f7c78b5ba324827b23ce2f40b9d2d99818b70f8012c5ede",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "82437a1902b5ba17a7c63e9c79824e29051c1a4f93d7ba1eae041df42807638f",
+    "subjects": [
+      {
+        "id": "37d5dd2e-ccac-4400-af58-e823621e9fd5",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "7c2741f74f707d329f7c78b5ba324827b23ce2f40b9d2d99818b70f8012c5ede"
+      },
+      {
+        "id": "ef932a4e-cdb6-493e-8376-e8a8a233be9d",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "502a6fc389ead02ffb1e833c4fe85ba10ca47e6962bdf14401dd836f5d66692d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"路径树和具体品牌回应跨零件检查，静态 Const 满足单类和构造隔离。数值选型符合上游三类字面量。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"辨析类构造返回实例的限制、旧版 C# 确定的空值规则与 bigint 避免 Int64 舍入的原因。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"旧版补丁的具名源文件与方法、常量映射和 SDK 类声明均为可定位依据。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"37d5dd2e-ccac-4400-af58-e823621e9fd5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7c2741f74f707d329f7c78b5ba324827b23ce2f40b9d2d99818b70f8012c5ede\"\n}\n",
+  "recordedAt": "2026-12-07T05:12:32.291Z"
+}

@@ -1,0 +1,20 @@
+begincodeV2
+name:LeaveLevel
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String none)
+Bool resultInput=act 1101.this.CanLevelInput(String level_result)
+Bool allowed=fun bool.or(var allowed:var resultInput)
+if{fun create.bool(var allowed)
+  Bool ended=act 1101./logical.EndLevel()
+  if{fun create.bool(var ended)
+    act 1101.this.ResetPresentation()
+    Bool hasActiveLevel=varf Dict.save_data.contains(String activeLevel)
+    if{fun create.bool(var hasActiveLevel)
+      varf Dict.save_data.remove(String activeLevel)
+      fun map.localSave()
+    }
+    act 1101.this.ClearOperations()
+    act 1101.this.BeginPageTransition(String level_home)
+  }
+}
+endcode

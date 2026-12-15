@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "23525edf-0f5d-47f7-a98f-d488ac7c0699",
+    "token": "d790847f510d069357c07ee87c6c7f636da7cb9f62839bd667408273a0563d26",
+    "snapshot": {
+      "head": "35b6bb952f5f18b36e8548785701b31c4b783210",
+      "index": "bebaa08515d9c7fe7a93c20d46c3f70c0968ed78",
+      "tree": "bebaa08515d9c7fe7a93c20d46c3f70c0968ed78",
+      "parents": [
+        "35b6bb952f5f18b36e8548785701b31c4b783210"
+      ]
+    },
+    "fingerprint": "a14abb2e5956da96498f93c8574a8694c0526ef81a96ad97ff3ef9a6774cde34",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c70a664fa9223a1f7531664471ca8eb9dec8025ca35b42cc1c2324243bb7ea24",
+    "subjects": [
+      {
+        "id": "23525edf-0f5d-47f7-a98f-d488ac7c0699",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "a14abb2e5956da96498f93c8574a8694c0526ef81a96ad97ff3ef9a6774cde34"
+      },
+      {
+        "id": "53746e51-95a9-4cd5-87e3-2bfefb11a801",
+        "type": "design",
+        "relation": "implements",
+        "hash": "d8d1a875893bc163ca7be2f732f3fe5f98a547a313bcc7f640b5f111ba8f8547"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Git 属性、标准 checkout 和 NodeBundles 的同一字节校验写入覆盖设计规定的三个入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"发布逻辑使用 CanvasKit 原生 Typeface 解码，校验成功才写入读取的 Buffer。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式集成构建完成独立 Pi 与 VSIX，工作区测试直接打开统一资源。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"23525edf-0f5d-47f7-a98f-d488ac7c0699\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a14abb2e5956da96498f93c8574a8694c0526ef81a96ad97ff3ef9a6774cde34\"\n}\n",
+  "recordedAt": "2026-12-09T14:43:11.231Z"
+}

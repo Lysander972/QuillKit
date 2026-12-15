@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f3f07909-a3bd-4271-941c-a590c640298c",
+    "token": "c37c252395b6352660ea0a9ce8e07b7097f8f91202788e80e744d12d1b785a5d",
+    "snapshot": {
+      "head": "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5",
+      "index": "08d8e35ae2865cbecb28c6bd25bd055c03587f19",
+      "tree": "08d8e35ae2865cbecb28c6bd25bd055c03587f19",
+      "parents": [
+        "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5"
+      ]
+    },
+    "fingerprint": "0f45a499abd6d676dc105338b3fa37109ea58a4bd5a43b6cc87e90a2d9ede76d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "5dc5aeb7ce13de41fc3d2cb90bd5b18394bd4e31acfa5bca52cf067c7a8fcf0f",
+    "subjects": [
+      {
+        "id": "f3f07909-a3bd-4271-941c-a590c640298c",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "0f45a499abd6d676dc105338b3fa37109ea58a4bd5a43b6cc87e90a2d9ede76d"
+      },
+      {
+        "id": "47821068-8570-431b-b1ba-f49eb25eab08",
+        "type": "source",
+        "relation": "implements",
+        "hash": "34d94543f35922b6ac468d2019145e0cf8553a2deefff488686639b6f05f3309"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐项对应原文中的其余 Lint、旧版描述、额外条目、既有条目移除、规则变更与新版验收。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把规则表意图及发出点条件分别作为依据，由现行入口断言可观察结果，区分历史缺口和用户要求的变化。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"只规定判据和接受条件，未把逐条登记等同于运行效果已经一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f3f07909-a3bd-4271-941c-a590c640298c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0f45a499abd6d676dc105338b3fa37109ea58a4bd5a43b6cc87e90a2d9ede76d\"\n}\n",
+  "recordedAt": "2026-12-07T18:36:09.775Z"
+}

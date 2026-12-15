@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "2ccc1b0c-181f-4c95-a233-a28341ea5ed8",
+    "token": "a89d8b67d24d6079fe3572fa49999f12076412fcf9d8740e96ced3367452135d",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "e88d58bea00c922276fbac44e50962a8d1b480cc",
+      "tree": "e88d58bea00c922276fbac44e50962a8d1b480cc",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "927fee84d2780fa18cba620ebbd55487bbdcbc8488233cc1cc334fd99ccffaf6",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "02cfc9fa0b4134ea172ee3fdd8898c9d3e1333cb27948a6d97f2ae381b383cb9",
+    "subjects": [
+      {
+        "id": "2ccc1b0c-181f-4c95-a233-a28341ea5ed8",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "927fee84d2780fa18cba620ebbd55487bbdcbc8488233cc1cc334fd99ccffaf6"
+      },
+      {
+        "id": "6402697f-37fd-42d1-85a4-851912ce32cb",
+        "type": "design",
+        "relation": "implements",
+        "hash": "6a739b40a9b7fd99b611562a027a2e6df8ed49435ba06f46688b64d6f4bb7824"
+      },
+      {
+        "id": "8232ccd1-7cde-4d62-858d-184de5a5cdc8",
+        "type": "design",
+        "relation": "implements",
+        "hash": "155cfc37974dd1a8c79429c3ffc9bb0ee38e534a3173706910b1511efe099e89"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"根标记必须通过 ProjectRoot 预检才能进入配置与宿主装配，VS Code 和 Pi 均符合根识别和组件分层设计。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"只读取根 setting.json，把格式解释留给 ProjectSettingsParser。HostResources 准备共享运行时输入，面板引用自己的 Webview 播放器。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"Pi 工程根预检 BDD 实测嵌套标记仍作为普通文件交付。VsCodeHost 与 PiWorkspace 接收 HostResources 的 sdk 和 canvas，CanvasPreview 面板单独使用 Webview URI 引用播放器。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2ccc1b0c-181f-4c95-a233-a28341ea5ed8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"927fee84d2780fa18cba620ebbd55487bbdcbc8488233cc1cc334fd99ccffaf6\"\n}\n",
+  "recordedAt": "2026-12-11T10:09:05.612Z"
+}

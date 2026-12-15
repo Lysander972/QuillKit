@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9ff69cc3-830a-4517-a9db-ae9a137d4ab9",
+    "token": "4a177771287cf259e5f2899700fda810c058f457c04f3981e235b6ac2e351728",
+    "snapshot": {
+      "head": "a8e03db997f5da6e4f9413f1b1b8ae6582d848a4",
+      "index": "c68a99144e412cf5d9b78ff553bd3fbe20c9215f",
+      "tree": "c68a99144e412cf5d9b78ff553bd3fbe20c9215f",
+      "parents": [
+        "a8e03db997f5da6e4f9413f1b1b8ae6582d848a4"
+      ]
+    },
+    "fingerprint": "706201bd167c81b258e2d1ee8e60b692c83a153f997983a0616f6fc1e55f5ba0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d3524f8447b8bc7ad96741caeb5301b46c962b4cca2d2c33f1723cadaebbda93",
+    "subjects": [
+      {
+        "id": "9ff69cc3-830a-4517-a9db-ae9a137d4ab9",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "706201bd167c81b258e2d1ee8e60b692c83a153f997983a0616f6fc1e55f5ba0"
+      },
+      {
+        "id": "d1a844b7-4ccd-4768-bacf-4bb6e6b2fb26",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "8fa05db98f85eb285bc074e17d18a42a2fda7aa397e3537924df1c535d3f5c85"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"根 CLI、钩子、CI 与 Git 树输入沿用原生工具链。分享图随 README 登记在 repository.instructions，保持开发文档与构建配置分工。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"由同一开发入口和同树证明推导出正文与架构的关联，迁移场景核对原文字节，冻结检查限定历史参考区。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"模型中的钩子指向 CLI，CheckArchitecture 检查文件所有者与依赖，CheckLegacyFreeze 核对指定树。实际检查已识别分享图归属及工具步骤对解码器的依赖。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9ff69cc3-830a-4517-a9db-ae9a137d4ab9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"706201bd167c81b258e2d1ee8e60b692c83a153f997983a0616f6fc1e55f5ba0\"\n}\n",
+  "recordedAt": "2026-12-15T06:33:38.199Z"
+}

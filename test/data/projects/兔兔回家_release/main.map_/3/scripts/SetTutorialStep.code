@@ -1,0 +1,15 @@
+begincodeV2
+private:1
+name:SetTutorialStep
+params:Float stepIndex
+lines:
+Float tutorial_step_index=fun create.float(var stepIndex)
+Dict progress=varf Dict.save_data.readDict(String tutorialProgress:Bool 1)
+Long savedStep=varf Float.stepIndex.toLong()
+varf Dict.progress.insert(var tutorial_level_key:var savedStep)
+Dict tutorial_view=fun create.dict()
+Float count=varf List.tutorial_steps.count()
+if{fun float.lt(var stepIndex:var count)
+  Dict tutorial_view=varf List.tutorial_steps.readDict(var stepIndex)
+}
+endcode

@@ -1,0 +1,45 @@
+{
+  "ticket": {
+    "id": "f1559a8c-ac7e-48c7-a121-d128d2c20797",
+    "token": "09d61e3d2b51c3073ae67502f8469c1db22010e6f2e0d38fc3e3ecc1b6be019d",
+    "snapshot": {
+      "head": "f2329e4653a11cdd3e1f41a3c344d5b0d3acfc16",
+      "index": "645824366008007526507e630fc2c201ef824975",
+      "tree": "645824366008007526507e630fc2c201ef824975",
+      "parents": [
+        "f2329e4653a11cdd3e1f41a3c344d5b0d3acfc16"
+      ]
+    },
+    "fingerprint": "d4e94279ad74438612a4ea92e8cbdfa65d7789466b0a79378087813b06718059",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c4148a1f66cb67f2bfcc829a25055242e2a1a300ac434bb58cb2d7d48968d393",
+    "subjects": [
+      {
+        "id": "f1559a8c-ac7e-48c7-a121-d128d2c20797",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "d4e94279ad74438612a4ea92e8cbdfa65d7789466b0a79378087813b06718059"
+      },
+      {
+        "id": "96840b50-0dbe-41d9-8805-e7613236017f",
+        "type": "design",
+        "relation": "implements",
+        "hash": "477d1b30ce7cb84170fbea060616edef0514a88221b4d1b2f0acc29b725b373b"
+      },
+      {
+        "id": "dafb89b7-6e64-4997-bcae-9fa77723733c",
+        "type": "design",
+        "relation": "implements",
+        "hash": "5d8683c1986e7a1c3d8b7a8d54a00e702f5fd63fe9cde5e2a382bada05e7335e"
+      },
+      {
+        "id": "e0be7742-fd1d-45bd-9c7f-7bb129150adb",
+        "type": "design",
+        "relation": "implements",
+        "hash": "a848dd853d41d944324870fa1286c30e7bb1d996c89226dd663f7e4f5b28a0f5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"brief 共享直接作者正文、分离受审投影、共用标准及提交 schema，满足三个上游的审计边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"投影归主体指纹，上游正文归直接关系，批次读取消除重复但保留角色。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式定向上下文场景核对只交付直接依据和受审设计自己的投影。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f1559a8c-ac7e-48c7-a121-d128d2c20797\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d4e94279ad74438612a4ea92e8cbdfa65d7789466b0a79378087813b06718059\"\n}\n",
+  "recordedAt": "2026-12-10T22:28:18.041Z"
+}

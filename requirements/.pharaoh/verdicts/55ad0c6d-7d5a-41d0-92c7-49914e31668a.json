@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游要求用 lint 从机制上阻断恶意反推。解读定义反推为从产物重建源身份，并由门禁非零退出。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "反推定义、拒绝消费方能力和门禁是从机制阻断推出的结论，ESLint 选型留给 decision。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "lint 阻断反推可直接对照上游。"
+    }
+  },
+  "schema": 2,
+  "need": "55ad0c6d-7d5a-41d0-92c7-49914e31668a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "60cf48a076225fb199b69c58f17f7ed99ad48c193d3310e6894e998274e1d3d5"
+}

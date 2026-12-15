@@ -1,0 +1,8 @@
+begincodeV2
+name:ApplyUiSurface
+params:Canvas canvas,String root
+lines:
+String path=fun string.Format1(String %1/Surface:var root)
+UIRect surface=varf Canvas.canvas.readUIRect(var path)
+varf UIRect.surface.active(Bool 1)
+endcode

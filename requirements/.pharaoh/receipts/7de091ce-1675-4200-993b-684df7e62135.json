@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7de091ce-1675-4200-993b-684df7e62135",
+    "token": "961c4e12187d30270ceae4ccc8683a9d85d6f1ae4a4df2dc7b260eb01404c20b",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "8210d69d0c552020c18bc958fe4e37240e44c873",
+      "tree": "8210d69d0c552020c18bc958fe4e37240e44c873",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "4098d8bf137c714dfc16cdf436817740adb7319723901b1baf5b499423fa5a4e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9bcf7a044e7498f211be2aad685677199b858b35dfe245111167c69a205e419c",
+    "subjects": [
+      {
+        "id": "7de091ce-1675-4200-993b-684df7e62135",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "4098d8bf137c714dfc16cdf436817740adb7319723901b1baf5b499423fa5a4e"
+      },
+      {
+        "id": "a9afb64f-7247-4088-8f73-65498d6465bc",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "c81f3dad575c1ab4742141f667c253d84b0abefb2dbe07951fb1f3f675cfacfe"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证正文直接核对分析实现现状中的符号身份、调用关系和未知诊断。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"正文将分析结果和 Host、渲染、远端任务分开，符合纯分析职责。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"analysis.test.ts 24 项覆盖共享源码、作用域、私有性、回调、未知目标、禁用与 skip，真实测试通过。\"\n    }\n  },\n  \"summary\": \"按当前正文、实现投影和真实行为测试完成本条检视。\",\n  \"agent\": \"Codex\",\n  \"model\": \"gpt-6.2\",\n  \"schema\": 2,\n  \"need\": \"7de091ce-1675-4200-993b-684df7e62135\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4098d8bf137c714dfc16cdf436817740adb7319723901b1baf5b499423fa5a4e\"\n}\n",
+  "recordedAt": "2026-12-06T23:01:11.085Z"
+}

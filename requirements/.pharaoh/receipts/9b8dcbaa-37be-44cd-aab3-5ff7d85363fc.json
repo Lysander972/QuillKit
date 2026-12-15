@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9b8dcbaa-37be-44cd-aab3-5ff7d85363fc",
+    "token": "7012fb9c327af8f13e25eb2f0faf1dcce0234c01450f0531a27654c2bcabb993",
+    "snapshot": {
+      "head": "b3682daa7b46839e0580ea0127e50d8b563c19df",
+      "index": "994af0a9c45beed07dd260e04c6cd145e8135555",
+      "tree": "994af0a9c45beed07dd260e04c6cd145e8135555",
+      "parents": [
+        "b3682daa7b46839e0580ea0127e50d8b563c19df"
+      ]
+    },
+    "fingerprint": "67d62e37c26410f18a0201edff9248d376f512ea1e671ea8907e10efa7ead8e7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7afd019de4f32744286972e1fae9e15613edf365044a0497354bd88ccd977840",
+    "subjects": [
+      {
+        "id": "9b8dcbaa-37be-44cd-aab3-5ff7d85363fc",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "67d62e37c26410f18a0201edff9248d376f512ea1e671ea8907e10efa7ead8e7"
+      },
+      {
+        "id": "369b7aa1-32b9-466b-ab6c-c963695104e5",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "0ff9de2cb85dd3efeab68be3844f1f5fe5402c2d323d8cd5e1e99609b7ef38d5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计沿用根 ESLint 的 ReferenceTracker 和静态求值，覆盖固定写入目标、工作区自愈和共享 mock。并发用例仍能使用独占目录和独立替身。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"并发套件存在注册阶段和用例执行阶段。静态规则分别追踪并发祖先和用例节点，只有用例内部的目录分配才证明动态写入目标独占。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"根 ESLint 的设计场景验证套件内创建临时目录后只在共享写入行报错。其它场景验证原始夹具、动态路径和共享 mock 的拒绝边界，以及用例内部独占路径的放行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9b8dcbaa-37be-44cd-aab3-5ff7d85363fc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"67d62e37c26410f18a0201edff9248d376f512ea1e671ea8907e10efa7ead8e7\"\n}\n",
+  "recordedAt": "2026-12-14T13:27:43.609Z"
+}

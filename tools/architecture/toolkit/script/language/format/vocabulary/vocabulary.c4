@@ -1,0 +1,16 @@
+model {
+  extend toolkit.script.language.format {
+    vocabulary = container '类型与转义' {
+      #common
+      description '定义 BEScript 词汇类型与有限转义；不解析控制结构或读取工程。'
+      metadata {
+        sourcePath 'src/toolkit/script/language/format/vocabulary'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/language/format/vocabulary/*.ts']
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留原文要求的调色板 RGBA 读取语义和 0～1 范围，也保留参数声明共用 BeScriptArgument 的要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "由 SDK 负责平台值及参数合同，具体构造语法指向同文设计。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "SdkTypeDeclarations 生成取色分量说明与公共参数包装，编译用例加载实际发布 SDK。"
+    }
+  },
+  "schema": 2,
+  "need": "f41fe7d1-bdde-4634-80b0-eaa08d1a1f21",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "2f59ee7b363a98d4f42156ddce81de6dc44200cc4e2e4b427e04c87e7010afe7"
+}

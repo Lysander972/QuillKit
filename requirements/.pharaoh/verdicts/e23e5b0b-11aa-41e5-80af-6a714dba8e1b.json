@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "类型门禁保持声明级基线、容器类型检查和异常捕获约束。变更只识别导入自 eslint-utils 的既有跟踪协议键。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "UnionTypeRules 延续 TypeScript Program 和现有声明检查，区分库协议符号与任意动态成员访问，规则来源由具名导入校验。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "静态结构场景仍逐项检出枚举、存在性探测、内部 unknown 和异常分派问题。正式根检查已通过类型与 lint 阶段。"
+    }
+  },
+  "agent": "Codex",
+  "model": "GPT-6",
+  "schema": 2,
+  "need": "e23e5b0b-11aa-41e5-80af-6a714dba8e1b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8e509136ccd58eab90c35e09aa0acd8a5235a4f2f5a8527487ffef3c05088d92"
+}

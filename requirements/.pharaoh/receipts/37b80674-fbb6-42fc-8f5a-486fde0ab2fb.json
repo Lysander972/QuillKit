@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "37b80674-fbb6-42fc-8f5a-486fde0ab2fb",
+    "token": "60d19de385fd19dac74a01e3e110b4b2975dd18fa02131e3638eadef1b8cee37",
+    "snapshot": {
+      "head": "68dea5995fe34a80e0c6fe1c927d9582a3b34cba",
+      "index": "98e704c217e5d0a9494fe79faf1b90bb2c57d31f",
+      "tree": "98e704c217e5d0a9494fe79faf1b90bb2c57d31f",
+      "parents": [
+        "68dea5995fe34a80e0c6fe1c927d9582a3b34cba"
+      ]
+    },
+    "fingerprint": "e3e820889b845e9f505adf8bcf072518e94421e73e4d1076a647a2adaadee2e0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "ec33e4cd2ed32d08a8eabbc5d157372492fc2fd13ceda677aba3b162a6ab1b6d",
+    "subjects": [
+      {
+        "id": "37b80674-fbb6-42fc-8f5a-486fde0ab2fb",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "e3e820889b845e9f505adf8bcf072518e94421e73e4d1076a647a2adaadee2e0"
+      },
+      {
+        "id": "c53356f5-5a73-4cff-a890-9fcc8367ca80",
+        "type": "design",
+        "relation": "implements",
+        "hash": "870feb725484e0f92b57ddd6d3ce159d227d24eab2ec9478d2b4a10f245025be"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"实现仍以 ProjectEntities 的文件快照、逻辑快照、提交及语义读取为范围，与设计一致。扫描快照保存伴生文本属于该文件事实链的实现细节。\",\n      \"suggestion\": \"可在实体快照描述中补充已读取 GUID 文本供逻辑装配复用。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"职责和数据流与设计一致，实体服务负责读取、装配及交付，来源层读取文件并生成快照。\",\n      \"suggestion\": \"可链接到 EntitySources 与 LogicalEntitySources 的读取声明，标明快照数据的消费关系。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"绑定的 ProjectEntities 实现覆盖快照及提交路径，新增重复读取行为另由冷扫描实现和验证条目直接覆盖。\",\n      \"suggestion\": \"可将新增快照来源字段的 EntitySources 声明加入本条实现投影。\"\n    }\n  },\n  \"summary\": \"现状说明与设计一致，新增来源文本复用由冷扫描实现和行为验证直接描述。\",\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"37b80674-fbb6-42fc-8f5a-486fde0ab2fb\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e3e820889b845e9f505adf8bcf072518e94421e73e4d1076a647a2adaadee2e0\"\n}\n",
+  "recordedAt": "2026-12-12T05:57:41.883Z"
+}

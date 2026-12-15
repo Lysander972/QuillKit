@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "稳定 SHA-256 将作者内容、关系覆盖与评分依据纳入领取和验证合同。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "正文与关联的设备由稳定序列化指纹比较，重定位证明更新实际当前指纹。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "真实索引搬迁回归验证正文及导入指向匹配时继承、语义变更后拒绝，仓库 SHA-256 声明门禁通过。"
+    }
+  },
+  "schema": 2,
+  "need": "c35c6821-c451-4166-84dc-93530a4546c5",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "558fc149e85769b04104a06de8a559962ed544c27fe7d5235b5cc98de93c2379"
+}

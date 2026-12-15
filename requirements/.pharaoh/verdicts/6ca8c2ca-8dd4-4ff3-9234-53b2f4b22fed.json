@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "前端共享 Host、LSP 和预览快照，配置按宿主选择 QuillKit 的同一服务和技能，符合两项决策。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "以工作区生命周期控制订阅，按各目标的配置格式写入。源码构建的 IDE 插件和 Pi 扩展分别沿用现有交付入口。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasPreviewProvider、LanguageClient 和 SetupTargets 投影对应三个职责。扩展集成验证了预览与配置，指南通过 IDE 打开工程引导使用。"
+    }
+  },
+  "schema": 2,
+  "need": "6ca8c2ca-8dd4-4ff3-9234-53b2f4b22fed",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e4fa0bf6d5b37f5fc39513730716fbc713f1d92710714a22d2b0c7dd365623ba"
+}

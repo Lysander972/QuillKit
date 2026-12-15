@@ -1,0 +1,13 @@
+begincodeV2
+name:OpenActivity
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var page_state:String home)
+  if{fun string.equal(var operation:String none)
+    UIRect content=varf Canvas.activity_panel_canvas.readUIRect(String ModalLayer/ActivityPanel/ListViewport/ListContent)
+    varf UIRect.content.setCanvasPos(Vector3 0,0,0)
+    act 1101.this.BeginOperation(String activity)
+  }
+}
+endcode

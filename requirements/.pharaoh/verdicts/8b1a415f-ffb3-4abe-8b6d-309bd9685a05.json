@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游选择在现有 CanvasKit surface 把二值模板作为原生裁剪，后代直接与当前画布混合。设计把模板来源、合成顺序、设备像素转换和嵌套交集落到新版职责，保留旧版独立对照。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先绘制节点自身，再按浮点覆盖阈值裁剪后代，因此保留后代自身的 RGB/alpha 和八位混合顺序。几何独立采集解释了完全透明遮罩下仍交付后代位置。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "CanvasStencil 和 CanvasNodeDispatch 分别承担二值路径及后代绘制前的应用。Gherkin 的透明和不透明圆角遮罩同时核对外角、中心像素及后代节点；cpu_boundary 另验证九宫格着色后的浮点 alpha 及直接混合路径，既有 RGBA 对照覆盖嵌套场景。",
+      "suggestion": "在阈值条款旁交叉引用九宫格模板浮点透明度用例和 Node 首帧 RGBA 验收。"
+    }
+  },
+  "schema": 2,
+  "need": "8b1a415f-ffb3-4abe-8b6d-309bd9685a05",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f51e8e4ac387793dd558792aba1c706c98ff0c7648e8a252c52e93b091fb75c2"
+}

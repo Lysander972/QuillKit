@@ -1,0 +1,7 @@
+begincodeV2
+private:1
+name:ApplyRememberedGuide
+lines:
+Bool guideEnabled=varf Dict.save_data.readBool(String predictEnabled:Bool 0)
+act 1101./logical.SetGuideEnabled(var guideEnabled)
+endcode

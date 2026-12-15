@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "cpu_boundary/legacy_parity 覆盖描边轴偏移、字距、自动字号、行距、输入框配色与对齐，与双版文字排版实现正文逐块对应。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "验收从 PNG 像素与字体度量出发，区分 Label 忽略字距、CPU 诊断与旧版浮点宽度等边界。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "具名测试文件与测量方法（完整 RGBA、父级网格覆盖等）可直接执行复现。"
+    }
+  },
+  "summary": "文字排版验证与实现一致且可执行。",
+  "schema": 2,
+  "need": "07145cd8-2d36-43a9-ae1c-8ff77a567eef",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5456343386f9bb814c7c26f64a52f00a02bf552336365d4cdb476582c04c7ea6"
+}

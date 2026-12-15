@@ -1,0 +1,10 @@
+begincodeV2
+private:1
+name:ReactSceneObject
+params:Dict context,String layer,Long cellX,Long cellY,String state
+lines:
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+String key=fun string.Format3(String %1@1%2@1%3:var layer:var cellX:var cellY)
+Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+act 1101.this.SetSceneState(var entity:var state:String action:Bool 0)
+endcode

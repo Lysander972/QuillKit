@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "落实上游设计的业务控制权部分，由唯一编辑能力准备并验证候选。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "素材读取基准随实体提交交付，原始变更与候选元数据分离；Host 获取提交结果。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "EditingBoundaryTest 在真实工作区验证缺少素材时保留原字节、合法编辑落盘。"
+    }
+  },
+  "schema": 2,
+  "need": "7e7d4fef-d843-48f1-9a1a-a2041e46c047",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "fac34151788c18c9fdf6e0c8fb423d2c0169d8047db9c3930ef14bd974c2eb51"
+}

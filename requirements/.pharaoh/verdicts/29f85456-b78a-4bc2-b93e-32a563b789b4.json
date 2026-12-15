@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "无上游；悬空与缺失 GUID、白图占位、警告非错误、新旧渲染对照及旧引擎确定性同步均在摘录中保留，语义未偷换。",
+      "suggestion": "四条诉求可标序号，减少单段混排时的漏读。"
+    },
+    "reasoning": {
+      "score": 3,
+      "reason": "用户从“同内容白图”推到拒绝加载不合理、对照应可跑、旧版完善后应同步；逻辑连贯但未分项编号。",
+      "suggestion": "可用短列表分隔四条验收，方便 canvas-render 规范逐条 implements。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "验收条件写在本条用户原话内，入图摘录完整覆盖，无虚构交付表述。",
+      "suggestion": "可对“重新同步旧版渲染引擎”补半句可观察边界，仍保持原文口吻。"
+    }
+  },
+  "summary": "悬空与缺失图片 GUID 用白图并警告，支撑新旧渲染对照。",
+  "schema": 2,
+  "need": "29f85456-b78a-4bc2-b93e-32a563b789b4",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "78ecdb83e9b0d7334ddbc1d9bf63dd633b13b6ca9aba8ea333a8945552289d6e"
+}

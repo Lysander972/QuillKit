@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "0c7b9c9f-8ea5-48e9-98d5-f72d25b6e756",
+    "token": "62268628243b7c7650ea7d10e4948f36e1cf208071d71cd27b5a0e07ebf5f64e",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "44c10640a799f011680bca8301b09364a10ca9d92546afd7ec41bcbcfd4fabb1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "dd2f5bac5b25b7d7c6096b7ef94f5a98ae0015ece719f109206c20731c7ca929",
+    "subjects": [
+      {
+        "id": "0c7b9c9f-8ea5-48e9-98d5-f72d25b6e756",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "44c10640a799f011680bca8301b09364a10ca9d92546afd7ec41bcbcfd4fabb1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"四条用户原话分别指向 BeColor 注释与 0~1 分量、custom-logic 与 SDK 共用 BeScriptArgument、确定性日志以及 MCP/启动性能与 toolkit.log，条目自身即授权范围，无上游可偏离。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原话按编号列出可验收关注点，无额外设计掺杂；下游 runtime-regressions 解读已单独检视并逐项对应。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"来源标注当前会话用户消息，正文可被 Git 与需求图直接核对；实现与验证主张由下游解读及 BDD 承担，本条不冒充交付证明。\"\n    }\n  },\n  \"summary\": \"用户原文完整保留调色板、参数声明、日志与 MCP 性能四类要求。\",\n  \"schema\": 2,\n  \"need\": \"0c7b9c9f-8ea5-48e9-98d5-f72d25b6e756\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"44c10640a799f011680bca8301b09364a10ca9d92546afd7ec41bcbcfd4fabb1\"\n}\n",
+  "recordedAt": "2026-12-07T19:27:09.575Z"
+}

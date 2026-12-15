@@ -1,0 +1,20 @@
+begincodeV2
+private:1
+name:LayoutSceneEntity
+params:Dict context,Dict entity,Float column,Float row
+lines:
+UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+Float cellWidth=varf Dict.context.readFloat(String cellWidth:Bool 1)
+Float cellHeight=varf Dict.context.readFloat(String cellHeight:Bool 1)
+Float spacing=varf Dict.context.readFloat(String spacing:Bool 1)
+Float columns=varf Dict.context.readFloat(String columns:Bool 1)
+Float rows=varf Dict.context.readFloat(String rows:Bool 1)
+varf Dict.entity.insert(String column:var column)
+varf Dict.entity.insert(String row:var row)
+Vector3 position=act 1101.this.BoardCellPosition(var column:var row:var columns:var rows:var cellWidth:var cellHeight:var spacing)
+Float positionY=fun float.minus1(var rows:var row:Float 1)
+Float stepY=fun float.add(var cellHeight:var spacing)
+Float positionY=fun float.multiply(var positionY:var stepY)
+varf Vector3.position.setY(var positionY)
+varf UIRect.root.setCanvasPos(var position)
+endcode

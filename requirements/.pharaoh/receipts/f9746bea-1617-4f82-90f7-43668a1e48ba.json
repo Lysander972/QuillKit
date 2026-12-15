@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "f9746bea-1617-4f82-90f7-43668a1e48ba",
+    "token": "d3d40161a86a8fcec36ae62eff2b049680caeef2d8298ace2516a07dc733ebf2",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "37588a170b12af003b86ffb8b4d3aa23ae2f84c5041e3cedc21d52393c47e305",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "55acdea7c3a9aec828da2e62f7b891d3dfe51fa118cfda0f23081ec90a16e039",
+    "subjects": [
+      {
+        "id": "f9746bea-1617-4f82-90f7-43668a1e48ba",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "37588a170b12af003b86ffb8b4d3aa23ae2f84c5041e3cedc21d52393c47e305"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"无直接上游。原话是关于缓存碎片化、管理原则和 Python 临时文件的提问，对象清楚；尚未写成祈使要求。\",\n      \"suggestion\": \"若后续有明确禁止碎片化或指定落点的原话，作为分开的 code-block 补入。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把具体目录方案写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"code-block 原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f9746bea-1617-4f82-90f7-43668a1e48ba\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"37588a170b12af003b86ffb8b4d3aa23ae2f84c5041e3cedc21d52393c47e305\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:58.749Z"
+}

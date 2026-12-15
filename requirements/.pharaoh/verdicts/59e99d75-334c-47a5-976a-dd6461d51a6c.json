@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原话保留比例 slice2、旧字段只读、视图辨识命名、查实际行为及 patch 穿透要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "来源标明当前会话，需求和后续解读分开登记，未把具体实现选择写成用户原话。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "摘录可逐句对应用户两次消息，并由唯一解读 0215 与转换及渲染设计落实。"
+    }
+  },
+  "schema": 2,
+  "need": "59e99d75-334c-47a5-976a-dd6461d51a6c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8a446a126b0d473dcb36e72bea5ef7ce14b404d7ec988071c4b7c462a9300d39"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a4fcfc8b-a7ec-45fa-9944-17b22614194f",
+    "token": "36fa1ba70e62e4581f7151502508a5430c879cfe9869430f99cd00e9284970b3",
+    "snapshot": {
+      "head": "5e7ce5f24700b3769ab0ce59ddfb25a644e016ba",
+      "index": "a472c30d6970b4b3d17649d44fc50b6f8a732469",
+      "tree": "a472c30d6970b4b3d17649d44fc50b6f8a732469",
+      "parents": [
+        "5e7ce5f24700b3769ab0ce59ddfb25a644e016ba"
+      ]
+    },
+    "fingerprint": "1272cee8ed37a2757e0ae585297e6ee6b109c0dcdf512bbb8d7f9cadf90373a0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "40b31b71147a5e3b9bf762535efd97336a32e70726162aa4e40060daa6448ef5",
+    "subjects": [
+      {
+        "id": "a4fcfc8b-a7ec-45fa-9944-17b22614194f",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "1272cee8ed37a2757e0ae585297e6ee6b109c0dcdf512bbb8d7f9cadf90373a0"
+      },
+      {
+        "id": "8826fbc3-f1c5-4d58-9208-8fb965f697db",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "2b789ccadf2416f321b1a8205646cde0c78c64aad80d54b1a017034aef57994f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"字段、唯一名称、正文引用、代码隔离与 UUID 保留直接落实决策四项内容。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分机器可核对的字段和引用与需要检视的语义边界，场景覆盖合法、未知及代码内标记。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"配置回归覆盖字段、缩写、重名、标题、列表、表格和代码，标准需求构建读取作者文档。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a4fcfc8b-a7ec-45fa-9944-17b22614194f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1272cee8ed37a2757e0ae585297e6ee6b109c0dcdf512bbb8d7f9cadf90373a0\"\n}\n",
+  "recordedAt": "2026-12-11T17:29:08.220Z"
+}

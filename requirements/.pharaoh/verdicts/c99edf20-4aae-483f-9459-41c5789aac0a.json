@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "Host 只持有业务端口，工作区负责监听、刷新和真实重读，展示和诊断由各自的服务消费同代输入。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "按资源生存期装配并回收，写入和监听共用串行许可，读取当前已发布代。语言查询的位置信息由原始来源与视图行映射共同确定。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "WorkspaceModule 显式限制各端口权限，WorkspaceUpdates 负责监听和提交，LanguageQueriesService 与 DiagnosticsService 负责各自投影。Host 及监听恢复回归均已通过。"
+    }
+  },
+  "schema": 2,
+  "need": "c99edf20-4aae-483f-9459-41c5789aac0a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "fb4aaacd43416ba53ad3c57a528bf33f37aa513ab6e06408c3ba7e8a3fc4f3bb"
+}

@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "无直接上游。按 organization 核对摘录：保留整 toolkit 区域（明确非仅 views）、声明式全量重建、架构一致、铲除碎片化拼凑分支、旧版宏观单向数据流等原话，未缩范围或捏造验收。首句「视图区」与后文整区限定同为会话原序保留，不构成入图偷换。",
+      "suggestion": "引文外可加半句说明范围以后文整区表述为准，减轻首句误读。"
+    },
+    "reasoning": {
+      "score": 3,
+      "reason": "本条为用户原则原话而非解读：出发点（架构一致）与结论（整区声明式重建、单向数据流）直接给出，但未定义「声明式全量」的可操作边界与验收口径，要求与具体设计取舍的区分须由 implements 下游承担。",
+      "suggestion": "在 14bd319d 解读中显式承接本 source 并写明 temp/toolkit 整树与生命周期如何对应「全量重建」。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "audit 正文与 workspace-artifacts.rst 中 source 块一致，:source: 为当前会话用户消息，主张可对照图中固定摘录复核；实现与行为验证不在 source 职责内。",
+      "suggestion": "行为验收留在 design 1add8b35 及对应 implementation 检视，不在本 source 冒充已验证。"
+    }
+  },
+  "summary": "用户原文摘录忠实入图，原则性要求完整；可操作边界由下游解读承接。",
+  "schema": 2,
+  "need": "1e165c0e-6f2f-47cf-b6f4-5197d157a851",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "72e096eac943add3b19e41e9c30bd579f38e9851d9e20aff03e899ee45905bcb"
+}

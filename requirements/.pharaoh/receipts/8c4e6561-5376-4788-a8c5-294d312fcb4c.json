@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8c4e6561-5376-4788-a8c5-294d312fcb4c",
+    "token": "0fd94ce8e2797121b7545acc998af1144add19cf8335bc12d51176170143c7be",
+    "snapshot": {
+      "head": "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa",
+      "index": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "tree": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "parents": [
+        "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa"
+      ]
+    },
+    "fingerprint": "dc5f6f990ccabce814169fd630da0bae9c3ed81a439d30f74bf8deae7995a2b9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c9978d499305006d3ba22f847a564b057aa6baf67e1b41929cf683f383133652",
+    "subjects": [
+      {
+        "id": "8c4e6561-5376-4788-a8c5-294d312fcb4c",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "dc5f6f990ccabce814169fd630da0bae9c3ed81a439d30f74bf8deae7995a2b9"
+      },
+      {
+        "id": "d75c3bcd-468a-4c7d-a7ef-e883e715c5b7",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "88ffd6172823d0fae973cf2ba0a0c72e6955af90e32105ccea2918b014283694"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策保留两版同一游戏图片规则及新版单一 PNG 入口，后端职责与直接解读一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"已有 CanvasKit 软件 surface 承担新版本合成，旧版继续用于对照，各后端共享明确坐标和 alpha 规则。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"legacy_parity 全帧 RGBA 用例覆盖普通图、九宫格和透明覆盖，新字段从 GUID 进入当前图片绘制。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8c4e6561-5376-4788-a8c5-294d312fcb4c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dc5f6f990ccabce814169fd630da0bae9c3ed81a439d30f74bf8deae7995a2b9\"\n}\n",
+  "recordedAt": "2026-12-11T10:24:52.579Z"
+}

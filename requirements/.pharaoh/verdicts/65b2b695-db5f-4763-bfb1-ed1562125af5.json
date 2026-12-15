@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "本实现承担上游整树发布的范围、基准与文件权限部分，参考目录合并继续通过同一声明键和对照入口执行。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "由 ProjectEntities 持有发布许可，EntityViewFiles 校验归属并复核源基准，首次父目录变化回交快照，顺序与上游单向数据流一致。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "已阅读直接上游完整设计及文件层绑定投影，updates 真实整区测试通过，旧 canvas_render 清理与新参考恢复均由原发布链完成。"
+    }
+  },
+  "agent": "Codex",
+  "schema": 2,
+  "need": "65b2b695-db5f-4763-bfb1-ed1562125af5",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9924bad31618b3aac880153fd3e4b3218952b678c31b5cf2dd53e70c8ae48257"
+}

@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "ef932a4e-cdb6-493e-8376-e8a8a233be9d",
+    "token": "828bd6144b70cf7cbb70c5fd349f732bd01abd172000ddd0772e0735bbe539eb",
+    "snapshot": {
+      "head": "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9",
+      "index": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "tree": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "parents": [
+        "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9"
+      ]
+    },
+    "fingerprint": "502a6fc389ead02ffb1e833c4fe85ba10ca47e6962bdf14401dd836f5d66692d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f602f16cbc06f5ff8c03f6f1dae1d1d9b7e306fe52a0ae02f437c0c2fe669e84",
+    "subjects": [
+      {
+        "id": "ef932a4e-cdb6-493e-8376-e8a8a233be9d",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "502a6fc389ead02ffb1e833c4fe85ba10ca47e6962bdf14401dd836f5d66692d"
+      },
+      {
+        "id": "bce620e2-7f82-40b5-a8d9-b1e3614ceefe",
+        "type": "source",
+        "relation": "implements",
+        "hash": "ff62b77aa9eddff0fc304444237c8e11fa02d12ffadc7282048a5802e70b1123"
+      },
+      {
+        "id": "e53ddaa8-38ca-421d-9245-e119d12c8a94",
+        "type": "source",
+        "relation": "implements",
+        "hash": "b265ff91fc198ded27de02490b4216f0995e7ea33940e5df613184b9e5919149"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时兑现路径树、单类、构造许可、Const 品牌和具体零件约束，并落实两份来源中的原生字面量与数据修正要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把原生化限制在 Const 实参，解释 bigint 解决 Int64 精度而不扩大原有参数槽接受范围。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"现有 SDK 和子级命名空间夹具可核对原路径约束，新编译和写回测试可以核对品牌和字面量。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ef932a4e-cdb6-493e-8376-e8a8a233be9d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"502a6fc389ead02ffb1e833c4fe85ba10ca47e6962bdf14401dd836f5d66692d\"\n}\n",
+  "recordedAt": "2026-12-07T05:12:32.287Z"
+}

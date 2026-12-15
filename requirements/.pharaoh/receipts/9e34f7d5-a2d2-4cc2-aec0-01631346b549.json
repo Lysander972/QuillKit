@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "9e34f7d5-a2d2-4cc2-aec0-01631346b549",
+    "token": "1016f5b11cbdb38e4a6d3f9cbac7a4e4beb4a61712b74ae7bc2b47f29c943cfb",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "30c946436da14bb9b5987fd46701e2bf733c0b8818b481b01cc842043cf531d6",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a7ab08e75f5dbc4deaa812dd2a5c49a5004e7dcedfd88a49033ddc0af456a3bd",
+    "subjects": [
+      {
+        "id": "9e34f7d5-a2d2-4cc2-aec0-01631346b549",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "30c946436da14bb9b5987fd46701e2bf733c0b8818b481b01cc842043cf531d6"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"用户 source「开发工具入口须可迁移」为原话摘录，范围由下游解读承接。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"reasoning\": {\n      \"score\": 3,\n      \"reason\": \"原话较短，关键验收口径未在原文内闭合。\",\n      \"suggestion\": \"在 interpretation/design 中补推导链。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"仅用户原话，不含实现或测试指针。\",\n      \"suggestion\": \"由下游 design/verification 绑定可复核验收。\"\n    }\n  },\n  \"summary\": \"开发工具入口须可迁移：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"9e34f7d5-a2d2-4cc2-aec0-01631346b549\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"30c946436da14bb9b5987fd46701e2bf733c0b8818b481b01cc842043cf531d6\"\n}\n",
+  "recordedAt": "2026-12-07T22:23:34.253Z"
+}

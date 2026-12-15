@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "369b7aa1-32b9-466b-ab6c-c963695104e5",
+    "token": "3814d26b97cb2ba7b613cab19fca6f514c425e026fc8a069ee9abc3ab4bf5a84",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "7717f20783600803e513fa8ba1f57625c1b2f8c5",
+      "tree": "7717f20783600803e513fa8ba1f57625c1b2f8c5",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "0ff9de2cb85dd3efeab68be3844f1f5fe5402c2d323d8cd5e1e99609b7ef38d5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e17b2d0d0d6ec2f6d9dd82a0dae7312a92fee350f6d854909a22890aa68bf88d",
+    "subjects": [
+      {
+        "id": "369b7aa1-32b9-466b-ab6c-c963695104e5",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "0ff9de2cb85dd3efeab68be3844f1f5fe5402c2d323d8cd5e1e99609b7ef38d5"
+      },
+      {
+        "id": "0c91405b-302e-465b-bc13-0b21cc86a56c",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "db0ff0e41129b06491ba0b0f2cf505390b5eb9cddbb311b69a7a58cd199565c0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"复用既有根 ESLint 规则入口，保持文件级并行与真实功能用例。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"使用 ReferenceTracker 解决别名和调用身份，使用静态常量及绑定解析判断有证据的路径。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"同一配置的别名写入和 Host 启动场景产生预期诊断，独立替身与每用例 mkdtemp 放行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"369b7aa1-32b9-466b-ab6c-c963695104e5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0ff9de2cb85dd3efeab68be3844f1f5fe5402c2d323d8cd5e1e99609b7ef38d5\"\n}\n",
+  "recordedAt": "2026-12-13T13:16:53.114Z"
+}

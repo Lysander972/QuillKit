@@ -1,0 +1,17 @@
+begincodeV2
+name:SelectLevelSlot
+params:Long slot
+lines:
+Bool allowed=act 1101.this.CanBrowseLevels()
+if{fun bool.and(var allowed:var level_page_tap)
+  act 1101.this.PlayButtonAudio()
+  Bool level_page_tap=fun create.bool(Bool 0)
+  Long panelSlot=fun long.mod(var slot:Long 30)
+  Long offset=fun long.multiply(var level_page:var level_page_capacity)
+  Long levelIndex=fun long.add(var offset:var panelSlot)
+  Float index=varf Long.levelIndex.toFloat()
+  Long levelId=varf List.level_ids.readLong(var index)
+  Long transition_selected_slot=fun create.long(var slot)
+  act 1101.this.StartLevel(var levelId)
+}
+endcode

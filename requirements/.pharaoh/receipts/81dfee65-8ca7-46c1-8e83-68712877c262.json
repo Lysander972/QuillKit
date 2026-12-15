@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "81dfee65-8ca7-46c1-8e83-68712877c262",
+    "token": "2b4d85b226b592cce77cfbfcd6c0c13abe1a547f5034b18fb8d04f5d9d73ba4a",
+    "snapshot": {
+      "head": "46f6d30d1b5be5b9a7c6d8e6796b2d41778034cb",
+      "index": "5ff9d916b3477837f227bffa5f7cc8842a3b84c1",
+      "tree": "5ff9d916b3477837f227bffa5f7cc8842a3b84c1",
+      "parents": [
+        "46f6d30d1b5be5b9a7c6d8e6796b2d41778034cb"
+      ]
+    },
+    "fingerprint": "6d27abae8c751f88ee81a8bbf05afd38647672823b20e281bf8cfee8683817ff",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "073cfbd633de919fbc5b67acdfa053ff76cd09993bf2b128f8a60e86702256da",
+    "subjects": [
+      {
+        "id": "81dfee65-8ca7-46c1-8e83-68712877c262",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "6d27abae8c751f88ee81a8bbf05afd38647672823b20e281bf8cfee8683817ff"
+      },
+      {
+        "id": "5325eced-392d-485a-b378-4360183e9e6e",
+        "type": "source",
+        "relation": "implements",
+        "hash": "a0c022899c37943c505b0efa823ed51cfad009fe12f896e8d5af8aa109881383"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原文关于本地模拟的范围、主动监控、超限终止、双档和共用重对象均在解读中有对应陈述。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"将模拟档位负责的预算与唯一实例负责的所有权分开，既允许有预算的并发又落实禁止重复构造的要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"按原文区分远端工作流和本地监视，Program 是重对象所有权的明确实例，解读没有声称压力档已通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"81dfee65-8ca7-46c1-8e83-68712877c262\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6d27abae8c751f88ee81a8bbf05afd38647672823b20e281bf8cfee8683817ff\"\n}\n",
+  "recordedAt": "2026-12-07T18:47:00.643Z"
+}

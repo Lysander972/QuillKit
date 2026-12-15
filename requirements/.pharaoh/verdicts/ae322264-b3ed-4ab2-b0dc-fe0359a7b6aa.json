@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "首页、扩展和分享图使用同一正式标识，活动栏和视图共用单色版。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "开发根与安装根分别定位资源，图形含义由目视核对，文件可读性由解码验证。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "frontend.packaging 对应清单，resources.frontend 对应图片。ExtensionPackage.build 负责装配，分享图显示新名称和定位。"
+    }
+  },
+  "schema": 2,
+  "need": "ae322264-b3ed-4ab2-b0dc-fe0359a7b6aa",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "00082bdab8ff62be88da9051b8b59c6d3016c9839e6ac601f7e8e05b740dcfaa"
+}

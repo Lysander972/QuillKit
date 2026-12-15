@@ -1,0 +1,10 @@
+begincodeV2
+name:CancelSolution
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String level_solution_confirm)
+if{fun create.bool(var allowed)
+  act 1101./logical.CancelSolution()
+  Dict snapshot=act 1101./logical.GetSnapshot()
+  act 1101.this.SaveActiveLevel(var snapshot)
+}
+endcode

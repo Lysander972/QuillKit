@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "3c69ea32-5c37-4609-942b-af47fd781a6a",
+    "token": "acdbc78158f1afe2f4e576f931f5c63f06632ad0fd40ae947f44ec36f13a70f6",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "23077ed478a7e6dc288dd622149b4c9562fddf5148ed64e0128cfbf833b795d0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "693351cd2639311c64c26bae18ff1cc237f5fbe16ec2a5aab866531f515ced8c",
+    "subjects": [
+      {
+        "id": "3c69ea32-5c37-4609-942b-af47fd781a6a",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "23077ed478a7e6dc288dd622149b4c9562fddf5148ed64e0128cfbf833b795d0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"source 标明 PR4 逐字迁移并由 requirements/sources/host-configuration/spec.md 承载，与迁移合同一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分 C# Host 与 VS Code WorkspaceConfiguration 的边界在嵌入正文开头明示。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"spec.md 存在且正文与 sources 路径可对照复查。\"\n    }\n  },\n  \"summary\": \"host-configuration 源规范全文迁移指针。\",\n  \"schema\": 2,\n  \"need\": \"3c69ea32-5c37-4609-942b-af47fd781a6a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"23077ed478a7e6dc288dd622149b4c9562fddf5148ed64e0128cfbf833b795d0\"\n}\n",
+  "recordedAt": "2026-12-07T20:43:38.249Z"
+}

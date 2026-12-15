@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "主页使用保存的单图，固定字体与示例只在显式产物命令加载，指定工程的 PNG/TSX 写入独立构建路径。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "共用 CanvasAssets 的 renderExample 让真实出图和字节验收均复用唯一绘制逻辑，Vite 静态导入保持公开站点独立。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正式资产命令已重生成 432×640 贴图，独立运行在锁定 Node 上产生相同字节，页面测试读取原生静态资源组件，工程导出测试核对 PNG 像素及 TSX 回读。"
+    }
+  },
+  "schema": 2,
+  "need": "c305ac28-11a8-4335-a778-ab58bafa1017",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8b1ca3ffe9407e2a2c25ee8bb5dcbe57c8349433ca8c06212cb668d084c9c4ff"
+}

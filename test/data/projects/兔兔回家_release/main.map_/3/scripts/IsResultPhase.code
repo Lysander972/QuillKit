@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:IsResultPhase
+params:String phase
+return:Bool result
+lines:
+Bool won=fun string.equal(var phase:String won)
+Bool lostLife=fun string.equal(var phase:String lost_life)
+Bool lostTime=fun string.equal(var phase:String lost_time)
+Bool revivingLife=fun string.equal(var phase:String reviving_life)
+Bool revivingTime=fun string.equal(var phase:String reviving_time)
+Bool result=fun bool.or3(var won:var lostLife:var lostTime:var revivingLife:var revivingTime)
+endcode

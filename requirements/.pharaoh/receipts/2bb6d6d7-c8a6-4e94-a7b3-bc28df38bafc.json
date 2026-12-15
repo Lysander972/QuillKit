@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2bb6d6d7-c8a6-4e94-a7b3-bc28df38bafc",
+    "token": "6200412d5d2aec413504f563cc83d89104356904bce0bb79431e06b50b015a1e",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "466ee14460a641e768cb2d359a89ef426f04e744",
+      "tree": "466ee14460a641e768cb2d359a89ef426f04e744",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "84149503277b234bbe039e35a32e3ad3cfe2c077f68a02bd64657ce8c52b55f4",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "33eef1240721ddf2fbdb58dc663109e22309f8fdee668d05fe065aba14e01f7d",
+    "subjects": [
+      {
+        "id": "2bb6d6d7-c8a6-4e94-a7b3-bc28df38bafc",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "84149503277b234bbe039e35a32e3ad3cfe2c077f68a02bd64657ce8c52b55f4"
+      },
+      {
+        "id": "0207bc2a-90d5-4f99-8e32-a480a000c686",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "cd9257c0a17c5ff50148798ef23c0b7c7c8a8208ad6e301a0c34afac945a9caf"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求将悬空图片结算留在共享会话，调用者提交已取得的资源。设计确认会话持有解码图像，缺失使用白图，按原 GUID 和节点索引告警，实际资源仍决定指纹。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"明确区分资源缺失、实际资源损坏及颜色未命中。共享会话有绘制节点索引和导入尺寸信息，能生成定位告警，预览和提交可以据此分别接收警告或传播错误。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"CpuRenderSession.image 记录 load-image-fallback-white 并解析纹理，close 释放 images 中的资源。场景同时解码白色像素并精确核对诊断；cpu_boundary 比较显式白图与悬空结果、测试调色板未命中，既有编辑验证覆盖损坏图片提交前失败。\",\n      \"suggestion\": \"在警告交付句旁交叉引用白图像素与编辑原子性验收，便于沿错误传播路径定位。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2bb6d6d7-c8a6-4e94-a7b3-bc28df38bafc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"84149503277b234bbe039e35a32e3ad3cfe2c077f68a02bd64657ce8c52b55f4\"\n}\n",
+  "recordedAt": "2026-12-06T19:38:34.218Z"
+}

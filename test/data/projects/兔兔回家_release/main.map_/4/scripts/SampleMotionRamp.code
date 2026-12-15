@@ -1,0 +1,60 @@
+begincodeV2
+private:1
+name:SampleMotionRamp
+params:List samples,Float input,Bool byTime
+return:Float result
+lines:
+Float axis=fun create.float(Float 1)
+if{fun create.bool(var byTime)
+  Float axis=fun create.float(Float 0)
+}
+Float low=fun create.float(Float 0)
+Float high=varf List.samples.count()
+varf Float.high.minusEqual(Float 1)
+while{fun float.lt(var low:var high)
+  Float mid=fun float.add(var low:var high)
+  Float mid=fun float.multiply(var mid:Float 0.5)
+  Float mid=varf Float.mid.floor()
+  List sample=varf List.samples.readList(var mid)
+  Float boundary=varf List.sample.readFloat(var axis)
+  if{fun float.gte(var boundary:var input)
+    Float high=fun create.float(var mid)
+  }
+  if{fun float.lt(var boundary:var input)
+    Float low=fun float.add(var mid:Float 1)
+  }
+}
+Float result=fun create.float(Float 0)
+if{fun float.gt(var low:Float 0)
+  Float previous=fun float.minus(var low:Float 1)
+  List from=varf List.samples.readList(var previous)
+  List to=varf List.samples.readList(var low)
+  Float startTime=varf List.from.readFloat(Float 0)
+  Float endTime=varf List.to.readFloat(Float 0)
+  Float startDistance=varf List.from.readFloat(Float 1)
+  Float startSpeed=varf List.from.readFloat(Float 2)
+  Float endSpeed=varf List.to.readFloat(Float 2)
+  Float step=fun float.minus(var endTime:var startTime)
+  Float acceleration=fun float.minus(var endSpeed:var startSpeed)
+  Float acceleration=fun float.division(var acceleration:var step)
+  if{fun create.bool(var byTime)
+    Float elapsed=fun float.minus(var input:var startTime)
+    Float currentSpeed=fun float.multiply(var acceleration:var elapsed)
+    varf Float.currentSpeed.addEqual(var startSpeed)
+    Float average=fun float.lerp(var startSpeed:var currentSpeed:Float 0.5)
+    Float result=fun float.multiply(var average:var elapsed)
+    varf Float.result.addEqual(var startDistance)
+  }
+  if{fun bool.not(var byTime)
+    Float delta=fun float.minus(var input:var startDistance)
+    Float speedSquared=fun float.multiply(var startSpeed:var startSpeed)
+    Float gain=fun float.multiply(var acceleration:var delta)
+    Float gain=fun float.multiply(var gain:Float 2)
+    varf Float.speedSquared.addEqual(var gain)
+    Float reachedSpeed=fun float.pow(var speedSquared:Float 0.5)
+    Float mean=fun float.lerp(var startSpeed:var reachedSpeed:Float 0.5)
+    Float result=fun float.division(var delta:var mean)
+    varf Float.result.addEqual(var startTime)
+  }
+}
+endcode

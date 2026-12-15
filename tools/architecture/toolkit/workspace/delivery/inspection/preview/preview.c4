@@ -1,0 +1,36 @@
+model {
+  extend toolkit.workspace.delivery.inspection {
+    preview = container 'Canvas 预览业务' {
+      #common
+      description '接收具名 TSX 视图、视口、字体、时间与 CPU 后端，只读实体资源和调色板，调用唯一 toolkit.canvas.render。工作区按文件路径持有渲染结果，以有效内容指纹判断命中，同路径替换、删除或改名撤下旧路径、容量淘汰和关闭清空，持有展示订阅，通过注入的具名 TSX 读取入口刷新订阅，交付源身份、PNG 与完整基准。'
+      metadata {
+
+        sourcePath 'src/toolkit/workspace/delivery/inspection/preview'
+        applicationServices ['src/toolkit/workspace/delivery/inspection/preview/CanvasPreview.ts#CanvasPreviewService']
+        boundedContext 'views'
+        domainLayer 'application'
+        resultCache ['workspace', '各预览文件路径的有效内容指纹、首帧和渲染结果', '以路径定位，以有效内容指纹验证命中', '同路径变化替换，删除或改名移除旧路径，容量淘汰，关闭清空']
+        subscription ['workspace', '展示请求、面板与更新队列', '按实际依赖刷新预览', '源删除、取消订阅或工作区关闭时释放']
+        directLifecycle 'workspace'
+        aggregateLifecycle 'workspace'
+        files ['src/toolkit/workspace/delivery/inspection/preview/*.ts']
+      }
+    }
+  }
+  extend toolkit.workspace.delivery.inspection.preview {
+    frame_key = container '首帧内容身份' {
+      description '按有效绘制内容计算工作区首帧指纹，结果按文件路径存放。'
+      metadata {
+        hash 'sha256'
+        methods ['src/toolkit/workspace/delivery/inspection/preview/CanvasPreview.ts#CanvasPreviewService.prepare']
+      }
+    }
+    displays = container '进程内展示订阅' {
+      description '唯一登记面板，持有展示请求、有效内容指纹和容量为一的待消费结果。按同代发布结果刷新，源删除或面板关闭时释放订阅。首次渲染、登记和刷新由工作区展示队列协调。'
+      metadata {
+        classes ['src/toolkit/workspace/delivery/inspection/preview/WorkspaceDisplays.ts#WorkspaceDisplays', 'src/toolkit/workspace/delivery/inspection/preview/WorkspaceDisplays.ts#CanvasPreviewDisplay']
+        interfaces ['src/toolkit/workspace/delivery/inspection/preview/WorkspaceDisplays.ts#OpenCanvasPreviewRequest', 'src/toolkit/workspace/delivery/inspection/preview/WorkspaceDisplays.ts#CanvasPreviewContent']
+      }
+    }
+  }
+}

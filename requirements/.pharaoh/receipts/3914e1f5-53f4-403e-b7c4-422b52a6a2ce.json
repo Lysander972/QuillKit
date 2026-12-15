@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3914e1f5-53f4-403e-b7c4-422b52a6a2ce",
+    "token": "b651e1e4e5445030e35bafd13b4b6e7ff0d8c806a8d598e59214566149046209",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c8293ac44b545f1c4e62e013125f8a58e3365d4d",
+      "tree": "c8293ac44b545f1c4e62e013125f8a58e3365d4d",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "3bc331cbc8cb0feddb29820931e9c79e011b26a1d74b89e3a0f28bf30c9bb02b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "be9bda1245b98670f8d8563e0771ec07dcd739ad987c709950e46c9634233cad",
+    "subjects": [
+      {
+        "id": "3914e1f5-53f4-403e-b7c4-422b52a6a2ce",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "3bc331cbc8cb0feddb29820931e9c79e011b26a1d74b89e3a0f28bf30c9bb02b"
+      },
+      {
+        "id": "6f164446-12cf-4b65-9c34-4f5488f700af",
+        "type": "source",
+        "relation": "implements",
+        "hash": "92dee46180e9cf531ecc0f5d6fd9b0d857f50aee47e5eea18c05ec696c08bc7c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游现已标明“其”指参考区，并给出首个节点或等同首个节点。解读按首次引入节点建立冻结基线。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"首次出现、不能回溯不存在的提交、后续重引入不是新首次，都从上游推出；遍历方式交给决策。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"参考区与首个节点规则可对照上游。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3914e1f5-53f4-403e-b7c4-422b52a6a2ce\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3bc331cbc8cb0feddb29820931e9c79e011b26a1d74b89e3a0f28bf30c9bb02b\"\n}\n",
+  "recordedAt": "2026-12-06T17:23:40.056Z"
+}

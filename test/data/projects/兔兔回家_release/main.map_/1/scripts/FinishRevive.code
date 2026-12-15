@@ -1,0 +1,40 @@
+begincodeV2
+name:FinishRevive
+params:Bool watched
+lines:
+String phase=varf Dict.level_state.readString(String phase:Bool 1)
+Bool changed=fun create.bool(Bool 0)
+if{fun string.equal(var phase:String reviving_life)
+  String phase=fun create.string(String lost_life)
+  if{fun create.bool(var watched)
+    Long life=fun create.long(Long 1)
+    Bool revived=fun create.bool(Bool 1)
+    varf Dict.level_state.insert(String life:var life)
+    varf Dict.level_state.insert(String lifeRevived:var revived)
+    Dict lifeEvent=fun create.dict()
+    String lifeKind=fun create.string(String lifeRestored)
+    Dict lifePayload=fun create.dict()
+    varf Dict.lifePayload.insert(String lifeAfter:var life)
+    varf Dict.lifeEvent.insert(String kind:var lifeKind)
+    varf Dict.lifeEvent.insert(String payload:var lifePayload)
+    varf List.presentation_queue.add(var lifeEvent)
+    String phase=fun create.string(String playing)
+  }
+  Bool changed=fun create.bool(Bool 1)
+}
+if{fun string.equal(var phase:String reviving_time)
+  String phase=fun create.string(String lost_time)
+  if{fun create.bool(var watched)
+    Long timeRemaining=fun create.long(Long 120)
+    Bool revivedTime=fun create.bool(Bool 1)
+    varf Dict.level_state.insert(String timeRemaining:var timeRemaining)
+    varf Dict.level_state.insert(String timeRevived:var revivedTime)
+    String phase=fun create.string(String playing)
+  }
+  Bool changed=fun create.bool(Bool 1)
+}
+if{fun create.bool(var changed)
+  varf Dict.level_state.insert(String phase:var phase)
+  varf Long.revision.addEqual(Long 1)
+}
+endcode

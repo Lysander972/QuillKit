@@ -1,0 +1,15 @@
+begincodeV2
+name:OpenSignIn
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var page_state:String home)
+  if{fun string.equal(var operation:String none)
+    =act 1101.this.UpdateTaskDay()
+    Bool sign_month=fun create.bool(Bool 0)
+    Float today=varf Datetime.task_date.day()
+    Long sign_selected=varf Float.today.toLong()
+    act 1101.this.BeginOperation(String sign_in)
+  }
+}
+endcode

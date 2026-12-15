@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e1c58b3d-6d3d-49a3-9a85-b7cf55832517",
+    "token": "872be0531a70c2fd38eee43beb9176868888630b1ef669ea3bcc20e3e6e0247b",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "ccaec7365a0d93ab81525ad4cf2aea1fc6de021f",
+      "tree": "ccaec7365a0d93ab81525ad4cf2aea1fc6de021f",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "deedcb39d6d720ce9ac6f6761aac7ce6ad4899ba336856d83e5447ae8a8249a0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "595958e4d26a76de47c1ffab861cda52c7ae8efbf759f5de6af100a0c85a2a2c",
+    "subjects": [
+      {
+        "id": "e1c58b3d-6d3d-49a3-9a85-b7cf55832517",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "deedcb39d6d720ce9ac6f6761aac7ce6ad4899ba336856d83e5447ae8a8249a0"
+      },
+      {
+        "id": "37d5dd2e-ccac-4400-af58-e823621e9fd5",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "7c2741f74f707d329f7c78b5ba324827b23ce2f40b9d2d99818b70f8012c5ede"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"SDK 单类、Const 品牌和路径树与上游的复用选择一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"SemanticAssembly 定义相对路径名，ScriptReferences 合并同层作用域，TsSyntax 和 DeviceTsConverter 交付字面量与转换关系。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实测三级命名空间、旧 outer 移除、Canvas 写回，以及 Bool、最大 Long 和 Float 原生字面量。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e1c58b3d-6d3d-49a3-9a85-b7cf55832517\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"deedcb39d6d720ce9ac6f6761aac7ce6ad4899ba336856d83e5447ae8a8249a0\"\n}\n",
+  "recordedAt": "2026-12-11T09:49:25.747Z"
+}

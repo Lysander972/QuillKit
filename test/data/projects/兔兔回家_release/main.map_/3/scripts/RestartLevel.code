@@ -1,0 +1,11 @@
+begincodeV2
+name:RestartLevel
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String none)
+Bool resultInput=act 1101.this.CanLevelInput(String level_result)
+Bool allowed=fun bool.or(var allowed:var resultInput)
+if{fun create.bool(var allowed)
+  act 1101.this.UpdateEnergy()
+  act 1101.this.BeginOperation(String restart_confirm)
+}
+endcode

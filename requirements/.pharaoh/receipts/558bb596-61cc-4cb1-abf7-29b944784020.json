@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "558bb596-61cc-4cb1-abf7-29b944784020",
+    "token": "2efc96fcd3d27e4df80451d5624a843c2cf8d11ddeddd7301828d96b613b7c12",
+    "snapshot": {
+      "head": "d639c1882291097530a48410393f71425e3e59b3",
+      "index": "50dc85e0ffed2d594c6c8c9bd8a23a660b9268fa",
+      "tree": "50dc85e0ffed2d594c6c8c9bd8a23a660b9268fa",
+      "parents": [
+        "d639c1882291097530a48410393f71425e3e59b3"
+      ]
+    },
+    "fingerprint": "aa1418434688e871f3101590221e41f1ed5e84141cb90a0bfa713f245203e90c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b7a3390efce15bdf075401eed305c8c815fc6e2a4b6c08d15b66e6504bf516be",
+    "subjects": [
+      {
+        "id": "558bb596-61cc-4cb1-abf7-29b944784020",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "aa1418434688e871f3101590221e41f1ed5e84141cb90a0bfa713f245203e90c"
+      },
+      {
+        "id": "3e3a3a5c-43e4-4e8a-a39e-cfd7b2c11a76",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "95b1501af6e61d31919a5fde7ec9d1ab97a5fd39351572d33b02205ffff1f8e1"
+      },
+      {
+        "id": "5eef2383-d68c-4109-ae07-593c200cce1f",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "0efbd42f79d49519aa504884a236dd9935a7a838cf1396165b1eec44701ff751"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"依据前端解读采用官方展示，依据运行时解读保留单行正文、持久化与结构化调用记录。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原生日志通道同时承担持久化和筛选，复用已注入 Pino 与 Host 投影，替代旧普通通道和重复写入。WebviewPanel 用于记录详情、复制和清空。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"官方通道支持分级方法，扩展测试核对 log 选项与 Host 消息，原有 Webview 流继续验证实际 MCP 调用。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"558bb596-61cc-4cb1-abf7-29b944784020\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"aa1418434688e871f3101590221e41f1ed5e84141cb90a0bfa713f245203e90c\"\n}\n",
+  "recordedAt": "2026-12-10T05:10:24.970Z"
+}

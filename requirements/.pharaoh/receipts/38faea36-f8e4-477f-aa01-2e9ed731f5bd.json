@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "38faea36-f8e4-477f-aa01-2e9ed731f5bd",
+    "token": "5100d5daefd5eddb636c26caac5a14260de9fbf1f4114faac1e51d701aa81275",
+    "snapshot": {
+      "head": "578842f2361f7ee73cc7b12979bef7fcf69653d1",
+      "index": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "tree": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "parents": [
+        "578842f2361f7ee73cc7b12979bef7fcf69653d1"
+      ]
+    },
+    "fingerprint": "f7683b4ffc244d4fc2545f2a9050bfd7a8fe6cb77f7b8ae458d36300e4f1bd29",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4ebf3fafe94d68a0b76e5ab6c59737a4421d90f7695917d4436a6266f146a33d",
+    "subjects": [
+      {
+        "id": "38faea36-f8e4-477f-aa01-2e9ed731f5bd",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "f7683b4ffc244d4fc2545f2a9050bfd7a8fe6cb77f7b8ae458d36300e4f1bd29"
+      },
+      {
+        "id": "bb1c2b00-d8b9-4d8b-9cd7-483fffb1ea3f",
+        "type": "source",
+        "relation": "implements",
+        "hash": "9fa18cd6afe83adc2590fb53e8c278ef92fdc18098bb3693e0b327634418e687"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐类落实 Color、Datetime、List、Dict、Struct 和 UI，沿用未模拟对象的身份合同。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"已有四种标量来自前一阶段，初始化、修改和断言来自当前全局状态任务。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"两种 MCP 模式的扩展场景直接经过全部新增类型，并在 List 中验证 Mech 身份。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"38faea36-f8e4-477f-aa01-2e9ed731f5bd\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f7683b4ffc244d4fc2545f2a9050bfd7a8fe6cb77f7b8ae458d36300e4f1bd29\"\n}\n",
+  "recordedAt": "2026-12-08T16:29:29.021Z"
+}

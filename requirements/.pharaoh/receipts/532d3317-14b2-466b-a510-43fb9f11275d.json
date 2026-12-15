@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "532d3317-14b2-466b-a510-43fb9f11275d",
+    "token": "815dd7d4c86441e8811833bdf1be2e1caf2e4473d41bb8e90eb1f9a4ebc4bf6f",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "9d761249ac6d9c899421990e79868ab3810fb0b4",
+      "tree": "9d761249ac6d9c899421990e79868ab3810fb0b4",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "eb6df64d095491ff444f28aec6f5e4e59d646153579d230b8a51012fc44f2ee0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "53e294ab481f7002b5566099ee719063cad20e416176002bfabf4835afbfb1a4",
+    "subjects": [
+      {
+        "id": "532d3317-14b2-466b-a510-43fb9f11275d",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "eb6df64d095491ff444f28aec6f5e4e59d646153579d230b8a51012fc44f2ee0"
+      },
+      {
+        "id": "cfac878d-3d45-4ec9-9f36-c801048a8d34",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "19bbe6c45ea1b6b5d1009099681b772ce8e72ba9afbfee1e4705ee28c94de61f"
+      },
+      {
+        "id": "f72d5e9a-7637-4ad8-bfc7-23d6712b8c8e",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "aaacdf9ba49831270de81bb59cc9fb45800c018955ba7177e5c8ba24b4218e16"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"落实工作区层面的环预防，保留统一锁和工作区配置及原有检查入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先用同级布局解除当前目录环，再用 pnpm 的已解析列表与 Graphlib 组合两类边。说明了源码导入检查无法观察目录包含和合法嵌套仍应保留的取舍。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"pnpm-workspace.yaml 与 Knip 分别登记 src/mcp 和 src/pi_plugin。工作区检查通过，Graphlib 路径在实际 pnpm 环路测试执行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"532d3317-14b2-466b-a510-43fb9f11275d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"eb6df64d095491ff444f28aec6f5e4e59d646153579d230b8a51012fc44f2ee0\"\n}\n",
+  "recordedAt": "2026-12-06T19:13:12.622Z"
+}

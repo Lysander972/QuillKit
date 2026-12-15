@@ -1,0 +1,15 @@
+begincodeV2
+name:SelectCell
+params:Long cellX,Long cellY
+return:Bool selected
+lines:
+Bool selected=fun create.bool(Bool 0)
+Bool allowed=act 1101.this.CanLevelInput(String none)
+if{fun create.bool(var allowed)
+  Bool selected=act 1101./logical.SelectCell(var cellX:var cellY)
+  if{fun create.bool(var selected)
+    Dict snapshot=act 1101./logical.GetSnapshot()
+    act 1101.this.SaveActiveLevel(var snapshot)
+  }
+}
+endcode

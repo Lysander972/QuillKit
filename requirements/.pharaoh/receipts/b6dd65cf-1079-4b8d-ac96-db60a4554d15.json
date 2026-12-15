@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b6dd65cf-1079-4b8d-ac96-db60a4554d15",
+    "token": "df6aacefe9e79afaeded59eecc458398a7eb7ced0add9943fb63a36c48db0d86",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "tree": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "7be9cf95058aa8da88299936772c692bea21b23be33dd1b48a3987e19904956d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9f1d5b4f1d7c8e7127dd42d639278a5095ed2aabcd1048a2740746cf0be88876",
+    "subjects": [
+      {
+        "id": "b6dd65cf-1079-4b8d-ac96-db60a4554d15",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "7be9cf95058aa8da88299936772c692bea21b23be33dd1b48a3987e19904956d"
+      },
+      {
+        "id": "90f29721-c8e4-47ce-87f3-dfa48d203c92",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "f51dd70ad008b0897f8f1917c287d528b1a90106d973a8693f655ed8ef3902a0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"平台声明仍按属主合并继承签名，字符串常量按类型决定实参数量。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"发行 SDK 构建时保留声明属主并把双向键投影给子类型；独立的 ConstantMapping 负责常量形状。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"测试覆盖 UIRect、UILabel 与 UIButton 各自的正反查，以及空字符串仍有一个实参和旧工厂的拒绝。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b6dd65cf-1079-4b8d-ac96-db60a4554d15\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7be9cf95058aa8da88299936772c692bea21b23be33dd1b48a3987e19904956d\"\n}\n",
+  "recordedAt": "2026-12-11T09:41:37.890Z"
+}

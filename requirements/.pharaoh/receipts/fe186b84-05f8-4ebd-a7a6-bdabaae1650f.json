@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "fe186b84-05f8-4ebd-a7a6-bdabaae1650f",
+    "token": "c2b96b2129455145050599bb587aff4dab79b9edbc112bd6e2c33f0bb24c30ba",
+    "snapshot": {
+      "head": "ffa9d634ead470c2a6f9fa89aeb88f98df535b01",
+      "index": "aef0b33abd9487da57401ede3999c6aa1529757c",
+      "tree": "aef0b33abd9487da57401ede3999c6aa1529757c",
+      "parents": [
+        "ffa9d634ead470c2a6f9fa89aeb88f98df535b01"
+      ]
+    },
+    "fingerprint": "46bdfa33565d9568d16532de0d6e4b1effd00b41e6b1033bedf58a7f34d06c4d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fe671582367156a2e386326881692df1692560e73dd57f74c915ea456bb66615",
+    "subjects": [
+      {
+        "id": "fe186b84-05f8-4ebd-a7a6-bdabaae1650f",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "46bdfa33565d9568d16532de0d6e4b1effd00b41e6b1033bedf58a7f34d06c4d"
+      },
+      {
+        "id": "fd1cc0ae-327b-4f07-a6cd-2165371e15d2",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "dcd667d4efb3e78c67fa1e45b88770956019e829826e2705e22a6bdfdf8db9a1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策沿用解读的文件代与常驻诊断范围，以同一队列和静态资源满足视图与性能要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"复用已有批次许可消除重复扫描，以惰性字体提供器替代逐布局注册，以已有更新调度触发增量诊断。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"发布与诊断实现已有清楚的工作区入口，文件模式发布、内存模式补丁和重复字号诊断场景覆盖相应取舍。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"fe186b84-05f8-4ebd-a7a6-bdabaae1650f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"46bdfa33565d9568d16532de0d6e4b1effd00b41e6b1033bedf58a7f34d06c4d\"\n}\n",
+  "recordedAt": "2026-12-13T10:44:59.996Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "摘录保留了实体已经纳入视图的背景、独立文件重命名的准确工具名，以及新机械增删改和五类实体创建要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原消息以视图覆盖为依据提出删除旧入口，并用合法的不存在位置界定新增行为。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "当前会话提供这段原话；编号列明入口名和应出现的工程对象，可逐项对照。"
+    }
+  },
+  "schema": 2,
+  "need": "2c9f4174-0bc1-443a-8740-35d6d9cbce1c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "c13b5e583a6a33f28584d1f5e3571cd3ac535ae31fd3b35b6b089b374ceb1dfe"
+}

@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现条目对应可执行规范设计的受控 AST 提取、统一步骤绑定、真实路径边界和原文来源保留，职责范围完整明确。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "结构化提取保留 RST 行号，官方 Gherkin 消息进入 Cucumber，失败报告回溯到原步骤，执行时按需加载避免提取阶段承担执行器成本。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ExecutableRequirements 中的提取、执行、失败映射和释放路径可直接核对。真实 CLI 与执行测试验证语言过滤、路径拒绝、全部执行失败状态、Git 树及提交基线，并在合并解析后继续断言每类输入结果。"
+    }
+  },
+  "agent": "Codex",
+  "schema": 2,
+  "need": "b8b1d2e3-4f5a-4678-9abc-def012345678",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "cfabe33c0956b0c02bd42a9c5f1d546d04f5b5d5f2eaac1ba655cbedbe80ef80"
+}

@@ -1,0 +1,108 @@
+begincodeV2
+private:1
+name:ProcessTaskEvent
+params:Dict event,List queue
+lines:
+Dict currentFacts=varf Dict.event.readDict(String data:Bool 1)
+String day=varf Dict.event.readString(String day:Bool 1)
+String scopeDay=varf Dict.event.readString(String scopeDay:Bool 1)
+Long eventTime=varf Dict.event.readLong(String time:Bool 1)
+Datetime eventDate=fun time.datetime()
+Dict processed=fun create.dict()
+Float count=varf List.task_definitions.count()
+Float index=fun create.float(Float 0)
+Bool looping=fun float.lt(var index:var count)
+while{fun create.bool(var looping)
+  Dict definition=varf List.task_definitions.readDict(var index)
+  String scope=varf Dict.definition.readString(String scope:Bool 1)
+  Dict params=varf Dict.definition.readDict(String params:Bool 1)
+  String rule=varf Dict.definition.readString(String prototype:Bool 1)
+  Long target=varf Dict.params.readLong(String target:Bool 1)
+  String instanceKey=act 1101.this.TaskInstanceKey(var definition:var scopeDay)
+  String progressKey=act 1101.this.TaskProgressKey(var definition:var scopeDay)
+  String completeKey=fun string.Format1(String complete@1%1:var instanceKey)
+  Bool active=fun create.bool(Bool 1)
+  if{fun string.equal(var scope:String temporary)
+    Long start=varf Dict.definition.readLong(String start:Bool 1)
+    Long end=varf Dict.definition.readLong(String end:Bool 1)
+    Bool started=fun long.gte(var eventTime:var start)
+    Bool beforeEnd=fun long.lt(var eventTime:var end)
+    Bool active=fun bool.and(var started:var beforeEnd)
+  }
+  Long progress=fun create.long(Long 0)
+  if{varf Dict.task_states.contains(var progressKey)
+    Long progress=varf Dict.task_states.readLong(var progressKey:Bool 1)
+  }
+  Bool matches=act 1101.this.MatchesTaskEvent(var definition:var event)
+  Bool alreadyProcessed=varf Dict.processed.contains(var progressKey)
+  Bool pending=fun bool.not(var alreadyProcessed)
+  if{fun bool.and1(var active:var matches:var pending)
+    Bool marked=fun create.bool(Bool 1)
+    varf Dict.processed.insert(var progressKey:var marked)
+    if{fun string.equal(var rule:String all_tasks)
+      Long progress=act 1101.this.ApplyDependencyEvent(var definition:var event:var progressKey)
+    }
+    if{fun string.equal(var rule:String count)
+      varf Long.progress.addEqual(Long 1)
+      varf Dict.task_states.insert(var progressKey:var progress)
+    }
+    if{fun string.equal(var rule:String distinct)
+      String distinctField=varf Dict.params.readString(String distinctField:Bool 1)
+      String distinctType=varf Dict.params.readString(String distinctType:Bool 1)
+      String distinctValue=fun create.string(String )
+      if{fun string.equal(var distinctType:String long)
+        Long numberValue=varf Dict.currentFacts.readLong(var distinctField:Bool 1)
+        String distinctValue=fun create.string(var numberValue)
+      }
+      if{fun string.equal(var distinctType:String string)
+        String distinctValue=varf Dict.currentFacts.readString(var distinctField:Bool 1)
+      }
+      String distinctKey=fun string.Format2(String %1@1distinct@1%2:var progressKey:var distinctValue)
+      Bool recorded=varf Dict.task_states.contains(var distinctKey)
+      if{fun bool.not(var recorded)
+        varf Long.progress.addEqual(Long 1)
+        varf Dict.task_states.insert(var progressKey:var progress)
+        varf Dict.task_states.insert(var distinctKey:var marked)
+      }
+    }
+    if{fun string.equal(var rule:String consecutive_days)
+      String streakKey=fun create.string(var progressKey)
+      if{fun string.equal(var scope:String daily)
+        String streakStat=varf Dict.params.readString(String stat:Bool 1)
+        String streakKey=fun string.Format1(String dailyStreak@1%1:var streakStat)
+        Long progress=fun create.long(Long 0)
+        if{varf Dict.task_states.contains(var streakKey)
+          Long progress=varf Dict.task_states.readLong(var streakKey:Bool 1)
+        }
+      }
+      String lastKey=fun string.Format1(String %1@1lastDay:var streakKey)
+      String lastDay=fun create.string(String )
+      if{varf Dict.task_states.contains(var lastKey)
+        String lastDay=varf Dict.task_states.readString(var lastKey:Bool 1)
+      }
+      if{fun string.notEqual(var lastDay:var day)
+        Datetime yesterday=varf Datetime.eventDate.addTime(Long 0:Long 0:Long 0:Long -1)
+        Float previousYear=varf Datetime.yesterday.year()
+        Float previousMonth=varf Datetime.yesterday.month()
+        Float previousDay=varf Datetime.yesterday.day()
+        String yesterdayKey=fun string.Format3(String %1-%2-%3:var previousYear:var previousMonth:var previousDay)
+        if{fun string.notEqual(var lastDay:var yesterdayKey)
+          Long progress=fun create.long(Long 0)
+        }
+        varf Long.progress.addEqual(Long 1)
+        varf Dict.task_states.insert(var streakKey:var progress)
+        varf Dict.task_states.insert(var lastKey:var day)
+      }
+      varf Dict.task_states.insert(var progressKey:var progress)
+    }
+  }
+  Bool completed=varf Dict.task_states.contains(var completeKey)
+  Bool reached=fun long.gte(var progress:var target)
+  Bool notCompleted=fun bool.not(var completed)
+  if{fun bool.and2(var active:var matches:var reached:var notCompleted)
+    act 1101.this.CompleteTask(var instanceKey:var event:var queue)
+  }
+  varf Float.index.addEqual(Float 1)
+  Bool looping=fun float.lt(var index:var count)
+}
+endcode

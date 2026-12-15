@@ -1,0 +1,7 @@
+begincodeV2
+private:1
+name:SetResource
+params:String id,Long amount
+lines:
+varf Dict.save_data.insert(var id:var amount)
+endcode

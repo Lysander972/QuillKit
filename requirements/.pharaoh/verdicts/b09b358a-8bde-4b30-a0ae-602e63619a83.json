@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "四份直接原文对应共享 Host、两工具退役、编辑候选无 draft、Player.log 原生读取及 Canvas 写回前渲染。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从客户端完成编辑需要的读取与提交能力推导 MCP 补丁与 Pi 原生写入的分工，并以宿主已有工程状态解释状态查询退役。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "发布分工由标准 HTTP 客户端的列表与调用结果及发包后的 Pi 原生工具验证。保留的补丁、候选渲染和 LSP 都由各自正文给出可追溯入口。"
+    }
+  },
+  "schema": 2,
+  "need": "b09b358a-8bde-4b30-a0ae-602e63619a83",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "220218b6393d578e6940e3bb5099b771d44fdee00004c6b7b24803f0794512a2"
+}

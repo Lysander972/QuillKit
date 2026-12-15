@@ -1,0 +1,125 @@
+model {
+  extend toolkit.workspace.delivery.presentation.service {
+    writeback = container '视图反向转换入口' {
+      description '从同一组正反向转换实例取得写回能力。编辑持有反向接口；视图生成及交付仍归发布入口，反向转换不取得工程写权限。'
+      metadata { staticMethods ['src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts#ProjectViewsService.create'] }
+    }
+    refresh = container '唯一派生刷新' {
+      description 'temp/toolkit 全树以同次实体快照及发行输入声明目录及产物，声明键是交付和清理共同使用的产物路径。启动、提交、监听与恢复均重建完整期望树，经实体递归对照并交付。files 将 Canvas 首帧、编辑视图和可编译的节点声明一起交付，再切换可读批次。memory 交付同批已计算的只读视图。展示消费本次依赖影响。'
+      metadata { signatures ['src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts#ProjectViewsPort.refresh'] }
+    }
+  }
+  extend toolkit.workspace {
+    delivery = container '工作区交付' {
+      description '将同次工程快照转换为视图、诊断与预览。编辑和重构准备带读取基准的候选，经实体事务写入。派生视图按文件代发布，预览渲染结果由工作区持有。'
+      authoring = container '编辑与变更准备' {
+        description '用同次实体和语义基准准备改动，向实体事务交付候选。'
+      }
+      inspection = container '诊断与预览' {
+        description '读取当前版本的实体和资源，交付诊断、Canvas 预览与失效事件。'
+      }
+      presentation = container '视图与语言呈现' {
+        description '以同代语义和视图结果交付派生视图、只读参考和语言查询。'
+        service = container '第三层：视图关联与交付' {
+          #common
+          description 'Host 交付同次源快照，Views 统一关联、清理和交付派生视图区。Canvas 文档、资源脚本和首帧由内部产物模块声明，消费同次快照，不写文件。零件与脚本参考使用已绑定的源声明和基准。按 AST 指纹进行反向短路，按零件缓存 Context。TSX 片段在 Context 之后生成，扩展和标准 TS AST 不设缓存。两种模式共享官方打印结果，只有 files 经实体提交派生产物。'
+          metadata {
+
+            sourcePath 'src/toolkit/workspace/delivery/presentation/views'
+            applicationServices ['src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts#ProjectViewsService']
+            boundedContext 'views'
+            domainLayer 'application'
+            resultCache ['workspace-file-generation', '打印后 TS、TSX、首帧与同代语义引用', '读取和落盘共用同一批产物，语言查询复用同代 Context', '文件代结束清除整批结果']
+            taskQueue ['workspace-file-generation', '按目标路径组织的计算任务', 'TS 打印、TSX 翻译和预览渲染独立调度，实体提交按路径等待', '本批交付结束释放任务引用']
+            directLifecycle 'workspace-file-generation'
+            aggregateLifecycle 'workspace-file-generation'
+            files ['src/toolkit/workspace/delivery/presentation/views/*.ts']
+          }
+        }
+      }
+    }
+  }
+  toolkit.workspace.delivery.presentation.service -> toolkit.foundation.failures
+  toolkit.workspace.delivery.authoring.editing -> toolkit.foundation.failures
+  toolkit.workspace.delivery.inspection.preview -> toolkit.foundation.failures
+  toolkit.workspace.delivery.presentation.language -> toolkit.foundation.failures
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.compute.performance
+  toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.compute.performance
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.foundation.failures
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.foundation.text '对照实体文本字节'
+  toolkit.project.logic -> toolkit.canvas.formats.logic '图片切片数值合同'
+  preview.assets -> toolkit.project.logic '读取图片 GUID 导入元数据'
+  toolkit.workspace.delivery.presentation.canvas -> toolkit.canvas.formats.logic '复用纯格式转换'
+  toolkit.workspace.delivery.presentation.canvas -> specifications.canvas
+  toolkit.workspace.delivery.presentation.canvas -> toolkit.foundation.failures '声明 Canvas 转换失败类型'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.foundation.failures '保留布局与解析诊断的错误原因'
+  toolkit.workspace.delivery.presentation.ts -> toolkit.project.logic '校验视图工程相对路径'
+  toolkit.workspace.delivery.presentation.ts -> toolkit.script.language.format.second '复用纯 TS 语义映射'
+  toolkit.workspace.delivery.presentation.ts -> toolkit.script.language.format.third '官方 TS 解析打印合同'
+  toolkit.workspace.delivery.presentation.ts -> toolkit.script.language.format.device_context
+  toolkit.workspace.delivery.presentation.ts -> specifications.bescript
+  toolkit.workspace.delivery.presentation.ts -> toolkit.foundation.failures '声明 TS 转换失败类型'
+  toolkit.workspace.delivery.presentation.tsx -> toolkit.workspace.delivery.presentation.canvas '共享同代节点转换和 TSX 片段'
+  toolkit.workspace.delivery.presentation.tsx -> toolkit.project.logic '校验视图工程相对路径'
+  toolkit.workspace.delivery.presentation.tsx -> specifications.canvas
+  toolkit.workspace.delivery.presentation.tsx -> toolkit.foundation.failures '声明 TSX 转换失败类型'
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.state.entities.service '消费当批声明的来源，派生结果经实体入口整批交付'
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.presentation.ts '装配并共享零件视图生成和反向转换'
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.presentation.tsx '装配并共享独立 Canvas TSX 生成和反向转换'
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.inspection.preview '解析 Canvas 实际资源并在 files 模式生成独立首帧 PNG'
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.staticResources '复用工作区固定参考正文'
+  toolkit.workspace.delivery.presentation.service -> toolkit.project.logic '从本次逻辑快照识别独立 Canvas 及其来源'
+  toolkit.workspace.delivery.presentation.service -> specifications.runtime
+  toolkit.workspace.delivery.presentation.artifacts -> specifications.runtime
+  toolkit.workspace.delivery.presentation.references -> specifications.runtime
+  toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.delivery.authoring.change_plan '交付同次快照、分析及读取基准，取得统一实体操作'
+  toolkit.workspace.delivery.authoring.editing -> toolkit.script.analysis.logic '核对原始与候选的符号和调用诊断'
+  toolkit.workspace.delivery.authoring.editing -> toolkit.script.language.format.vocabulary '读取 BeScript 的 Canvas 引用'
+  toolkit.workspace.delivery.authoring.editing -> toolkit.script.language.format.local_ast '按共享语句顺序检查候选中的内联 Canvas 参数'
+  toolkit.workspace.delivery.authoring.editing -> toolkit.script.semantic '验证候选零件的转换上下文'
+  toolkit.workspace.delivery.authoring.editing -> toolkit.canvas.formats.logic '读取候选中新增和改动的内联 Canvas 文档'
+  toolkit.workspace.delivery.authoring.editing -> toolkit.project.logic '纯变更计划使用当前逻辑实体快照'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.workspace.state.entities.service '诊断主动读取实体快照'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.project.logic '关联诊断所属零件'
+  toolkit.workspace.delivery.inspection.preview -> toolkit.project.logic '使用文件、目录和固定输入组成的完整读取基准'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.script.semantic '读取已装配的零件上下文'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.script.analysis.logic
+  toolkit.workspace.delivery.inspection.diagnostics -> specifications.runtime
+  toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.state.entities.service '编辑候选经唯一实体入口提交'
+  toolkit.workspace.delivery.authoring.editing -> specifications.runtime
+  toolkit.workspace.delivery.authoring.change_plan -> specifications.runtime
+  toolkit.workspace.delivery.inspection.preview -> toolkit.workspace.state.entities.service '预览只读实体资源'
+  toolkit.workspace.delivery.inspection.preview -> toolkit.canvas.formats.logic '复用文档与引用提取'
+  toolkit.workspace.delivery.inspection.preview -> toolkit.canvas.render '复用唯一渲染引擎' {
+    metadata {
+    }
+  }
+  toolkit.workspace.delivery.inspection.preview -> specifications.runtime
+  toolkit.workspace.delivery.presentation.language -> toolkit.script.language.format.local_ast '共享调用位置的源码字段键'
+  toolkit.workspace.delivery.presentation.language -> toolkit.script.language.format.device_context
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.presentation.artifacts
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.presentation.references
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.state.entities.sources
+}
+
+views {
+  view delivery_layer of toolkit.workspace.delivery {
+    #onboarding
+    title '工作区交付 · 读、改、预览'
+    description '相同源快照用于转换、诊断、语言查询和发布。编辑产生候选和读取基准，提交由实体层执行。预览订阅以源版本失效。'
+    include toolkit.workspace.state.entities.service
+    include toolkit.workspace.delivery.presentation, toolkit.workspace.delivery.authoring, toolkit.workspace.delivery.inspection
+    include toolkit.workspace.delivery.presentation.service with { navigateTo source_refresh }
+    include toolkit.workspace.delivery.presentation.artifacts, toolkit.workspace.delivery.presentation.references
+    include toolkit.workspace.delivery.authoring.editing with { navigateTo commit_refresh }
+    include toolkit.workspace.delivery.authoring.change_plan
+    include toolkit.workspace.delivery.inspection.preview with { navigateTo preview_flow }
+    include toolkit.workspace.delivery.staticResources
+    include toolkit.workspace.delivery.inspection.diagnostics, toolkit.workspace.delivery.presentation.language
+    autoLayout TopBottom
+    style toolkit.workspace.delivery.presentation, toolkit.workspace.delivery.authoring, toolkit.workspace.delivery.inspection { color secondary }
+    style toolkit.workspace.state.entities.service { color green; shape storage }
+    style toolkit.workspace.delivery.staticResources { color muted }
+  }
+}

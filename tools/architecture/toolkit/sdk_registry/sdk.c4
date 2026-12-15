@@ -1,0 +1,34 @@
+model {
+  extend toolkit {
+    sdk_registry = container 'Registry SDK 模块' {
+      #build
+      description 'Registry 导出带字面量类型的 SDK 源码，开发与正式包导入同一静态对象。'
+      metadata {
+        sourcePath 'src/toolkit/sdk_registry'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/sdk_registry/sdk.ts']
+        textExempt 'SDK 导出保持原始字节和每条定义的行布局'
+      }
+    }
+  }
+  tools.cli -> toolkit.sdk_registry '读取原始签名以检查 mock 布局'
+  toolkit.script.lint_tests -> toolkit.sdk_registry '核对发行 SDK 签名'
+  frontend.tests -> toolkit.sdk_registry '核对发行 SDK 的修订'
+  toolkit.workspace.host.composition.tests -> toolkit.sdk_registry '使用静态 SDK 类型定义构造独立样本'
+  toolkit.script.semantic -> toolkit.sdk_registry '从 Registry 静态签名装配平台语义'
+  toolkit.sdk_registry -> specifications.runtime '遵循 SDK 导出与读取合同'
+}
+
+views {
+  view sdk_registry_modules {
+    #onboarding
+    title '平台签名 · Registry 到运行时'
+    description '静态 SDK 保留原始签名、类型、继承和 Notes。语义装配把它投影为转换依据、压缩映射与工程 TS 声明，正式 CLI 检查离线模拟与注册覆盖。'
+    include toolkit.sdk_registry
+    include toolkit.script.semantic with { navigateTo script_modules }
+    include tools.cli
+  }
+}

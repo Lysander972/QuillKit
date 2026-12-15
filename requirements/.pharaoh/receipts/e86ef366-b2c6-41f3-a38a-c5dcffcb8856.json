@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "e86ef366-b2c6-41f3-a38a-c5dcffcb8856",
+    "token": "98743368b39873b9d9b02d5fb2ef5dc05e167a5ba46c1a8f0fd5859a19fe9d60",
+    "snapshot": {
+      "head": "d528e823a3f57680626ca82335631de36b57ecc7",
+      "index": "b113bb067a81e59dac7d12f77a72064e798d15e2",
+      "tree": "b113bb067a81e59dac7d12f77a72064e798d15e2",
+      "parents": [
+        "d528e823a3f57680626ca82335631de36b57ecc7"
+      ]
+    },
+    "fingerprint": "8cff988b21bd81a045ec195dce5d6ef10ab14bacdcf2915a22b92031c3220732",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "aed33395c39d7af9a24674bf37269571eb62bcb88e62de2085c18336343d381b",
+    "subjects": [
+      {
+        "id": "e86ef366-b2c6-41f3-a38a-c5dcffcb8856",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "8cff988b21bd81a045ec195dce5d6ef10ab14bacdcf2915a22b92031c3220732"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留实际 406 文本和标准客户端连接需要回归测试的要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"直接记录可复现错误与预期客户端行为，GET 政策留给后续设计。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"当次消息可直接核对错误体和连接验收措辞。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e86ef366-b2c6-41f3-a38a-c5dcffcb8856\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8cff988b21bd81a045ec195dce5d6ef10ab14bacdcf2915a22b92031c3220732\"\n}\n",
+  "recordedAt": "2026-12-09T20:16:39.310Z"
+}

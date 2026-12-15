@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0fc4f38b-f330-4c04-8bd2-ed320994276b",
+    "token": "32eb2cccdf7b99b248522f889ccfb4d72d67e5ef32509c8c9d6b0a867b78e4b0",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "057d8f6297924a00181fb660a9a31eeda2123966b75bd4b9ad35f464ef8cbbf8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1e864ff4e6c6f7abdd88a1e578f89046344ecbc0d9bd9456caf7b4a79a09e49d",
+    "subjects": [
+      {
+        "id": "0fc4f38b-f330-4c04-8bd2-ed320994276b",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "057d8f6297924a00181fb660a9a31eeda2123966b75bd4b9ad35f464ef8cbbf8"
+      },
+      {
+        "id": "153c41b5-6127-4a42-91e0-5f3261d62a12",
+        "type": "source",
+        "relation": "implements",
+        "hash": "75531154bc03fc49f70611a0159ed407f7ad220818f5d8d56f1d582b7001c87c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策复述 source 中先打通新版、后拔除旧版与 hooks 环境准备两段时间顺序，未改验收前提。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"将原文两句归纳为替代验收与统一准备入口的迁移纪律，范围清楚。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"决策本身为约束陈述，落实靠下游迁移与 mise/hooks 实现。\",\n      \"suggestion\": \"implements 指向下游验证 need 标题。\"\n    }\n  },\n  \"summary\": \"替换验收顺序决策与 source 一致。\",\n  \"schema\": 2,\n  \"need\": \"0fc4f38b-f330-4c04-8bd2-ed320994276b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"057d8f6297924a00181fb660a9a31eeda2123966b75bd4b9ad35f464ef8cbbf8\"\n}\n",
+  "recordedAt": "2026-12-07T19:53:29.426Z"
+}

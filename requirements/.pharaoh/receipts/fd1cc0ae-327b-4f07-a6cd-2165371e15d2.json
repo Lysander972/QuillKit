@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "fd1cc0ae-327b-4f07-a6cd-2165371e15d2",
+    "token": "ce5a3ff6c6ace6a2ab18c37fff20156f537cb1ea6ee58b86bd5bf5b3fecb6739",
+    "snapshot": {
+      "head": "ffa9d634ead470c2a6f9fa89aeb88f98df535b01",
+      "index": "aef0b33abd9487da57401ede3999c6aa1529757c",
+      "tree": "aef0b33abd9487da57401ede3999c6aa1529757c",
+      "parents": [
+        "ffa9d634ead470c2a6f9fa89aeb88f98df535b01"
+      ]
+    },
+    "fingerprint": "dcd667d4efb3e78c67fa1e45b88770956019e829826e2705e22a6bdfdf8db9a1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4263beb527fbfc0280e2eb7157c7103d91ea2000c5d64b1adc36f8dadcec6d6e",
+    "subjects": [
+      {
+        "id": "fd1cc0ae-327b-4f07-a6cd-2165371e15d2",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "dcd667d4efb3e78c67fa1e45b88770956019e829826e2705e22a6bdfdf8db9a1"
+      },
+      {
+        "id": "63cb92b7-929e-4d07-bc15-841c98480762",
+        "type": "source",
+        "relation": "implements",
+        "hash": "2fc2bd86225ad1dc02ac305704cfd5d2058f2a57b821c528224b867502912ea5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐项落实发布正文或异步等待、路径相关错误、常驻两类诊断、同代复用及固定资源的工作区所有权。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以文件代界定一致性和诊断工作量，发布前后可见差异来自数据边界，按路径的明确提示来源于原文失败要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式 Host 视图、同代十次 MCP 读取和 Canvas 字号测试可直接核对交付与复用边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"fd1cc0ae-327b-4f07-a6cd-2165371e15d2\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dcd667d4efb3e78c67fa1e45b88770956019e829826e2705e22a6bdfdf8db9a1\"\n}\n",
+  "recordedAt": "2026-12-13T10:44:59.991Z"
+}

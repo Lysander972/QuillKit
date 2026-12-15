@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证覆盖输入投影、平台方法适用性、打包后的声明交付和真实工程的写回。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "独立签名样本区分平台元数据与工作区状态，发行签名验收使用真实程序及工具输出。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "SDK 检查和正式场景核对压缩签名、泛型、实参数量边界，扩展集成从实际打包入口运行并检验声明。"
+    }
+  },
+  "schema": 2,
+  "need": "0c8762d2-a4e3-49af-a948-d9ea6de9a577",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "69cdf698fe332e6cac190b1138feccc57b1ce913c90ede9eae4f05bb84a6e7f8"
+}

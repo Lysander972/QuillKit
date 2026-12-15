@@ -1,0 +1,67 @@
+begincodeV2
+private:1
+name:SortSceneEntities
+params:Dict context
+lines:
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+List keys=varf Dict.entities.names()
+varf List.keys.sort(Bool 1)
+Float columns=varf Dict.context.readFloat(String columns:Bool 1)
+Float sibling=fun create.float(Float 0)
+Long group=fun create.long(Long 0)
+while{fun long.lt(var group:Long 4)
+  Float sibling=fun create.float(Float 0)
+  Bool searching=fun create.bool(Bool 1)
+  while{fun create.bool(var searching)
+    Float count=varf List.keys.count()
+    Float cursor=fun create.float(Float 0)
+    Float selected=fun create.float(Float -1)
+    Float selectedOrder=fun create.float(Float 0)
+    while{fun float.lt(var cursor:var count)
+      String key=varf List.keys.readString(var cursor)
+      Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+      Bool ground=varf Dict.entity.readBool(String ground:Bool 1)
+      String kind=varf Dict.entity.readString(String kind:Bool 1)
+      Long priority=fun create.long(Long 1)
+      if{fun string.equal(var kind:String food)
+        Long priority=fun create.long(Long 2)
+      }
+      if{fun string.equal(var kind:String animal)
+        Long priority=fun create.long(Long 3)
+      }
+      if{fun create.bool(var ground)
+        Long priority=fun create.long(Long 0)
+      }
+      if{fun long.equal(var priority:var group)
+        Float column=varf Dict.entity.readFloat(String column:Bool 1)
+        Float row=varf Dict.entity.readFloat(String row:Bool 1)
+        Float column=fun float.add(var column:Float 0.5)
+        Float column=varf Float.column.floor()
+        Float row=fun float.add(var row:Float 0.5)
+        Float row=varf Float.row.floor()
+        Float order=fun float.multiply(var row:var columns)
+        Float order=fun float.add(var order:var column)
+        Bool first=fun float.lt(var selected:Float 0)
+        Bool earlier=fun float.lt(var order:var selectedOrder)
+        if{fun bool.or(var first:var earlier)
+          Float selected=fun create.float(var cursor)
+          Float selectedOrder=fun create.float(var order)
+        }
+      }
+      varf Float.cursor.addEqual(Float 1)
+    }
+    if{fun float.gte(var selected:Float 0)
+      String key=varf List.keys.readString(var selected)
+      Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+      UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+      varf UIRect.root.setSiblingIndex(var sibling)
+      varf Float.sibling.addEqual(Float 1)
+      varf List.keys.remove(var selected)
+    }
+    if{fun float.lt(var selected:Float 0)
+      Bool searching=fun create.bool(Bool 0)
+    }
+  }
+  varf Long.group.addEqual(Long 1)
+}
+endcode

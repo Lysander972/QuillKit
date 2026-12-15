@@ -1,0 +1,775 @@
+specification {
+  element system
+  element container
+  element document
+  tag doc
+  tag build
+  tag test
+  tag tool
+  tag common
+  tag acl
+  tag gap
+  tag todo
+  tag deferred
+  tag runtime
+  tag external
+  tag onboarding
+}
+model {
+  preview = system '公开产品预览' {
+    #build
+    metadata { testStrategy 'standard' files ['src/preview/package.json'] }
+    description '构建固定场景的静态展示；不连接用户运行时工程。'
+  }
+  frontend = system '单一前端扩展' {
+    metadata { testStrategy 'standard' }
+    description '提供 VS Code 配置、侧栏与 Host 接入；领域状态保留在 Toolkit。'
+  }
+  tools.script_bdd -> toolkit.workspace.compute.compute '使用正式 CanvasKit 后端运行渲染场景'
+  vscode = system 'VS Code 编辑者' {
+    #external
+    description '打开 CreatAI 工程，在编辑器查阅视图与诊断，并打开 Canvas 预览。'
+  }
+  mcp_client = system 'MCP 客户端' {
+    #external
+    description '通过 MCP 工具查阅、预览和修改打开的 CreatAI 工程。'
+  }
+  creat_ai_project = system 'CreatAI 工程目录' {
+    #external
+    description '用户打开的本地工程。源文件是实体的权威，temp/toolkit 保存 Toolkit 发布的派生视图。'
+  }
+  vscode -> frontend.plugin '打开工程、浏览视图与预览'
+  mcp_client -> mcp.logic '发送查询与编辑请求'
+  tools = system '自举检查工具' {
+    #tool
+    description '拥有仓库治理、检视与正式 CLI；只读检查现役源码，不接管产品运行时与包管理。'
+    metadata {
+      sourcePath 'tools'
+      directLifecycle 'pure'
+      aggregateLifecycle ['workspace', 'request']
+      checks 'selfcheck'
+      componentDependencyLimit '14'
+      componentFanInLimit '18'
+      componentWidthLimit '8'
+      componentDepthLimit '4'
+      testStrategy 'high'
+      files ['tools/architecture/likec4.config.json', 'tools/**/*.c4', 'tools/governance/coding/eslint/workspace.mjs', 'vitest.config.mjs', 'test/setup/quiet-stdio.mjs', 'test/stryker.config.mjs']
+    }
+    cli = container 'CLI 与进程边界' {
+      #tool
+      description '装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。'
+      metadata {
+        sourcePath 'tools/cli'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        testStrategy 'high'
+        files ['tools/cli/**/*.ts']
+      }
+      review_binding = container '检视正文绑定' {
+        description '把检视条目正文、评分标准与关系覆盖绑定成 SHA-256 指纹，领取和登记用同一摘要核对受审输入未变。Git tree 只锁定仓库快照，不能表达图节点正文。'
+        metadata {
+          hash 'sha256'
+          privateStaticMethods ['tools/cli/requirements/RequirementsFingerprint.ts#RequirementsFingerprint.digest']
+        }
+      }
+    }
+    tooling_bdd = container '工具行为验证步骤' {
+      #test
+      description '注册需求图中的可执行场景，验证工具、产品及各领域行为。'
+      metadata {
+        sourcePath 'test/bdd/tooling'
+        entries ['test/bdd/tooling/RequirementsBddRunner.ts']
+        directLifecycle 'pure'
+        aggregateLifecycle 'workspace'
+        testStrategy 'high'
+        files ['test/bdd/tooling/*.ts']
+      }
+    }
+    script_bdd = container '脚本与 Canvas 行为验证步骤' {
+      #test
+      description '通过真实领域入口验证脚本来源、分析、语义装配、Lint 和 Canvas CPU 首帧，由根 BDD 执行器统一注册。'
+      metadata {
+        sourcePath 'test/bdd/domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'workspace'
+        testStrategy 'high'
+        files ['test/bdd/domain/*.ts']
+      }
+    }
+    frontend_bdd = container '前端行为验证步骤' {
+      #test
+      description '通过真实前端入口验证配置计划、日志、工具统计和预览场景，由根 BDD 执行器统一注册。'
+      metadata {
+        sourcePath 'test/bdd/frontend'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/bdd/frontend/*.ts']
+      }
+    }
+    runtime_bdd = container '工作区运行时行为验证步骤' {
+      #test
+      description '用真实工作区及 Host 组合根验证生命周期、编辑候选、持久化结果和工作区计算池。'
+      metadata {
+        sourcePath 'test/bdd/runtime'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/bdd/runtime/*.ts']
+      }
+    }
+    architecture = container '架构模型解析' {
+      #common
+      description '解析聚合 C4 和 TypeScript 源码，提供文件归属、模块依赖、工具链边界与检视投影。'
+      metadata {
+        sourcePath 'tools/governance'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        testStrategy 'high'
+        files ['tools/governance/architecture/*.ts', 'tools/governance/source/*.ts', 'tools/governance/source/knip.json', 'tools/governance/boundaries/*.ts']
+      }
+    }
+    coding = container 'Java 风格规则' {
+      #common
+      description '装配 ESLint 编码纪律、Failure 受检异常契约、静态 OOP 和业务 Wasm 禁令，执行源码复杂度和重复知识检查。'
+      metadata {
+        sourcePath 'tools/governance/coding'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        testStrategy 'high'
+        files ['tools/governance/coding/eslint/*.ts', 'tools/governance/coding/source/*.ts', 'tools/governance/coding/eslint/test-evidence.yml']
+      }
+    }
+    tests = container '自身回归测试' {
+      #test
+      description '验证治理规则与真实 CLI 行为；夹具隔离，不改产品源码。'
+      metadata {
+        sourcePath 'test/modules/tools'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/modules/tools/*.ts']
+      }
+    }
+    testing = container '测试夹具' {
+      #test
+      description '提供隔离 Git 行为夹具；不承载正式检视状态。'
+      metadata {
+        sourcePath 'test/support'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/support/*.ts']
+      }
+    }
+    hooks = container 'Git 钩子转发' {
+      #tool
+      description '纯转发薄壳：零判定逻辑，全部判定经唯一入口 cli'
+      metadata { files ['tools/git-hooks/*'] }
+    }
+    requirement_documents = document '新版需求图与文档环境' {
+      #doc
+      description '原文、解读、决策及关系共用 Sphinx-Needs TOML；uv 锁定正式文档环境。'
+      metadata { files ['requirements/index.rst', 'requirements/guide/*.rst', 'requirements/*.toml', 'requirements/*.json', 'requirements/conf.py', 'requirements/gherkin_extract.py', 'requirements/uv.lock', 'requirements/.pharaoh/verdicts/*.json', 'requirements/.pharaoh/receipts/*.json'] }
+    }
+    test_metrics = document '模块测试指标基线' {
+      #doc
+      description '显式 record 写入的官方覆盖率与变异实测基线，check 只读比较。'
+      metadata { files ['tools/test-metrics.json'] }
+    }
+  }
+  repository = system '仓库工程基础' {
+    description '拥有仓库配置与开发入口；原生工具负责安装和构建，不承载产品业务。'
+    build = container 'mise 工具链与依赖锁定' {
+      #build
+      description '声明根依赖、锁定、统一的 TypeScript 配置、构建入口和 CI。GitNexus 作为精确锁定的开发依赖生成仓库原生索引，不接入 MCP 或产品运行时。业务计算只有 TypeScript 实现，静态 OOP 约束由 AST 与 ESLint 门禁执行。StrykerJS core、Vitest runner 与 TypeScript checker 执行变异测试，fast-check 负责属性测试，按需启用 Vitest coverage-v8 进行覆盖率评估；根 scripts 执行模块指标棘轮，精确版本由根包清单和锁文件持有。'
+      metadata {
+        files ['mise.toml', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/*.patch', 'tsconfig.json', 'tools/workspace.mjs', 'tools/pnpm-windows-process.mjs', '.github/workflows/ci.yml', '.github/workflows/audit.yml', '.github/workflows/extended-tests.yml', '.github/pull_request_template.md']
+      }
+    }
+    instructions = container '开发指引' {
+      #doc
+      description '提供开发纪律和入口导航；架构事实只引用 C4，不复制模块定义。'
+      metadata {
+        files ['AGENTS.md', 'GLOSSARY.toml', 'README.md', '.github/social-preview.png', 'LICENSE', '.agents/skills/*/SKILL.md']
+      }
+    }
+    git = container '版本控制' {
+      #common
+      description '声明忽略、属性与子模块定位；生命周期由原生 Git 管理。'
+      metadata { files ['.gitignore', '.gitattributes'] }
+    }
+    editor = container '编辑器配置' {
+      #common
+      description '声明编辑器格式设置。正式 ESLint 检查由根 pnpm scripts 启动。'
+      metadata { files ['.editorconfig', '.prettierignore'] }
+    }
+    quality = container 'SonarGraph 项目质量配置' {
+      #common
+      description '声明 SonarGraph 的分析器、质量规则、脚本和工程级配置。'
+      metadata {
+        files ['Toolkit.sonargraph/**/*.xml', 'Toolkit.sonargraph/**/*.rcfg', 'Toolkit.sonargraph/system.sonargraph']
+      }
+    }
+  }
+  specifications = system '工具链规范' {
+    description '登记实现合同与验证依据；只约束 C4 已定义的架构，不建立另一套模块。'
+    tooling = container '治理契约' {
+      #doc
+      description '约束治理检查与检视行为；模型定义架构，规范定义实现验收。'
+      metadata {
+        specPath ['requirements/sources/toolchain', 'requirements/domains/toolchain']
+        files ['requirements/sources/toolchain/spec.md', 'requirements/domains/toolchain/*.rst']
+      }
+    }
+    layout = container '文件布局契约' {
+      #doc
+      description '约束文件登记与配置继承的检查行为；具体归属只读 C4。'
+      metadata {
+        specPath ['requirements/sources/repo-layout', 'requirements/domains/repo-layout']
+        files ['requirements/sources/repo-layout/spec.md', 'requirements/domains/repo-layout/*.rst']
+      }
+    }
+    development = container '开发与协作契约' {
+      #doc
+      description '约束开发操作、授权与 CI 调度；hooks、审计存储与登记算法引用治理契约。'
+      metadata {
+        specPath ['requirements/sources/dev-tooling', 'requirements/sources/git-workflow', 'requirements/domains/dev-tooling', 'requirements/domains/git-workflow']
+        files ['requirements/sources/dev-tooling/spec.md', 'requirements/sources/git-workflow/spec.md', 'requirements/domains/dev-tooling/*.rst', 'requirements/domains/git-workflow/*.rst']
+      }
+    }
+    runtime = container 'Toolkit 运行时合同' {
+      #doc
+      description '约束 Host、协议和服务的运行行为；服务边界以 C4 为准。'
+      metadata {
+        specPath ['requirements/sources/toolkit-runtime', 'requirements/domains/toolkit-runtime']
+        files ['requirements/sources/toolkit-runtime/spec.md', 'requirements/domains/toolkit-runtime/*.rst']
+      }
+    }
+    workspace_files = container '工程文件合同' {
+      #doc
+      description '约束工程文件 IO、监听与路径行为；不拥有运行时工程数据。'
+      metadata {
+        specPath ['requirements/sources/workspace-files', 'requirements/domains/workspace-files']
+        files ['requirements/sources/workspace-files/spec.md', 'requirements/domains/workspace-files/*.rst']
+      }
+    }
+    hjson = container 'Hjson 统一格式合同' {
+      #doc
+      description '约束 Hjson 解析和写出保真；格式合同不定义 IO 归属。'
+      metadata {
+        specPath ['requirements/sources/hjson-format', 'requirements/domains/hjson-format']
+        files ['requirements/sources/hjson-format/*.md', 'requirements/domains/hjson-format/*.rst']
+      }
+    }
+    entities = container '第二层实体基础设施合同' {
+      #doc
+      description '约束实体更新、身份和提交行为；实体状态由现役实体模块拥有。'
+      metadata {
+        specPath ['requirements/sources/file-entities', 'requirements/domains/file-entities']
+        files ['requirements/sources/file-entities/spec.md', 'requirements/domains/file-entities/*.rst']
+      }
+    }
+    host_configuration = container '保留 Host 配置合同' {
+      #doc
+      description '约束配置输入的读取行为；不引入第二配置来源。'
+      metadata {
+        specPath ['requirements/sources/host-configuration', 'requirements/domains/host-configuration']
+        files ['requirements/sources/host-configuration/spec.md', 'requirements/domains/host-configuration/*.rst']
+      }
+    }
+    bescript = container 'BEScript 内部格式' {
+      #doc
+      description '约束文本、AST 和 TS 转换的保真行为；不承担 Host 生命周期。'
+      metadata {
+        specPath ['requirements/sources/bescript-format', 'requirements/domains/bescript-format']
+        files ['requirements/sources/bescript-format/*.md', 'requirements/domains/bescript-format/*.rst']
+      }
+    }
+    canvas_render = container 'Canvas 渲染规范' {
+      #doc
+      description '约束 Canvas 显示与字段映射行为；渲染模块关系由 C4 定义。'
+      metadata {
+        specPath ['requirements/sources/canvas-render', 'requirements/domains/canvas-render']
+        files ['requirements/sources/canvas-render/*.md', 'requirements/domains/canvas-render/*.rst']
+      }
+    }
+    vscode_frontend = container 'VS Code 前端职责' {
+      #doc
+      description '约束前端交互与配置行为；模块职责与依赖只引用架构图。'
+      metadata {
+        specPath ['requirements/sources/vscode-frontend', 'requirements/domains/vscode-frontend']
+        files ['requirements/sources/vscode-frontend/*.md', 'requirements/domains/vscode-frontend/*.rst']
+      }
+    }
+    canvas = container 'Canvas 转换合同' {
+      #doc
+      description '约束四种 Canvas 表示的纯格式转换，以及工作区六向转换服务的结果隔离、缓存、资源核对与生命周期。'
+      metadata {
+        specPath ['requirements/sources/canvas-conversion', 'requirements/domains/canvas-conversion']
+        files ['requirements/sources/canvas-conversion/*.md', 'requirements/domains/canvas-conversion/*.rst']
+      }
+    }
+    preview = container '静态预览与发布合同' {
+      #doc
+      description '约束静态预览产物与发布验证；不成为运行时产品入口。'
+      metadata { specPath ['requirements/sources/preview', 'requirements/domains/preview'] files ['requirements/sources/preview/*.md', 'requirements/domains/preview/*.rst'] }
+    }
+    analysis = container '工程分析合同' {
+      #doc
+      description '约束纯函数符号表、零件方法局部变量和调用图。'
+      metadata { specPath ['requirements/sources/analysis', 'requirements/domains/analysis'] files ['requirements/sources/analysis/*.md', 'requirements/domains/analysis/*.rst'] }
+    }
+  }
+  toolkit = system 'QuillKit' {
+    description '拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。'
+    metadata { testStrategy 'high' }
+  }
+  canvas = system 'Canvas 渲染产品' {
+    metadata { testStrategy 'boundary' }
+    description '组织 Canvas 渲染行为验证；正式渲染逻辑由 toolkit.canvas.render 拥有。'
+    renderer_support = container 'CPU 后端测试支持' {
+      #common
+      description '供两类渲染测试复用唯一官方 CanvasKit 初始化边界；每次返回独立后端，不保存跨测试状态或实现业务渲染。'
+      metadata {
+        sourcePath 'test/modules/canvas-render-support'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/modules/canvas-render-support/*.ts']
+      }
+    }
+    renderer_tests = container 'Canvas 渲染测试' {
+      #test
+      description '在 Node 中验证 PNG、Spine 姿态、资源诊断和旧版几何；逐项比较现行 Node PNG 与历史绘制基准的完整像素。'
+      metadata {
+        sourcePath 'test/modules/canvas-render'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/modules/canvas-render/*.ts']
+        classes ['test/modules/canvas-render/cpu_boundary.test.ts#CpuBoundaryTest']
+      }
+    }
+  }
+  fixtures = system '跨组件夹具' {
+    #test
+    description '保存只读真实工程与配置输入；测试在独占资源中写入。'
+    metadata {
+      files ['test/data/projects/', 'test/data/toolkitconfig/', 'test/data/legacy-view/', 'test/data/canvas-render/', 'test/data/lint/tsconfig.json', 'test/data/semgrep/test-evidence.js']
+      textExempt '夹具保留真实工程原始字节'
+    }
+    workspace = container '共享工程测试夹具' {
+      #common
+      description '向文件、视图、Canvas、语言和前端的行为测试交付独占的工程文件服务与实际素材语料。由各测试持有和关闭，不参与 Host 运行时装配。'
+      metadata {
+        sourcePath 'test/modules/toolkit-file-support'
+        directLifecycle 'workspace'
+        aggregateLifecycle 'workspace'
+        files ['test/modules/toolkit-file-support/*.ts']
+      }
+    }
+    compute = container '线程池行为测试输入' {
+      #common
+      description '控制 Worker 完成时机，验证并行、取消与关闭，并观测正式首帧绘制的 WASM 线性内存。'
+      metadata {
+        sourcePath 'test/data/toolkit-host'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/data/toolkit-host/*.mjs']
+      }
+    }
+
+  }
+  resources = system '共享静态资源' {
+    #build
+    description '保存字体、前端和展示样式、Schema 镜像、生成工作流资源与外部参考资料。字体由多个发行入口共同消费，其余按用途分组。'
+    metadata {
+      files ['res/fonts/']
+    }
+    frontend = container '前端图标、语言资源、样式与许可' {
+      #build
+      description '提供前端静态资源；不保存运行时配置或业务状态。'
+      metadata { sourcePath 'res/frontend' directLifecycle 'pure' aggregateLifecycle 'pure' files ['res/frontend/'] }
+    }
+    preview = container '展示页面样式' {
+      #build
+      description '提供展示页样式和图形；不参与用户工程持久化。'
+      metadata { sourcePath 'res/preview' directLifecycle 'pure' aggregateLifecycle 'pure' files ['res/preview/*.css', 'res/preview/*.svg', 'res/preview/*.tsx.txt', 'res/preview/*.png'] }
+    }
+    schemas = container 'JSON 依赖 Schema 镜像' {
+      #build
+      description '保存依赖 Schema 镜像供编辑器校验；不另行解释依赖协议。'
+      metadata { sourcePath 'res/schemas' directLifecycle 'pure' aggregateLifecycle 'pure' files ['res/schemas/*.json'] }
+    }
+  }
+  documentation = system '产品规范与参考' {
+    description '提供用户指南与格式事实；架构职责和边界只由聚合 C4 定义。'
+    manual = container 'QuillKit 发布与开发指南' {
+      #doc
+      description '技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地 reference 资料独立于仓库结构。'
+      metadata { files ['res/QuillKit/'] }
+    }
+  }
+  toolkit.foundation.failures -> specifications.tooling
+  tools.cli -> toolkit.foundation.failures
+  tools.architecture -> toolkit.foundation.failures
+  tools.coding -> toolkit.foundation.failures
+  toolkit.project.logic -> toolkit.foundation.failures
+  toolkit.project.logic -> toolkit.foundation.text '文件引用提供指定 BOM 策略的只读正文'
+  toolkit.script.language.format.vocabulary -> toolkit.foundation.failures
+  toolkit.script.language.format.code_file -> toolkit.foundation.failures
+  toolkit.script.language.format.local_ast -> toolkit.foundation.failures
+  toolkit.script.language.format.device_context -> toolkit.foundation.failures
+  toolkit.script.language.format.first -> toolkit.foundation.failures
+  toolkit.script.language.format.second -> toolkit.foundation.failures
+  toolkit.script.language.format.third -> toolkit.foundation.failures
+  toolkit.assets.remote.config.logic -> toolkit.foundation.failures
+  fixtures.workspace -> toolkit.foundation.failures
+  toolkit.script.semantic -> toolkit.foundation.failures
+  toolkit.script.analysis.logic -> toolkit.foundation.failures
+  mcp.logic -> toolkit.foundation.failures
+  frontend.host -> toolkit.foundation.failures
+  frontend.plugin -> toolkit.foundation.failures
+  preview.assets -> toolkit.foundation.failures
+  toolkit.canvas.formats.logic -> toolkit.foundation.failures
+  pi_plugin.logic -> toolkit.foundation.failures
+  toolkit.canvas.render -> toolkit.foundation.failures
+  toolkit.canvas.render -> toolkit.foundation.text '严格解码 Spine 文本资源'
+  preview.assets -> toolkit.foundation.text '严格读取构建输入文本'
+  mcp.logic -> toolkit.foundation.text '按原始偏移投影换行'
+  canvas.renderer_tests -> toolkit.foundation.failures
+  toolkit.assets.remote.generation -> toolkit.foundation.failures
+  toolkit.assets.delivery.image_processing.processing -> toolkit.foundation.failures
+  tools.cli -> tools.architecture
+  tools.cli -> tools.coding
+  tools.cli -> toolkit.script.semantic '校验仓库内的静态 SDK'
+  tools.cli -> toolkit.foundation.text '仓库检查和运行时共用文本格式规则'
+  tools.tooling_bdd -> toolkit.foundation.failures '验证具名失败结果'
+  tools.tooling_bdd -> toolkit.foundation.text '验证工程文件文本'
+  tools.tooling_bdd -> tools.architecture '验证架构规则'
+  tools.tooling_bdd -> tools.cli '执行工具命令'
+  tools.tooling_bdd -> toolkit.workspace.compute.compute '使用共享 CanvasKit 后端解码扩展图标'
+  tools.tooling_bdd -> tools.coding '验证代码规则'
+  tools.tooling_bdd -> tools.frontend_bdd '注册前端场景'
+  tools.tooling_bdd -> tools.runtime_bdd '注册运行时场景'
+  tools.tooling_bdd -> tools.script_bdd '注册领域场景'
+  tools.runtime_bdd -> toolkit.foundation.failures '验证文件版本冲突和调用失败'
+  tools.runtime_bdd -> toolkit.workspace.state.files '验证文件版本及枚举'
+  tools.runtime_bdd -> toolkit.workspace.state.entities.transactions '通过实体声明差量验证同内容零写入和过期基准拒绝'
+  tools.runtime_bdd -> toolkit.workspace.host.composition.invocations '验证调用终态及订阅'
+  tools.runtime_bdd -> toolkit.workspace.compute.performance '验证统计采样窗口'
+  tools.runtime_bdd -> toolkit.workspace.state.entities.service '验证工程设置与实体快照各自交付'
+  tools.runtime_bdd -> tools.cli '使用可执行场景步骤合同'
+  tools.script_bdd -> toolkit.foundation.failures '验证转换诊断'
+  tools.script_bdd -> toolkit.foundation.hjson '验证 Hjson 读写'
+  tools.script_bdd -> tools.cli '使用可执行场景步骤合同'
+  tools.script_bdd -> toolkit.script.analysis.logic '验证共享脚本的符号和调用图'
+  tools.script_bdd -> toolkit.project.logic '装配脚本绑定的工程实体'
+  tools.script_bdd -> toolkit.script.language.format.first '用第一层解析器读取分析输入'
+  tools.script_bdd -> toolkit.script.language.format.second '验证零件变量调用双向转换'
+  tools.script_bdd -> toolkit.script.language.format.third '生成零件视图并提交编辑'
+  tools.script_bdd -> toolkit.script.language.format.device_context '装配零件全局变量和方法'
+  tools.script_bdd -> toolkit.script.language.format.vocabulary '使用平台类型词表声明全局变量'
+  tools.script_bdd -> toolkit.script.language.format.local_ast '登记调用签名并核对分析输出'
+  tools.script_bdd -> toolkit.script.lint '执行真实方法检查和全图递归诊断'
+  tools.script_bdd -> toolkit.script.lint_test_support '复用脚本分析测试输入'
+  tools.script_bdd -> toolkit.script.semantic '验证同次快照与符号分析的零件语义交付'
+  tools.script_bdd -> toolkit.workspace.state.entities.service '从真实工程验证脚本来源批次'
+  tools.script_bdd -> toolkit.workspace.state.files '装配真实文件服务及脚本输入'
+  tools.script_bdd -> toolkit.foundation.text '生成原生脚本文本和伴生字节'
+  tools.script_bdd -> toolkit.canvas.formats.logic '装载 Canvas TSX 规范中的输入'
+  tools.script_bdd -> toolkit.canvas.render '验证共享 CPU 首帧的像素与节点'
+  tools.script_bdd -> toolkit.workspace.delivery.inspection.preview '装配现有 CanvasKit 软件后端'
+  tools.script_bdd -> toolkit.workspace.host.composition.logic '验证 Canvas 编辑事务的图片元数据写回'
+  tools.script_bdd -> toolkit.workspace.delivery.presentation.service '选择真实 Host 的派生交付模式'
+  tools.script_bdd -> tools.runtime_bdd '复用场景独占工程目录'
+  tools.frontend_bdd -> frontend.host '验证一键配置计划对原有文件的处理'
+  tools.frontend_bdd -> frontend.host_client '使用真实的一键配置目标和字段'
+  tools.frontend_bdd -> toolkit.workspace.state.files '通过扩展使用的根设置入口识别工程'
+  tools.frontend_bdd -> frontend.plugin '验证前端启动阶段及原生日志通道的分级输出'
+  tools.frontend_bdd -> toolkit.foundation.failures '验证具名异常及原始原因的日志格式'
+  tools.frontend_bdd -> toolkit.workspace.host.composition.logic '按启动事件合同观察真实前端 Host 启动'
+  tools.frontend_bdd -> toolkit.workspace.delivery.presentation.service '断言首轮派生视图的真实完成数和总数'
+  tools.frontend_bdd -> toolkit.workspace.host.composition.invocations '验证当前运行的工具调用统计'
+  tools.frontend_bdd -> preview.scenes '验证正式侧栏场景的配置与订阅'
+  tools.frontend_bdd -> preview.assets '验证展示站点保存的 Canvas 首帧'
+  tools.runtime_bdd -> toolkit.workspace.compute.compute '验证工作区计算池的关闭边界'
+  tools.runtime_bdd -> toolkit.workspace.host.composition.logic '按正式组合根打开和关闭工作区'
+  tools.runtime_bdd -> toolkit.workspace.delivery.authoring.editing '验证同一服务的候选准备与提交'
+  tools.frontend_bdd -> frontend.language '通过标准 LSP 验证 BeScript 打开时的语义准备'
+  tools.frontend_bdd -> toolkit.project.logic '装配 LSP 工程实体类型'
+  tools.runtime_bdd -> toolkit.assets.remote.generation '验证资产任务的生成和批准边界'
+  tools.runtime_bdd -> toolkit.assets.delivery.candidate_lifecycle.tasks '构造正式资产任务和交付输入'
+  tools.runtime_bdd -> toolkit.assets.remote.config.logic '选择已登记的资产工作流能力'
+  tools.runtime_bdd -> toolkit.script.semantic '生成脚本组所需的平台依据'
+  tools.runtime_bdd -> toolkit.script.language.format.device_context '核对真实脚本组和方法绑定'
+  tools.runtime_bdd -> toolkit.script.language.format.third '从官方 TS 文本边界读取并更新脚本组'
+  tools.runtime_bdd -> toolkit.workspace.delivery.inspection.preview '使用共享软件渲染后端'
+  tools.runtime_bdd -> toolkit.workspace.delivery.presentation.service '选择工作区派生视图模式'
+  tools.runtime_bdd -> toolkit.canvas.formats.logic '创建已知原生画布及编辑输入'
+  tools.runtime_bdd -> mcp.logic '经正式回环工具验证查询、编辑和编译诊断'
+  tools.runtime_bdd -> pi_plugin.logic '验证 Pi 工程预检和会话装配'
+  tools.coding -> tools.architecture
+  tools.tests -> tools.architecture
+  tools.tests -> tools.coding
+  tools.tests -> tools.cli
+  tools.tests -> tools.tooling_bdd '验证工具场景和配置夹具'
+  tools.tests -> tools.script_bdd '验证领域步骤的失败诊断'
+  tools.tests -> toolkit.foundation.text '验证工程文本与脚本产物的格式边界'
+  tools.tests -> tools.testing
+  tools.tests -> tools.runtime_bdd '执行 SDK 模拟的真实 MCP 行为场景'
+  tools.tests -> toolkit.workspace.delivery.presentation.service '验证文件和内存视图模式'
+  tools.testing -> tools.cli
+  tools.hooks -> tools.cli
+  tools -> repository.build
+  tools -> specifications.tooling
+  tools -> specifications.layout
+  tools -> specifications.development
+  repository -> specifications.layout
+  repository.build -> specifications.tooling
+  repository.build -> specifications.development
+  tools -> repository.git
+  toolkit.project.logic -> specifications.runtime
+  toolkit.project.logic -> specifications.entities
+  toolkit.project.logic -> specifications.hjson
+  toolkit.project.logic -> toolkit.foundation.hjson '读取工程 Hjson'
+  toolkit.script.language.format.device_context -> toolkit.foundation.hjson '读取零件与列表 Hjson'
+  toolkit.canvas.formats.logic -> toolkit.foundation.hjson '读写内联 Canvas 树'
+  toolkit.foundation.hjson -> specifications.hjson
+  toolkit.project.tests -> toolkit.project.logic
+  toolkit.project.tests -> toolkit.foundation.hjson
+  toolkit.script.language.format.vocabulary -> specifications.bescript
+  toolkit.script.language.format.vocabulary -> toolkit.project.logic
+  toolkit.script.language.format.code_file -> toolkit.script.language.format.vocabulary
+  toolkit.script.language.format.code_file -> toolkit.project.logic
+  toolkit.script.language.format.code_file -> specifications.bescript
+  toolkit.script.language.format.local_ast -> toolkit.script.language.format.vocabulary
+  toolkit.script.language.format.local_ast -> toolkit.project.logic
+  toolkit.script.language.format.local_ast -> toolkit.script.language.format.code_file
+  toolkit.script.language.format.local_ast -> specifications.bescript
+  toolkit.script.language.format.local_ast -> toolkit.canvas.formats.logic '共享内联文本标记'
+  toolkit.script.language.format.device_context -> toolkit.script.language.format.vocabulary
+  toolkit.script.language.format.device_context -> toolkit.project.logic
+  toolkit.script.language.format.device_context -> toolkit.script.language.format.local_ast
+  toolkit.script.language.format.device_context -> specifications.bescript
+  toolkit.script.language.format.device_context -> specifications.hjson
+  toolkit.script.language.format.first -> toolkit.script.language.format.vocabulary
+  toolkit.script.language.format.first -> toolkit.script.language.format.code_file
+  toolkit.script.language.format.first -> toolkit.script.language.format.local_ast
+  toolkit.script.language.format.first -> specifications.bescript
+  toolkit.script.language.format.first -> toolkit.canvas.formats.logic '共享内联文本标记'
+  toolkit.script.language.format.second -> toolkit.script.language.format.vocabulary
+  toolkit.script.language.format.second -> toolkit.project.logic
+  toolkit.script.language.format.second -> toolkit.script.language.format.local_ast
+  toolkit.script.language.format.second -> toolkit.script.language.format.device_context
+  toolkit.script.language.format.second -> toolkit.canvas.formats.logic
+  toolkit.script.language.format.second -> specifications.bescript
+  toolkit.script.language.format.third -> specifications.bescript
+  toolkit.script.language.format.third -> toolkit.script.language.format.second '读取方法绑定与语句来源投影'
+  toolkit.script.language.format.third -> toolkit.foundation.text '定稿官方打印结果和定位文件尾'
+  toolkit.foundation.text -> toolkit.foundation.failures
+  toolkit.foundation.text -> specifications.bescript
+  toolkit.script.language.format.tests -> toolkit.script.language.format.vocabulary
+  toolkit.script.language.format.tests -> toolkit.script.language.format.code_file
+  toolkit.script.language.format.tests -> toolkit.script.language.format.local_ast
+  toolkit.script.language.format.tests -> toolkit.script.language.format.first
+  toolkit.script.language.format.tests -> toolkit.script.language.format.second
+  toolkit.script.language.format.tests -> toolkit.script.language.format.third
+  toolkit.script.language.format.tests -> toolkit.script.language.format.test_support
+  toolkit.script.language.format.tests -> fixtures.workspace '读取只读脚本语料'
+  toolkit.script.language.format.tests -> toolkit.script.language.format.device_context
+  toolkit.script.language.format.test_support -> toolkit.script.language.format.first
+  toolkit.script.language.format.test_support -> toolkit.script.language.format.second
+  toolkit.script.language.format.test_support -> toolkit.script.language.format.device_context
+  toolkit.script.language.format.test_support -> toolkit.script.language.format.local_ast
+  toolkit.script.language.format.test_support -> toolkit.project.logic
+  toolkit.script.language.format.test_support -> toolkit.script.language.format.vocabulary
+  toolkit.script.language.format.tests -> toolkit.canvas.formats.logic
+  toolkit.script.language.format.tests -> toolkit.project.logic
+  toolkit.script.language.format.tests -> fixtures
+  toolkit.assets.remote.config.logic -> specifications.runtime
+  toolkit.script.semantic -> specifications.runtime
+  toolkit.script.semantic -> toolkit.foundation.text 'SDK 说明文字使用统一换行规则'
+  toolkit.assets.remote.config.tests -> toolkit.assets.remote.config.logic '验证唯一只读配置及 Pi 明确失败'
+  toolkit.project.tests -> fixtures
+  fixtures.workspace -> toolkit.workspace.compute.compute
+  toolkit.script.semantic -> toolkit.project.logic '工程逻辑快照合同'
+  toolkit.script.semantic -> toolkit.script.analysis.logic '符号表与调用图'
+  toolkit.script.semantic -> toolkit.script.language.format.device_context '完整脚本 Context'
+  toolkit.script.semantic -> toolkit.script.language.format.local_ast '读取已解析的调用选择器'
+  toolkit.script.semantic -> toolkit.script.language.format.vocabulary '复用 BeScript 类型词表校验 SDK 转换字段'
+  toolkit.script.semantic -> toolkit.script.language.format.second '复用目标选择器与异步求解，交付转换依据'
+  toolkit.script.analysis.logic -> toolkit.project.logic
+  toolkit.script.analysis.logic -> toolkit.script.language.format.local_ast
+  toolkit.script.analysis.logic -> toolkit.script.language.format.device_context
+  toolkit.script.analysis.logic -> specifications.analysis
+  toolkit.script.lint_tests -> toolkit.script.analysis.logic
+  toolkit.script.lint_tests -> toolkit.script.language.format.vocabulary
+  toolkit.script.analysis.tests -> toolkit.script.analysis.logic
+  toolkit.script.analysis.tests -> toolkit.project.logic
+  toolkit.script.analysis.tests -> toolkit.script.language.format.local_ast
+  toolkit.script.analysis.tests -> toolkit.script.language.format.first
+  preview.assets -> toolkit.workspace.delivery.inspection.preview '复用固定字体与 CPU 初始化'
+  toolkit.assets.delivery.candidate_lifecycle.tasks -> specifications.runtime
+  fixtures.workspace -> toolkit.workspace.state.entities.service
+  fixtures.workspace -> toolkit.workspace.delivery.presentation.canvas '在调用方 Scope 装配真实转换 Layer'
+  fixtures.workspace -> toolkit.canvas.formats.logic '从真实文档构造转换基准字节'
+  fixtures.workspace -> toolkit.script.language.format.vocabulary 'Canvas 语料复用 BES 解码'
+  fixtures.workspace -> specifications.canvas
+  fixtures.workspace -> toolkit.workspace.state.files '独占工程只装配既有真实文件服务'
+  fixtures.workspace -> specifications.workspace_files
+  mcp.logic -> toolkit.workspace.host.composition.logic
+  mcp.logic -> toolkit.project.logic '复用实体种类和请求路径使用的派生区定义'
+  mcp.logic -> toolkit.workspace.delivery.authoring.change_plan
+  mcp.logic -> toolkit.workspace.delivery.inspection.diagnostics
+  mcp.logic -> toolkit.workspace.delivery.presentation.language
+  mcp.logic -> toolkit.script.lint
+  mcp.logic -> specifications.runtime
+  toolkit.canvas.formats.logic -> specifications.canvas
+  toolkit.canvas.formats.tests -> toolkit.canvas.formats.logic
+  toolkit.canvas.formats.tests -> fixtures.workspace '读取只读 Canvas 测试语料'
+  toolkit -> repository.build
+  frontend.plugin -> frontend.host_client
+  frontend.plugin -> frontend.host
+  frontend.packaging -> resources.frontend
+  frontend.plugin -> resources.frontend #runtime {
+    metadata { runtime '扩展运行时读取打包后的前端资源' }
+  }
+  frontend.ui -> resources.frontend #runtime {
+    metadata { runtime '构建工具读取前端静态资源，不形成 TypeScript 依赖' }
+  }
+  frontend.packaging -> resources.schemas
+  frontend.plugin -> frontend.ui '加载 Webview 并发送展示快照' #runtime {
+    metadata { runtime 'webview 加载 vite 构建产物，无静态 import' }
+  }
+  frontend.plugin -> toolkit.workspace.host.composition.logic '启动会话并通过同一宿主读取发行资源'
+  frontend.plugin -> mcp.logic
+  frontend.plugin -> toolkit.workspace.host.composition.invocations
+  frontend.plugin -> toolkit.workspace.delivery.presentation.service
+  frontend.plugin -> toolkit.assets.remote.config.logic '原生来源实现只读合同；激活读取端口值'
+  frontend.plugin -> specifications.vscode_frontend
+  frontend.tests -> specifications.vscode_frontend
+  frontend.plugin -> documentation.manual
+  toolkit.assets.remote.config.tests -> frontend.plugin '通过原生配置适配验证当前值、边界与读取失败'
+  frontend.ui -> frontend.host_client
+  frontend.ui -> specifications.vscode_frontend
+  frontend.host_client -> specifications.vscode_frontend
+  frontend.host -> frontend.host_client
+  frontend.host -> toolkit.foundation.text '规范化工程指引及 Git 配置文本'
+  frontend.host -> toolkit.project.logic
+  frontend.host -> mcp.logic
+  frontend.host -> specifications.vscode_frontend
+  frontend.plugin -> frontend.language '启动标准客户端，关闭时先释放消息连接'
+  frontend.language -> toolkit.workspace.host.composition.logic '同一 Host 受控查询'
+  frontend.language -> toolkit.script.lint
+  frontend.language -> toolkit.foundation.failures '声明语言服务失败类型'
+  frontend.language -> frontend.host '复用工作区相对路径校验'
+  frontend.language -> toolkit.workspace.delivery.presentation.language '使用具名语言查询请求合同'
+  frontend.language -> specifications.vscode_frontend
+  frontend.tests -> frontend.host_client
+  frontend.tests -> frontend.host
+  frontend.tests -> frontend.plugin
+  frontend.tests -> frontend.language '通过标准协议验证真实 Host 导航及文档关闭'
+  frontend.tests -> fixtures.workspace '独占测试工程生命周期'
+  frontend.tests -> toolkit.script.semantic '提供实际语言分析的 SDK 输入'
+  frontend.tests -> toolkit.script.language.format.local_ast '构造实际语言分析的调用种类'
+  frontend.tests -> toolkit.script.language.format.second '构造实际语言分析的平台方法签名'
+  frontend.tests -> frontend.ui
+  frontend.tests -> toolkit.workspace.host.composition.logic
+  frontend.tests -> toolkit.project.logic
+  frontend.tests -> toolkit.script.language.format.vocabulary
+  frontend.tests -> toolkit.workspace.delivery.presentation.service
+  frontend.tests -> toolkit.canvas.formats.logic '生成扩展测试使用的原生 Canvas 文件'
+  preview.site -> resources.preview #runtime {
+    metadata { runtime '预览构建读取静态资源' }
+  }
+  preview.site -> specifications.preview
+  preview.storybook -> specifications.preview
+  preview.scenes -> frontend.ui
+  preview.scenes -> frontend.host_client
+  preview.scenes -> specifications.preview
+  preview.storybook -> preview.scenes
+  preview.storybook -> frontend.host_client
+  preview.storybook -> resources.preview #runtime {
+    metadata { runtime 'Storybook 构建读取展示资源' }
+  }
+  preview.storybook -> resources.frontend #runtime {
+    metadata { runtime 'Storybook 构建读取前端资源' }
+  }
+  preview.assets -> toolkit.canvas.formats.logic
+  preview.assets -> toolkit.canvas.render '显式构建命令生成静态 PNG'
+  preview.assets -> toolkit.workspace.compute.compute '在 Node 初始化唯一 CanvasKit CPU 后端'
+  preview.assets -> toolkit.canvas.render.contracts '使用统一 Canvas 输入合同'
+  preview.assets -> fixtures
+  preview.assets -> specifications.preview
+  resources.preview -> specifications.preview
+  preview.assets -> resources
+  preview.tests -> preview.scenes
+  preview.tests -> preview.site '验证主页消费保存的 PNG'
+  preview.tests -> preview.assets
+  preview.tests -> toolkit.canvas.render
+  preview.tests -> toolkit.workspace.compute.compute '复用 CPU 后端初始化验证工程导出'
+  preview.tests -> toolkit.canvas.formats.logic
+  preview.tests -> fixtures
+  preview.tests -> frontend.host_client
+  preview.tests -> specifications.preview
+}
+views {
+  view index {
+    #onboarding
+    title 'QuillKit 如何读写 CreatAI 工程'
+    description '编辑器和 MCP 请求汇入同一个工作区 Host。选择工作区 Host 查看打开、刷新和关闭，选择 Webview 查看 Canvas 的首帧和播放，选择工程文件服务查看编辑提交。'
+    include vscode, mcp_client, creat_ai_project, frontend.plugin
+    include mcp.logic with { navigateTo toolkit_modules }
+    include pi_plugin.logic with { navigateTo pi_integration }
+    include toolkit.workspace.host.composition.logic with { navigateTo workspace_services }
+    include frontend.ui with { navigateTo preview_flow }
+    include toolkit.workspace.state.files with { navigateTo commit_refresh }
+    autoLayout LeftRight
+    style vscode, mcp_client { color muted; shape person }
+    style frontend.plugin, frontend.ui, pi_plugin.logic, mcp.logic { color secondary }
+    style toolkit.workspace.host.composition.logic { color primary }
+    style toolkit.workspace.state.files, creat_ai_project { color green; shape storage }
+  }
+  view frontend of frontend {
+    title '03 · VS Code 前端'
+    include frontend.*
+  }
+  view pure_functions of toolkit.foundation {
+    title '基础能力'
+    include toolkit.foundation.*
+  }
+  view canvas of canvas {
+    title '05 · Canvas 渲染产品'
+    include canvas.*
+    include toolkit.canvas.render.*
+  }
+  view tooling of tools {
+    title '10 · 开发治理'
+    include tools.*
+  }
+  view repository of repository {
+    title '11 · 仓库基础'
+    include repository.*
+  }
+  view specifications of specifications {
+    title '12 · 工具链规范'
+    include specifications.*
+  }
+  view documentation of documentation {
+    title '13 · 产品文档'
+    include documentation.*
+  }
+}
+
+model {
+  fixtures.workspace -> toolkit.project.logic '构造文件引用'
+  fixtures.workspace -> toolkit.workspace.compute.performance '实际工作区计时'
+  fixtures.workspace -> toolkit.workspace.delivery.presentation.service '选择交付模式'
+  fixtures.workspace -> toolkit.workspace.host.composition.logic '应用上下文和释放'
+  tools.tests -> toolkit.foundation.failures '检查工具失败原因'
+}
+
+model {
+  fixtures.workspace -> toolkit.workspace.delivery.presentation.ts '获取工作区的 TS 转换服务'
+  fixtures.workspace -> toolkit.workspace.delivery.presentation.tsx '获取工作区的 TSX 转换服务'
+}
+
+model {
+  tools.tests -> toolkit.workspace.host.composition.logic '通过工作区提交测试源码并执行 MCP 行为用例'
+}

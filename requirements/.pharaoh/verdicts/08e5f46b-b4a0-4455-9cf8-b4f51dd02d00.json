@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留偏序并发、消除无头浏览器不确定性与确定性最终目标，语境完整。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "图像依赖链与可乱序部分的分层思路在原文中已给出，推导不必再扩写。",
+      "suggestion": "若已有解读 need，在 organization 层挂接避免孤立来源。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "来源条目；落地见旧版渲染实现与验证下游。",
+      "suggestion": "链接 legacy 确定性相关的 decision/design need（若已登记）。"
+    }
+  },
+  "summary": "旧版确定性来源保留完整授权语义。",
+  "schema": 2,
+  "need": "08e5f46b-b4a0-4455-9cf8-b4f51dd02d00",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "41470d70775863687bf68629dc63a811c2a8be4d710ec879b9b53d71d0b8af02"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3df231fd-797c-4875-84a6-5d40d3e6e8ef",
+    "token": "1240fb52d2b34ac97cdb6ccce8eed5cd864d29547edbd459d0dbf49d92f01539",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "442620ace70987707152546fd3a6bd334888291b4fa04130f328559f8a0d2da7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "df92a37e4d781b18a2c672321e69d7e84e6346f05f54bbde807206dbf9a73ca9",
+    "subjects": [
+      {
+        "id": "3df231fd-797c-4875-84a6-5d40d3e6e8ef",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "442620ace70987707152546fd3a6bd334888291b4fa04130f328559f8a0d2da7"
+      },
+      {
+        "id": "43476219-4953-423d-a490-0f75cb898f32",
+        "type": "design",
+        "relation": "implements",
+        "hash": "2f107e99e2f41c4829332ae7983da6a98b7623e7824d29537e3592c35810adc7"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"方法、别名、事件、清单和工作区资源分别使用原设计的来源与规则范围。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分同作用域计数和确定目标，缺源时保留其他脚本结果，条件与内联均按启用节点和真实签名判断。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"DiagnosticsService.unlistedScripts 只消费脚本组未挂载来源，ScriptRules、BuiltinCallLint 与资源规则各有明确输入，差异表列出不再发出的条目。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3df231fd-797c-4875-84a6-5d40d3e6e8ef\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"442620ace70987707152546fd3a6bd334888291b4fa04130f328559f8a0d2da7\"\n}\n",
+  "recordedAt": "2026-12-13T17:25:52.109Z"
+}

@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:GetOperation
+return:String operation
+lines:
+String operation=fun create.string(String none)
+Float count=varf List.operation_stack.count()
+if{fun float.gt(var count:Float 0)
+  Float index=fun float.minus(var count:Float 1)
+  Dict current=varf List.operation_stack.readDict(var index)
+  String operation=varf Dict.current.readString(String id:Bool 1)
+}
+endcode

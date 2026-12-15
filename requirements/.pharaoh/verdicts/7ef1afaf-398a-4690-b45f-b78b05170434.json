@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "与直接上游目标、范围及验收一致：白图与警告语义覆盖上游原话。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "推导与结论可回溯，设计选择与用户要求区分明确"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张可由正文、Gherkin 或测试声明核对",
+      "suggestion": "链接 Canvas 像素对照验证条目。"
+    }
+  },
+  "summary": "白图与警告语义覆盖上游原话。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "7ef1afaf-398a-4690-b45f-b78b05170434",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "1fce081d6d86d0130be297a2717328caf12799c54d195718e92ca8a622620c23"
+}

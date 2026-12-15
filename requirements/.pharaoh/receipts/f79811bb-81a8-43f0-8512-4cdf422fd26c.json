@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "f79811bb-81a8-43f0-8512-4cdf422fd26c",
+    "token": "11caa1d91d29c9f62e2d07917dfc8dc220a787a4aebbfc99a1d327e9036ab032",
+    "snapshot": {
+      "head": "dc75dfcc3928d4b53a3e2797457321d637262c46",
+      "index": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "tree": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "parents": [
+        "dc75dfcc3928d4b53a3e2797457321d637262c46",
+        "fd9789fb63a283c09955ce617f68ca2228a32550"
+      ]
+    },
+    "fingerprint": "cf264fdd6ac94e77bfba41a8cff62447777dce0a0e76b0222f4a734adb38e809",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4c020b870d8f8c7f5290ee546a9294009b3c52dad7006ae84070d654550b3d79",
+    "subjects": [
+      {
+        "id": "f79811bb-81a8-43f0-8512-4cdf422fd26c",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "cf264fdd6ac94e77bfba41a8cff62447777dce0a0e76b0222f4a734adb38e809"
+      },
+      {
+        "id": "713bb0de-7107-4f2f-9655-4fd6b7158626",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "debb965897aac2e3eaa033234e41b8778dbec729eda0445f1197d6f2db37fa96"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"用 Registry 生成的 TypeScript 字面量作为唯一数据依据，保留原始签名、参数顺序、别名和可读分组。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"直接导出对命名、返回值、参数位置与可读分组保留编译时类型，用窄豁免保留生成类型并继续类型检查。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"代码库具备实际静态模块、明确的单文件豁免与 Host 的直接导入，已运行类型、SDK 检查和工程视图行为场景。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f79811bb-81a8-43f0-8512-4cdf422fd26c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cf264fdd6ac94e77bfba41a8cff62447777dce0a0e76b0222f4a734adb38e809\"\n}\n",
+  "recordedAt": "2026-12-11T05:08:07.311Z"
+}

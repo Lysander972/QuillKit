@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "本条明确承担候选签发与事务重读部分，与上游实体层单一事务及完整读取基准要求一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "事务对象由实体服务私有持有，按签发身份验证，读取基准副本和真实资源依赖从候选交付，职责边界清楚。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "编辑与语义测试实际比较源字节、提交副本与已签发候选结果，检查原文件被外部修改后对旧基准的拒绝。"
+    }
+  },
+  "schema": 2,
+  "need": "0f7baba9-9f5e-49cf-abd9-d3083eb55e88",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "cf041f5153684f33a6ece5b6d53165eb98c1c4a4dc521732a1c461b0a38d7eab"
+}

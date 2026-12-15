@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策落实用户正式输入要求：先验原始 verdict、Zod 严格外层、禁止手写 JSON。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从静默覆盖机器字段问题到复用 audit submission schema 的取舍清楚。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "点名 Zod/Ajv/JSON.stringify 与 RequirementsReviewProtocol 行为。"
+    }
+  },
+  "summary": "record 严格 schema 与零消费失败。",
+  "schema": 2,
+  "need": "4c578e4c-4427-4455-bc1d-5a42cfb515fe",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e14c8c13834bc4cfa966178772fe5d4328f0b8f3d1ba96312f66d751d35f68a3"
+}

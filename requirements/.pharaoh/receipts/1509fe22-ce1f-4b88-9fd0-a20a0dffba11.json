@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "1509fe22-ce1f-4b88-9fd0-a20a0dffba11",
+    "token": "b1ef17c4c983108f143f5a6de89bca91abe02d644008e8608c90281530d274d9",
+    "snapshot": {
+      "head": "0c09763d32921d188903ab50e87cabc1299a8971",
+      "index": "75bed1599705b1cbd4ef7a482e5f05b46a2d211f",
+      "tree": "75bed1599705b1cbd4ef7a482e5f05b46a2d211f",
+      "parents": [
+        "0c09763d32921d188903ab50e87cabc1299a8971"
+      ]
+    },
+    "fingerprint": "3ea83efdf3384842ca583b05e08e536e199fcf6df293080856e6b84cfc4c859a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "095ebcf911dacdf2566ada0b528ee511e0de7b41007eb66f0060a6cf13ea059b",
+    "subjects": [
+      {
+        "id": "1509fe22-ce1f-4b88-9fd0-a20a0dffba11",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "3ea83efdf3384842ca583b05e08e536e199fcf6df293080856e6b84cfc4c859a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原话同时要求继续压缩、整合碎片及通过实测控制性能退化，摘录保留了全部条件。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"控制流改写是用户允许的选项，真实性能基线对照是验收要求，正文表达了差别。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"对应当前会话完整一条消息，保留了非热点可有限退化的语境。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1509fe22-ce1f-4b88-9fd0-a20a0dffba11\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3ea83efdf3384842ca583b05e08e536e199fcf6df293080856e6b84cfc4c859a\"\n}\n",
+  "recordedAt": "2026-12-11T09:38:49.250Z"
+}

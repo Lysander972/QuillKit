@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原话完整保留旧版忽略条目和 Git 属性固定换行两项要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "记录的是配置卡职责和 Git 文件效果，保留实现规则由设计决定。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "与当次消息中工作区设置的第 1 项可直接核对。"
+    }
+  },
+  "schema": 2,
+  "need": "9f26bac4-15d5-4817-a0b3-ff76b29fdb45",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "ed419cf06d8dadcecfbe24a0de49fa65943fbd44af7d5de3ab3392580820876e"
+}

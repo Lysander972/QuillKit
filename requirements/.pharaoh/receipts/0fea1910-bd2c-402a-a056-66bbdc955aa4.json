@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0fea1910-bd2c-402a-a056-66bbdc955aa4",
+    "token": "45cf651a5407c70699caf3d150a0aa1a5264d97faffa2d67040f6595e2cc5e29",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "aa808062be3654bac1033eedd6f436536def993b1d464a4180359f0b5a272e4e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "adbc6fed7e41415d7d61d77c7b7684c4ea235bd759b9d9ea770dbf530179dc34",
+    "subjects": [
+      {
+        "id": "0fea1910-bd2c-402a-a056-66bbdc955aa4",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "aa808062be3654bac1033eedd6f436536def993b1d464a4180359f0b5a272e4e"
+      },
+      {
+        "id": "0fc4f38b-f330-4c04-8bd2-ed320994276b",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "057d8f6297924a00181fb660a9a31eeda2123966b75bd4b9ad35f464ef8cbbf8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策在上游「先验收再移除」之上补充 Git 分批、LikeC4 归属与 Sphinx 依赖，未削弱验收前置。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"必要性写清已有能力，选型为分批迁移相对整体切换的取舍。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"migration.rst 与 requirements 图结构体现分批策略。\",\n      \"suggestion\": \"正文点名 migration guide 条目名。\"\n    }\n  },\n  \"summary\": \"迁移分批决策与直接上游一致。\",\n  \"schema\": 2,\n  \"need\": \"0fea1910-bd2c-402a-a056-66bbdc955aa4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"aa808062be3654bac1033eedd6f436536def993b1d464a4180359f0b5a272e4e\"\n}\n",
+  "recordedAt": "2026-12-07T19:53:29.430Z"
+}

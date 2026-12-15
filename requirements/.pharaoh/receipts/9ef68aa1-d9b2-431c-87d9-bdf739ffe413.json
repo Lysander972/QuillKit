@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9ef68aa1-d9b2-431c-87d9-bdf739ffe413",
+    "token": "d9b50ed6753113a930fdd0b003285f2b2f47dd34a4c753828e104f69be89b207",
+    "snapshot": {
+      "head": "875ed91f815af6bc55986fc2c19917faa4cd0f26",
+      "index": "344508951b931c827c58abcaf9d37be21e2c8e9e",
+      "tree": "344508951b931c827c58abcaf9d37be21e2c8e9e",
+      "parents": [
+        "875ed91f815af6bc55986fc2c19917faa4cd0f26"
+      ]
+    },
+    "fingerprint": "0de199e017f440e766592eb95efdfae53dbe5d22fd796b9adfbd00906cd5fe25",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f5730030034b13312eaa0ed85f3ebe9b61d7147a596f93c76f38b8eda3bb5049",
+    "subjects": [
+      {
+        "id": "9ef68aa1-d9b2-431c-87d9-bdf739ffe413",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "0de199e017f440e766592eb95efdfae53dbe5d22fd796b9adfbd00906cd5fe25"
+      },
+      {
+        "id": "aa5d8956-4dc0-4280-86ea-fd13d1994509",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "4c2ee0a65a8fd2204efe040362d75acfe62cf9c4755ef4f1ab6de41213b389f7"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"扩展包用例从工作区 Canvas 打开预览，将 Host 的实际快照交给 Webview 会话，加测旧工程的二进制骨架并保留 JSON 骨架、Git URI 修订对比与 LSP 回归。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以页面帧时钟推进同一份快照，直接观察显示像素和可见层，分别在动画中途、循环起点与清屏后核对会话行为。二进制骨架覆盖真实图集、纹理及 3.8 骨架解码。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"extension.test.ts 运行正式 VSIX 的编辑器入口和打包播放器，在没有 Node Buffer 的页面环境断言两种骨架的中间帧像素变化、循环点与起始像素相等、清空取消帧调度。实测 VSIX 集成测试及归档预算测试通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9ef68aa1-d9b2-431c-87d9-bdf739ffe413\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0de199e017f440e766592eb95efdfae53dbe5d22fd796b9adfbd00906cd5fe25\"\n}\n",
+  "recordedAt": "2026-12-07T09:33:30.218Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "把用户要求的复算、综合度量和超过阈值时失败都落实到 Toolkit 架构范围。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "现行与候选共用依赖图才可比较。LikeC4 归属决定现行结构，业务语义仍由现有架构声明表达。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "解读所列正式命令、候选和失败在后续设计及真实仓库两个输出中逐项可查。"
+    }
+  },
+  "schema": 2,
+  "need": "3d37eca4-235b-4e78-9fb3-3f35501d22ae",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "61d149b91b8ee30d56936e3aa881f867d052b981019383b549fd2d2a8752111b"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "44c184ca-c9b5-49a1-b5b5-da4d8c126480",
+    "token": "a3aeac599f85c01bf0810093eead28b58379b9574754071c9d1a46c30d92492f",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "86f9e65efa7b78a0795219b5a3b01a04e4aaea09931e44de52c69fe4b6f72544",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2afb834693fcdc98f7f12b3b2315a87a0d1da849501b240cb4d1b58f1817536a",
+    "subjects": [
+      {
+        "id": "44c184ca-c9b5-49a1-b5b5-da4d8c126480",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "86f9e65efa7b78a0795219b5a3b01a04e4aaea09931e44de52c69fe4b6f72544"
+      },
+      {
+        "id": "ffff8506-3469-422f-bb5d-ff82af14c66a",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "295ebbb57115b3dcf288c15255a0d71feee584f62f6ccdb4306e3f215a5a8733"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策落实 Label/TextPro 行为区分上游，不换排版后端。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原生已支持字距/阴影，统一消费字段即可纠偏的推导简洁有据。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"canvas 渲染共享规则原则在 AGENTS 与实现模块可对照。\"\n    }\n  },\n  \"summary\": \"DOM 与 CanvasKit 共用文字规则字段。\",\n  \"schema\": 2,\n  \"need\": \"44c184ca-c9b5-49a1-b5b5-da4d8c126480\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"86f9e65efa7b78a0795219b5a3b01a04e4aaea09931e44de52c69fe4b6f72544\"\n}\n",
+  "recordedAt": "2026-12-07T20:48:25.724Z"
+}

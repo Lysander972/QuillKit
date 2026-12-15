@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原生脚本跨年更新日期、调通容器读写和 UI 别名，MCP 结果对应实施的比较与分派。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "相同用例重跑检验隔离，变更列表顺序期望检验失败归因。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "files 和 memory 两个实例均运行，只有 items 失败的断言核对期望值和实际值。"
+    }
+  },
+  "schema": 2,
+  "need": "6a8c96ba-b6d1-42bd-846e-c87532addad9",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "7960ba22c5fd49a29e98a2753752ab73c1e1e5c1ab6e3470859a3884fde11a4c"
+}

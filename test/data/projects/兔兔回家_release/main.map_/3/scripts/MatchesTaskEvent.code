@@ -1,0 +1,60 @@
+begincodeV2
+private:1
+name:MatchesTaskEvent
+params:Dict definition,Dict event
+return:Bool matches
+lines:
+String eventType=varf Dict.event.readString(String type:Bool 1)
+Dict params=varf Dict.definition.readDict(String params:Bool 1)
+String expectedType=varf Dict.params.readString(String event:Bool 1)
+Bool matches=fun string.equal(var eventType:var expectedType)
+List conditions=varf Dict.params.readList(String conditions:Bool 1)
+Dict facts=varf Dict.event.readDict(String data:Bool 1)
+Float count=varf List.conditions.count()
+Float index=fun create.float(Float 0)
+Bool looping=fun float.lt(var index:var count)
+Bool looping=fun bool.and(var looping:var matches)
+while{fun create.bool(var looping)
+  Dict condition=varf List.conditions.readDict(var index)
+  String field=varf Dict.condition.readString(String field:Bool 1)
+  String operation=varf Dict.condition.readString(String op:Bool 1)
+  String fieldType=varf Dict.condition.readString(String type:Bool 1)
+  Bool hasField=varf Dict.condition.contains(String otherField)
+  Bool passed=fun create.bool(Bool 0)
+  if{fun string.equal(var fieldType:String long)
+    Long actual=varf Dict.facts.readLong(var field:Bool 1)
+    Long expected=fun create.long(Long 0)
+    if{fun create.bool(var hasField)
+      String otherField=varf Dict.condition.readString(String otherField:Bool 1)
+      Long expected=varf Dict.facts.readLong(var otherField:Bool 1)
+    }
+    if{fun bool.not(var hasField)
+      Long expected=varf Dict.condition.readLong(String value:Bool 1)
+    }
+    if{fun string.equal(var operation:String eq)
+      Bool passed=fun long.equal(var actual:var expected)
+    }
+    if{fun string.equal(var operation:String lte)
+      Bool passed=fun long.lte(var actual:var expected)
+    }
+    if{fun string.equal(var operation:String gte)
+      Bool passed=fun long.gte(var actual:var expected)
+    }
+  }
+  if{fun string.equal(var fieldType:String string)
+    String actualText=varf Dict.facts.readString(var field:Bool 1)
+    String expectedText=fun create.string(String )
+    if{fun create.bool(var hasField)
+      String otherTextField=varf Dict.condition.readString(String otherField:Bool 1)
+      String expectedText=varf Dict.facts.readString(var otherTextField:Bool 1)
+    }
+    if{fun bool.not(var hasField)
+      String expectedText=varf Dict.condition.readString(String value:Bool 1)
+    }
+    Bool passed=fun string.equal(var actualText:var expectedText)
+  }
+  Bool matches=fun bool.and(var matches:var passed)
+  varf Float.index.addEqual(Float 1)
+  Bool looping=fun float.lt(var index:var count)
+}
+endcode

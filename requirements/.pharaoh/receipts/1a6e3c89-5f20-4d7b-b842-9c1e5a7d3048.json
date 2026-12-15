@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "1a6e3c89-5f20-4d7b-b842-9c1e5a7d3048",
+    "token": "68b5848f39bf5adacb6ae184c8e0befe2707ff1c91161e78a1a34e7bf7564d2a",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "1b6fc57a196839957b237869e412a06784cf4f585429e00bf9502f61786f5754",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f05936f29384aaec45ef11bff05514968f2a22fad160c732a8dfbb1612f6b1e4",
+    "subjects": [
+      {
+        "id": "1a6e3c89-5f20-4d7b-b842-9c1e5a7d3048",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "1b6fc57a196839957b237869e412a06784cf4f585429e00bf9502f61786f5754"
+      },
+      {
+        "id": "5d8f2a16-c047-4b9e-91d3-6a8e2c4f0b17",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "7e99a3644232eb7d9b55e081e137e7c737634e83627d63543e08777a4e0b0bd3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"根版本、工作区清单和 ES2022 与 node20 沿用决策中的开发及发布边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"将编译选项和多处构建入口放在同一校验下，避免单独检查 tsconfig 漏掉产物。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckConfiguration.language、NodeBundles 和 ProjectViewsService.definitions 投影对应三类输入，场景分别引入三个漂移。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1a6e3c89-5f20-4d7b-b842-9c1e5a7d3048\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1b6fc57a196839957b237869e412a06784cf4f585429e00bf9502f61786f5754\"\n}\n",
+  "recordedAt": "2026-12-13T17:35:28.441Z"
+}

@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策完整承接用户原话：IOC 禁手搓 new、无状态禁 new，并保留值对象与 AST 节点构造例外。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从 Scope 唯一所有权到 LikeC4 模块生命周期的取舍在正文可回溯。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "architecture_files_rules 与 LikeC4 生命周期元数据、ESLint/架构门禁可验证约束。"
+    }
+  },
+  "summary": "受管服务仅工厂构造，无状态禁止 new。",
+  "schema": 2,
+  "need": "3bfd7285-7f2f-4f87-9def-21103aa20021",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "792d89f6a36f39dd14342f7e6f8410eca5d9cfb9d9a11c476739f66565b8656d"
+}

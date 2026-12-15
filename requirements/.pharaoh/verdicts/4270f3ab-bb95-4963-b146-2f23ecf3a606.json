@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "从唯一原话获得 30 种类型、三类方法、去除辅助标注、严格失败、非严格跳过、单帧和分类限量反馈。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "将类型的状态还原与方法的操作实现区分，依据单帧约束推导异步方法体不应进入，并保留依赖缺失返回值的语义。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "类型精确集合、操作标签、调用链、次数和限量列表均表述为可观察交付，未把视图内静态计数写成跨帧执行。"
+    }
+  },
+  "schema": 2,
+  "need": "4270f3ab-bb95-4963-b146-2f23ecf3a606",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "a8c5346f46af7ac165916be0e12fda12c4ad4d6a1be1a7bcbc84bc266267147e"
+}

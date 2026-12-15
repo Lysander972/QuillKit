@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策落实由 Toolkit 持有执行入口、通过 MCP 观察结果和当前视图。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "比较了只供目录和独立读取磁盘两种方案，当前字面量策略无需外部运行入口。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "files 和 memory 共用真实 MCP 验收，导入、固定模块和事件仍有明示的扩展边界。"
+    }
+  },
+  "schema": 2,
+  "need": "bd2b8086-5830-4978-88ab-6d11caccf824",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "fd9629f4e94c08d1801f0737512e212fbe29c6f624aa386ee85d5e722c269626"
+}

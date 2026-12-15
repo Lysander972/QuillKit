@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "fd7b1d8e-92cf-4018-8985-73a35bed76fc",
+    "token": "0a3e42a59df34d65632082d31ed2020e61e072df23328a592dfcb7b01bebfacc",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "abab8655dd386363405b0bb14e9b12c00af0ee8821f9c5ad325ca72a0858c28e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7e6f5e90b6987b7610f1dae7dcc9298ebddc8f81d29117e4fc33cdd7182af163",
+    "subjects": [
+      {
+        "id": "fd7b1d8e-92cf-4018-8985-73a35bed76fc",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "abab8655dd386363405b0bb14e9b12c00af0ee8821f9c5ad325ca72a0858c28e"
+      },
+      {
+        "id": "77014f4b-957b-4dac-addc-e4d644abf136",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "31afcaff573fef6abb3b522669991ed10d9125f827d5618294231186434b9e29"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"与上游并存但正文较短，可能未逐条覆盖上游全部验收语。\",\n      \"suggestion\": \"对照上游全文补全遗漏的 MUST/场景。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"主要推导可回溯；设计与实现选择已与用户要求区分。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"对照旧路径并解包运行真实差异行为：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"fd7b1d8e-92cf-4018-8985-73a35bed76fc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"abab8655dd386363405b0bb14e9b12c00af0ee8821f9c5ad325ca72a0858c28e\"\n}\n",
+  "recordedAt": "2026-12-07T23:21:51.212Z"
+}

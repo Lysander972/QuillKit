@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "对应原文的普通 TS、精确匹配、多项编辑、全量替换、空列表、缺失指引和 Skill。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "由用户控制源码格式推导出换行和缩进也须精确匹配，未引入降级。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原文与解读逐项对应，补丁和测试执行由 MCP 场景验证。"
+    }
+  },
+  "schema": 2,
+  "need": "53114fa2-20f2-4a66-be45-f4e930ea0837",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e2fd40c0e467cac55e43c8240dc0145f58cd02d7884077ab8e414717e723acb0"
+}

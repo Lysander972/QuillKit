@@ -1,0 +1,24 @@
+begincodeV2
+private:1
+name:PredictMove
+params:Long direction
+return:Dict outcome
+lines:
+Dict outcome=fun create.dict()
+Bool available=fun create.bool(Bool 0)
+String currentPhase=varf Dict.level_state.readString(String phase:Bool 1)
+Long targetId=varf Dict.level_state.readLong(String selectedTarget:Bool 1)
+Bool canPlay=fun string.equal(var currentPhase:String playing)
+Bool hasTarget=fun long.gte(var targetId:Long 0)
+Bool canPredict=fun create.bool(Bool 0)
+if{fun bool.and(var canPlay:var hasTarget)
+  Bool canPredict=varf Dict.level_state.readBool(String guideEnabled:Bool 1)
+}
+if{fun create.bool(var canPredict)
+  Dict board=varf Dict.level_state.readDict(String runtimeData:Bool 1)
+  Dict candidate=varf Dict.board.clone()
+  Dict outcome=act 1101.this.ResolveMove(var candidate:var targetId:var direction:Bool 1)
+  Bool available=fun create.bool(Bool 1)
+}
+varf Dict.outcome.insert(String available:var available)
+endcode

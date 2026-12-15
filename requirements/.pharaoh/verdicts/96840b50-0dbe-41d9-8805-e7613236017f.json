@@ -1,0 +1,24 @@
+{
+  "agent": "Codex",
+  "model": "unknown",
+  "summary": "需求图与正式 CLI 的唯一输入、检视及图构建职责保持一致。",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "设计延续 Sphinx-Needs 原生图、同树配置、Git 输入和正式 CLI 边界，没有复制来源图或改变 HEAD/index 选择。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "Tests 调用同一 CLI 实现，stdin 默认入口保持不变；测试中的内存读取注入只用于复用已加载进程，不改变生产命令参数或登记事务。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CLI 参数和图构建结构通过全量回归与需求图构建；完整测试验证真实领取、登记、HEAD/index 隔离。"
+    }
+  },
+  "schema": 2,
+  "need": "96840b50-0dbe-41d9-8805-e7613236017f",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "3ce946cc1231ed5f92b9b7b7d5ee7a2319db726fd6e627c681bde94b48bd3f6f"
+}

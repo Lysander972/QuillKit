@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "24dba275-3cfb-4da2-b665-83487c5161ae",
+    "token": "1a3bc8f3f23d3a4947b973bd393e2f5b4eb5e073be4aec5f10f1f7a7798be2d1",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "bc391d5c2baf3ad0a120fc89272d5b4fb5e098faa700814c4093b8ae32674ddb",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "42106be7b4eb6dbe427b1ea6d17c62c5e0223eda362e3727232cde111baba34b",
+    "subjects": [
+      {
+        "id": "24dba275-3cfb-4da2-b665-83487c5161ae",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "bc391d5c2baf3ad0a120fc89272d5b4fb5e098faa700814c4093b8ae32674ddb"
+      },
+      {
+        "id": "28aec570-aa1f-4bd7-8956-77cdc9f66024",
+        "type": "design",
+        "relation": "implements",
+        "hash": "ca9ca322f175120da8132b33afe51fdcd92c2d406d55576efabe6aee7ecdc9f6"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"实现描述根 lint 对实现/测试集合分流与 StructuralRules 跟踪，符合 toolchain 门禁意图。\",\n      \"suggestion\": \"点明 implements 上游 design need。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"从 CodebaseConfiguration 分工推出双集合检查。\",\n      \"suggestion\": \"补 TK 规则编号。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"CheckTask/StructuralRules 可核对；Canvas 用例需对测试名。\",\n      \"suggestion\": \"正文写 mature_rules 或 canvas 测试路径。\"\n    }\n  },\n  \"summary\": \"根 lint 实现。\",\n  \"schema\": 2,\n  \"need\": \"24dba275-3cfb-4da2-b665-83487c5161ae\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"bc391d5c2baf3ad0a120fc89272d5b4fb5e098faa700814c4093b8ae32674ddb\"\n}\n",
+  "recordedAt": "2026-12-07T20:06:28.091Z"
+}

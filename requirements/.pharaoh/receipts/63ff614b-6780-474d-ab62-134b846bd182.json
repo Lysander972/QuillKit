@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "63ff614b-6780-474d-ab62-134b846bd182",
+    "token": "d16bd6e938cd894357c3076f78f0af30902388b8700304e0c3bd93923b127b9b",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "f41ddc81ff6811332b7025dad7c12bbf8816504984f33a8065140b2f0c74e5e5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4be2d01d6d0fb4c6cb3d9b8e974e43d538efbe431c01dab42fc6488529b732ed",
+    "subjects": [
+      {
+        "id": "63ff614b-6780-474d-ab62-134b846bd182",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "f41ddc81ff6811332b7025dad7c12bbf8816504984f33a8065140b2f0c74e5e5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"落实纯 Lint 原文：与直接上游目标、范围及验收一致（本轴 5 分）。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 4 分）。\",\n      \"suggestion\": \"将 floorOpen 与棘轮触发条件写进 interpretation。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文/场景/测试声明核对（本轴 4 分）。\",\n      \"suggestion\": \"链接 toolkit.lint 实现 design 与验证。\"\n    }\n  },\n  \"summary\": \"原文明确 LocalAst/调用图与 TODO 清偿。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"63ff614b-6780-474d-ab62-134b846bd182\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f41ddc81ff6811332b7025dad7c12bbf8816504984f33a8065140b2f0c74e5e5\"\n}\n",
+  "recordedAt": "2026-12-07T21:12:30.380Z"
+}

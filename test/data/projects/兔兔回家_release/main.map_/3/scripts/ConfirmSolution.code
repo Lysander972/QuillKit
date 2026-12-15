@@ -1,0 +1,12 @@
+begincodeV2
+name:ConfirmSolution
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String level_solution_confirm)
+if{fun create.bool(var allowed)
+  Bool started=act 1101./logical.ConfirmSolution()
+  if{fun create.bool(var started)
+    act 1101.this.BeginOperation(String solution_ad)
+    fun map.showRewardAD(String OnSolutionReward:String level_solution)
+  }
+}
+endcode

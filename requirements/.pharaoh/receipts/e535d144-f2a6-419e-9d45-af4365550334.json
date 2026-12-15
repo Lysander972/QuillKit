@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "e535d144-f2a6-419e-9d45-af4365550334",
+    "token": "baf73f100d351eba9cc9615b0574ff0fa14c4f4cf89c7ff8d158e1dfa0b7739c",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "21a3c3aa2d709026fb8cc7272336fbf8b9c552826a515a1e1dfe43904f99f86d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7012ede78cb8ea5e3663cd3b3a3a1688adc1cc644da1120aec63000bdb241dcf",
+    "subjects": [
+      {
+        "id": "e535d144-f2a6-419e-9d45-af4365550334",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "21a3c3aa2d709026fb8cc7272336fbf8b9c552826a515a1e1dfe43904f99f86d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"用户 source「git-workflow 原始规范全文」为原话摘录，范围由下游解读承接。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"原话给出出发点与要求，推导闭包由下游承担。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"仅用户原话，不含实现或测试指针。\",\n      \"suggestion\": \"由下游 design/verification 绑定可复核验收。\"\n    }\n  },\n  \"summary\": \"git-workflow 原始规范全文：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"e535d144-f2a6-419e-9d45-af4365550334\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"21a3c3aa2d709026fb8cc7272336fbf8b9c552826a515a1e1dfe43904f99f86d\"\n}\n",
+  "recordedAt": "2026-12-07T23:05:20.485Z"
+}

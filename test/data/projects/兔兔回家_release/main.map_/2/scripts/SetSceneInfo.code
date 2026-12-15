@@ -1,0 +1,20 @@
+begincodeV2
+private:1
+name:SetSceneInfo
+params:Dict entity,String detail,Bool visible
+lines:
+UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+String kind=varf Dict.entity.readString(String kind:Bool 1)
+Bool food=fun string.equal(var kind:String food)
+Bool counted=fun string.equal(var kind:String counted)
+if{fun bool.or(var food:var counted)
+  UIRect badge=varf UIRect.root.getSonUIRect(String NumberBadge)
+  UILabel number=varf UIRect.badge.getSonUILabel(String Number)
+  varf UILabel.number.text(var detail)
+  varf UIRect.badge.active(var visible)
+  fun break()
+}
+UILabel info=varf UIRect.root.getSonUILabel(String Info)
+varf UILabel.info.text(var detail)
+varf UILabel.info.active(var visible)
+endcode

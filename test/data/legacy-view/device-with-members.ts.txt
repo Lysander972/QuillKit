@@ -1,0 +1,96 @@
+/// <reference path="../../bescript_reference/sdk.ts" />
+/// <reference path="../../bescript_reference/custom-logic.d.ts" />
+/// <reference path="../../bescript_reference/CodeRepo.ts" />
+/**
+ * 零件 TS 聚合视图（临时）
+ * - devicePath: demo.map_/0
+ * - outer: Map Map_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ * 此文件必须通过 MCP 修改才有效，绝对禁止 MCP 之外的任何修改途径
+ * 此段为固定结构，不得随意修改。
+ */
+
+namespace Map_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {
+  @events("mechDictChange", "mechDie", "onCustomStateChange", "playerDictChange", "playerJoin", "playerLeave", "start", "update")
+  export class Device_anonymous_0 extends DeviceType_0 {
+    public declare readonly __concreteBrand: true;
+
+    // [Globals] BEGIN
+    @bsVar({ name: "state" })
+    private state: BeBool = BeBool.GlobalVarInitialize();
+    // [Globals] END
+
+    // [Script] BEGIN
+    /**
+     * name: Hello
+     * sourcePath: demo.map_/0/scripts/Hello.code
+     * potentialPreviewPath: temp/toolkit/views/demo.map_/0/scripts/Hello_inline_{N}.png
+     */
+    public Hello = BeScript({ name: "Hello" })(() => {
+      G.debug.enable(BeBool.fromBeConst("1"));
+      return;
+    });
+    // [Script] END
+
+    // [Events] BEGIN
+    static {
+      /**
+       * event: mechDictChange
+       * 机械字典变更事件
+       */
+      this.registerEvent_mechDictChange(this, {});
+
+      /**
+       * event: mechDie
+       * 机械死亡事件
+       */
+      this.registerEvent_mechDie(this, {});
+
+      /**
+       * event: onCustomStateChange
+       * 自定义状态变更事件（客户端）
+       */
+      this.registerEvent_onCustomStateChange(this, {});
+
+      /**
+       * event: playerDictChange
+       * 玩家字典变更事件
+       */
+      this.registerEvent_playerDictChange(this, {});
+
+      /**
+       * event: playerJoin
+       * 玩家加入事件
+       */
+      this.registerEvent_playerJoin(this, {});
+
+      /**
+       * event: playerLeave
+       * 玩家离开事件
+       */
+      this.registerEvent_playerLeave(this, {});
+
+      /**
+       * event: start
+       * 地图启动事件
+       */
+      this.registerEvent_start(this, {
+        /**
+         * name: Tick
+         * sourcePath: demo.map_/0/event_start/Tick.code
+         * potentialPreviewPath: temp/toolkit/views/demo.map_/0/event_start/Tick_inline_{N}.png
+         */
+        Tick: BeScript({ name: "Tick" })(function (this: Device_anonymous_0) {
+          G.debug.enable(this.state);
+          return;
+        })
+      });
+
+      /**
+       * event: update
+       * 地图更新事件
+       */
+      this.registerEvent_update(this, {});
+    }
+    // [Events] END
+  }
+}

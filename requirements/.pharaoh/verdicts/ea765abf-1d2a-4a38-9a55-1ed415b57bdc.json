@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "根脚本、mise 配置与 CI 作业实现了同一产物准备链路，保留 Vitest 缓存和原有测试执行。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "现有构建入口作为 mise 任务执行，内容校验与原生归档负责状态转换；排除 pnpm 安装目录避免跨链接扫描。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正式根测试真实消费站点、ComputeWorker、Pi 与 VSIX；三个隔离场景核对原生任务报告及实际产物字节。"
+    }
+  },
+  "schema": 2,
+  "need": "ea765abf-1d2a-4a38-9a55-1ed415b57bdc",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "a7c2af1ca6a25d8779d099999e63c21ce01e14e9f9ed62a9d01ed10f11c8c8b8"
+}

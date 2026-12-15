@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b60da322-3909-4ddc-822b-17d9551f9250",
+    "token": "618142eff4fe6e893feeabaab778212c73ec0d50e6143a71333b97bd5724d42e",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "730a6085ef46599696170401f4f585edceb105271022dd93dba6aca3a359a084",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e28b3bcfdbdcaecce18ed5d5ac300b181311d9057e70e2e7b7709f1d6669cc64",
+    "subjects": [
+      {
+        "id": "b60da322-3909-4ddc-822b-17d9551f9250",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "730a6085ef46599696170401f4f585edceb105271022dd93dba6aca3a359a084"
+      },
+      {
+        "id": "beb96a45-6a88-40f3-97fd-fa61284f2e39",
+        "type": "source",
+        "relation": "implements",
+        "hash": "8effbe382b4ec40ea570244273aad97ce888afe0aac4b27450a985efc168e186"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"上游要求用 Unity Mask 而不是简化裁切。解读按 Mask 写入后代通过范围；shader 阈值等是实现细节。\",\n      \"suggestion\": \"0.001 alpha、Shadow/Outline 网格移到 decision。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"Mask 而非简化裁切可回溯。\",\n      \"suggestion\": \"把材质和网格副本标成实现选择。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"Unity Mask 可核对。\",\n      \"suggestion\": \"具体 shader 行为另附游戏实现依据。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b60da322-3909-4ddc-822b-17d9551f9250\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"730a6085ef46599696170401f4f585edceb105271022dd93dba6aca3a359a084\"\n}\n",
+  "recordedAt": "2026-12-06T17:21:25.998Z"
+}

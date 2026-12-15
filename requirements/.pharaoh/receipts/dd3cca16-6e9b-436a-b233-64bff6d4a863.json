@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "dd3cca16-6e9b-436a-b233-64bff6d4a863",
+    "token": "b319bbb70f63965dd0d9b7bc84a810795d33323e809f02cde9836e7e8fd516da",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "af9bbd2f88d23a0885f0e5544cdc9d3c51f55d8ff144857215b4c8cfc4a9b767",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c663a3b65e9aae1d43566c59e35bea0956bb8cf01b4eeaf272374b9633ad67a7",
+    "subjects": [
+      {
+        "id": "dd3cca16-6e9b-436a-b233-64bff6d4a863",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "af9bbd2f88d23a0885f0e5544cdc9d3c51f55d8ff144857215b4c8cfc4a9b767"
+      },
+      {
+        "id": "5ca6748c-57d6-4180-8ac8-95474e9b0bf0",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "7127930e8e9a8382a2ffa310f22c51f956dc454d15a5c35464ce902f64b2fde3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"与上游并存但正文较短，可能未逐条覆盖上游全部验收语。\",\n      \"suggestion\": \"对照上游全文补全遗漏的 MUST/场景。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"主要推导可回溯；设计与实现选择已与用户要求区分。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"用真实仓库数据和素材生命周期验证分析：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"dd3cca16-6e9b-436a-b233-64bff6d4a863\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"af9bbd2f88d23a0885f0e5544cdc9d3c51f55d8ff144857215b4c8cfc4a9b767\"\n}\n",
+  "recordedAt": "2026-12-07T23:01:00.352Z"
+}

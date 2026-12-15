@@ -1,0 +1,21 @@
+begincodeV2
+private:1
+name:TaskProgressKey
+params:Dict definition,String day
+return:String key
+lines:
+String scope=varf Dict.definition.readString(String scope:Bool 1)
+Dict params=varf Dict.definition.readDict(String params:Bool 1)
+String stat=varf Dict.params.readString(String stat:Bool 1)
+String key=fun create.string(String )
+if{fun string.equal(var scope:String lifetime)
+  String key=fun string.Format1(String stat@1lifetime@1%1:var stat)
+}
+if{fun string.equal(var scope:String daily)
+  String key=fun string.Format2(String stat@1daily@1%1@1%2:var day:var stat)
+}
+if{fun string.equal(var scope:String temporary)
+  Long start=varf Dict.definition.readLong(String start:Bool 1)
+  String key=fun string.Format2(String stat@1temporary@1%1@1%2:var stat:var start)
+}
+endcode

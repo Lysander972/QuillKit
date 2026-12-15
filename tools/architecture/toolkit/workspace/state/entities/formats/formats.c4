@@ -1,0 +1,26 @@
+model {
+  extend toolkit.workspace.state.entities {
+    formats = container '实体格式与派生编码' {
+      #common
+      description '把同次读取基准和已解析内容封装为格式实体，负责原版与派生内容编码。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/state/entities/formats'
+        boundedContext 'workspace'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/state/entities/formats/*.ts']
+        classes ['src/toolkit/workspace/state/entities/formats/FormatEntity.ts#FormatEntity']
+      }
+    }
+  }
+  toolkit.workspace.state.entities.formats -> toolkit.canvas.formats.logic
+  toolkit.workspace.state.entities.formats -> toolkit.foundation.failures
+  toolkit.workspace.state.entities.formats -> toolkit.foundation.text
+  toolkit.workspace.state.entities.formats -> toolkit.project.logic
+  toolkit.workspace.state.entities.formats -> toolkit.script.language.format.local_ast
+  toolkit.workspace.state.entities.formats -> toolkit.script.language.format.device_context
+  toolkit.workspace.state.entities.formats -> toolkit.script.language.format.first
+  toolkit.workspace.state.entities.formats -> toolkit.script.language.format.second
+  toolkit.workspace.state.entities.formats -> toolkit.script.language.format.third
+}

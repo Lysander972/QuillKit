@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "0ca6dcdd-7ae9-4d37-906a-3f1dc0b6016d",
+    "token": "872ce1f7c4a52295096e8872130e37d997199cc8fa7cc471562015109414341d",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "10fbc117c728fb39e82c7254b3946e252c24b2e4701294ce9fcc5c2e609b9a08",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6957dceb06337115bfbc582b919a3e81f754ad063ebb7b9e31aa75ba56a287b8",
+    "subjects": [
+      {
+        "id": "0ca6dcdd-7ae9-4d37-906a-3f1dc0b6016d",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "10fbc117c728fb39e82c7254b3946e252c24b2e4701294ce9fcc5c2e609b9a08"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"四向转换字节无损、颜色 256 整数压缩与其余精度可读性原则均保留，含双精度截断规则。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"高精度读/受控写与「刚好等同 256 值则压整数」在同一摘录内可推导。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"来源型；往返证据在 canvas-format 下游测试。\",\n      \"suggestion\": \"链接四格式往返 verification need。\"\n    }\n  },\n  \"summary\": \"Canvas 精度来源完整。\",\n  \"schema\": 2,\n  \"need\": \"0ca6dcdd-7ae9-4d37-906a-3f1dc0b6016d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"10fbc117c728fb39e82c7254b3946e252c24b2e4701294ce9fcc5c2e609b9a08\"\n}\n",
+  "recordedAt": "2026-12-07T19:41:54.540Z"
+}

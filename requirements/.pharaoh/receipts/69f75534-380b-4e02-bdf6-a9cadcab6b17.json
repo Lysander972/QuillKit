@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "69f75534-380b-4e02-bdf6-a9cadcab6b17",
+    "token": "d6c63c669430764693f5a4ab25fef0b10e73e857916ff1c1fdf8718816325805",
+    "snapshot": {
+      "head": "58e504feaba47b0c0cc8b6f1462df56bc167d3eb",
+      "index": "c1f14a39c3bcb3dfe77b90e82c2c99cbf53067ff",
+      "tree": "c1f14a39c3bcb3dfe77b90e82c2c99cbf53067ff",
+      "parents": [
+        "58e504feaba47b0c0cc8b6f1462df56bc167d3eb"
+      ]
+    },
+    "fingerprint": "61e344ed74bb4a5127da40315f3766b350ea2a66c6fdced1f7344e0182afd972",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f9c8967183321ebe6fead640e9d55045c07856a2581d5fd09b0e189bd0efdd9e",
+    "subjects": [
+      {
+        "id": "69f75534-380b-4e02-bdf6-a9cadcab6b17",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "61e344ed74bb4a5127da40315f3766b350ea2a66c6fdced1f7344e0182afd972"
+      },
+      {
+        "id": "75f89b95-e900-4e8c-a006-8b850988c5a5",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "40076a44cd3dee3a672eca575e75b2a45b500a4ada24ab98e89ac49a2e587918"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证保留项目文件和各 Agent 目标的用户设置，Pi 卡从项目设置写入 npm 来源，符合新实现正文。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从真实 Git 过滤、真实配置编辑和真实 VSIX 激活观察各卡状态，不依赖实现细节代替行为。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"setup.test 验证即写及重试，extension.test 在正式 VSIX 中点击 Pi 卡并读取 .pi/settings.json 的实际结果。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"69f75534-380b-4e02-bdf6-a9cadcab6b17\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"61e344ed74bb4a5127da40315f3766b350ea2a66c6fdced1f7344e0182afd972\"\n}\n",
+  "recordedAt": "2026-12-11T06:29:37.650Z"
+}

@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:TintSceneEntity
+params:Dict entity,Color color
+lines:
+Dict resource=varf Dict.entity.readDict(String resource:Bool 1)
+Bool exists=varf Dict.resource.readBool(String exists:Bool 1)
+if{fun create.bool(var exists)
+  UISpine spine=varf Dict.entity.readUISpine(String spine:Bool 1)
+  Color tint=act 1101.this.BoardTint(var color)
+  varf UISpine.spine.setColor(var tint)
+}
+endcode

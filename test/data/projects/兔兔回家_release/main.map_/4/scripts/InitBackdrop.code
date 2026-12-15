@@ -1,0 +1,7 @@
+begincodeV2
+name:InitBackdrop
+params:UIButton backdrop
+lines:
+varf UIButton.backdrop.setCustomFloat(String backdropAlpha:Float 0)
+varf UIButton.backdrop.setColor(Color 0,0,0,0)
+endcode

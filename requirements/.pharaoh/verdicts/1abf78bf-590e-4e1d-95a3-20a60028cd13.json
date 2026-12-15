@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "用户原话要求静态加固防止 CI 内存挥霍型破坏复发，条目完整。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "问题与对策（静态门禁）在同一原话内。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "source 身份可追溯，落实由下游 toolchain 设计承担。"
+    }
+  },
+  "summary": "CI 资源防复发 source。",
+  "schema": 2,
+  "need": "1abf78bf-590e-4e1d-95a3-20a60028cd13",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d5a13644235d8265d60d077712c131ba3ca6fbf92c69978feb81afefa868744b"
+}

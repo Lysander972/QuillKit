@@ -1,0 +1,37 @@
+begincodeV2
+name:SelectCell
+params:Long cellX,Long cellY
+return:Bool selected
+lines:
+// 单向数据流：输入只提供格子坐标，目标选择由权威棋盘决定，禁止从界面或动效反推。
+Bool selected=fun create.bool(Bool 0)
+String currentPhase=varf Dict.level_state.readString(String phase:Bool 1)
+if{fun string.equal(var currentPhase:String playing)
+  Dict runtime=varf Dict.level_state.readDict(String runtimeData:Bool 1)
+  Dict layers=varf Dict.runtime.readDict(String layers:Bool 1)
+  Dict unitsLayer=varf Dict.layers.readDict(String unit:Bool 1)
+  List units=varf Dict.unitsLayer.readList(String items:Bool 1)
+  Float countFloat=varf List.units.count()
+  Long count=varf Float.countFloat.toLong()
+  Long cursor=fun create.long(Long 0)
+  Bool looping=fun long.lt(var cursor:var count)
+  while{fun create.bool(var looping)
+    Float index=varf Long.cursor.toFloat()
+    Dict unit=varf List.units.readDict(var index)
+    Bool done=varf Dict.unit.readBool(String done:Bool 1)
+    if{fun bool.not(var done)
+      List position=varf Dict.unit.readList(String pos:Bool 1)
+      Long targetX=varf List.position.readLong(Float 0)
+      Long targetY=varf List.position.readLong(Float 1)
+      if{fun long.equal(var targetX:var cellX)
+        if{fun long.equal(var targetY:var cellY)
+          Bool selected=act 1101.this.SelectTarget(var cursor)
+          fun break()
+        }
+      }
+    }
+    varf Long.cursor.addEqual(Long 1)
+    Bool looping=fun long.lt(var cursor:var count)
+  }
+}
+endcode

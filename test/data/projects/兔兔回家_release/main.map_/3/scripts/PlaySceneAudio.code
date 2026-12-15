@@ -1,0 +1,46 @@
+begincodeV2
+private:1
+name:PlaySceneAudio
+params:Dict cue,String scope,Bool committedOnly
+lines:
+String kind=varf Dict.cue.readString(String kind:Bool 1)
+if{fun string.equal(var kind:String damage)
+  act 1101.this.PlaySoundAudio(String 碰撞扣血.ogg:var scope)
+  fun break()
+}
+if{fun string.equal(var kind:String move)
+  act 1101.this.PlaySoundAudio(String 移动音效.ogg:var scope)
+  fun break()
+}
+if{fun create.bool(var committedOnly)
+  if{fun string.notEqual(var kind:String board)
+    fun break()
+  }
+}
+Dict payload=varf Dict.cue.readDict(String payload:Bool 1)
+String layer=varf Dict.payload.readString(String layer:Bool 1)
+String action=varf Dict.payload.readString(String action:Bool 1)
+if{fun string.equal(var kind:String board)
+  if{fun string.equal(var layer:String marker)
+    if{fun string.equal(var action:String absorb)
+      act 1101.this.PlaySoundAudio(String 通用拾取道具.ogg:var scope)
+    }
+  }
+  if{fun string.equal(var layer:String goal)
+    if{fun string.equal(var action:String enter)
+      act 1101.this.PlaySoundAudio(String 达标到达终点.ogg:var scope)
+    }
+  }
+}
+if{fun string.equal(var kind:String unitAction)
+  if{fun string.equal(var action:String select)
+    act 1101.this.PlaySoundAudio(String 选中棋子.ogg:var scope)
+  }
+  if{fun string.equal(var action:String doubt)
+    Bool impact=varf Dict.payload.readBool(String impact:Bool 1)
+    if{fun create.bool(var impact)
+      act 1101.this.PlaySoundAudio(String 疑问.ogg:var scope)
+    }
+  }
+}
+endcode

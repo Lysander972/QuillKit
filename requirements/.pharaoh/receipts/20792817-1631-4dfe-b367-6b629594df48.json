@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "20792817-1631-4dfe-b367-6b629594df48",
+    "token": "15678eedbc87937f3560c54625e9163103951cff5963bf74b3420cd11bf77e8f",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "b3af677d6b883203c7c30d040cf051539e2b3c982299c14e064dc225b77e09b5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "ff3012cdcda0ceb3225f7f6ed06315e71d8f508133cc3890443c189a5dea4047",
+    "subjects": [
+      {
+        "id": "20792817-1631-4dfe-b367-6b629594df48",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "b3af677d6b883203c7c30d040cf051539e2b3c982299c14e064dc225b77e09b5"
+      },
+      {
+        "id": "622bd59b-d12b-490d-8c59-7e218f8c820c",
+        "type": "source",
+        "relation": "implements",
+        "hash": "5a8e0debf81f386625157e7a29321201041d889376c0d3bace568b7412b243b9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"解读完整对应 source 冻结链条：原文→解读→决策→设计→实现对齐。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先核上游再修本层的顺序与 source 两段一致。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"流程性解读，实践靠检视工作流本身。\",\n      \"suggestion\": \"点名 organization.rst 条目。\"\n    }\n  },\n  \"summary\": \"逐层核对解读。\",\n  \"schema\": 2,\n  \"need\": \"20792817-1631-4dfe-b367-6b629594df48\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b3af677d6b883203c7c30d040cf051539e2b3c982299c14e064dc225b77e09b5\"\n}\n",
+  "recordedAt": "2026-12-07T20:04:00.499Z"
+}

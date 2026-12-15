@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:RegisterUiButton
+params:List buttons,Canvas canvas,String root
+lines:
+Dict entry=fun create.dict()
+varf Dict.entry.insert(String canvas:var canvas)
+varf Dict.entry.insert(String root:var root)
+varf List.buttons.add(var entry)
+act 1101.this.BindUiButton(var canvas:var root)
+endcode

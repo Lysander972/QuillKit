@@ -1,0 +1,14 @@
+begincodeV2
+private:1
+name:HideRouteMarks
+params:Canvas canvas
+lines:
+UIRect ringBlue=varf Canvas.canvas.readUIRect(String Cell/RouteRingBlue)
+UIRect ringRed=varf Canvas.canvas.readUIRect(String Cell/RouteRingRed)
+UIRect dotBlue=varf Canvas.canvas.readUIRect(String Cell/RouteDotBlue)
+UIRect dotRed=varf Canvas.canvas.readUIRect(String Cell/RouteDotRed)
+varf UIRect.ringBlue.active(Bool 0)
+varf UIRect.ringRed.active(Bool 0)
+varf UIRect.dotBlue.active(Bool 0)
+varf UIRect.dotRed.active(Bool 0)
+endcode

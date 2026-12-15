@@ -1,0 +1,10 @@
+begincodeV2
+name:clientStart
+lines:
+Long level_epoch=fun create.long(Long 0)
+String phase=fun create.string(String inactive)
+Long selectedTarget=fun create.long(Long -1)
+varf Dict.level_state.insert(String phase:var phase)
+varf Dict.level_state.insert(String selectedTarget:var selectedTarget)
+fun debug.maxRunTime(Float 1000000)
+endcode

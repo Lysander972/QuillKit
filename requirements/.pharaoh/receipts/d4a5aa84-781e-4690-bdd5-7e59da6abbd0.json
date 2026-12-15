@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "d4a5aa84-781e-4690-bdd5-7e59da6abbd0",
+    "token": "feae7fd3260093e3cc9f24a6bd15b97bda296e7b31d82c76a3e089cf86667ad2",
+    "snapshot": {
+      "head": "d6dd0a6b645bcc4265adacebc77d41d139c409c9",
+      "index": "488eb8a71ca11e85a383e36feec1e0b483265885",
+      "tree": "488eb8a71ca11e85a383e36feec1e0b483265885",
+      "parents": [
+        "d6dd0a6b645bcc4265adacebc77d41d139c409c9"
+      ]
+    },
+    "fingerprint": "1dc285cddb067c0fdc20e0eb79ce7abbef631d006673a6997923bd8fef5307b0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c96f9ae2375b9f15ce5f29069530b8dbc3b48aa0cdd700c5ef78b8ec2f3057ec",
+    "subjects": [
+      {
+        "id": "d4a5aa84-781e-4690-bdd5-7e59da6abbd0",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "1dc285cddb067c0fdc20e0eb79ce7abbef631d006673a6997923bd8fef5307b0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留单一职责、前端与预览分工，并逐条纳入脚本、Canvas、路径和线程的复用范围。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"识别和执行、字段声明和约束、工程路径与原生通知各有边界，行数估算未作为删除指标。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原文列出大纲、参数、歧义、计算次数、定位及外部保存后的提交冲突，均可通过真实调用观察。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d4a5aa84-781e-4690-bdd5-7e59da6abbd0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1dc285cddb067c0fdc20e0eb79ce7abbef631d006673a6997923bd8fef5307b0\"\n}\n",
+  "recordedAt": "2026-12-13T08:46:06.372Z"
+}

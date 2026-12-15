@@ -1,0 +1,88 @@
+begincodeV2
+private:1
+name:RetireSoundAudio
+params:Bool live,Bool replay,Bool result
+lines:
+Float count=varf List.audio_voices.count()
+if{fun float.lte(var count:Float 0)
+  fun break()
+}
+Bool enabled=varf Dict.save_data.readBool(String soundEnabled:Bool 1)
+Bool muted=fun bool.not(var enabled)
+Bool liveStopped=fun bool.not(var live)
+Bool replayStopped=fun bool.not(var replay)
+Bool resultStopped=fun bool.not(var result)
+Float now=fun time.time()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  Dict voice=varf List.audio_voices.readDict(var index)
+  String scope=varf Dict.voice.readString(String scope:Bool 1)
+  Bool isLive=fun string.equal(var scope:String live)
+  Bool isReplay=fun string.equal(var scope:String replay)
+  Bool isResult=fun string.equal(var scope:String result)
+  Bool stopLive=fun bool.and(var isLive:var liveStopped)
+  Bool stopReplay=fun bool.and(var isReplay:var replayStopped)
+  Bool stopResult=fun bool.and(var isResult:var resultStopped)
+  Bool stop=fun bool.or2(var muted:var stopLive:var stopReplay:var stopResult)
+  if{varf Dict.voice.contains(String clip)
+    if{fun create.bool(var stop)
+      varf List.audio_voices.remove(var index)
+      varf Float.count.minusEqual(Float 1)
+      fun continue()
+    }
+    if{fun create.bool(var sound_starting)
+      varf Float.index.addEqual(Float 1)
+      fun continue()
+    }
+    String clip=varf Dict.voice.readString(String clip:Bool 1)
+    Bool pendingCancellation=fun create.bool(Bool 0)
+    varf Dict.voice.insert(String cancelled:var pendingCancellation)
+    varf Dict.voice.remove(String clip)
+    Bool sound_starting=fun create.bool(Bool 1)
+    Struct sound_playback=fun create.struct()
+    Long __n_1=fun create.long(Long 0)
+    varf Struct.sound_playback.set(String id:var __n_1)
+    Float __n_2=fun create.float(Float -1)
+    varf Struct.sound_playback.set(String time:var __n_2)
+    Struct sound_playback=fun audio.playAudioFile(var clip:Vector3 0,0,0:Float 1:Bool 0:Bool 0)
+  }
+  Bool started=varf Dict.voice.contains(String end)
+  if{fun bool.not(var started)
+    if{fun create.bool(var stop)
+      Bool cancelPending=fun create.bool(Bool 1)
+      varf Dict.voice.insert(String cancelled:var cancelPending)
+    }
+    Float duration=varf Struct.sound_playback.getFloat(String time:Bool 1)
+    if{fun float.lt(var duration:Float 0)
+      varf Float.index.addEqual(Float 1)
+      fun continue()
+    }
+    Bool sound_starting=fun create.bool(Bool 0)
+    Long startedId=varf Struct.sound_playback.getLong(String id:Bool 1)
+    Bool cancelled=varf Dict.voice.readBool(String cancelled:Bool 1)
+    if{fun create.bool(var cancelled)
+      fun audio.stopAudioFile(var startedId)
+      varf List.audio_voices.remove(var index)
+      varf Float.count.minusEqual(Float 1)
+      fun continue()
+    }
+    Float finish=fun float.add(var now:var duration)
+    varf Dict.voice.insert(String id:var startedId)
+    varf Dict.voice.insert(String end:var finish)
+    varf Dict.voice.remove(String cancelled)
+  }
+  Float end=varf Dict.voice.readFloat(String end:Bool 1)
+  Bool expired=fun float.gte(var now:var end)
+  Bool active=fun bool.not(var expired)
+  if{fun bool.and(var stop:var active)
+    Long audioId=varf Dict.voice.readLong(String id:Bool 1)
+    fun audio.stopAudioFile(var audioId)
+  }
+  if{fun bool.or(var stop:var expired)
+    varf List.audio_voices.remove(var index)
+    varf Float.count.minusEqual(Float 1)
+    fun continue()
+  }
+  varf Float.index.addEqual(Float 1)
+}
+endcode

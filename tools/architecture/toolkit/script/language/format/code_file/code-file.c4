@@ -1,0 +1,16 @@
+model {
+  extend toolkit.script.language.format {
+    code_file = container '.code 文件' {
+      #common
+      description '解析文件版本、头部与原始正文；正文语义交由第一层转换。'
+      metadata {
+        sourcePath 'src/toolkit/script/language/format/code_file'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/language/format/code_file/*.ts']
+      }
+    }
+  }
+}

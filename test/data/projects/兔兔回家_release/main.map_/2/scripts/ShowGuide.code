@@ -1,0 +1,6 @@
+begincodeV2
+name:ShowGuide
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.ToggleGuide()
+endcode

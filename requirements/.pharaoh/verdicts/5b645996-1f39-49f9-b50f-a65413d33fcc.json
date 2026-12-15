@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现对应资产设计中的生成、校验、候选、预览、确认及工程身份交付，生产工作流仍明确按部署验收。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "AssetProvider 注入执行能力，AssetProcessing 实解码，Host 把确认接入统一编辑事务，职责单向。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "资产任务与管线 Host 回归使用实际 PNG、候选暂存及工程文件核对确认和预览，比例切片通过共享渲染生效。"
+    }
+  },
+  "schema": 2,
+  "need": "5b645996-1f39-49f9-b50f-a65413d33fcc",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8ca5c9919ea9ae065aa67b9d3622f8058ccbb12e9c3ef829a9175dd4295ea5d0"
+}

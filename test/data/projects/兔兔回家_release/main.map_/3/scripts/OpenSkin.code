@@ -1,0 +1,13 @@
+begincodeV2
+name:OpenSkin
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var page_state:String home)
+  if{fun string.equal(var operation:String none)
+    Long appliedSkin=varf Dict.save_data.readLong(String skinId:Bool 1)
+    Long skin_selected=fun create.long(var appliedSkin)
+    act 1101.this.BeginOperation(String skin)
+  }
+}
+endcode

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现将 CheckTask 基线比较与上游棘轮设计及 15 分阈值对齐"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "SonarJS 结构化诊断加 TypeScript 语法身份配对说明清楚"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CheckTask.run 对实现源码调用 complexity.check(source,previous)"
+    }
+  },
+  "schema": 2,
+  "need": "38e5e8f5-39d9-4bca-913a-50315b395c62",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "92be8397423ac424ab64e57a8bef6c332ab2a00cd3d94df2ab25eae41b21d70c"
+}

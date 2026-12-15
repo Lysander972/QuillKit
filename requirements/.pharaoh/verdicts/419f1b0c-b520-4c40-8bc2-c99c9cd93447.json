@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "由视图全局声明确定变量类型，区分标量值、引用身份和未绑定状态。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "初值在每次执行重新配置，Long 格式保留精度，类型与标识共同决定引用相等。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "GameTestGlobals.configure 和 assertions 贯穿值构造与比较，GameScriptTests.run 只接收当前视图和语法能力，双模式场景核对同一初值。"
+    }
+  },
+  "schema": 2,
+  "need": "419f1b0c-b520-4c40-8bc2-c99c9cd93447",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b457de82ba201aabedfd2d868d6c981f811660c53e9079903a219f5e0478302f"
+}

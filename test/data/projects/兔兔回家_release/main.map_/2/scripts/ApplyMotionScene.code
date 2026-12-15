@@ -1,0 +1,18 @@
+begincodeV2
+private:1
+name:ApplyMotionScene
+params:Dict context,Dict motion,Dict sample
+lines:
+Bool animate=varf Dict.sample.readBool(String animate:Bool 1)
+if{fun create.bool(var animate)
+  Dict entity=varf Dict.motion.readDict(String entity:Bool 1)
+  String state=varf Dict.sample.readString(String sceneState:Bool 1)
+  Bool pathMirror=varf Dict.sample.readBool(String mirror:Bool 1)
+  act 1101.this.SetSceneState(var entity:var state:String motion:var pathMirror)
+  Float column=varf Dict.sample.readFloat(String column:Bool 1)
+  Float row=varf Dict.sample.readFloat(String row:Bool 1)
+  act 1101.this.LayoutSceneEntity(var context:var entity:var column:var row)
+  UIRect actor=varf Dict.entity.readUIRect(String root:Bool 1)
+  varf UIRect.actor.active(Bool 1)
+}
+endcode

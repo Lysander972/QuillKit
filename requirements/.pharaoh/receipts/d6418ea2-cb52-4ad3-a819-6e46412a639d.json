@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "d6418ea2-cb52-4ad3-a819-6e46412a639d",
+    "token": "9130c59d47a2a3fbd43ba0bab4fcee28a6438a289d0fa59da5cf865469605f2a",
+    "snapshot": {
+      "head": "e90d2ba212d38207610025dc994ef5fbdc6e7c74",
+      "index": "6f22bd9d71632538d40b4ccd6158f19585127c9d",
+      "tree": "6f22bd9d71632538d40b4ccd6158f19585127c9d",
+      "parents": [
+        "e90d2ba212d38207610025dc994ef5fbdc6e7c74"
+      ]
+    },
+    "fingerprint": "b3cbd3abdbb223ebc0bf0c48cf171aeb9b7abb9d51728bbed780b13fbd19a9df",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "37346b45ff1eaf9ca2af87c112282207ca6aa30211485e79ff7fba34a13db5e9",
+    "subjects": [
+      {
+        "id": "d6418ea2-cb52-4ad3-a819-6e46412a639d",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "b3cbd3abdbb223ebc0bf0c48cf171aeb9b7abb9d51728bbed780b13fbd19a9df"
+      },
+      {
+        "id": "420de4b0-7ab8-4154-9a41-ae7174d9c93d",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "3193bcecddb99b9b11666efd83deb7b22fdb8707a2e41d64329b2f3bb8630af2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计承接 Vite、Vitest、Storybook 和 Stryker 原生边界，保留依赖缓存，约束转译磁盘缓存及临时目录的所有权。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"tsx 与 Jiti 缺少所需目录选项，因此关闭磁盘写入并保留进程内使用。受管构建缓存采用各工具原生配置，任务独占资源只由所属任务释放。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"根脚本固定 tsx 缓存开关，Vitest 缓存进入 _build，Stryker 原生清理始终执行。正式场景用两份源码触发真实查重失败，核对扫描目录被释放且同级任务目录仍在。Cucumber 临时资源在 finally 回收。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d6418ea2-cb52-4ad3-a819-6e46412a639d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b3cbd3abdbb223ebc0bf0c48cf171aeb9b7abb9d51728bbed780b13fbd19a9df\"\n}\n",
+  "recordedAt": "2026-12-07T15:01:12.043Z"
+}

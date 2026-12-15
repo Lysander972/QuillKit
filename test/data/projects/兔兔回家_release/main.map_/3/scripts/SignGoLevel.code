@@ -1,0 +1,30 @@
+begincodeV2
+name:SignGoLevel
+lines:
+Bool allowed=act 1101.this.CanUseSignPanel()
+if{fun create.bool(var allowed)
+  =act 1101.this.UpdateTaskDay()
+  Float count=varf List.sign_tasks.count()
+  Float index=fun create.float(Float 0)
+  Bool goToLevel=fun create.bool(Bool 0)
+  while{fun float.lt(var index:var count)
+    Dict task=varf List.sign_tasks.readDict(var index)
+    String action=varf Dict.task.readString(String action:Bool 1)
+    if{fun string.equal(var action:String level)
+      Bool complete=act 1101.this.IsSignTaskComplete(var task)
+      if{fun bool.not(var complete)
+        Bool goToLevel=fun create.bool(Bool 1)
+        fun break()
+      }
+    }
+    varf Float.index.addEqual(Float 1)
+  }
+  if{fun create.bool(var goToLevel)
+    act 1101.this.ClearOperations()
+    act 1101.this.OpenLevelSelect()
+  }
+  if{fun bool.not(var goToLevel)
+    act 1101.this.RefreshSignIn()
+  }
+}
+endcode

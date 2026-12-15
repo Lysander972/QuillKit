@@ -1,0 +1,6 @@
+begincodeV2
+name:ReleaseSurface
+params:UIRect surface
+lines:
+varf UIRect.surface.setCanvasPos(Vector3 0,0,0)
+endcode

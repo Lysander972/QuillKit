@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8a3b7124-9b4e-4359-95d2-47a45bc57dd5",
+    "token": "6331c1e0bfa0343cb5f97ea9f8434837d316588cd0e131495adfec8f10d063d2",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "f193945df8238f5853ebd388fba542243d709a3b8923758620aba43ed51856b5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f0480e7fea111df4a6bc7b2921b74c68382cb0f7b091149f69a2d626bd5e5401",
+    "subjects": [
+      {
+        "id": "8a3b7124-9b4e-4359-95d2-47a45bc57dd5",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "f193945df8238f5853ebd388fba542243d709a3b8923758620aba43ed51856b5"
+      },
+      {
+        "id": "f7842815-9006-44ef-b680-75fac86168ba",
+        "type": "source",
+        "relation": "implements",
+        "hash": "9f72e8e9bfe4f410061ac2d0ca3fde6adea361201581fe789dbbf1eccc101e93"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与直接上游目标、范围及验收一致：属主与空串语义忠实上游。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文、Gherkin 或测试声明核对\",\n      \"suggestion\": \"链接 hjson/属性 roundtrip 测试。\"\n    }\n  },\n  \"summary\": \"属主与空串语义忠实上游。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"8a3b7124-9b4e-4359-95d2-47a45bc57dd5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f193945df8238f5853ebd388fba542243d709a3b8923758620aba43ed51856b5\"\n}\n",
+  "recordedAt": "2026-12-07T21:58:52.712Z"
+}

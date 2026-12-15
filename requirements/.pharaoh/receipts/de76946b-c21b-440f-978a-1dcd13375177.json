@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "de76946b-c21b-440f-978a-1dcd13375177",
+    "token": "9050c71cf9fbb7d5dd2ee3d266f43c7fb5c5c6580d16d9552afc82fe5a5ac175",
+    "snapshot": {
+      "head": "58e504feaba47b0c0cc8b6f1462df56bc167d3eb",
+      "index": "c1f14a39c3bcb3dfe77b90e82c2c99cbf53067ff",
+      "tree": "c1f14a39c3bcb3dfe77b90e82c2c99cbf53067ff",
+      "parents": [
+        "58e504feaba47b0c0cc8b6f1462df56bc167d3eb"
+      ]
+    },
+    "fingerprint": "3fdf331e60b0bf35ba5dd1f634bb69e1daacebb62bfb04e95c3db1bbd5457995",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f5514ea7d55a722481ca535184ceacfdcb308692cc443f1ac784d89e2db640f0",
+    "subjects": [
+      {
+        "id": "de76946b-c21b-440f-978a-1dcd13375177",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "3fdf331e60b0bf35ba5dd1f634bb69e1daacebb62bfb04e95c3db1bbd5457995"
+      },
+      {
+        "id": "80a634a0-3fa7-4981-b500-6ce476a2b957",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "e18abed2c66ff320372e1451a9f4ea76afbb819ac136397b2406e224287d4246"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证 Pi 会话实现的提示词、read/edit/write、回环非视图工具、设置预检和关闭职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"使用真实 SDK 会话和独立目录区分原始工程输入、派生视图以及 HTTP 端点寿命。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"Pi 测试读写实际已安装扩展和真实回环服务，同时沿用 PiConfigSource 的动态端口与非法输入测试。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"de76946b-c21b-440f-978a-1dcd13375177\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3fdf331e60b0bf35ba5dd1f634bb69e1daacebb62bfb04e95c3db1bbd5457995\"\n}\n",
+  "recordedAt": "2026-12-11T06:29:37.706Z"
+}

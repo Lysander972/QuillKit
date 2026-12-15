@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e3576903-3402-4fde-9638-008f368f07ea",
+    "token": "361e4f671127498fc39e5d8cc4d4aeca564c2729c948a4acd4ab5ae642be13c0",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "da68fbe056db2c82d6b130185e7caced2f12e0b3883f5e10c41b230cd85ad3fa",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e28c18c6dd0a353fa79e6d69a00df3118f2a1c1dc7c9eab299f3d27db181192a",
+    "subjects": [
+      {
+        "id": "e3576903-3402-4fde-9638-008f368f07ea",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "da68fbe056db2c82d6b130185e7caced2f12e0b3883f5e10c41b230cd85ad3fa"
+      },
+      {
+        "id": "ee28edb0-f66f-4378-9f30-adb5bb6354d7",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "5eff9a4c779ce79a5922cc3e38b17146fed34e08944f51f976c1ca3d9481c535"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖发布队列、缺失提示、工作区字体复用和逐代诊断。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"暂停发布区分读取协调与磁盘探测，同代重复再修改一份布局区分按代和按请求计算。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"16 份 Canvas 与重复十次读取计数明确，换代后核对两种计算各增一次和固定资源不变。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e3576903-3402-4fde-9638-008f368f07ea\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"da68fbe056db2c82d6b130185e7caced2f12e0b3883f5e10c41b230cd85ad3fa\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.692Z"
+}

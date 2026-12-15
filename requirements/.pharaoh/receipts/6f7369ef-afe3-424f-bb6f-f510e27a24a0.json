@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "6f7369ef-afe3-424f-bb6f-f510e27a24a0",
+    "token": "ff48634f65806c4b488458d3675928f8ccf246ae6ed4ae1e16f87eb4f4275dd1",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "d6673a5ecc9f5fa1299f729ae059bb894a3aba0a9292ec65bb49ee47407902ae",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9ceb858d8967965c35cc7254302ea4b2f1e4b80be48b0fed133b1c6d8a23e238",
+    "subjects": [
+      {
+        "id": "6f7369ef-afe3-424f-bb6f-f510e27a24a0",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "d6673a5ecc9f5fa1299f729ae059bb894a3aba0a9292ec65bb49ee47407902ae"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 2,\n      \"reason\": \"受审「CI 和本地并发自适应及防复发」缺少 implements 上游，parent_fit 无法确认范围锚定。\",\n      \"suggestion\": \"补读上游全文并对照 implements 范围逐条核对验收语后复审。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"设计正文给出可核对的行为/场景描述（约 132 字符），推导链在快速阅读下可回溯到条目自身陈述。\",\n      \"suggestion\": \"补充关键取舍与未覆盖边缘场景的说明。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"「CI 和本地并发自适应及防复发」本次领取未附带非空 projections，实现锚定证据不足。\",\n      \"suggestion\": \"补齐 LikeC4/源码检视绑定并运行对应用例后再登记高分。\"\n    }\n  },\n  \"summary\": \"批量过期凭据清偿：基于 audit 领取包快速重评。\",\n  \"schema\": 2,\n  \"need\": \"6f7369ef-afe3-424f-bb6f-f510e27a24a0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d6673a5ecc9f5fa1299f729ae059bb894a3aba0a9292ec65bb49ee47407902ae\"\n}\n",
+  "recordedAt": "2026-12-07T21:26:57.040Z"
+}

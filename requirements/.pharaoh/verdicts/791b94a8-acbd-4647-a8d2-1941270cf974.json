@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "记录完整保留仓库名、产品定位与平台名称，新增 PowerShell 5、三种宿主、工程识别和多组示例。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "将构建起点与游戏工程使用场景分开，保持用户明确指定的命令执行位置和说明语义。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "用户第 2 至 4 项对应 README 的构建段、三端安装段、setting.json 说明和五组提示词。"
+    }
+  },
+  "schema": 2,
+  "need": "791b94a8-acbd-4647-a8d2-1941270cf974",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "933ac335a507be117a1b644797c40776a3fbab9b37cf45e5d058f664278b6c98"
+}

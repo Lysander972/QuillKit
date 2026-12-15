@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留上游四格式语义、六向转换、历史位置和图片切片事务范围。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "同一 CanvasDocument 为格式保真的依据，完整输入及文件代解释了转换职责和资源边界。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasHjson 按字段种类写入，字符串列表验证独立且保持有序。四格式往返、二进制边界和工作区转换用例通过。"
+    }
+  },
+  "schema": 2,
+  "need": "04a968c8-d4b1-4a42-962a-69943268e0d7",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "4075a7c2fc4fd1b5e41a878306745f72da99f2607a77d3a64bc097017f3bbae0"
+}

@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "40c223cc-b6ae-4be8-af7e-00da4cbfbc0e",
+    "token": "fcfc44511b68872b30c9b002717fc3f5672cd4823d3f599e354b02bb102e5c1c",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "03192803456b81d0cb6aec5ed761a86e6723a6432e080afdaeb6d436784225c3",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c6f8d498b3588b764506df84d91380263374aa0bb29da307ffdf6902cd51abb4",
+    "subjects": [
+      {
+        "id": "40c223cc-b6ae-4be8-af7e-00da4cbfbc0e",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "03192803456b81d0cb6aec5ed761a86e6723a6432e080afdaeb6d436784225c3"
+      },
+      {
+        "id": "37b80674-fbb6-42fc-8f5a-486fde0ab2fb",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "e3e820889b845e9f505adf8bcf072518e94421e73e4d1076a647a2adaadee2e0"
+      },
+      {
+        "id": "c4f5eb06-7e39-4733-9447-82fd15878491",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "d188e6a069c5eb9eec953494c0d24dd006f827230af34ba955b92dcc819272b4"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计对齐两条上游实现现状：实体快照与 Hjson 独占入口及 ESLint 阻断。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"监听、files/memory 模式、候选与分步保存的验收推导覆盖上游职责。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文列举真实工程文件、Host 启动与交替保存等可执行验收面。\"\n    }\n  },\n  \"summary\": \"实体/候选/分步保存等行为验证设计。\",\n  \"schema\": 2,\n  \"need\": \"40c223cc-b6ae-4be8-af7e-00da4cbfbc0e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"03192803456b81d0cb6aec5ed761a86e6723a6432e080afdaeb6d436784225c3\"\n}\n",
+  "recordedAt": "2026-12-07T20:46:33.199Z"
+}

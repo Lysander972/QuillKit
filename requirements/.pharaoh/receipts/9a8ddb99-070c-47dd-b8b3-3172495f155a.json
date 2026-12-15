@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9a8ddb99-070c-47dd-b8b3-3172495f155a",
+    "token": "75498788b4fccfd08164b0a7584d59cc6f056d305e9412845fb6a00be3a48504",
+    "snapshot": {
+      "head": "30977e470134f0ee40a1ef5e028bde75afc4ea88",
+      "index": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
+      "tree": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
+      "parents": [
+        "30977e470134f0ee40a1ef5e028bde75afc4ea88"
+      ]
+    },
+    "fingerprint": "d1fa88cbc91f66791882a3133f0d8210d7fd46610a49d3e3cfc15fc4215b6453",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "86b186345d115bd94780ea01d2686ab8f272cd5e2046689d2c73527417a7d789",
+    "subjects": [
+      {
+        "id": "9a8ddb99-070c-47dd-b8b3-3172495f155a",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "d1fa88cbc91f66791882a3133f0d8210d7fd46610a49d3e3cfc15fc4215b6453"
+      },
+      {
+        "id": "23174907-4e41-4085-bf99-8480ef55051c",
+        "type": "source",
+        "relation": "implements",
+        "hash": "094061b37832652e177d44a19a55da845f17886f2119c0972540a99a3217d502"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"列表、字典、对象枚举、存在性判断、边界 unknown、豁免登记和异常传播均对应原文。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从运行时形状、输入边界和异常传播推导静态门禁，结论与要求分开。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"解释与新增设计、实现和回归场景直接衔接。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9a8ddb99-070c-47dd-b8b3-3172495f155a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d1fa88cbc91f66791882a3133f0d8210d7fd46610a49d3e3cfc15fc4215b6453\"\n}\n",
+  "recordedAt": "2026-12-11T14:56:40.453Z"
+}

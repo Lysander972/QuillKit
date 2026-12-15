@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "直接上游描述根脚本、ExtensionPackage 到 NodeBundles 的装配、线程配置和进程启动约定。验证正文对应真实脚本失败回传、实际扩展产物、Vitest 配置及进程规则。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "正式打包负例通过命令结果核对失败路径，扩展集成通过产物使用验证运行入口，实际配置校验和 ESLint 行为回归承担后台启动门禁。各证据对应不同边界。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "BDD 执行开发及正式 pnpm 脚本并检查精确退出码与诊断，扩展集成解包真实 VSIX 并调用扩展及 Canvas Webview。CheckConfiguration 加载测试配置并核对 threads，后台进程回归检查安全具名启动和禁止的解释器。"
+    }
+  },
+  "schema": 2,
+  "need": "dfe9bd54-ed05-4765-a25a-bb8605c8d0a5",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "85a06cad76e7f22ecd726fd8ad3770949e86004ab3931f3933b266ca6aeac050"
+}

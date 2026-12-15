@@ -1,0 +1,15 @@
+begincodeV2
+name:RestartLevel
+return:Bool restarted
+lines:
+Bool restarted=act 1101.this.CanEndLevel()
+if{fun create.bool(var restarted)
+  Long levelId=varf Dict.level_state.readLong(String levelId:Bool 1)
+  Bool unlockedState=varf Dict.level_state.readBool(String solutionUnlocked:Bool 1)
+  Bool solutionUnlocked=fun create.bool(var unlockedState)
+  Bool restarted=act 1101.this.InitLevel(var levelId)
+  if{fun create.bool(var restarted)
+    varf Dict.level_state.insert(String solutionUnlocked:var solutionUnlocked)
+  }
+}
+endcode

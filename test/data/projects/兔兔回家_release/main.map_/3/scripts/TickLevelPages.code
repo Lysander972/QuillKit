@@ -1,0 +1,38 @@
+begincodeV2
+private:1
+name:TickLevelPages
+lines:
+if{fun create.bool(var level_transition)
+  Float delta=fun time.deltaTime()
+  Float level_transition_time=fun float.add(var level_transition_time:var delta)
+  Float progress=fun float.division(var level_transition_time:Float 0.18)
+  Float progress=fun float.clamp(var progress:Float 0:Float 1)
+  Float remaining=fun float.minus(Float 1:var progress)
+  Float remaining=fun float.pow(var remaining:Float 3)
+  Float ease=fun float.minus(Float 1:var remaining)
+  UIRect viewport=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout)
+  Vector3 size=varf UIRect.viewport.getSize()
+  Float width=varf Vector3.size.x()
+  Float direction=varf Long.level_transition_direction.toFloat()
+  Float distance=fun float.multiply(var width:var direction)
+  Float oldX=fun float.multiply(var distance:var ease)
+  Float oldX=fun float.multiply(var oldX:Float -1)
+  Float nextX=fun float.multiply(var distance:var remaining)
+  Vector3 oldPos=fun creatVariable.Vector3(var oldX:Float 0:Float 0)
+  Vector3 nextPos=fun creatVariable.Vector3(var nextX:Float 0:Float 0)
+  UIRect oldGrid=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout/LevelGrid)
+  UIRect nextGrid=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout/LevelGrid2)
+  if{fun long.equal(var level_active_panel:Long 1)
+    UIRect oldGrid=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout/LevelGrid2)
+    UIRect nextGrid=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout/LevelGrid)
+  }
+  varf UIRect.oldGrid.setCanvasPos(var oldPos)
+  varf UIRect.nextGrid.setCanvasPos(var nextPos)
+  if{fun float.gte(var progress:Float 1)
+    varf UIRect.oldGrid.active(Bool 0)
+    varf UIRect.nextGrid.setCanvasPos(Vector3 0,0,0)
+    Long level_active_panel=fun long.minus(Long 1:var level_active_panel)
+    Bool level_transition=fun create.bool(Bool 0)
+  }
+}
+endcode

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "脚本源码和清单通过同次实体提交，语言查询复用已发布快照，符合归属与缓存决策。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "新增条目以脚本组语义确定归属，删除末项同步移组，缓存按快照换代。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "首建和末删场景核对清单及 V2 源码，QuillKit 的工程入口说明以 setting.json 定位并使用工程相对路径。"
+    }
+  },
+  "schema": 2,
+  "need": "b0c4794e-fee7-451f-935a-7014bf99fc01",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9caa0d2678171828dd54e7c0b962c05b26f51ff6a2be1b0143d11c6dd4be5bb0"
+}

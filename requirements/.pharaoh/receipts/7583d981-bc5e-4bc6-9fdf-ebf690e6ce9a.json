@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7583d981-bc5e-4bc6-9fdf-ebf690e6ce9a",
+    "token": "d5afc8cc18303a08ee8a01f50370c452bd662b0128548baf3228c244693d5d43",
+    "snapshot": {
+      "head": "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2",
+      "index": "0c003f53360e58668aaa933ca12053649cfb3d8d",
+      "tree": "0c003f53360e58668aaa933ca12053649cfb3d8d",
+      "parents": [
+        "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2"
+      ]
+    },
+    "fingerprint": "dee6365e9a8cf48bc8ecd5d789a93d39439cb8ce9514d9756fe171d9390e4235",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3a6008170a9cf48935038f1b7e706d118632f4f6455c61af388e6cc128c27efc",
+    "subjects": [
+      {
+        "id": "7583d981-bc5e-4bc6-9fdf-ebf690e6ce9a",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "dee6365e9a8cf48bc8ecd5d789a93d39439cb8ce9514d9756fe171d9390e4235"
+      },
+      {
+        "id": "387da75a-4ed9-4728-9938-69336ef5efd2",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "7ea594e52ae0bd0dfbda9c6e3e960b2a5a74679ce1d2c2c89bda4350a8333e25"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证覆盖载体与零件编辑、重复创建与原文失配以及独立重命名入口退役，对应协议与编辑实现。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"使用未占用路径执行创建、占用路径重复创建、已替换原文再次匹配，分别触发三种业务路径。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RuntimeMcpSteps 检查实际文件字节、读取视图及工具列表，并校验重复创建和原文失配对应的结构化错误。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7583d981-bc5e-4bc6-9fdf-ebf690e6ce9a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dee6365e9a8cf48bc8ecd5d789a93d39439cb8ce9514d9756fe171d9390e4235\"\n}\n",
+  "recordedAt": "2026-12-09T18:43:19.098Z"
+}

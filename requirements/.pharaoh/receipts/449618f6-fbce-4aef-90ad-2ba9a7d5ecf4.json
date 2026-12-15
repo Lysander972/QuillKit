@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "449618f6-fbce-4aef-90ad-2ba9a7d5ecf4",
+    "token": "fbc584d10ca9bed0555617597a47367ebcdc68c3fd08108a812c04fd8aa810aa",
+    "snapshot": {
+      "head": "9404842180ff1454f871c3da957cb9b1f550ef5b",
+      "index": "799a444db37e1ed3671d98645e1e902bdce377a3",
+      "tree": "799a444db37e1ed3671d98645e1e902bdce377a3",
+      "parents": [
+        "9404842180ff1454f871c3da957cb9b1f550ef5b"
+      ]
+    },
+    "fingerprint": "883b0d2f3ebebc1a75d9c7efc722a5a6653d77365e00164a9ebbdd1343a294fb",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "10a6ff2954f5178ce13ce64480eef632bb9d7618d5f4dd7efc9250271ccd2be8",
+    "subjects": [
+      {
+        "id": "449618f6-fbce-4aef-90ad-2ba9a7d5ecf4",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "883b0d2f3ebebc1a75d9c7efc722a5a6653d77365e00164a9ebbdd1343a294fb"
+      },
+      {
+        "id": "d906d215-9055-46a3-8131-e0f56a048d92",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "0a0ac0acf35f4238303861ae8881b37ef24793d20f1e8a3e7c4252a9a8531674"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证承接目录迁移和领域装配实现，验收范围包括静态文件归属、真实依赖及循环、正式工具输入、资源打包和各领域 BDD，覆盖上游实现边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"静态合同由实际文件清单及结构化导入图检查，产品与协议行为由正式测试和需求场景运行。历史模型读取、CLI 参数边界及结构化失败诊断均归对应回归入口，验证职责与设计相符。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"全量正式 pnpm test --reporter verbose 退出 0，117 个文件和 1264 项测试通过。独立 BDD 的 119 个 RST 块通过，类型与 Lint 已完成，jscpd 当前新增 0 对，严格需求 HTML 构建成功。实际目录和构建消费路径与设计投影一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"449618f6-fbce-4aef-90ad-2ba9a7d5ecf4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"883b0d2f3ebebc1a75d9c7efc722a5a6653d77365e00164a9ebbdd1343a294fb\"\n}\n",
+  "recordedAt": "2026-12-10T11:57:58.027Z"
+}

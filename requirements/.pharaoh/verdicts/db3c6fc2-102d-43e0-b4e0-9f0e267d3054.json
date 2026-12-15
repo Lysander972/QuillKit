@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留全局初始状态和未模拟对象的带类型身份，补全用例作用域。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "由复用零件视图声明得到变量集合，由身份传递得到可断言的关系。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "基础场景同时有变量更新、初值重置、UI 别名、不同引用及未绑定引用。"
+    }
+  },
+  "schema": 2,
+  "need": "db3c6fc2-102d-43e0-b4e0-9f0e267d3054",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "6536418aedea147ccf8ea8e4cc5e03db89608d9d1fd76a88d70e286e2393d664"
+}

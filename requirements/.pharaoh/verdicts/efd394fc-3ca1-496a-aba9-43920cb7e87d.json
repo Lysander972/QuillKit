@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 3,
+      "reason": "与上游并存但正文较短，可能未逐条覆盖上游全部验收语。",
+      "suggestion": "对照上游全文补全遗漏的 MUST/场景。"
+    },
+    "reasoning": {
+      "score": 3,
+      "reason": "正文偏概括，关键假设或条件未充分展开。",
+      "suggestion": "补足出发点、条件与验收推导。"
+    },
+    "evidence": {
+      "score": 3,
+      "reason": "主张有部分依据，仍缺可定位的验收或实现锚点。",
+      "suggestion": "链接 verification 或实现类/测试。"
+    }
+  },
+  "summary": "格式与提交入口装配行为验证：发现必需项偏差，须按各轴建议纠偏后复审。",
+  "schema": 2,
+  "need": "efd394fc-3ca1-496a-aba9-43920cb7e87d",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "1dbc511703d65caf846bdaf5d00e55e95618b361ea17e854d9e1715144d59e79"
+}

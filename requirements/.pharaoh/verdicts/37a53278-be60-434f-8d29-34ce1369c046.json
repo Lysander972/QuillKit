@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原话逐字保留缺失、过期、已有三种情况，以及简单和节约资源的约束。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "引文在前文明确谈论测试隐式依赖的语境下成立，单次提交授权未混入长期要求。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "来源段直接对照用户最新消息，保留决定验收的三种状态。"
+    }
+  },
+  "schema": 2,
+  "need": "37a53278-be60-434f-8d29-34ce1369c046",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d457fa42d629618272209b09c7d5bfefbc08cf3ac88324f8553718e450f0157d"
+}

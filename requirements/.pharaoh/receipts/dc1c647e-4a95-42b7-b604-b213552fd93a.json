@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "dc1c647e-4a95-42b7-b604-b213552fd93a",
+    "token": "6c6a415000b6ca963cbe3ea1f8063cf9004adc5a1520a668f155762a42e6f813",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "c3b0dd7fbec0b4e5c5012578d5589c0db8b711a8",
+      "tree": "c3b0dd7fbec0b4e5c5012578d5589c0db8b711a8",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "acaa5993ee5a98ddda44b8dbaafb111a59b94d0008a500d947a4f8311ba68b67",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "45f2228e55e68def2fde8f30934ab16f666763191bf1f4bba3b3b6fe69527189",
+    "subjects": [
+      {
+        "id": "dc1c647e-4a95-42b7-b604-b213552fd93a",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "acaa5993ee5a98ddda44b8dbaafb111a59b94d0008a500d947a4f8311ba68b67"
+      },
+      {
+        "id": "bc57958b-7569-4e20-8c0f-4560bc5eb0dc",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "95c89604f2a71dbbe60b78a25a673b60db9b92f461b1e5863646237215f8b6df"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"稳定树、按文件版本复用、实体差量提交和 Host 单一监听对应工程根、维护范围与读写分权。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"选用原生递归事件与目录条目过滤，能让监听与采集共享已解析根。按修订保留节点而非随容量淘汰，满足快照一致性。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"平台层 realpath 结果传给 ProjectWatcher.make，源码按名称过滤事件，目录枚举排除链接，已纠正事件源冲突。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"dc1c647e-4a95-42b7-b604-b213552fd93a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"acaa5993ee5a98ddda44b8dbaafb111a59b94d0008a500d947a4f8311ba68b67\"\n}\n",
+  "recordedAt": "2026-12-13T13:35:08.207Z"
+}

@@ -1,0 +1,17 @@
+model {
+  extend toolkit.assets.delivery.image_processing {
+    geometry = container '九宫格放置几何' {
+      #common
+      description '按纹理裁切、源主体、固定边距及目标主体计算底图矩形。工程变更计划和候选图预览共用，不依赖工程实体或渲染。'
+      metadata {
+        sourcePath 'src/toolkit/assets/delivery/image_processing/geometry'
+        boundedContext 'assets'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/assets/delivery/image_processing/geometry/*.ts']
+        classes ['src/toolkit/assets/delivery/image_processing/geometry/NineSlicePlacement.ts#NineSlicePlacement']
+      }
+    }
+  }
+}

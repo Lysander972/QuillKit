@@ -1,0 +1,11 @@
+begincodeV2
+name:ChangeSignPage
+lines:
+act 1101.this.PlayButtonAudio()
+Bool allowed=act 1101.this.CanUseSignPanel()
+if{fun create.bool(var allowed)
+  =act 1101.this.UpdateTaskDay()
+  Bool sign_month=fun bool.not(var sign_month)
+  act 1101.this.RefreshSignIn()
+}
+endcode

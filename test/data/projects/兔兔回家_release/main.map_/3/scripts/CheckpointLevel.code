@@ -1,0 +1,20 @@
+begincodeV2
+private:1
+name:CheckpointLevel
+params:Dict frame
+lines:
+String phase=varf Dict.frame.readString(String phase:Bool 1)
+if{fun string.notEqual(var phase:String won)
+  Dict savedLevel=varf Dict.save_data.readDict(String activeLevel:Bool 1)
+  Float duration=varf Dict.frame.readFloat(String durationMs:Bool 1)
+  Float savedDuration=varf Dict.savedLevel.readFloat(String durationMs:Bool 1)
+  Float elapsed=fun float.minus(var duration:var savedDuration)
+  Bool due=fun float.gte(var elapsed:Float 10000)
+  String savedPhase=varf Dict.savedLevel.readString(String phase:Bool 1)
+  Bool changed=fun string.notEqual(var phase:var savedPhase)
+  if{fun bool.or(var due:var changed)
+    Dict snapshot=act 1101./logical.GetSnapshot()
+    act 1101.this.SaveActiveLevel(var snapshot)
+  }
+}
+endcode

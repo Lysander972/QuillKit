@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7b0a26bc-dbc6-4cdb-9e69-f984f3a52586",
+    "token": "83ea8b437b85d4b6f9641e95eb688fcdaec6b8bf17902cd1554c1e8f51a664d2",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "458afb943866ec73e020aa3fd6ac4eb60b91fced8430f25ecd29ff7a9e01102e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fe68040cce82cb09b311f382cf8f3c9dbc741ebc89bdc01d31ab2752d0175c44",
+    "subjects": [
+      {
+        "id": "7b0a26bc-dbc6-4cdb-9e69-f984f3a52586",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "458afb943866ec73e020aa3fd6ac4eb60b91fced8430f25ecd29ff7a9e01102e"
+      },
+      {
+        "id": "69c16677-95b4-4903-80c9-472e7f52ace7",
+        "type": "source",
+        "relation": "implements",
+        "hash": "4b958c31182105abb1f4ee788b3d27204d7184bf9f0260a647a84fb17def0528"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求把清理接到审计自动流程并持续执行。解读区分已消失条目与需复审条目，结论仍是接到现有自动流程。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"出发点、无效定义、持续清理结论和下游决策边界都写清。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"每项结论都能回到上游的自动、持续清理要求。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7b0a26bc-dbc6-4cdb-9e69-f984f3a52586\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"458afb943866ec73e020aa3fd6ac4eb60b91fced8430f25ecd29ff7a9e01102e\"\n}\n",
+  "recordedAt": "2026-12-06T17:20:49.607Z"
+}

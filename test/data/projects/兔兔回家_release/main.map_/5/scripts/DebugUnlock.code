@@ -1,0 +1,8 @@
+begincodeV2
+name:DebugUnlock
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.DebugUnlockLevels()
+UILabel status=varf Canvas.gm_canvas.readUILabel(String Root/Panel/Window/Status)
+varf UILabel.status.text(String 关卡已全部解锁)
+endcode

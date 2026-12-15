@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "47783dd7-909d-4ae8-b59b-9e4adf44a6ce",
+    "token": "cebd702bf3d66739c4952675f4d8958ffdb8dd06618e92fbd69d7cebeef7ba3c",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "d7d34deec64de9705a478eda40064d4213d13af085062d3cfcb3519213fd69aa",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "750b54008264b85406f13ce6f5fedb525024724f58a97cdde1b88263cb41e3b7",
+    "subjects": [
+      {
+        "id": "47783dd7-909d-4ae8-b59b-9e4adf44a6ce",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "d7d34deec64de9705a478eda40064d4213d13af085062d3cfcb3519213fd69aa"
+      },
+      {
+        "id": "8891a792-175d-45bc-ab63-761eab33b169",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "d25fa239c5fc8a00ed35bb39525a27b411742fc611bc7ea21d6a70fd869b19e5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"决策谈 TS 写回来源区间整批修订；直接上游为 Wasm 删除与 TS 静态结构，未涵盖来源移动语义。\",\n      \"suggestion\": \"调整 implements 关系到 ts-view/写回解读。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"整次修订传区间以避免逐语句重复计算的推导自洽。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"决策层；模块落点需下游实现核对。\",\n      \"suggestion\": \"补 text/source-range 模块类名或 need。\"\n    }\n  },\n  \"summary\": \"语句来源区间移动归入文本模块。\",\n  \"schema\": 2,\n  \"need\": \"47783dd7-909d-4ae8-b59b-9e4adf44a6ce\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d7d34deec64de9705a478eda40064d4213d13af085062d3cfcb3519213fd69aa\"\n}\n",
+  "recordedAt": "2026-12-07T20:43:25.939Z"
+}

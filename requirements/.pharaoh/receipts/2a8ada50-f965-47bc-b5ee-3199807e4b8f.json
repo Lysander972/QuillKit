@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2a8ada50-f965-47bc-b5ee-3199807e4b8f",
+    "token": "055c22657716e0f9603b865924ebcddc434d807f90b97cfcb1028740c83b5120",
+    "snapshot": {
+      "head": "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2",
+      "index": "0c003f53360e58668aaa933ca12053649cfb3d8d",
+      "tree": "0c003f53360e58668aaa933ca12053649cfb3d8d",
+      "parents": [
+        "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2"
+      ]
+    },
+    "fingerprint": "131c02253af2efe0396a794cba7b8cf8f3f62030bcd95990a2c629c680fd8f0f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4480df1e2bace53e2f52a78dbf68b32a6a650695b982fbd07c0ac67296b9d1f6",
+    "subjects": [
+      {
+        "id": "2a8ada50-f965-47bc-b5ee-3199807e4b8f",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "131c02253af2efe0396a794cba7b8cf8f3f62030bcd95990a2c629c680fd8f0f"
+      },
+      {
+        "id": "e65acdef-9082-4cab-aeaf-fa1ba8f8914d",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "22ed29d198d83004eb822b779650ee76216e598d09657c6cc99af1fe1335e187"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"复制候选及重启后的原候选均被拒绝，对应上游的工作区签发身份。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用同一读取基准重新准备并提交，隔离身份判定与 revision 判定。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"editing_boundary 读取原 Canvas 字节并比较拒绝前后，随后比较新候选实际写回的二进制。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2a8ada50-f965-47bc-b5ee-3199807e4b8f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"131c02253af2efe0396a794cba7b8cf8f3f62030bcd95990a2c629c680fd8f0f\"\n}\n",
+  "recordedAt": "2026-12-09T18:43:19.062Z"
+}

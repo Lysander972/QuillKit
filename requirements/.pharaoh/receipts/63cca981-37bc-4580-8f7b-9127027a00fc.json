@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "63cca981-37bc-4580-8f7b-9127027a00fc",
+    "token": "33647e7602c53dbb3fd8d189d495b8dda0b97530eec0d8a2b5c758da62865209",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "8ab409f9fc4833bf60cbed26fce35936d1beb762f59f8591556a80cf8cfb992d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "84952f4f7f935a19bb04091db151d68e4f4199e539834d0f2dc3e80934fc50d4",
+    "subjects": [
+      {
+        "id": "63cca981-37bc-4580-8f7b-9127027a00fc",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "8ab409f9fc4833bf60cbed26fce35936d1beb762f59f8591556a80cf8cfb992d"
+      },
+      {
+        "id": "d6e795d1-4de2-4998-97d3-6e14b591a65f",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "ec1ab869d4378b140b03586952649d9f3fb8df3e5b7d3b63b3fefbae9ee89aea"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"结构化声明投影与迁移覆盖行为验证：与直接上游目标、范围及验收一致（本轴 4 分）。\",\n      \"suggestion\": \"在 verification 正文逐条映射到 bdd/测试文件。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 4 分）。\",\n      \"suggestion\": \"说明版本 1/2 迁移失败样例的期望错误域。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文/场景/测试声明核对（本轴 4 分）。\",\n      \"suggestion\": \"补充一次 verify 运行的场景 id 导航。\"\n    }\n  },\n  \"summary\": \"验证覆盖面广，与上游实现现状一致，但本 audit 包未附带测试运行证据。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"63cca981-37bc-4580-8f7b-9127027a00fc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8ab409f9fc4833bf60cbed26fce35936d1beb762f59f8591556a80cf8cfb992d\"\n}\n",
+  "recordedAt": "2026-12-07T21:12:12.356Z"
+}

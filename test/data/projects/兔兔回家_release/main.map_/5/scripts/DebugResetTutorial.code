@@ -1,0 +1,8 @@
+begincodeV2
+name:DebugResetTutorial
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.DebugClearTutorial()
+UILabel status=varf Canvas.gm_canvas.readUILabel(String Root/Panel/Window/Status)
+varf UILabel.status.text(String 新手教程已重置，下次开局重新播放)
+endcode

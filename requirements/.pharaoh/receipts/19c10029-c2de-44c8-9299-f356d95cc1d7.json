@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "19c10029-c2de-44c8-9299-f356d95cc1d7",
+    "token": "7b0e677b7f8a4aa1849d881a4c4058ad4ce9c896f035da6c1cfe6b81c535b6c8",
+    "snapshot": {
+      "head": "115742b5b41a9dcf3da3847cd9059e221a817340",
+      "index": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
+      "tree": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
+      "parents": [
+        "115742b5b41a9dcf3da3847cd9059e221a817340"
+      ]
+    },
+    "fingerprint": "896929495f124a04248166dba612cd0506afa8f7cdd909e9371e3234d2c6d926",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "151cefff17c7afcb979b2728dd48d7e2d5403edd58a84e4928b671bc94622837",
+    "subjects": [
+      {
+        "id": "19c10029-c2de-44c8-9299-f356d95cc1d7",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "896929495f124a04248166dba612cd0506afa8f7cdd909e9371e3234d2c6d926"
+      },
+      {
+        "id": "87e9d9b9-b0d3-467c-aba3-0c69eba1dfe0",
+        "type": "design",
+        "relation": "implements",
+        "hash": "038fd94a50a44649bd8e67675083debc82388b60a3395e820ce722d828b6423f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现保留动作加结果的实例计数、逐 UUID 及整体覆盖棘轮、受检树隔离与场景执行。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从同一图构建的 gherkin.json 读取场景，保留统一 parse 编译和覆盖计算，重复 AST 扫描被移除。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsDebt.run/original 与 verifyStrict 消费同次产物，BddDesign 和 regressions 负责原有计量与倒退诊断。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"19c10029-c2de-44c8-9299-f356d95cc1d7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"896929495f124a04248166dba612cd0506afa8f7cdd909e9371e3234d2c6d926\"\n}\n",
+  "recordedAt": "2026-12-10T11:14:10.397Z"
+}

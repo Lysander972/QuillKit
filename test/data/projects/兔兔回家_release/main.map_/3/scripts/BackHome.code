@@ -1,0 +1,15 @@
+begincodeV2
+name:BackHome
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var page_state:String level_select)
+  if{fun string.equal(var operation:String none)
+    Bool pageSettled=fun string.equal(var page_transition_kind:String none)
+    Bool settled=fun bool.not(var level_transition)
+    if{fun bool.and(var settled:var pageSettled)
+      act 1101.this.BeginPageTransition(String select_home)
+    }
+  }
+}
+endcode

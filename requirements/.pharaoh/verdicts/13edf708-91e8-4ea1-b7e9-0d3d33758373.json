@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "无直接上游。原话把 Pi 读闭包限定为原文加视图且无其他，范围有否定。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "未把协议字段或实现写成原文。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原话可核对。"
+    }
+  },
+  "schema": 2,
+  "need": "13edf708-91e8-4ea1-b7e9-0d3d33758373",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f6f7b1a00f98fbe16ab5d894938fe97cc5fa5f08857eb0b458a6e7856a66204b"
+}

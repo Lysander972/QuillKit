@@ -1,0 +1,41 @@
+
+pinecone.png
+size: 255,228
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Keep1
+  rotate: false
+  xy: 1, 1
+  size: 153, 153
+  orig: 153, 153
+  offset: 0, 0
+  index: -1
+body_bot
+  rotate: false
+  xy: 128, 156
+  size: 104, 56
+  orig: 104, 56
+  offset: 0, 0
+  index: -1
+body_mid
+  rotate: false
+  xy: 1, 156
+  size: 125, 71
+  orig: 125, 71
+  offset: 0, 0
+  index: -1
+body_top
+  rotate: true
+  xy: 156, 1
+  size: 125, 75
+  orig: 125, 75
+  offset: 0, 0
+  index: -1
+stem
+  rotate: true
+  xy: 234, 156
+  size: 18, 20
+  orig: 18, 20
+  offset: 0, 0
+  index: -1

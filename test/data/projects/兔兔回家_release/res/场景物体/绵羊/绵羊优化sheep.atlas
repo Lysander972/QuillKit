@@ -1,0 +1,265 @@
+
+绵羊优化sheep.png
+size: 667,648
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bird
+  rotate: false
+  xy: 69, 622
+  size: 18, 16
+  orig: 18, 16
+  offset: 0, 0
+  index: -1
+bits
+  rotate: false
+  xy: 1, 622
+  size: 30, 25
+  orig: 30, 25
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 1, 282
+  size: 164, 196
+  orig: 164, 196
+  offset: 0, 0
+  index: -1
+body11
+  rotate: false
+  xy: 167, 282
+  size: 164, 196
+  orig: 164, 196
+  offset: 0, 0
+  index: -1
+bubble_ask
+  rotate: true
+  xy: 62, 560
+  size: 54, 36
+  orig: 54, 36
+  offset: 0, 0
+  index: -1
+bubble_note
+  rotate: false
+  xy: 451, 560
+  size: 54, 36
+  orig: 54, 36
+  offset: 0, 0
+  index: -1
+dust
+  rotate: true
+  xy: 532, 560
+  size: 33, 22
+  orig: 33, 22
+  offset: 0, 0
+  index: -1
+ear_l
+  rotate: true
+  xy: 194, 560
+  size: 48, 38
+  orig: 48, 38
+  offset: 0, 0
+  index: -1
+ear_r
+  rotate: false
+  xy: 556, 560
+  size: 38, 30
+  orig: 38, 30
+  offset: 0, 0
+  index: -1
+ear_r_sh
+  rotate: false
+  xy: 596, 560
+  size: 38, 30
+  orig: 38, 30
+  offset: 0, 0
+  index: -1
+face
+  rotate: false
+  xy: 1, 480
+  size: 88, 78
+  orig: 88, 78
+  offset: 0, 0
+  index: -1
+face_blink
+  rotate: false
+  xy: 91, 480
+  size: 88, 78
+  orig: 88, 78
+  offset: 0, 0
+  index: -1
+face_dizzy
+  rotate: false
+  xy: 181, 480
+  size: 88, 78
+  orig: 88, 78
+  offset: 0, 0
+  index: -1
+face_happy
+  rotate: false
+  xy: 271, 480
+  size: 88, 78
+  orig: 88, 78
+  offset: 0, 0
+  index: -1
+face_knockout
+  rotate: false
+  xy: 361, 480
+  size: 88, 78
+  orig: 88, 78
+  offset: 0, 0
+  index: -1
+face_omega
+  rotate: false
+  xy: 451, 480
+  size: 88, 78
+  orig: 88, 78
+  offset: 0, 0
+  index: -1
+face_sh
+  rotate: false
+  xy: 333, 282
+  size: 114, 104
+  orig: 114, 104
+  offset: 0, 0
+  index: -1
+face_sleep
+  rotate: true
+  xy: 550, 282
+  size: 88, 78
+  orig: 88, 78
+  offset: 0, 0
+  index: -1
+face_wow
+  rotate: false
+  xy: 541, 480
+  size: 88, 78
+  orig: 88, 78
+  offset: 0, 0
+  index: -1
+glow
+  rotate: false
+  xy: 449, 282
+  size: 99, 99
+  orig: 99, 99
+  offset: 0, 0
+  index: -1
+grass
+  rotate: false
+  xy: 234, 560
+  size: 55, 47
+  orig: 55, 47
+  offset: 0, 0
+  index: -1
+ground_sh
+  rotate: false
+  xy: 1, 1
+  size: 279, 279
+  orig: 279, 279
+  offset: 0, 0
+  index: -1
+hay
+  rotate: true
+  xy: 402, 1
+  size: 197, 131
+  orig: 197, 131
+  offset: 0, 0
+  index: -1
+hay_front
+  rotate: true
+  xy: 282, 1
+  size: 207, 118
+  orig: 207, 118
+  offset: 0, 0
+  index: -1
+leg_bl
+  rotate: true
+  xy: 33, 622
+  size: 23, 34
+  orig: 23, 34
+  offset: 0, 0
+  index: -1
+leg_bl_sh
+  rotate: false
+  xy: 360, 560
+  size: 29, 41
+  orig: 29, 41
+  offset: 0, 0
+  index: -1
+leg_br
+  rotate: false
+  xy: 507, 560
+  size: 23, 34
+  orig: 23, 34
+  offset: 0, 0
+  index: -1
+leg_br_sh
+  rotate: false
+  xy: 291, 560
+  size: 32, 44
+  orig: 32, 44
+  offset: 0, 0
+  index: -1
+leg_fl
+  rotate: false
+  xy: 325, 560
+  size: 33, 43
+  orig: 33, 43
+  offset: 0, 0
+  index: -1
+leg_fl_sh
+  rotate: false
+  xy: 100, 560
+  size: 42, 52
+  orig: 42, 52
+  offset: 0, 0
+  index: -1
+leg_fr
+  rotate: false
+  xy: 144, 560
+  size: 48, 50
+  orig: 48, 50
+  offset: 0, 0
+  index: -1
+leg_fr_sh
+  rotate: false
+  xy: 1, 560
+  size: 59, 60
+  orig: 59, 60
+  offset: 0, 0
+  index: -1
+star
+  rotate: false
+  xy: 108, 622
+  size: 11, 11
+  orig: 11, 11
+  offset: 0, 0
+  index: -1
+tail
+  rotate: false
+  xy: 429, 560
+  size: 20, 37
+  orig: 20, 37
+  offset: 0, 0
+  index: -1
+tuft_ball
+  rotate: false
+  xy: 89, 622
+  size: 17, 16
+  orig: 17, 16
+  offset: 0, 0
+  index: -1
+tuft_q
+  rotate: false
+  xy: 391, 560
+  size: 36, 41
+  orig: 36, 41
+  offset: 0, 0
+  index: -1
+zzz
+  rotate: true
+  xy: 636, 560
+  size: 30, 30
+  orig: 30, 30
+  offset: 0, 0
+  index: -1

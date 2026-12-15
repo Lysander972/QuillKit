@@ -1,0 +1,9 @@
+begincodeV2
+name:CloseAchievement
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String achievements)
+  act 1101.this.FinishOperation()
+}
+endcode

@@ -1,0 +1,6 @@
+begincodeV2
+name:PreviousSolution
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.PreviousSolution()
+endcode

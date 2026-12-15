@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "9041cc73-ddbc-47e3-87e9-a92687490013",
+    "token": "f604d92621f28e716ccce62e6f4c3e3716f514cbc2588be831d3f3db56be74b3",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "bd19e476df63ae513e60a30f2ff0e05de58ba289c51e5b4ae89195d2ee66d2ad",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "877ee4e7926a182c4096084818cc0219560977567723c135f6cc0ac72d657c8c",
+    "subjects": [
+      {
+        "id": "9041cc73-ddbc-47e3-87e9-a92687490013",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "bd19e476df63ae513e60a30f2ff0e05de58ba289c51e5b4ae89195d2ee66d2ad"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"无直接上游。该条把 Canvas 渲染定为流程中的语法检查并拒绝导致渲染错误的修改，自身完整；残留序号 2. 表明原属列表。\",\n      \"suggestion\": \"把列表序号移到引文外，或补入同一次列表的相邻原话。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把渲染后端写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9041cc73-ddbc-47e3-87e9-a92687490013\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"bd19e476df63ae513e60a30f2ff0e05de58ba289c51e5b4ae89195d2ee66d2ad\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:58.677Z"
+}

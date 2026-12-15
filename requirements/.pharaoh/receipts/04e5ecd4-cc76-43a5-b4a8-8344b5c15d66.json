@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "04e5ecd4-cc76-43a5-b4a8-8344b5c15d66",
+    "token": "fb1cf87b52543997ee7fd2a1efd5cf81983910edb8f133ccf74f91bf2a5f6128",
+    "snapshot": {
+      "head": "5e747a3ecc6e9398baf19b0e57969219fcefd6de",
+      "index": "94006b008a511230cd26cdf5cb8c0712df518589",
+      "tree": "94006b008a511230cd26cdf5cb8c0712df518589",
+      "parents": [
+        "5e747a3ecc6e9398baf19b0e57969219fcefd6de"
+      ]
+    },
+    "fingerprint": "5e79be2143a9b91793b531adf75a55ae7ebd5546e57ecbc3c4a299d11889f7f3",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "cb8dfa07123c446071e230076868de1a425cf07f2bf0ca38e316929773de4cc5",
+    "subjects": [
+      {
+        "id": "04e5ecd4-cc76-43a5-b4a8-8344b5c15d66",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "5e79be2143a9b91793b531adf75a55ae7ebd5546e57ecbc3c4a299d11889f7f3"
+      },
+      {
+        "id": "aa73d8cd-4c0f-419d-86f4-bd8dd65fd5ad",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "cbf7d7cb002b92c9f0e5015c020aa81124b5be62e23e4378b6cbec19771415b1"
+      },
+      {
+        "id": "ca02ba7e-1f9a-42fd-b3de-c5ae705739ee",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "3720bd4bce8d2e43a944caa9d5f603bd3dba5c3cd45c5694080796f1dc6674fe"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求唯一 PatchMatcher 的分阶段匹配和测试区精确模式。设计按阶段匹配，测试区 exact，replaceAll 只走换行投影，模块属 mcp.logic。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从只读编辑集合和 UTF-16 偏移推出失败即终止整组；模糊多命中与零命中同样拒绝猜测。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"PatchRanges.match 的 exact 与 replaceAll 可核对。patch-matching.test.ts 断言 offsets [2,6]、Unicode 多候选空偏移、CRLF 顺序替换。ToolkitMcp 测试路径传入 exact true。\"\n    }\n  },\n  \"summary\": \"补丁匹配设计与失败边界测试一致。\",\n  \"schema\": 2,\n  \"need\": \"04e5ecd4-cc76-43a5-b4a8-8344b5c15d66\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5e79be2143a9b91793b531adf75a55ae7ebd5546e57ecbc3c4a299d11889f7f3\"\n}\n",
+  "recordedAt": "2026-12-14T12:00:06.440Z"
+}

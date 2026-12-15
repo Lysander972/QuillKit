@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "源码启动能力与根脚本及预加载约束共同覆盖隐藏执行和解释器拒绝，沿用既有后台入口。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "BackgroundProcess 解析引用、常量和启动选项，BackgroundScripts 用 Yarn AST 检查脚本的实际命令与转发，区分运行期和配置期职责。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "后台门禁四个场景验证遗漏隐藏参数被拒绝、明确隐藏通过、预加载配置漂移和封装解释器被识别。正式入口运行本次测试。"
+    }
+  },
+  "schema": 2,
+  "need": "5f36f203-ea6d-479c-a815-54ce9ac26bba",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "6c5207b0e5881ffad4129d187d02e699d5ec64398137730f6ac513589f0144c9"
+}

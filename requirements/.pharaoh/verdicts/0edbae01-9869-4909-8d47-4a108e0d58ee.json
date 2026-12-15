@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "摘录完整保留首屏尽快可见、进度持续展示、可预测进度条、各阶段异步跟踪、切换不丢状态、单向数据流及阶段用时刷新等原话要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "五条编号断言与测试导向的验收可直接追溯到用户原文；准确度目标与进度展示分离清楚，无额外捏造授权。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "主张即用户原话；下游 b25bd254 与 5405b650 设计将阶段事实、计时与切换保留落到启动快照和侧栏行为，可由现有验证正文对照。"
+    }
+  },
+  "schema": 2,
+  "need": "0edbae01-9869-4909-8d47-4a108e0d58ee",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "ce59dcd3dd452d1cbc0e3f1f487eda78f66c368980c3bdb23ee6fd1b43fc6c22"
+}

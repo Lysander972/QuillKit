@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "d585ad7a-fed1-4385-96ee-4b17311d3e19",
+    "token": "3fbac5dc691dcc2095a2ddf7127aad4eadf7da5eea34f1b1c911248a169b8c24",
+    "snapshot": {
+      "head": "115742b5b41a9dcf3da3847cd9059e221a817340",
+      "index": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
+      "tree": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
+      "parents": [
+        "115742b5b41a9dcf3da3847cd9059e221a817340"
+      ]
+    },
+    "fingerprint": "ba9f4a9e08f7e7d729751d2453be7da8e768dca54e95f616e3044647b44682cc",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7bbdbb11a3c569f0d07ca0e7c9876d17383024ff91e316ea382658564ad5feb6",
+    "subjects": [
+      {
+        "id": "d585ad7a-fed1-4385-96ee-4b17311d3e19",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "ba9f4a9e08f7e7d729751d2453be7da8e768dca54e95f616e3044647b44682cc"
+      },
+      {
+        "id": "19c10029-c2de-44c8-9299-f356d95cc1d7",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "896929495f124a04248166dba612cd0506afa8f7cdd909e9371e3234d2c6d926"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证分别对应计数、豁免、UUID 场景减少、百分比、Git 基线和实际失败步骤。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同一夹具经两种 builder 比较完整结果，直接检验复用前后语义与位置，验收方法符合本次变化。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"counts expanded 回归实际执行 needs 构图并核对 design 身份、完整 blocks 与 scenarios，其他现有用例断言覆盖下降与失败位置。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d585ad7a-fed1-4385-96ee-4b17311d3e19\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ba9f4a9e08f7e7d729751d2453be7da8e768dca54e95f616e3044647b44682cc\"\n}\n",
+  "recordedAt": "2026-12-10T11:14:10.401Z"
+}

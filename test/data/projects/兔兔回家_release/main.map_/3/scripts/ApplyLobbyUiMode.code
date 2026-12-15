@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:ApplyLobbyUiMode
+lines:
+act 1101.this.ApplyHomeMode()
+act 1101.this.ApplyLevelSelectMode()
+act 1101.this.ApplyEnergyMode()
+act 1101.this.ApplyRankingMode()
+act 1101.this.ApplySettingsMode()
+act 1101./stateless_utils.ApplyButtonsMode(var ui_buttons)
+endcode

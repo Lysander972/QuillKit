@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f8b4069b-aa92-466b-aa49-eab89257d2d4",
+    "token": "1171d13c0ca7a031946195868698f4ed2707133babfa39ef1dc19eac67396f38",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "55e581877e4dcf5a517d647b0a85972d5a08699e7a00d1be2e057294fb5688ba",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6ed41062a2c4d6e7fa9642248afab4dda8e2c992592c95ad70891bbfef88efa3",
+    "subjects": [
+      {
+        "id": "f8b4069b-aa92-466b-aa49-eab89257d2d4",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "55e581877e4dcf5a517d647b0a85972d5a08699e7a00d1be2e057294fb5688ba"
+      },
+      {
+        "id": "a4b15da9-4a80-49d4-90e8-95b765cd3834",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "f1c344ebc4bcc7f168a4dc915675c9b32c8b0a170d42a4205c79ac7990cd6c13"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"将直接作用域与聚合范围分开，原生模型约束和 TypeScript 事实核对对应上游。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"子级持有状态时聚合范围必须覆盖它，检查模块事实和层级可以定位漏报。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"模型保留 toolkit 身份并更新展示名。ArchitectureLifecycleValidation 包含声明、聚合与源码事实校验，反例明确预期的 workspace 缺口。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f8b4069b-aa92-466b-aa49-eab89257d2d4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"55e581877e4dcf5a517d647b0a85972d5a08699e7a00d1be2e057294fb5688ba\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.856Z"
+}

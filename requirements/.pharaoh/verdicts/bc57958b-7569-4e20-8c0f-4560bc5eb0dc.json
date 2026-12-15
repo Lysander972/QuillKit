@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "旧合同的相对路径、版本、缓存、原子操作和监听约束继续适用，新原文替代工程内链接跟随。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "旧版 WorkspacePath 按点前缀屏蔽文件与目录，GuidGuard 的资产特定范围独立，明确保留正常载体目录。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "标出可在旧补丁分支直接核对的两个 WorkspacePath 判定，并说明 node_modules 的新增来源。"
+    }
+  },
+  "summary": "旧合同的相对路径、版本、缓存、原子操作和监听约束继续适用，新原文替代工程内链接跟随。",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "schema": 2,
+  "need": "bc57958b-7569-4e20-8c0f-4560bc5eb0dc",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "7436a096a8f782279c18dbd8c7950572cd70921ad17b5aa7c68654c01f0e4a6d"
+}

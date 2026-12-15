@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "04718a35-26c9-4b21-a298-0f5c2b6e633e",
+    "token": "25752c9150ebabcc29036d68681dc9d35f6c35eb1c91ee53b809f2ec66644d90",
+    "snapshot": {
+      "head": "1501e8ccf994d0b935279118d93447d48f1b2d41",
+      "index": "7c7cec59830ed6ec23fd40daa3be39f0936ebee3",
+      "tree": "7c7cec59830ed6ec23fd40daa3be39f0936ebee3",
+      "parents": [
+        "1501e8ccf994d0b935279118d93447d48f1b2d41"
+      ]
+    },
+    "fingerprint": "0ac91fa8a42dc63e181d75be2a329b9973036cb359726987495724f97360df39",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c8c97e2e9e50eb00adbbae4e0a7b293c0bf3581aa581584f02ecd139a7b7972d",
+    "subjects": [
+      {
+        "id": "04718a35-26c9-4b21-a298-0f5c2b6e633e",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "0ac91fa8a42dc63e181d75be2a329b9973036cb359726987495724f97360df39"
+      },
+      {
+        "id": "b72cfb75-2a9b-45ec-90a7-6f10c6b23938",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "3ce8f625cf6aa80369aa697d1042e093d0c5ac8ba31d69e1e676811078672588"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖启动、刷新、原子替换、孤立清扫和原始语料保全。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用预替换屏障和真实工作路径分别验证无暂存伴生及已有冗余的删除。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"配置、Host 更新及工程渲染的 61 项定向测试通过，隔离回归比较原始夹具和副本。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"04718a35-26c9-4b21-a298-0f5c2b6e633e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0ac91fa8a42dc63e181d75be2a329b9973036cb359726987495724f97360df39\"\n}\n",
+  "recordedAt": "2026-12-13T12:12:57.898Z"
+}

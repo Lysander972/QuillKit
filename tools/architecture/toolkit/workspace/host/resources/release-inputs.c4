@@ -1,0 +1,17 @@
+model {
+  extend toolkit.workspace.host {
+    release_inputs = container '发行资源装配' {
+      #common
+      description 'VS Code 与 Pi 提供各自发行包路径，共用 SDK 和字体加载入口。首帧 Worker 独立加载 WASM。Host 发行输入携带惰性 CPU 后端，交互预览、编辑校验和资产服务首次使用时加载并验证字体。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/host/resources'
+        boundedContext 'host'
+        domainLayer 'infrastructure'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/host/resources/*.ts']
+        classes ['src/toolkit/workspace/host/resources/HostResources.ts#HostResources']
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+model {
+  extend toolkit.script.language.format {
+    second = container '第三阶段：Context 与扩展 TS AST' {
+      #common
+      description 'DeviceTsConverter 只在零件 Context 和扩展 TS AST（TsViewAst）之间转换。写回显式接收原 Context 和 basis。树内节点表达禁用语法。调用由唯一压缩表或目标签名确定，常量映射消费已生成的内联 Canvas TSX 片段。扩展树不缓存。'
+      metadata {
+        sourcePath 'src/toolkit/script/language/format/ts_conversion'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/language/format/ts_conversion/*.ts']
+      }
+    }
+  }
+}
+views {
+  view bescript_second_layer of toolkit.script.language {
+    title '第二层：零件 Context 与官方 TS AST 的转换边界'
+    include toolkit.script.language.format.second
+    include toolkit.script.language.format.local_ast
+    include toolkit.script.language.format.device_context
+    include toolkit.canvas.formats.logic
+    include toolkit.project.*
+    include specifications.bescript
+  }
+}

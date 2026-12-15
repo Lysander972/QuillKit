@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "1cd68b5a-0bad-42a5-8247-297a7d1b0831",
+    "token": "4f50e66999c8157b02f75dcb6736093090734fe12202db317701b54e84f5616d",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "01fa074744a05f7226fbdac51fd2ec7d61edcb3f83792ef4eea925567daf79bb",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e6db6a62713fa06eb1c161b23419899cd568e5a0d7889478dc60a846dbd89bcc",
+    "subjects": [
+      {
+        "id": "1cd68b5a-0bad-42a5-8247-297a7d1b0831",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "01fa074744a05f7226fbdac51fd2ec7d61edcb3f83792ef4eea925567daf79bb"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话要求九宫格裁切和边距对齐 Unity 行为，验收对象明确。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把具体裁切公式写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1cd68b5a-0bad-42a5-8247-297a7d1b0831\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"01fa074744a05f7226fbdac51fd2ec7d61edcb3f83792ef4eea925567daf79bb\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.152Z"
+}

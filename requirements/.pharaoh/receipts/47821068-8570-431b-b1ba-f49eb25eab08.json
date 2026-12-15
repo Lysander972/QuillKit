@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "47821068-8570-431b-b1ba-f49eb25eab08",
+    "token": "9fece21731ebf94e62a3a7f0244ea2ac573c3c572a6f5c6e10df030560b5082c",
+    "snapshot": {
+      "head": "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5",
+      "index": "08d8e35ae2865cbecb28c6bd25bd055c03587f19",
+      "tree": "08d8e35ae2865cbecb28c6bd25bd055c03587f19",
+      "parents": [
+        "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5"
+      ]
+    },
+    "fingerprint": "34d94543f35922b6ac468d2019145e0cf8553a2deefff488686639b6f05f3309",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fb1c5c70148f5d2ff92cffd827fd3ed7474d2c4f0e76819e18d7cc492dc16872",
+    "subjects": [
+      {
+        "id": "47821068-8570-431b-b1ba-f49eb25eab08",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "34d94543f35922b6ac468d2019145e0cf8553a2deefff488686639b6f05f3309"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整摘录用户最后一条消息的三段，保留其余 Lint、三类差异和新版单独验收要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同一原文保留逐条对齐、入图和行为验收之间的关系。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可在当前会话核对，尤其保留不要求直接运行旧版。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"47821068-8570-431b-b1ba-f49eb25eab08\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"34d94543f35922b6ac468d2019145e0cf8553a2deefff488686639b6f05f3309\"\n}\n",
+  "recordedAt": "2026-12-07T18:36:09.769Z"
+}

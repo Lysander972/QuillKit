@@ -1,0 +1,22 @@
+model {
+  extend toolkit.assets.delivery.candidate_lifecycle {
+    candidates = container '工程外字节暂存' {
+      #common
+      description '工作区内唯一暂存职责。保存已校验的生成输出字节，交付可重读标识并随候选寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。'
+      metadata {
+        sourcePath 'src/toolkit/assets/delivery/candidate_lifecycle/candidates'
+        boundedContext 'assets'
+        domainLayer 'infrastructure'
+        resource ['workspace', '工程外候选文件组', '保管待确认的生成结果', '确认、丢弃或关闭时释放暂存']
+        directLifecycle 'workspace'
+        aggregateLifecycle 'workspace'
+        files ['src/toolkit/assets/delivery/candidate_lifecycle/candidates/*.ts']
+      }
+      storage = container '暂存标识与独立字节流' {
+
+        description '单次消费产物字节流，按暂存标识打开独立读取流。释放指定内容，Host 关闭并结清资产任务后回收所属暂存。绝对路径限文件 IO。'
+        metadata { methods ['src/toolkit/assets/delivery/candidate_lifecycle/candidates/AssetCandidates.ts#AssetCandidates.store', 'src/toolkit/assets/delivery/candidate_lifecycle/candidates/AssetCandidates.ts#AssetCandidates.read', 'src/toolkit/assets/delivery/candidate_lifecycle/candidates/AssetCandidates.ts#AssetCandidates.release'] }
+      }
+    }
+  }
+}

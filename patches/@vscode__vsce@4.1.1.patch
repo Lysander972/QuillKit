@@ -1,0 +1,49 @@
+diff --git a/out/npm.js b/out/npm.js
+--- a/out/npm.js
++++ b/out/npm.js
+@@ -47,9 +47,11 @@
+ }
+-function exec(command, options = {}, cancellationToken) {
++function exec(args, options = {}, cancellationToken) {
++    const file = process.platform === 'win32' ? process.execPath : 'npm';
++    const argv = process.platform === 'win32' ? [path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js'), ...args] : args;
+     return new Promise((c, e) => {
+         let disposeCancellationListener = null;
+-        const child = cp.exec(command, { ...options, encoding: 'utf8' }, (err, stdout, stderr) => {
++        const child = cp.execFile(file, argv, { ...options, encoding: 'utf8', windowsHide: true, detached: false }, (err, stdout, stderr) => {
+             if (disposeCancellationListener) {
+                 disposeCancellationListener();
+                 disposeCancellationListener = null;
+             }
+@@ -70,5 +72,5 @@
+ async function checkNPM(cancellationToken) {
+-    const { stdout } = await exec('npm -v', {}, cancellationToken);
++    const { stdout } = await exec(['-v'], {}, cancellationToken);
+     const version = stdout.trim();
+     if (/^3\.7\.[0123]$/.test(version)) {
+         throw new Error(`npm@${version} doesn't work with vsce. Please update npm: npm install -g npm`);
+@@ -80,5 +82,5 @@
+ function getNpmDependencies(cwd) {
+     return checkNPM()
+-        .then(() => exec('npm list --production --parseable --depth=99999 --loglevel=error', { cwd, maxBuffer: 5000 * 1024 }))
++        .then(() => exec(['list', '--production', '--parseable', '--depth=99999', '--loglevel=error'], { cwd, maxBuffer: 5000 * 1024 }))
+         .then(({ stdout }) => stdout.split(/[\r\n]/).filter(dir => path.isAbsolute(dir)));
+ }
+@@ -142,9 +144,9 @@
+     packagedDependencies.forEach(visit);
+     return reached.values;
+ }
+ async function getYarnProductionDependencies(cwd, packagedDependencies) {
+-    const raw = await new Promise((c, e) => cp.exec('yarn list --prod --json', { cwd, encoding: 'utf8', env: { DISABLE_V8_COMPILE_CACHE: "1", ...process.env }, maxBuffer: 5000 * 1024 }, (err, stdout) => (err ? e(err) : c(stdout))));
++    const raw = await new Promise((c, e) => cp.execFile('yarn', ['list', '--prod', '--json'], { cwd, encoding: 'utf8', windowsHide: true, detached: false, env: { DISABLE_V8_COMPILE_CACHE: "1", ...process.env }, maxBuffer: 5000 * 1024 }, (err, stdout) => (err ? e(err) : c(stdout))));
+     const match = /^{"type":"tree".*$/m.exec(raw);
+     if (!match || match.length !== 1) {
+         throw new Error('Could not parse result of `yarn list --json`');
+     }
+@@ -198,5 +200,5 @@
+ function getLatestVersion(name, cancellationToken) {
+     return checkNPM(cancellationToken)
+-        .then(() => exec(`npm show ${name} version`, {}, cancellationToken))
++        .then(() => exec(['show', name, 'version'], {}, cancellationToken))
+         .then(parseStdout);
+ }

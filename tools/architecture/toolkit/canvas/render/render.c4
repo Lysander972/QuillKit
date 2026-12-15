@@ -1,0 +1,93 @@
+model {
+  extend toolkit.canvas {
+    render = container 'Canvas CPU 渲染引擎' {
+      #build
+      description 'CanvasDocument、viewport、资源字节、调色板和字体确定共享布局及绘制。Host 用同一会话输出 PNG 及节点几何；播放在 Webview 复用布局和绘制资源。'
+      metadata {
+        testStrategy 'high'
+        sourcePath 'src/toolkit/canvas/render'
+        boundedContext 'canvas'
+        domainLayer 'infrastructure'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/canvas/render/*.ts']
+        entries ['src/toolkit/canvas/render/CanvasViewSchema.ts']
+      }
+      contracts = container 'CanvasDocument 与渲染合同' {
+        description '持久化 Fields、节点类型、布局与文本结果、完整输入及 PNG 输出合同；资源按文档引用标识绑定字节，来源路径由调用方提供。工程资源使用工程相对路径，未入库资源使用候选成员名。PNG 同次携带节点索引链、名称、类型及 viewport 四角供树形视图和选中高亮使用，不承担解析或绘制。'
+        metadata {
+          interfaces ['src/toolkit/canvas/render/RenderContracts.ts#CanvasRenderInput', 'src/toolkit/canvas/render/RenderContracts.ts#CanvasRenderResult', 'src/toolkit/canvas/render/RenderContracts.ts#CanvasViewport', 'src/toolkit/canvas/render/CanvasTypesBase.ts#Vector3', 'src/toolkit/canvas/render/CanvasTypesBase.ts#CanvasColor', 'src/toolkit/canvas/render/CanvasPlaybackData.ts#CanvasPlaybackData']
+        }
+      }
+      schema = container '结构化节点 Schema' { description '声明结构化 Canvas 节点的确定类型字段；TSX 解析归纯转换，本节点不执行解析或绘制。' metadata { interfaces ['src/toolkit/canvas/render/CanvasViewSchema.ts#CanvasUISchema'] } }
+      dom_schema = container '文档输入校验' {
+        description '严格校验结构化文档，按唯一映射表提取与节点身份和顺序对应的节点专属 Option Schema，供同次布局及绘制消费；保留原文档，不将投影写回持久化字段。'
+        metadata { staticMethods ['src/toolkit/canvas/render/CanvasDocumentValidator.ts#CanvasDocumentValidator.validate'] }
+      }
+      nodes = container '节点能力调度' { description '按节点类型固定顺序调用能力；不持有 DOM。' metadata { staticMethods ['src/toolkit/canvas/render/CanvasNodeDispatch.ts#CanvasNodeDispatch.draw'] } }
+      fields = container '特性有效值' { description '唯一字段默认值与启用白名单，不修改持久化输入。' metadata { classes ['src/toolkit/canvas/render/CanvasFieldValues.ts#CanvasFieldValues'] staticMethods ['src/toolkit/canvas/render/CanvasFieldValues.ts#CanvasFieldValues.resolve'] } }
+      images = container '图片合成' { description '资源字节解码、九宫格、渐变与颜色乘法；使用 CPU 图形后端。' metadata { classes ['src/toolkit/canvas/render/CanvasImageComposition.ts#CanvasImageComposition'] staticMethods ['src/toolkit/canvas/render/CanvasImageComposition.ts#CanvasImageComposition.draw'] } }
+      values = container '富文本解析' { description '只解析原版富文本方言；持久化字段、枚举、颜色与 GUID 使用 Canvas 领域合同，不复制转换层解析器。' metadata { classes ['src/toolkit/canvas/render/CanvasRuntimeUtils.ts#RichTextParser'] staticMethods ['src/toolkit/canvas/render/CanvasRuntimeUtils.ts#RichTextParser.parse'] } }
+      layout = container '确定性布局计算' { description '按校验后的节点专属字段与固定字体度量计算矩形、裁剪与文本行；布局树携带对应节点身份及有效值，供节点绘制和子节点布局使用，结果只存在当前渲染会话。' metadata { classes ['src/toolkit/canvas/render/CpuCanvasLayout.ts#CpuCanvasLayout'] interfaces ['src/toolkit/canvas/render/CpuCanvasLayout.ts#CanvasLayoutNode'] staticMethods ['src/toolkit/canvas/render/CpuCanvasLayout.ts#CpuCanvasLayout.layout'] } }
+      features = container '节点绘制特性' { description '按节点类型与固定能力顺序编排矩形、文本、滚动内容和 Spine 网格绘制；图片、九宫格与渐变合成委托 images，共用同次布局和 CPU 会话。' metadata { classes ['src/toolkit/canvas/render/CpuCanvasNodes.ts#CpuCanvasNodes', 'src/toolkit/canvas/render/CpuSpine.ts#CpuSpine'] staticMethods ['src/toolkit/canvas/render/CpuCanvasNodes.ts#CpuCanvasNodes.draw'] } }
+      raster = container 'CPU 光栅化与 PNG 编码' {
+        description 'CanvasKit WASM/Skia 软件 surface 承担字体度量、文字、路径、位图与网格，禁用 GPU。'
+        metadata { classes ['src/toolkit/canvas/render/CpuRasterSurface.ts#CpuRasterSurface'] }
+      }
+      state = container '渲染会话与资源结算' { description '会话拥有解码纹理、字体、着色器和 Spine 姿态实例。文字度量和段落由同一经校验的字体提供器驱动。播放复用校验后的布局和这些资源，以页面时钟推进姿态；PNG 使用同一管线。' metadata { classes ['src/toolkit/canvas/render/CpuRenderSession.ts#CpuRenderSession'] staticMethods ['src/toolkit/canvas/render/CanvasRenderer.ts#CanvasRenderer.validateFonts'] } }
+      entry = container 'Host 的 PNG 输出' {
+        description 'CanvasRenderer 在 Node 调用共享绘制会话，生成 PNG、资源指纹和节点几何。对本次实际参与绘制的资源、字体和调色板字节计算一次 SHA-256 资源指纹，随 PNG 交付。预览缓存只用实体 revision 与视口等结构化身份，禁止再对同一批字节摘要。'
+        metadata {
+          hash 'sha256'
+          staticMethods ['src/toolkit/canvas/render/CanvasRenderer.ts#CanvasRenderer.render']
+        }
+      }
+    }
+  }
+  toolkit.canvas.render.schema -> toolkit.canvas.render.contracts '文档节点类型'
+  toolkit.canvas.render.dom_schema -> toolkit.canvas.render.schema '提取节点专属字段'
+  toolkit.canvas.render.layout -> toolkit.canvas.render.dom_schema '消费同次校验后的节点字段与身份'
+  toolkit.canvas.render.nodes -> toolkit.canvas.render.features '递归顺序由调度拥有，节点投影由特性拥有'
+  toolkit.canvas.render.nodes -> toolkit.canvas.render.layout '消费确定布局节点'
+  toolkit.canvas.render.nodes -> toolkit.canvas.render.contracts '仅使用同次绘制的能力合同'
+  toolkit.canvas.render.fields -> toolkit.canvas.render.contracts '消费节点类型白名单'
+  toolkit.canvas.render.fields -> toolkit.canvas.render.schema '消费唯一节点 Schema'
+  toolkit.canvas.render.images -> toolkit.canvas.render.layout '消费同一布局结果'
+  toolkit.canvas.render.images -> toolkit.canvas.render.contracts '通过同一绘制合同解析资源'
+  toolkit.canvas.render.features -> toolkit.canvas.render.images '复用节点投影输入和同次会话合同'
+  toolkit.canvas.render.values -> toolkit.canvas.render.contracts '产生具名文本段'
+  toolkit.canvas.render.layout -> toolkit.canvas.render.contracts '交付唯一布局结果'
+  toolkit.canvas.render.layout -> toolkit.canvas.render.fields '持有节点有效值的唯一布局结果'
+  toolkit.canvas.render.layout -> toolkit.canvas.render.values '持有解析后的同次文本段'
+  toolkit.canvas.render.raster -> toolkit.canvas.render.contracts '像素与 PNG 结果'
+  toolkit.canvas.render.state -> toolkit.canvas.render.contracts '会话与资源状态'
+  toolkit.canvas.render.state -> toolkit.canvas.render.raster '会话拥有独占软件 surface'
+  toolkit.canvas.render.state -> toolkit.canvas.render.dom_schema '文档校验'
+  toolkit.canvas.render.state -> toolkit.canvas.render.nodes '能力调度'
+  toolkit.canvas.render.state -> toolkit.canvas.render.layout '布局阶段'
+  toolkit.canvas.render.entry -> toolkit.canvas.render.raster '内存软件 surface'
+  toolkit.canvas.render.entry -> toolkit.canvas.render.state '独占会话与资源结算'
+  toolkit.canvas.render.entry -> toolkit.canvas.render.contracts '唯一入口输入输出'
+  toolkit.canvas.render -> toolkit.canvas.formats.logic '复用唯一 Canvas 文档与节点合同'
+  toolkit.canvas.render -> specifications.canvas_render
+  canvas.renderer_support -> specifications.canvas_render
+  canvas.renderer_support -> toolkit.canvas.formats.logic '将同一个节点树投影为归档渲染夹具的输入'
+  canvas.renderer_support -> toolkit.canvas.render '对照双方共用布局视口尺寸'
+  canvas.renderer_support -> toolkit.foundation.failures
+  canvas.renderer_tests -> toolkit.canvas.render '验证 PNG 像素、资源失败与 CPU 后端'
+  canvas.renderer_tests -> canvas.renderer_support '复用官方 CPU 后端初始化边界'
+  canvas.renderer_tests -> fixtures.workspace '遍历独立与内联 Canvas 语料'
+  canvas.renderer_tests -> toolkit.workspace.state.files '以只读方式打开各语料工程'
+  canvas.renderer_tests -> toolkit.workspace.state.entities.service '从工程快照读取 GUID 和导入尺寸'
+  canvas.renderer_tests -> toolkit.project.logic '从工程快照选择独立 Canvas 实体'
+  canvas.renderer_tests -> toolkit.workspace.delivery.inspection.preview '读取语料工程的调色板'
+  canvas.renderer_tests -> toolkit.canvas.render.entry '验证文档经唯一入口交付 PNG'
+  canvas.renderer_tests -> toolkit.canvas.render.contracts '核对渲染前后的完整请求输入'
+  toolkit.workspace.delivery.inspection.preview -> toolkit.canvas.render.entry '调用唯一 CPU PNG 入口'
+  toolkit.workspace.delivery.inspection.preview -> toolkit.canvas.render.contracts '复用 viewport、固定字体与完整 PNG 输出合同'
+  tools.cli -> toolkit.canvas.render '复用 CanvasKit 初始化校验，验证发布包字体'
+  frontend.ui -> toolkit.canvas.render '播放会话直接绘制到 Canvas，复用同一校验、布局和节点绘制'
+  toolkit.workspace.host.composition.tests -> toolkit.canvas.render '验证快照出图计数及播放首帧'
+  canvas.renderer_tests -> toolkit.canvas.formats.logic '由真实转换构造合法文档，以二进制前后比较验证输入保真'
+}
+views { view canvas_render of toolkit.canvas.render { include toolkit.canvas.render.* } }

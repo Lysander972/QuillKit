@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "c80a8371-8976-4d64-97fd-428df38ccbe5",
+    "token": "077094ce6ec87fc7f4e45c45870e5c980cd4235153d659154e5f398c354d0232",
+    "snapshot": {
+      "head": "48c087c6855325b5a0eb739f1c22c8fc0c5535bd",
+      "index": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "tree": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "parents": [
+        "48c087c6855325b5a0eb739f1c22c8fc0c5535bd"
+      ]
+    },
+    "fingerprint": "f2a2c80799018742f7a3f1f09d93af15256db63c98edfaa60dce3f103f128adb",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f2b675ed82ec1edf5e23a7aac12aa64dcc549fc1065b84d9b1a34267325a77b3",
+    "subjects": [
+      {
+        "id": "c80a8371-8976-4d64-97fd-428df38ccbe5",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "f2a2c80799018742f7a3f1f09d93af15256db63c98edfaa60dce3f103f128adb"
+      },
+      {
+        "id": "ebe75097-c214-448d-9678-4745c865b1d5",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "d2ad49e603c3818a0f13d03f2c868e74fced5141897b79a66c0b651f810b0c8b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保持宿主分包、压缩与同提交审计，补全三类事件的源码比较职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"完整检出包含第一父提交，手动发布可在不依赖推送载荷的情况下比较实际变更，其他事件保持各自基线。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ExtensionPackage 与 NodeBundles 对应两个宿主。真实工作流求值测试覆盖三种事件，安装测试运行了两份产物。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c80a8371-8976-4d64-97fd-428df38ccbe5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f2a2c80799018742f7a3f1f09d93af15256db63c98edfaa60dce3f103f128adb\"\n}\n",
+  "recordedAt": "2026-12-15T08:28:45.840Z"
+}

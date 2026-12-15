@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "公开指南与维护者 PR 检查分开"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "沿用格式工具和事件校验避免扩大贡献治理"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "场景分别覆盖完整正文及空验证章节的准确诊断"
+    }
+  },
+  "schema": 2,
+  "need": "96b330a6-3ebb-422a-a237-952de74fbd1b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "4566e7397de1c3edcd7901525056bbcbad7fdbf05c15213564f176e2b475618f"
+}

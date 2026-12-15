@@ -1,0 +1,18 @@
+begincodeV2
+private:1
+name:ResolveLevelWindow
+params:String phase
+return:String window
+lines:
+String window=fun create.string(String none)
+Bool result=act 1101.this.IsResultPhase(var phase)
+if{fun create.bool(var result)
+  String window=fun create.string(String level_result)
+}
+if{fun string.equal(var phase:String solution_confirm)
+  String window=fun create.string(String level_solution_confirm)
+}
+if{fun string.equal(var phase:String solution_show)
+  String window=fun create.string(String level_solution)
+}
+endcode

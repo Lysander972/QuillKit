@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2215898f-a024-4468-85cf-5690e00ab8d7",
+    "token": "54d28b608289e59033d9fb46d1ea1627202e75a88be8c2a627e9cc34193d1e5b",
+    "snapshot": {
+      "head": "e26862f821bdd839c65fef7eaf9a9cf27bed03f8",
+      "index": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
+      "tree": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
+      "parents": [
+        "e26862f821bdd839c65fef7eaf9a9cf27bed03f8"
+      ]
+    },
+    "fingerprint": "ae3024457ae358f30de50039bc053087c427e016fbad8d618b1e6f3b7c62d9c3",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6f43e9660b3559f8818f6aae24612480978c68344dc78304df7fa360e5f75c93",
+    "subjects": [
+      {
+        "id": "2215898f-a024-4468-85cf-5690e00ab8d7",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "ae3024457ae358f30de50039bc053087c427e016fbad8d618b1e6f3b7c62d9c3"
+      },
+      {
+        "id": "abe72db1-312f-4c8a-9ce3-c445a5817adc",
+        "type": "design",
+        "relation": "implements",
+        "hash": "500bc0a44b4ca49dd766955cfebdc99d4d243271e700b18ef842402de56daed8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现以真实包清单识别来源和目标，跨包使用公开 exports，同包保留相对引用。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"模块说明符经现有结构化规则处理，工作区依赖声明给跨包导入提供单向边界，包内依赖仍由 LikeC4 约束。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 使用 ModuleImportRules，当前产品源码通过根静态检查的该阶段，跨包导入 BDD 覆盖接受与拒绝。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2215898f-a024-4468-85cf-5690e00ab8d7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ae3024457ae358f30de50039bc053087c427e016fbad8d618b1e6f3b7c62d9c3\"\n}\n",
+  "recordedAt": "2026-12-10T04:58:49.319Z"
+}

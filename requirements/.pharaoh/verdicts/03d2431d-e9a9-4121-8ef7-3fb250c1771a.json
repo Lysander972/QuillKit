@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "check:message + stripspace + type(scope):subject 与上游决策「恢复提交标题而非套用 PR 规则」一致，并保留 merge 标题例外。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从现有 hook/CLI 出发，推导单行标题专用表达式与 72×15 行限制，明确区分 PR 标题集合不同。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Gherkin 场景可直接驱动 commit-msg 行为测试；未在本条重复命令名以外的实现细节。",
+      "suggestion": "在 verification 条目中点名 check:message 测试文件路径（若已登记则交叉链接）。"
+    }
+  },
+  "summary": "提交消息设计与恢复标题决策一致，行为场景完备。",
+  "schema": 2,
+  "need": "03d2431d-e9a9-4121-8ef7-3fb250c1771a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "36694f549145467dd5f77acc6d6404f1d8ea18e078ca7dc0e5cc286c9c78fa5e"
+}

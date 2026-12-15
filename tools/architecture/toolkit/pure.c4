@@ -1,0 +1,6 @@
+model {
+  toolkit.canvas.formats.logic -> toolkit.foundation.typescript
+  toolkit.script.language.format.third -> toolkit.foundation.typescript
+  toolkit.foundation.typescript -> specifications.canvas
+  toolkit.foundation.typescript -> specifications.bescript
+}

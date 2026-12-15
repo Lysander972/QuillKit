@@ -1,0 +1,8 @@
+begincodeV2
+name:DebugResetProgress
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.DebugClearProgress()
+UILabel status=varf Canvas.gm_canvas.readUILabel(String Root/Panel/Window/Status)
+varf UILabel.status.text(String 关卡进度已重置)
+endcode

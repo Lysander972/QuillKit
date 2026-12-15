@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:OpenLevel
+lines:
+act 1101.this.ClearMotions(var live_board)
+List heart_elapsed=fun create.list()
+Float firstHeart=fun create.float(Float 0.3)
+Float secondHeart=fun create.float(Float 0.3)
+Float thirdHeart=fun create.float(Float 0.3)
+varf List.heart_elapsed.add2(var firstHeart:var secondHeart:var thirdHeart)
+Bool dragging=fun create.bool(Bool 0)
+Long last_time=fun create.long(Long -1)
+endcode

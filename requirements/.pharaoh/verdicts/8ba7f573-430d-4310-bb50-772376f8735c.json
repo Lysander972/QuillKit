@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策保留解释要求的真实接线检查与业务写入控制，并建立可复算的依赖比较依据。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "列出现有 LikeC4、TypeScript 与真实工作区测试能力，说明边按解析结果计数的必要性。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "架构预算测试用真实导入暴露环及超限，编辑边界用真实字节证明。"
+    }
+  },
+  "schema": 2,
+  "need": "8ba7f573-430d-4310-bb50-772376f8735c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9231cfd6fdaed2d3610d7c4220eb7d2283ffca07c2f94934320eb0efc6e94a23"
+}

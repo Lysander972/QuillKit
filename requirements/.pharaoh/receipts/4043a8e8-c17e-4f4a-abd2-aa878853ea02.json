@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "4043a8e8-c17e-4f4a-abd2-aa878853ea02",
+    "token": "416c31d67ab1ba8764641ce40bfd40cc5fd7308eed9a71f3f369eba0d173ca5a",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "77b4a7b079b9d02bd5ae8457e477e36a6829dd1b",
+      "tree": "77b4a7b079b9d02bd5ae8457e477e36a6829dd1b",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "2a8e58dedeac083bd213758241dea6b1d5f86aa522c1f76b391fab3fadb3b0c8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "efc0e358ccad7b76bcef68ead885b1a11a999ef11f1cb09d2d8c861bfc635153",
+    "subjects": [
+      {
+        "id": "4043a8e8-c17e-4f4a-abd2-aa878853ea02",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "2a8e58dedeac083bd213758241dea6b1d5f86aa522c1f76b391fab3fadb3b0c8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"摘录保留了即时生成和拒绝旧语法的原话，以及构造、Canvas、地图和事件的连续要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"将语法适用范围与具体构造形式放在同一来源，保留了旧视图不会并存这一前提。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"来源逐段给出用户原话，能与当前会话逐段核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4043a8e8-c17e-4f4a-abd2-aa878853ea02\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2a8e58dedeac083bd213758241dea6b1d5f86aa522c1f76b391fab3fadb3b0c8\"\n}\n",
+  "recordedAt": "2026-12-06T22:32:47.199Z"
+}

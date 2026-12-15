@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "05758451-0850-4e8e-a8be-53f8c939f88e",
+    "token": "3216a38a67cc200289c40418a17b74db4b830511382c12b8dae3748dcd04ae9f",
+    "snapshot": {
+      "head": "11fd6c349dcaed61c848af9884500e2030d659d1",
+      "index": "78846669e678b4bb3acbd161b0f5e437c6a15553",
+      "tree": "78846669e678b4bb3acbd161b0f5e437c6a15553",
+      "parents": [
+        "11fd6c349dcaed61c848af9884500e2030d659d1"
+      ]
+    },
+    "fingerprint": "808d89914d80444926df0182e36505ff71ec0eb70972997d2fa9303164f4ad3f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6805e4dce14b42b9940bdd3353e65e2716b63e9a2e6cb386ad839bfc5f79189d",
+    "subjects": [
+      {
+        "id": "05758451-0850-4e8e-a8be-53f8c939f88e",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "808d89914d80444926df0182e36505ff71ec0eb70972997d2fa9303164f4ad3f"
+      },
+      {
+        "id": "419f1b0c-b520-4c40-8bc2-c99c9cd93447",
+        "type": "design",
+        "relation": "implements",
+        "hash": "194f0be3d1085dfb60532e29e5e186b0abf4d3f4b12ddb646e23fa27a63418fc"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现条目承接全局初值、作用域读写与逐项断言，保留原 Float 请求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"复用视图变量投影判定类型，请求内创建 GameTestGlobals 并单独解析期望。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"基础类型场景通过真实 MCP 验证 64 位边界、错类型用例定位及 UI 引用转移。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"05758451-0850-4e8e-a8be-53f8c939f88e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"808d89914d80444926df0182e36505ff71ec0eb70972997d2fa9303164f4ad3f\"\n}\n",
+  "recordedAt": "2026-12-08T18:15:54.469Z"
+}

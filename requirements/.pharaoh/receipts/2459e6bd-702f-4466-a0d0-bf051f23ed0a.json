@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2459e6bd-702f-4466-a0d0-bf051f23ed0a",
+    "token": "ef531b1964075719cf44d8bd76d5c8047ef9f961efa71d15a2cd37afd57d909c",
+    "snapshot": {
+      "head": "30ab19d634f84d1e1befd755d98397bb49c37566",
+      "index": "77c45fe545a0f346c7ae2a6cd2e387f9be7eb37e",
+      "tree": "77c45fe545a0f346c7ae2a6cd2e387f9be7eb37e",
+      "parents": [
+        "30ab19d634f84d1e1befd755d98397bb49c37566"
+      ]
+    },
+    "fingerprint": "3d0aca633e153180e21e28946251da4c75bcadcec66abc4ce8e5663439a9bd03",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f1406d18101de16091ce59d12d28a97913042d7177f9dd6491d87613f86e756d",
+    "subjects": [
+      {
+        "id": "2459e6bd-702f-4466-a0d0-bf051f23ed0a",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "3d0aca633e153180e21e28946251da4c75bcadcec66abc4ce8e5663439a9bd03"
+      },
+      {
+        "id": "b775e9e5-b236-4882-b045-5ff174eb402a",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "451711213810ca306a85e5ad8474fc0058aa5d68ad80e3bb8833239d81ca7fd3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"model\": \"unknown\",\n  \"summary\": \"以生产 Worker 和真实转换结果检查 wire 改动。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证继续比较完整 TS 和位置映射，覆盖多个绑定共享 AST 的同一数据合同。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"真实转换入口同时检查源数据投影和跨线程恢复结果，边界由生产 Worker 自己执行。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"5 项 ts_conversion.test.ts 全部通过；全量 1278 项测试通过，MCP 计时复测写回 106087 字节并低于 1 秒。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2459e6bd-702f-4466-a0d0-bf051f23ed0a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3d0aca633e153180e21e28946251da4c75bcadcec66abc4ce8e5663439a9bd03\"\n}\n",
+  "recordedAt": "2026-12-13T08:00:53.051Z"
+}

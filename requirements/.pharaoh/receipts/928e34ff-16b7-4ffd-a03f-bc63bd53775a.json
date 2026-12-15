@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "928e34ff-16b7-4ffd-a03f-bc63bd53775a",
+    "token": "275cb4da40e21bb9bbaf74b1d612ac7b7820017e20a3a0e0655bd56b1a28754d",
+    "snapshot": {
+      "head": "1501e8ccf994d0b935279118d93447d48f1b2d41",
+      "index": "7c7cec59830ed6ec23fd40daa3be39f0936ebee3",
+      "tree": "7c7cec59830ed6ec23fd40daa3be39f0936ebee3",
+      "parents": [
+        "1501e8ccf994d0b935279118d93447d48f1b2d41"
+      ]
+    },
+    "fingerprint": "5708c311eee734ef0ff010bd7623785c30faf42cc93ce72536c5010bd728df3f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4c321d6d4b8fab4ca9828810dc7f045d66fa22dfad27f66d0697e00d270e8e2e",
+    "subjects": [
+      {
+        "id": "928e34ff-16b7-4ffd-a03f-bc63bd53775a",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "5708c311eee734ef0ff010bd7623785c30faf42cc93ce72536c5010bd728df3f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"运行时工作区按资格保留或补齐伴生并清理孤立项，原始夹具保留游戏留下的状态。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原文分别约束运行时结果和测试数据只读，具体测试隔离方式留给验收设计。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实运行时自愈与原始夹具逐字节比较均有直接回归。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"928e34ff-16b7-4ffd-a03f-bc63bd53775a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5708c311eee734ef0ff010bd7623785c30faf42cc93ce72536c5010bd728df3f\"\n}\n",
+  "recordedAt": "2026-12-13T12:12:57.874Z"
+}

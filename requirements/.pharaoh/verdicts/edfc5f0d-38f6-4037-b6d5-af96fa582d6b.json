@@ -1,0 +1,24 @@
+{
+  "agent": "Codex",
+  "model": "unknown",
+  "summary": "验证独立 Git 树环境复用、环境同步及需求检视耗时回归。",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "新增行为覆盖锁失配边界、正式 CLI 的待审查询和逐轴低分棘轮，保留现有无环境 worktree 自愈验收。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先检视选定 HEAD，再把损坏锁加入 index，证明当前工作树不能替代提交树且暂存树仍校验自身锁；直接调用同一 CLI 查询减少无业务价值的子进程，同时保留领取与登记的真实进程边界。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "全量 116 个文件和 1278 项测试通过，环境创建从 62 次降到 1 次；需求来源变化、HEAD/index 锁失配、低分棘轮均有生产入口实测。"
+    }
+  },
+  "schema": 2,
+  "need": "edfc5f0d-38f6-4037-b6d5-af96fa582d6b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "279f54a0dd6d0b8d89ec93d384d03c9c87de2bfedd69f360cfc2db1ec1539ec9"
+}

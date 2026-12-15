@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "文档沿用 QuillKit 产品名，分开 IDE 与 Pi 的使用和安装入口，符合上游三端范围。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "两个 IDE 共用同一 VSIX。Pi 的本地包来源按目录解析，因此先安装构建出的归档，再交给 Pi 登记。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "README 的公共构建与各端版本查询可逐项核对，Pi 包管理器的 installAndPersist 保存本地来源，集成测试安装了实际 tarball。"
+    }
+  },
+  "schema": 2,
+  "need": "097cbdba-ef6f-4678-b62e-491f226a9405",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9320b8799bc1bd7ad3eb2e502d37b6641be21bf5302be170167175d034782b68"
+}

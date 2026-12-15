@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "设计将显式 Canvas 出图保存到静态资源，站点构建读取保存 PNG，完整对应上游显式出图与站点构建的职责。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "将昂贵渲染限定于示例更新，Vite 读取已有静态文件，推导对应公开站点独立构建的依据，插件与工程导出使用既有共享 renderer。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasExample.render 调用 CanvasRenderer.render 并明确 timeSeconds 为零，保存图逐字节对照及错误图片的短诊断均有通过的 BDD。"
+    }
+  },
+  "schema": 2,
+  "need": "8038ac62-4c56-46c1-bf23-ce44f8fc83dc",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "a70845b9d782f9e94246c98aba05f07411fdb315ddb910bda2a82f302fccf5be"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "稳定树、按文件版本复用、实体差量提交和 Host 单一监听对应工程根、维护范围与读写分权。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "选用原生递归事件与目录条目过滤，能让监听与采集共享已解析根。按修订保留节点而非随容量淘汰，满足快照一致性。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "平台层 realpath 结果传给 ProjectWatcher.make，源码按名称过滤事件，目录枚举排除链接，已纠正事件源冲突。"
+    }
+  },
+  "schema": 2,
+  "need": "dc1c647e-4a95-42b7-b604-b213552fd93a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "acaa5993ee5a98ddda44b8dbaafb111a59b94d0008a500d947a4f8311ba68b67"
+}

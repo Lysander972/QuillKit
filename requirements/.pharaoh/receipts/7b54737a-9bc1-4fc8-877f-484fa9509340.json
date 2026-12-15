@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7b54737a-9bc1-4fc8-877f-484fa9509340",
+    "token": "96a0262d761a44763e1ce0999a0ef33d8bee2fb839d519a3e18fa0c3310e48d9",
+    "snapshot": {
+      "head": "46f6d30d1b5be5b9a7c6d8e6796b2d41778034cb",
+      "index": "5ff9d916b3477837f227bffa5f7cc8842a3b84c1",
+      "tree": "5ff9d916b3477837f227bffa5f7cc8842a3b84c1",
+      "parents": [
+        "46f6d30d1b5be5b9a7c6d8e6796b2d41778034cb"
+      ]
+    },
+    "fingerprint": "2c2cc7e1e793c7d09beae91a9fb1019a64ca947cf289de5f5ac053780d3daa22",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "69080d9874ed267edef90e984a4b42602f84137c0faf46ed0c8b3e8c261af101",
+    "subjects": [
+      {
+        "id": "7b54737a-9bc1-4fc8-877f-484fa9509340",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "2c2cc7e1e793c7d09beae91a9fb1019a64ca947cf289de5f5ac053780d3daa22"
+      },
+      {
+        "id": "613361bb-3e1f-4919-af5b-0189f0d2b450",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "6b35ec2cf096c46de377e4130aad7028b9a38791250a94f65e44c51afbe2c404"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证覆盖监视器的超限终止和正常退出，也覆盖实现新增的检查器、Git 快照、审计投影以及静态构造点门禁。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"监视测试用真实 Node 负载分别越过两种预算，身份回归用同一对象和变更输入分别验证共享与隔离。两类证据对应行为与所有权各自的失效模式。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式 BDD 记录空闲进程超过 16384 KiB 被终止、忙等进程超过 0.1 核被终止，以及预算内空闲进程退出 0。五个定向模块的 45 项回归通过，包括越权工厂和第二构造点样例。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7b54737a-9bc1-4fc8-877f-484fa9509340\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2c2cc7e1e793c7d09beae91a9fb1019a64ca947cf289de5f5ac053780d3daa22\"\n}\n",
+  "recordedAt": "2026-12-07T18:49:07.408Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留架构单点授权和使用理由，区分摘要与字节或修订身份。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "逐文件豁免会放行同文件其他计算，按方法登记使许可粒度与计算归属一致。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "LikeC4 的 hash、分类方法和说明可共同定位站点，现有 Git tree 和文件身份各有独立用途。"
+    }
+  },
+  "schema": 2,
+  "need": "8f3a6c12-1e59-4d80-9b24-7c0e5a1d3862",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "351a3c10bed7258064699e063b3dac941ea18acaaeada501d4e43139bbba9090"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b8c6e8a2-e433-4773-bb92-760e4dbf05f4",
+    "token": "c9633a8edffcf494714c6f591aeeb0f9bfebbb255819413e7063b04b77b76e95",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "446ca59286eeaa34c13a01b92145f3696b28639b",
+      "tree": "446ca59286eeaa34c13a01b92145f3696b28639b",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "95488c96569a2f6b5c25944cc5d8398e82d5643124b9773fa4529cb67dc7498f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9082f15d0ca2df7d597a93e57caaf756161090c801bdffaec69a66f5f3a562a8",
+    "subjects": [
+      {
+        "id": "b8c6e8a2-e433-4773-bb92-760e4dbf05f4",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "95488c96569a2f6b5c25944cc5d8398e82d5643124b9773fa4529cb67dc7498f"
+      },
+      {
+        "id": "27d7ec02-d0dd-4bc0-8843-d77f296ebdd0",
+        "type": "source",
+        "relation": "implements",
+        "hash": "cb9646d5b748144d6024d2dfcb5c24e63c0fcad913a4ca403eaa3edb3296b230"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐项对应原话中的全量变异、CI 范围和永久移除三项条件。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"自动、手动和本地同等 CI 来自同一执行职责的推导。独立本地测量和保留检查是边界与后续设计，不归作用户原话。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"历史原文支持永久移除这一结论。工作流和 LocalCi 只安排覆盖率测试及覆盖率棘轮，独立 mise test:mutation 仍作为专项入口。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b8c6e8a2-e433-4773-bb92-760e4dbf05f4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"95488c96569a2f6b5c25944cc5d8398e82d5643124b9773fa4529cb67dc7498f\"\n}\n",
+  "recordedAt": "2026-12-06T18:57:21.725Z"
+}

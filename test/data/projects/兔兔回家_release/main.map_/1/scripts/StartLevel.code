@@ -1,0 +1,13 @@
+begincodeV2
+name:StartLevel
+params:Long levelId
+return:Bool started
+lines:
+Bool started=fun create.bool(Bool 0)
+String phase=varf Dict.level_state.readString(String phase:Bool 1)
+Bool inactive=fun string.equal(var phase:String inactive)
+Bool won=fun string.equal(var phase:String won)
+if{fun bool.or(var inactive:var won)
+  Bool started=act 1101.this.InitLevel(var levelId)
+}
+endcode

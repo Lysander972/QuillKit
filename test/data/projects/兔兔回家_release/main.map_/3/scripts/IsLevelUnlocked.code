@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:IsLevelUnlocked
+params:Long levelId
+return:Bool unlocked
+lines:
+Dict progress=varf Dict.save_data.readDict(String levelProgress:Bool 1)
+String key=fun create.string(var levelId)
+Dict record=varf Dict.progress.readDict(var key:Bool 1)
+Bool unlocked=varf Dict.record.readBool(String unlocked:Bool 1)
+endcode

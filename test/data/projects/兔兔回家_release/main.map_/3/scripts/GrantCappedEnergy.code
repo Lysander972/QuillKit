@@ -1,0 +1,14 @@
+begincodeV2
+private:1
+name:GrantCappedEnergy
+params:Long energy,Long amount
+return:Long granted
+lines:
+Long room=fun long.minus(Long 5:var energy)
+Long room=fun long.max(var room:Long 0)
+Long granted=fun long.min(var amount:var room)
+if{fun long.gt(var granted:Long 0)
+  Long updated=fun long.add(var energy:var granted)
+  act 1101.this.SetResource(String energy:var updated)
+}
+endcode

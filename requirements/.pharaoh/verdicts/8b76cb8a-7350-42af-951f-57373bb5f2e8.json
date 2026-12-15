@@ -1,0 +1,23 @@
+{
+  "summary": "决策复用现有 WorkspaceUpdates 队列，并用候选依赖解释请求串行和组内文件并发。",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策明确记录已有工作区顺序许可、Editing 候选和 ProjectEntities 实体事务，并比较并发候选、工具局部锁和共享队列三种方案。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "因后续候选必须读取前序提交状态而选全局队列，独立文件仍按真实依赖并发，取舍推导完整。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "实际 WorkspaceUpdates、实体提交批次及 MCP 绘制门闩测试支持该决策。",
+      "suggestion": "继续把 MCP 其他写入口接入该统一队列行为回归。"
+    }
+  },
+  "schema": 2,
+  "need": "8b76cb8a-7350-42af-951f-57373bb5f2e8",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "34ef1a2ece0ca4d09fc3187e6b05fc4f94687dcc18e438e447d2b55cde545623"
+}

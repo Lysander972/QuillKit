@@ -1,0 +1,31 @@
+begincodeV2
+private:1
+name:SetPage
+params:String state
+lines:
+act 1101./stateless_utils.ApplyButtonsMode(var ui_buttons)
+String page_state=fun create.string(var state)
+Bool homeVisible=fun string.equal(var state:String home)
+Bool level_page_pressed=fun create.bool(Bool 0)
+Bool level_page_tap=fun create.bool(Bool 0)
+Bool selectVisible=fun string.equal(var state:String level_select)
+if{fun bool.not(var selectVisible)
+  Bool level_transition=fun create.bool(Bool 0)
+  Long level_active_panel=fun create.long(Long 0)
+  UIRect grid=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout/LevelGrid)
+  UIRect secondGrid=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout/LevelGrid2)
+  varf UIRect.grid.setCanvasPos(Vector3 0,0,0)
+  varf UIRect.grid.active(Bool 1)
+  varf UIRect.secondGrid.active(Bool 0)
+}
+varf UIRect.lobby_root.active(var homeVisible)
+varf UIRect.level_select_ui.active(var selectVisible)
+if{fun create.bool(var selectVisible)
+  act 1101.this.ApplyLevelSelectMode()
+  act 1101.this.RefreshLevels()
+}
+if{fun string.equal(var state:String level)
+  Long presented_revision=fun create.long(Long -1)
+}
+act 1101.this.RefreshLevelForeground()
+endcode

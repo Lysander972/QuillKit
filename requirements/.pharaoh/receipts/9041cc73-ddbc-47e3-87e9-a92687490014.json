@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "9041cc73-ddbc-47e3-87e9-a92687490014",
+    "token": "bb77933c7d217f1275d444cbe678c13d9cdc219bfb0191f76727c6cecbd9c50d",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "e071a49f096760205c8fab944602df3f2c58c76e47310b26ed2f521f1168f6f5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1c3d937d706542306fc62faa267e057398e55e53fcdb57d6e8bc26b44777ff2e",
+    "subjects": [
+      {
+        "id": "9041cc73-ddbc-47e3-87e9-a92687490014",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "e071a49f096760205c8fab944602df3f2c58c76e47310b26ed2f521f1168f6f5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"无直接上游。该条明确工程文本不含 UTF-8 以外编码，自身完整；残留序号 3. 表明原属列表。\",\n      \"suggestion\": \"把列表序号移到引文外，或补入同一次列表的相邻原话。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把读写 API 写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9041cc73-ddbc-47e3-87e9-a92687490014\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e071a49f096760205c8fab944602df3f2c58c76e47310b26ed2f521f1168f6f5\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:58.705Z"
+}

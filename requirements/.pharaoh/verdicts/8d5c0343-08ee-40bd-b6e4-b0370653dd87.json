@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "与直接上游目标、范围及验收一致：双上游 implements 覆盖组合边界。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "推导与结论可回溯，设计选择与用户要求区分明确"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张可由正文、Gherkin 或测试声明核对",
+      "suggestion": "列出 Preview 组合场景测试文件。"
+    }
+  },
+  "summary": "双上游 implements 覆盖组合边界。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "8d5c0343-08ee-40bd-b6e4-b0370653dd87",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "be6f56d6dafa8c0517b769566309cdefb2cc84cc7566770f6bec559c69f9ad0c"
+}

@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 3,
+      "reason": "与上游并存但正文较短，可能未逐条覆盖上游全部验收语。",
+      "suggestion": "对照上游全文补全遗漏的 MUST/场景。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。",
+      "suggestion": "可补一句未选方案及拒绝理由。"
+    },
+    "evidence": {
+      "score": 3,
+      "reason": "主张有部分依据，仍缺可定位的验收或实现锚点。",
+      "suggestion": "链接 verification 或实现类/测试。"
+    }
+  },
+  "summary": "以图像依赖约束旧版出图：发现必需项偏差，须按各轴建议纠偏后复审。",
+  "schema": 2,
+  "need": "e2bdd567-92c5-4da2-9753-a6e5cf673c64",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "2f457668ee66c4ef615cb9d3b24e26dc02dc7a9b91e365ca7f27faa7db525ec8"
+}

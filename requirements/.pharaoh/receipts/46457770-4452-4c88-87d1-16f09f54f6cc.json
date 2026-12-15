@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "46457770-4452-4c88-87d1-16f09f54f6cc",
+    "token": "4f917718934bc1220ce87fdce015cfd21ed5d1bc122e92b8b8156b34584bf6e3",
+    "snapshot": {
+      "head": "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
+      "index": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "tree": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "parents": [
+        "ac579cc178e4818c46c88bd3cf8840f5d50829c9"
+      ]
+    },
+    "fingerprint": "77ff09c89bb64d439cea972285f1abfecff78700913a6ef1e6a0262c9fd2282e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a84188fa8c092c1b0361e71620e8ab8a057a3f9a5abaea4a1ad77ed421a6e2e2",
+    "subjects": [
+      {
+        "id": "46457770-4452-4c88-87d1-16f09f54f6cc",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "77ff09c89bb64d439cea972285f1abfecff78700913a6ef1e6a0262c9fd2282e"
+      },
+      {
+        "id": "68298001-a485-4d15-9ef3-4f16c4d5dfc6",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "f15f791ab892dbe7eb9accd885b0becaa64fdc648a2974515e8124501f699751"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计沿用同一模型及所选文件输入，源码 AST 按文件读取。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"结构、路径和环境检查消费显式 SourceFile，需求投影独立共用语法 Program。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ArchitectureProject.load 与 CheckTask.run 保留输入合同，暂存与工作树隔离场景核对实际违规范围。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"46457770-4452-4c88-87d1-16f09f54f6cc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"77ff09c89bb64d439cea972285f1abfecff78700913a6ef1e6a0262c9fd2282e\"\n}\n",
+  "recordedAt": "2026-12-10T13:38:48.648Z"
+}

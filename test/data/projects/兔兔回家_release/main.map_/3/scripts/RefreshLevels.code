@@ -1,0 +1,63 @@
+begincodeV2
+private:1
+name:RefreshLevels
+lines:
+Dict progress=varf Dict.save_data.readDict(String levelProgress:Bool 1)
+Float countFloat=varf List.level_ids.count()
+Long count=varf Float.countFloat.toLong()
+Long totalStars=fun create.long(Long 0)
+Long completed=fun create.long(Long 0)
+Long progressIndex=fun create.long(Long 0)
+Bool progressLoop=fun long.lt(var progressIndex:var count)
+while{fun create.bool(var progressLoop)
+  Float progressPosition=varf Long.progressIndex.toFloat()
+  Long progressId=varf List.level_ids.readLong(var progressPosition)
+  String progressKey=fun create.string(var progressId)
+  Dict progressRecord=varf Dict.progress.readDict(var progressKey:Bool 1)
+  Long progressStars=varf Dict.progressRecord.readLong(String stars:Bool 1)
+  varf Long.totalStars.addEqual(var progressStars)
+  Bool progressCompleted=varf Dict.progressRecord.readBool(String completed:Bool 1)
+  if{fun create.bool(var progressCompleted)
+    varf Long.completed.addEqual(Long 1)
+  }
+  varf Long.progressIndex.addEqual(Long 1)
+  Bool progressLoop=fun long.lt(var progressIndex:var count)
+}
+UILabel progressLabel=varf Canvas.level_select_canvas.readUILabel(String LevelSelect/PanelTop/TitleGroup/Content/Progress)
+String progressText=fun string.Format3(String 已通关 %1 / %2    ★ %3:var completed:var count:var totalStars)
+varf UILabel.progressLabel.text(var progressText)
+Float capacity=varf Long.level_page_capacity.toFloat()
+Float pages=fun float.division(var countFloat:var capacity)
+Float pages=varf Float.pages.ceiling()
+Long pageCount=varf Float.pages.toLong()
+Long pageNumber=fun long.add(var level_page:Long 1)
+UILabel pageLabel=varf Canvas.level_select_canvas.readUILabel(String LevelSelect/Pagination/Page)
+String pageText=fun string.Format2(String %1 / %2:var pageNumber:var pageCount)
+varf UILabel.pageLabel.text(var pageText)
+UIButton previousButton=varf Canvas.level_select_canvas.readUIButton(String LevelSelect/Pagination/Previous)
+UIButton nextButton=varf Canvas.level_select_canvas.readUIButton(String LevelSelect/Pagination/Next)
+Bool canPrevious=fun long.gt(var level_page:Long 0)
+Bool canNext=fun long.lt(var pageNumber:var pageCount)
+varf UIButton.previousButton.enabelButton(var canPrevious)
+varf UIButton.nextButton.enabelButton(var canNext)
+act 1101.this.SetPageButtonState(String LevelSelect/Pagination/Previous:var canPrevious)
+act 1101.this.SetPageButtonState(String LevelSelect/Pagination/Next:var canNext)
+if{fun bool.not(var level_transition)
+  if{fun long.equal(var level_active_panel:Long 0)
+    Long level_panel_page0=fun create.long(var level_page)
+  }
+  if{fun long.equal(var level_active_panel:Long 1)
+    Long level_panel_page1=fun create.long(var level_page)
+  }
+}
+Bool firstVisible=fun long.equal(var level_active_panel:Long 0)
+Bool firstVisible=fun bool.or(var firstVisible:var level_transition)
+if{fun create.bool(var firstVisible)
+  act 1101.this.BindLevelPanel(Long 0:var level_panel_page0)
+}
+Bool secondVisible=fun long.equal(var level_active_panel:Long 1)
+Bool secondVisible=fun bool.or(var secondVisible:var level_transition)
+if{fun create.bool(var secondVisible)
+  act 1101.this.BindLevelPanel(Long 1:var level_panel_page1)
+}
+endcode

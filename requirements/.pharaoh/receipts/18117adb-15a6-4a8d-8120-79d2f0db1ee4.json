@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "18117adb-15a6-4a8d-8120-79d2f0db1ee4",
+    "token": "d45088c80ac3367dc3bc33dc0452598cb6b952134fe2762c7e1b4e2321b3be9d",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "a3dd498f08112d10d4cae87fbc2e6702dbd224ad3a948eb856dbb3a84a11bf64",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b982c9d5d10fdc3d3a5b6988752d941bef0f24fa01ca8542a3efac8cc5bc9277",
+    "subjects": [
+      {
+        "id": "18117adb-15a6-4a8d-8120-79d2f0db1ee4",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "a3dd498f08112d10d4cae87fbc2e6702dbd224ad3a948eb856dbb3a84a11bf64"
+      },
+      {
+        "id": "fdbc52b7-b578-406b-a033-d3e970e6d11b",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "8103c3367276af6d3aac1f70ec5b4de67ae778846d876618133f9d625540d6db"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"包内名称、显式本地图集、姿态和字体沿用字段映射与同一 CPU 渲染链。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以节点锚点和骨架元数据计算缩放，皮肤和动画独立取索引，按图页采样并保留遮罩层次。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"SpineFields 区分 nameInBundle 和资源 GUID，CpuSpine 的 poseIndex、scale 和 drawSlots 负责姿态与像素，包内场景验证几何存在但不绘制本地图形。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"18117adb-15a6-4a8d-8120-79d2f0db1ee4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a3dd498f08112d10d4cae87fbc2e6702dbd224ad3a948eb856dbb3a84a11bf64\"\n}\n",
+  "recordedAt": "2026-12-13T18:14:57.128Z"
+}

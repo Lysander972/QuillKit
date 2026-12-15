@@ -1,0 +1,16 @@
+model {
+  extend toolkit.script.language.format {
+    device_context = container '全局变量、零件元数据与零件上下文' {
+      #common
+      description '承载调用方提供的变量、元数据和脚本关联；不现场查询工程。'
+      metadata {
+        sourcePath 'src/toolkit/script/language/format/device_context'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/language/format/device_context/*.ts']
+      }
+    }
+  }
+}

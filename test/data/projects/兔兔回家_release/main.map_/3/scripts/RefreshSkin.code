@@ -1,0 +1,68 @@
+begincodeV2
+private:1
+name:RefreshSkin
+lines:
+Float index=varf Long.skin_selected.toFloat()
+Dict theme=varf List.skin_catalog.readDict(var index)
+String name=varf Dict.theme.readString(String name:Bool 1)
+String resourceId=varf Dict.theme.readString(String resource:Bool 1)
+Long owned=act 1101.this.GetResource(var resourceId)
+Bool unlocked=fun long.gt(var owned:Long 0)
+Long applied=varf Dict.save_data.readLong(String skinId:Bool 1)
+UILabel previewName=varf Canvas.skin_canvas.readUILabel(String SkinRoot/SkinPage/Preview/Caption/Name)
+act 1101.this.SetSkinPreview(var theme:String board:String SkinRoot/SkinPage/Preview/Sample/Board)
+act 1101.this.SetSkinPreview(var theme:String ground:String SkinRoot/SkinPage/Preview/Sample/Ground)
+act 1101.this.SetSkinPreview(var theme:String rabbit:String SkinRoot/SkinPage/Preview/Sample/Rabbit)
+act 1101.this.SetSkinPreview(var theme:String carrot:String SkinRoot/SkinPage/Preview/Sample/Food)
+act 1101.this.SetSkinPreview(var theme:String home_rabbit:String SkinRoot/SkinPage/Preview/Sample/Goal)
+UIButton applyButton=varf Canvas.skin_canvas.readUIButton(String SkinRoot/SkinPage/Apply)
+UILabel applyLabel=varf Canvas.skin_canvas.readUILabel(String SkinRoot/SkinPage/Apply/Label)
+varf UILabel.previewName.text(var name)
+Bool isApplied=fun long.equal(var skin_selected:var applied)
+Bool canApply=fun bool.not(var isApplied)
+Bool canApply=fun bool.and(var canApply:var unlocked)
+varf UIButton.applyButton.enabelButton(var canApply)
+act 1101./stateless_utils.ApplyPrimaryButtonState(var skin_canvas:String SkinRoot/SkinPage/Apply:var canApply:var isApplied)
+String label=fun create.string(String 应用主题)
+if{fun create.bool(var isApplied)
+  String label=fun create.string(String 已应用)
+}
+if{fun bool.not(var unlocked)
+  String label=fun create.string(String 已锁定)
+}
+varf UILabel.applyLabel.text(var label)
+Long cursor=fun create.long(Long 0)
+Bool loop=fun long.lt(var cursor:Long 4)
+while{fun create.bool(var loop)
+  Long row=fun create.long(Long 0)
+  if{fun long.gte(var cursor:Long 2)
+    Long row=fun create.long(Long 1)
+  }
+  String statePath=fun string.Format2(String SkinRoot/SkinPage/Themes/Row%1/Theme%2/Caption/State:var row:var cursor)
+  UILabel stateLabel=varf Canvas.skin_canvas.readUILabel(var statePath)
+  Float themeIndex=varf Long.cursor.toFloat()
+  Dict item=varf List.skin_catalog.readDict(var themeIndex)
+  String itemId=varf Dict.item.readString(String resource:Bool 1)
+  Long itemOwned=act 1101.this.GetResource(var itemId)
+  Bool itemAvailable=fun long.gt(var itemOwned:Long 0)
+  String state=fun create.string(String 可使用)
+  if{fun bool.not(var itemAvailable)
+    String state=fun create.string(String 已锁定)
+  }
+  if{fun long.equal(var cursor:var skin_selected)
+    if{fun create.bool(var itemAvailable)
+      String state=fun create.string(String 已选择)
+    }
+  }
+  if{fun long.equal(var cursor:var applied)
+    String state=fun create.string(String 当前使用)
+  }
+  varf UILabel.stateLabel.text(var state)
+  String selectedPath=fun string.Format2(String SkinRoot/SkinPage/Themes/Row%1/Theme%2/Surface/Selected:var row:var cursor)
+  UIRect selectedSurface=varf Canvas.skin_canvas.readUIRect(var selectedPath)
+  Bool selected=fun long.equal(var cursor:var skin_selected)
+  varf UIRect.selectedSurface.active(var selected)
+  varf Long.cursor.addEqual(Long 1)
+  Bool loop=fun long.lt(var cursor:Long 4)
+}
+endcode

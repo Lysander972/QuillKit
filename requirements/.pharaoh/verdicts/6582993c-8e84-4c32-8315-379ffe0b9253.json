@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证保留原资产确认失败终态，并按真实文件重读结果核对孤立伴生。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "正文故障注入前实际读取同伴生并解析 GUID，故障结算后检查真实素材目录。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "editing.test.ts 的部分写入场景连同取消、冲突和确认场景均通过。"
+    }
+  },
+  "schema": 2,
+  "need": "6582993c-8e84-4c32-8315-379ffe0b9253",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "58f12d96b4c2ee7ca9ce7e0a8ad9836e6a63524f784145542463601360be0bca"
+}

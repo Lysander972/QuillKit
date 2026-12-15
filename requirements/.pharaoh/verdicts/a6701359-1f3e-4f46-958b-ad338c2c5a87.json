@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "用户 source「新版插件、日志、一键配置与 Pi 的范围」为原话摘录，范围由下游解读承接。",
+      "suggestion": "按理由核对正文或绑定后复审该轴。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "原话给出出发点与要求，推导闭包由下游承担。",
+      "suggestion": "按理由核对正文或绑定后复审该轴。"
+    },
+    "evidence": {
+      "score": 2,
+      "reason": "仅用户原话，不含实现或测试指针。",
+      "suggestion": "由下游 design/verification 绑定可复核验收。"
+    }
+  },
+  "summary": "新版插件、日志、一键配置与 Pi 的范围：发现必需项偏差，须按各轴建议纠偏后复审。",
+  "schema": 2,
+  "need": "a6701359-1f3e-4f46-958b-ad338c2c5a87",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "59f006251fe1402cdddccabfb191387089d44cb72af1f37d9d4a77c15295cc0c"
+}

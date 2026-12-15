@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "b2144c32-e0cf-4e2c-a67e-ebed8903e906",
+    "token": "872ab571c6d38ca3381aa2fd383a8c9c150d8a4d07055b0503285acd9426188c",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "50af3a329d5f852cbb6af0da2990fe2e0c357e095a7a467c957c30b34058499d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9121b571f28c6e5d10eb2e23cb4c286847515da1e2df1f81372ee0b122597294",
+    "subjects": [
+      {
+        "id": "b2144c32-e0cf-4e2c-a67e-ebed8903e906",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "50af3a329d5f852cbb6af0da2990fe2e0c357e095a7a467c957c30b34058499d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"无直接上游。引文禁止硬编码脆弱假设，要求完整；夹具数量这一对象写在引号外的叙述里。\",\n      \"suggestion\": \"若用户原话点名了夹具数量，把该句放进引文；叙述背景留在引文外。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"禁止硬编码可回溯，夹具对象依赖引文外叙述。\",\n      \"suggestion\": \"让引文自己带上被禁对象。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"引号内原话可核对，夹具范围来自叙述。\",\n      \"suggestion\": \"把夹具数量写入引文。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b2144c32-e0cf-4e2c-a67e-ebed8903e906\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"50af3a329d5f852cbb6af0da2990fe2e0c357e095a7a467c957c30b34058499d\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:58.726Z"
+}

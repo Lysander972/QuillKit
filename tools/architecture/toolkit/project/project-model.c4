@@ -1,0 +1,40 @@
+model {
+  extend toolkit {
+    project = container '工程格式纯计算模块' {
+      description '提供工程格式数据合同和纯计算；不持有 IO、Host 或实体运行状态。'
+      logic = container '工程设置、路径、GUID 与权威逻辑实体' {
+        #common
+        description '解析工程设置、路径、GUID 与逻辑实体合同；定义 Toolkit 派生区的相对路径及归属。CarrierIndex 唯一解析载体索引树，CarrierStructure 唯一编解码有序逻辑结构，CreateCarrier 与 UpdateCarrierStructure 生成原生结构输出。输入由调用方提供，不读取工程。'
+        metadata {
+          sourcePath 'src/toolkit/project'
+          boundedContext 'project'
+          domainLayer 'domain'
+          directLifecycle 'pure'
+          aggregateLifecycle 'pure'
+          files ['src/toolkit/project/*.ts']
+        }
+      }
+      tests = container '工程格式测试' {
+        #test
+        description '验证工程格式纯计算的合法、非法与保真行为；不修改源夹具。'
+        metadata {
+          sourcePath 'test/modules/toolkit-project-model'
+          directLifecycle 'pure'
+          aggregateLifecycle 'pure'
+          files ['test/modules/toolkit-project-model/*.ts']
+        }
+      }
+    }
+  }
+}
+
+views {
+  view project_modules {
+    #onboarding
+    title '工程格式 · 路径、标识和载体'
+    description '工程格式定义路径、GUID、载体索引和逻辑实体合同。工作区从真实文件产生实体快照，脚本装配与调用分析读取相同的逻辑身份。'
+    include toolkit.project.logic
+    include toolkit.workspace.state.entities.service with { navigateTo state_layer }
+    include toolkit.script.semantic, toolkit.script.analysis.logic
+  }
+}

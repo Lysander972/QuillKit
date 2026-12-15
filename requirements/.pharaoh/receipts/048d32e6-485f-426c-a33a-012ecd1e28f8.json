@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "048d32e6-485f-426c-a33a-012ecd1e28f8",
+    "token": "04ec21aec70e2fa5da093d22ccd5697f63bd50bed5ef2fd2ea5bb64c7fd2344b",
+    "snapshot": {
+      "head": "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b",
+      "index": "ed4dc20d3c898adbf0b58954d0b32fa73dac2e94",
+      "tree": "ed4dc20d3c898adbf0b58954d0b32fa73dac2e94",
+      "parents": [
+        "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b"
+      ]
+    },
+    "fingerprint": "5b1daba4a267c5008279caca6596e51f7a73710bac830ecad8317bd89113aaac",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "17e048af299bf5f0ac6c69d44b00b13a18e81db4c26ad90a9d57bfc0dfe2431b",
+    "subjects": [
+      {
+        "id": "048d32e6-485f-426c-a33a-012ecd1e28f8",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "5b1daba4a267c5008279caca6596e51f7a73710bac830ecad8317bd89113aaac"
+      },
+      {
+        "id": "b54d8dba-c22b-49ac-8a75-5d2cd57f6ea1",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "1aaaea00209d166a49554babbe826d97175d201dc64e790addc4070143cc64c6"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"复用解释器和值模型的方案符合实例与全局模拟范围，依用户授权排除噪声。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"AST 和已有容器状态承担执行，编码和文本复用成熟入口，平台响应由单次测试提供。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"两种视图模式已验证容器和数值行为，噪声直接走未实现诊断。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"048d32e6-485f-426c-a33a-012ecd1e28f8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5b1daba4a267c5008279caca6596e51f7a73710bac830ecad8317bd89113aaac\"\n}\n",
+  "recordedAt": "2026-12-10T17:02:14.109Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "938edb23-8923-4466-9b60-e0e22fafb9c4",
+    "token": "fc9a45544f7ca0b2cb06e8b8d05e78d9565dcb1c2ae3bc55ca4b532fa5e4d5df",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "177d7711c82f8f89ed3154373996f0a38db6ca6a0cfaf3acbe00a97d69b9463b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "dd70afb2392848576c851a8859a770b656ee792469ca324f044755f380e7f26d",
+    "subjects": [
+      {
+        "id": "938edb23-8923-4466-9b60-e0e22fafb9c4",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "177d7711c82f8f89ed3154373996f0a38db6ca6a0cfaf3acbe00a97d69b9463b"
+      },
+      {
+        "id": "2757785e-097e-4e91-8e68-3be8510a9fa2",
+        "type": "design",
+        "relation": "implements",
+        "hash": "8a000bf73619ef96e6ee91ac3268fc66c3c198c80fc28391207dcc75b28d02f4"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"落实上游分离绘制与二值模板：逐采样覆盖、九宫格 alpha、commitCoverage 的 clip-path 与滚动 overflow:clip，以及 Pipeline 合成层复原。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"实现正文概括机制要点并与上游 Gherkin 覆盖合并场景一致，未逐条回溯模板矩形合并推导。\",\n      \"suggestion\": \"补一句沿行合并矩形子路径与下一轮复原如何对应上游场景。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"点名 CanvasRenderNode、commitCoverage、CanvasRenderPipeline 及旧引擎对照测试；上游含可执行 Gherkin。\",\n      \"suggestion\": \"绑定 legacy_parity 或遮罩相关 verification need。\"\n    }\n  },\n  \"summary\": \"旧版方框覆盖与 clip-path 接入 CPU 渲染任务。\",\n  \"schema\": 2,\n  \"need\": \"938edb23-8923-4466-9b60-e0e22fafb9c4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"177d7711c82f8f89ed3154373996f0a38db6ca6a0cfaf3acbe00a97d69b9463b\"\n}\n",
+  "recordedAt": "2026-12-07T22:13:32.936Z"
+}

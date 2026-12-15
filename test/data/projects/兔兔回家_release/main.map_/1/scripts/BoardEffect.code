@@ -1,0 +1,16 @@
+begincodeV2
+private:1
+name:BoardEffect
+params:String layer,Dict item,Float at,Bool removed,String action,Bool retire,String after
+return:Dict effect
+lines:
+Dict effect=fun create.dict()
+Dict changedItem=varf Dict.item.clone()
+varf Dict.effect.insert(String layer:var layer)
+varf Dict.effect.insert(String at:var at)
+varf Dict.effect.insert(String item:var changedItem)
+varf Dict.effect.insert(String removed:var removed)
+varf Dict.effect.insert(String action:var action)
+varf Dict.effect.insert(String retire:var retire)
+varf Dict.effect.insert(String after:var after)
+endcode

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "50fad8e3-2e26-4891-b879-a38eca38e7af",
+    "token": "11e09199420e09d0a88a02cece470fde90b172d901330271eef1353eaefa3b7b",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "dda9e1a28cedb9f6d1008629519708d02bc6ce1cf9657f5ad02c53c8376c7e1c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "0a9d0e72b309f7191011e63c197f306c01c464e70598ef71db4b89152e64b0cc",
+    "subjects": [
+      {
+        "id": "50fad8e3-2e26-4891-b879-a38eca38e7af",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "dda9e1a28cedb9f6d1008629519708d02bc6ce1cf9657f5ad02c53c8376c7e1c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"source 内嵌 requirements/sources/toolkit-runtime/spec.md 路径声明。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"迁移说明与保留参考边界自洽。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"全文可核对；现役验收在域 downstream。\",\n      \"suggestion\": \"interpretation 标明现役 Node Host 合同锚点。\"\n    }\n  },\n  \"summary\": \"toolkit-runtime PR4 源点。\",\n  \"schema\": 2,\n  \"need\": \"50fad8e3-2e26-4891-b879-a38eca38e7af\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dda9e1a28cedb9f6d1008629519708d02bc6ce1cf9657f5ad02c53c8376c7e1c\"\n}\n",
+  "recordedAt": "2026-12-07T20:44:55.831Z"
+}

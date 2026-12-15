@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "通用说明由 ToolkitMcp 初始化一次。McpPatchResult 与 McpToolProtocol 按实际结果交付定位、写入和图片，PatchMatcher 为业务失败提供命中行。",
+      "suggestion": "在实现条目链接各场景的源码入口，便于按结果字段导航。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "说明、原生图片和结构化数据直接采用 SDK 支持的结果通道，变更路径与图片来源仅在能共用时合并，由实际命中区间恢复行位置。",
+      "suggestion": "在条目中引用响应裁剪规则的位置。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "实际 MCP 的修改、无变化和匹配失败响应通过 mcp:measure，独立调用解析 schema 和实际 Canvas 二进制。共享脚本测试断言省略其他文件及诊断明细后的计数。",
+      "suggestion": "链接 mcp:measure 场景和共享脚本反馈测试。"
+    }
+  },
+  "schema": 2,
+  "need": "22b4ccf5-6458-4c42-9c92-7fabd6ea7106",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f687968ad6ce99543e831e0e9278be2dd8a287d22a7e55cfa20c7b0bd822fd5f"
+}

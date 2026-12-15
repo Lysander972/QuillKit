@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "2ff296f8-9e27-4925-b257-5523305f4249",
+    "token": "edb51b45e9438409e87b5b8be1dcaaf20014aeceba1c128a6cc11ac6de1407d4",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "tree": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "d37d9b99982dc8cc09c4f81a60570096c318b5dd9c2ac61dbeb5f01d3d851dba",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "55aaf4234aabd8a0fac20ac0973dc9d51247dabbb9dce8b82196e6411dc6deef",
+    "subjects": [
+      {
+        "id": "2ff296f8-9e27-4925-b257-5523305f4249",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "d37d9b99982dc8cc09c4f81a60570096c318b5dd9c2ac61dbeb5f01d3d851dba"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"嵌入 requirements/sources/canvas-render/spec.md 全文，与指向路径一致，为迁移原文容器。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"规范内部 Requirement/Scenario 结构完整，选型与验收表格自洽，可作为下游解读依据。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"交付物即规范全文本身，可直接复查；不依赖外部证明即可确认 source 完整性。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2ff296f8-9e27-4925-b257-5523305f4249\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d37d9b99982dc8cc09c4f81a60570096c318b5dd9c2ac61dbeb5f01d3d851dba\"\n}\n",
+  "recordedAt": "2026-12-07T20:21:59.276Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证条目覆盖上游 AssetTasks 工作流、校验与编辑写入"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "按 graph/HTTP/管线/编辑/Canvas 转换分层验收"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "asset_generation、asset_pipeline、editing、canvas_view_conversion 测试文件均存在"
+    }
+  },
+  "schema": 2,
+  "need": "3a38579f-0613-4eb8-8c35-cd9163979765",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d6bf900b3dfa05b53cafcd74588d721b11c014019606337c8d47d5ee816a9270"
+}

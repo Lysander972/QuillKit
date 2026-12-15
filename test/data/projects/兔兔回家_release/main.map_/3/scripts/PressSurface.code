@@ -1,0 +1,6 @@
+begincodeV2
+name:PressSurface
+params:UIRect surface
+lines:
+act 1101./stateless_utils.PressSurface(var surface)
+endcode

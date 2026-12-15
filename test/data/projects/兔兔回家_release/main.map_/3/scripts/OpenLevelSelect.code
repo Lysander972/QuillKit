@@ -1,0 +1,17 @@
+begincodeV2
+name:OpenLevelSelect
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+Bool home=fun string.equal(var page_state:String home)
+Bool settled=fun string.equal(var page_transition_kind:String none)
+if{fun bool.and(var home:var settled)
+  if{fun string.equal(var operation:String none)
+    Long firstIndex=varf Dict.save_data.readLong(String levelSelectIndex:Bool 1)
+    Float pagePosition=fun long.division(var firstIndex:var level_page_capacity)
+    Float pagePosition=varf Float.pagePosition.floor()
+    Long level_page=varf Float.pagePosition.toLong()
+    act 1101.this.BeginPageTransition(String home_select)
+  }
+}
+endcode

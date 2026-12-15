@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "6a8c96ba-b6d1-42bd-846e-c87532addad9",
+    "token": "5c1ca8aed718825da37308c044ff6d06c90079978450cb1d83ac17c123228fd0",
+    "snapshot": {
+      "head": "578842f2361f7ee73cc7b12979bef7fcf69653d1",
+      "index": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "tree": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "parents": [
+        "578842f2361f7ee73cc7b12979bef7fcf69653d1"
+      ]
+    },
+    "fingerprint": "7960ba22c5fd49a29e98a2753752ab73c1e1e5c1ab6e3470859a3884fde11a4c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "139a76d4fde9c25c6d0faa315fc15b7cf431d3d910f3a72b9bf14348e3a0ff1b",
+    "subjects": [
+      {
+        "id": "6a8c96ba-b6d1-42bd-846e-c87532addad9",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "7960ba22c5fd49a29e98a2753752ab73c1e1e5c1ab6e3470859a3884fde11a4c"
+      },
+      {
+        "id": "a32f2a16-2488-43ff-881f-6c9fc190e57e",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "3cd66903d6bd65131f33d7a801dc8d1e5a716cc028c6bc7d2c279727cea349e8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原生脚本跨年更新日期、调通容器读写和 UI 别名，MCP 结果对应实施的比较与分派。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"相同用例重跑检验隔离，变更列表顺序期望检验失败归因。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"files 和 memory 两个实例均运行，只有 items 失败的断言核对期望值和实际值。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"6a8c96ba-b6d1-42bd-846e-c87532addad9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7960ba22c5fd49a29e98a2753752ab73c1e1e5c1ab6e3470859a3884fde11a4c\"\n}\n",
+  "recordedAt": "2026-12-08T16:29:29.070Z"
+}

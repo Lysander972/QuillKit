@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策覆盖原生发现、工具配置归属和参考资料用途。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "实际消费者验证资源用途，来源与历史用途验证参考文档，沿用唯一架构模型。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "当前目录保存 Pi 的版本摘要和官方材料，正式架构校验读入该节点。"
+    }
+  },
+  "schema": 2,
+  "need": "7cc839c8-dfe6-4933-a501-a2470c6b5fd3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "4953a923ac429796f42df264970db3c594893806edf4857d9fd18385ee4fa033"
+}

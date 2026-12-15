@@ -1,0 +1,8 @@
+begincodeV2
+name:DebugClose
+lines:
+act 1101./lobby.PlayButtonAudio()
+UIRect panel=varf Canvas.gm_canvas.readUIRect(String Root/Panel)
+varf UIRect.panel.active(Bool 0)
+act 1101./lobby.SetDebugPaused(Bool 0)
+endcode

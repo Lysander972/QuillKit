@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "bb4f6ddc-4a71-48c1-bfee-f8f0fbc06804",
+    "token": "0ec3db26adf2b20d9495bb33ec8365fbeaade023cc5b801955cbf0cb585164e9",
+    "snapshot": {
+      "head": "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
+      "index": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "tree": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "parents": [
+        "ac579cc178e4818c46c88bd3cf8840f5d50829c9"
+      ]
+    },
+    "fingerprint": "50b88ef4f65ae0b630300bce8041a6b45170f015f9ea1b1cf36a8d4f502a9606",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a3c2a15b7445e51ee7fe01e9e65e93e625639b65e78b64ba823cd10badcea613",
+    "subjects": [
+      {
+        "id": "bb4f6ddc-4a71-48c1-bfee-f8f0fbc06804",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "50b88ef4f65ae0b630300bce8041a6b45170f015f9ea1b1cf36a8d4f502a9606"
+      },
+      {
+        "id": "fd682212-d705-4153-8042-117bbf692fb3",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "419c693208b740bc5d201ae2db8a3af1a3a95f895a5ab789a1d7c56fea88d14e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计保留统一 tsconfig、单一 TypeScript 业务实现及结构门禁。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把类型联合与运行时反射比较放进同一源码读取，构建遵守明确入口。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 和 StructuralRules 投影显示受检入口，BDD 执行独立配置、Wasm 和反射失败场景。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"bb4f6ddc-4a71-48c1-bfee-f8f0fbc06804\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"50b88ef4f65ae0b630300bce8041a6b45170f015f9ea1b1cf36a8d4f502a9606\"\n}\n",
+  "recordedAt": "2026-12-10T13:38:48.746Z"
+}

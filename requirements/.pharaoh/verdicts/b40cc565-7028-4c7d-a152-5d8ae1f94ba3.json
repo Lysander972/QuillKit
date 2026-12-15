@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原有文件终止和共用纯函数两项要求完整保留，并依据用户明确指出的无依据 NUL 拒绝补充文本读写和归一的验收。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "正文按尾部规则、统一边界、字符保真三项表达，内容限于可维护文本的持续约束。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "三项均写有可观察结果。NUL 的验收是同一字符读写往返且可完成原有归一，实盘测试比较字节并检查最终仓库视图。"
+    }
+  },
+  "schema": 2,
+  "need": "b40cc565-7028-4c7d-a152-5d8ae1f94ba3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "022696a31115a2601b0e64dd84394771857ae904fbc048bcd9dd18d64a80c0c8"
+}

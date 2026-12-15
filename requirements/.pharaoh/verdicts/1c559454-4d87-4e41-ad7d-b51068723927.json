@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留了用户对信息去重、按实际条件裁剪和公开反馈与内部日志边界的原话，范围来自本次会话。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原话中工具、规范和测试分别要求计量、长期合同与可执行门禁，摘录保留三项的关系。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "各段可逐一回查当前会话中的输入 schema、重复结果、错误屏蔽和条件字段要求。"
+    }
+  },
+  "schema": 2,
+  "need": "1c559454-4d87-4e41-ad7d-b51068723927",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d30986377d391202c737459d4628db803d02be9b72b52e93571972826be3de79"
+}

@@ -1,0 +1,18 @@
+begincodeV2
+name:ToggleSound
+lines:
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String settings)
+  Bool current=varf Dict.save_data.readBool(String soundEnabled:Bool 1)
+  Bool enabled=fun bool.not(var current)
+  varf Dict.save_data.insert(String soundEnabled:var enabled)
+  if{fun bool.not(var enabled)
+    act 1101.this.RetireSoundAudio(Bool 0:Bool 0:Bool 0)
+  }
+  if{fun create.bool(var enabled)
+    act 1101.this.PlayButtonAudio()
+  }
+  fun map.localSave()
+  act 1101.this.RefreshSettings()
+}
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "c0b71ddd-8579-4616-8a1b-8ddcf969bba7",
+    "token": "f811c7ba4e9a64276abffecba3b7e2a7579761fd44faa3da6e06eedb2dcb9f08",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "tree": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "fcd702fd30dd75483537fa6f450ebad023f897793b5511f94453d3bc8fe20a81",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "381af7168b2a3932909ea6e7a622c24f80bc298b0b4276e19309bcbe16227065",
+    "subjects": [
+      {
+        "id": "c0b71ddd-8579-4616-8a1b-8ddcf969bba7",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "fcd702fd30dd75483537fa6f450ebad023f897793b5511f94453d3bc8fe20a81"
+      },
+      {
+        "id": "9ae56228-5653-4939-8e24-166af13866d8",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "e6dc760beb7608415234e7e0607b5d21ddafc8dc99c9834a255c5f01fcbf539c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"回归覆盖断开导航、目录漂移、同名换类、方法修饰符和服务实现关系。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"保持文件名和选择器不变而替换声明能隔离分类约束，分别改动端口和实现可定位命名偏差。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"架构文件与项目测试通过，指定设计的正式 BDD 执行通过，真实模型和反例均由架构入口处理。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c0b71ddd-8579-4616-8a1b-8ddcf969bba7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"fcd702fd30dd75483537fa6f450ebad023f897793b5511f94453d3bc8fe20a81\"\n}\n",
+  "recordedAt": "2026-12-13T17:11:29.187Z"
+}

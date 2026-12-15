@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "6928afbf-188b-4683-b953-732ac004c2e1",
+    "token": "4ee49b80cadbea345620141f0791327e733f12d632b233e32eb24eac0b2fc985",
+    "snapshot": {
+      "head": "a8e03db997f5da6e4f9413f1b1b8ae6582d848a4",
+      "index": "1dc260f171df02a83cae07374857b285b0e95ebb",
+      "tree": "1dc260f171df02a83cae07374857b285b0e95ebb",
+      "parents": [
+        "a8e03db997f5da6e4f9413f1b1b8ae6582d848a4"
+      ]
+    },
+    "fingerprint": "d6f6afaf773ae608082a8ab59a7d34dadbe59ab5ea5f4c87f172a643cac4e940",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "86bf1564167c0036691346197fa285027ea70dbd0e728512ca9a99bc8cef9cbb",
+    "subjects": [
+      {
+        "id": "6928afbf-188b-4683-b953-732ac004c2e1",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "d6f6afaf773ae608082a8ab59a7d34dadbe59ab5ea5f4c87f172a643cac4e940"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"首条保留 GitHub、插件和 README 三个展示位置，次条明确区分侧栏单色与正式标识。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"两次指令分别给出应用范围与插件分工，合并后仍可单独核对两个要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"会话先要求仓库标识和 README，随后明确两版插件图标。记录保留了各处用途。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"6928afbf-188b-4683-b953-732ac004c2e1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d6f6afaf773ae608082a8ab59a7d34dadbe59ab5ea5f4c87f172a643cac4e940\"\n}\n",
+  "recordedAt": "2026-12-15T06:30:40.461Z"
+}

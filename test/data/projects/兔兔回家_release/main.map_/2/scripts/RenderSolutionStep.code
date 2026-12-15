@@ -1,0 +1,48 @@
+begincodeV2
+private:1
+name:RenderSolutionStep
+lines:
+Long replayStep=varf Dict.playback_view.readLong(String step:Bool 1)
+Long stepCount=varf Dict.playback_view.readLong(String count:Bool 1)
+String playbackState=varf Dict.playback_view.readString(String state:Bool 1)
+Long highlightIndex=fun create.long(var replayStep)
+Bool showingMotion=varf Dict.playback_view.readBool(String motionActive:Bool 1)
+if{fun bool.not(var showingMotion)
+  varf Long.highlightIndex.minusEqual(Long 1)
+}
+Float rowCountFloat=varf List.solution_rows.count()
+Long rowCount=varf Float.rowCountFloat.toLong()
+Long rowCursor=fun create.long(Long 0)
+Bool rowLoop=fun long.lt(var rowCursor:var rowCount)
+while{fun create.bool(var rowLoop)
+  Float rowIndex=varf Long.rowCursor.toFloat()
+  UIRect row=varf List.solution_rows.readUIRect(var rowIndex)
+  UIRect rowSurface=varf UIRect.row.getSonUIRect(String Surface)
+  UIRect selectedSurface=varf UIRect.rowSurface.getSonUIRect(String Selected)
+  UIRect normalSurface=varf UIRect.rowSurface.getSonUIRect(String Normal)
+  Bool selected=fun long.equal(var rowCursor:var highlightIndex)
+  Bool normal=fun bool.not(var selected)
+  varf UIRect.normalSurface.active(var normal)
+  varf UIRect.selectedSurface.active(var selected)
+  varf Long.rowCursor.addEqual(Long 1)
+  Bool rowLoop=fun long.lt(var rowCursor:var rowCount)
+}
+UIButton previous=varf Canvas.solution_canvas.readUIButton(String Overlay/SolutionPanel/Controls/Previous)
+UIButton next=varf Canvas.solution_canvas.readUIButton(String Overlay/SolutionPanel/Controls/Next)
+Bool canPrevious=fun long.gt(var replayStep:Long 0)
+Bool canNext=fun long.lt(var replayStep:var stepCount)
+varf UIButton.previous.enabelButton(var canPrevious)
+varf UIButton.next.enabelButton(var canNext)
+if{fun bool.not(var canPrevious)
+  act 1101./stateless_utils.ApplyButtonMode(var solution_canvas:String Overlay/SolutionPanel/Controls/Previous)
+}
+if{fun bool.not(var canNext)
+  act 1101./stateless_utils.ApplyButtonMode(var solution_canvas:String Overlay/SolutionPanel/Controls/Next)
+}
+UILabel pauseLabel=varf Canvas.solution_canvas.readUILabel(String Overlay/SolutionPanel/Controls/Pause/Label)
+String pauseText=fun create.string(String 播放)
+if{fun string.equal(var playbackState:String playing)
+  String pauseText=fun create.string(String 暂停)
+}
+varf UILabel.pauseLabel.text(var pauseText)
+endcode

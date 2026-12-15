@@ -1,0 +1,31 @@
+model {
+  extend toolkit.workspace.state {
+    files = container '第一层：文件管理与监听' {
+      #common
+      description '持有工作区唯一稳定文件树。按创建时间、修改时间、身份和大小复用节点，预读受管正文，未维护类型只保存元数据。提供受约束的原生 IO 与单一监听事件源；工程内链接、隐藏项和依赖目录在边界过滤。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/state/files'
+        boundedContext 'workspace'
+        domainLayer 'infrastructure'
+        sourceTree ['workspace-file-generation', '目录、元数据与受管文件正文', '唯一只读文件树，按修订共享节点', '发布新代释放旧代所有权，关闭工程释放整树']
+        subscription ['workspace', '文件变化批次与监听句柄', '交付工程相对路径', '消费批次后移除，关闭工作区停止监听']
+        taskQueue ['workspace', 'PlatformFiles 共用的有界 IO 待执行任务', '快照建立与实体提交共用 p-limit 许可，依赖满足即排队', '任务完成立即出队，提交等待本批全部 IO 结束']
+        directLifecycle ['workspace', 'workspace-file-generation']
+        aggregateLifecycle ['workspace', 'workspace-file-generation']
+        files ['src/toolkit/workspace/state/files/*.ts']
+      }
+    }
+  }
+}
+
+model {
+  extend toolkit.workspace.state.files {
+    file_identity = container '正文指纹' {
+      description '受管正文预读时生成内容指纹，文件代识别使用元数据'
+      metadata {
+        hash 'sha256'
+        staticMethods ['src/toolkit/workspace/state/files/ProjectFileTree.ts#ProjectFileTree.reference']
+      }
+    }
+  }
+}

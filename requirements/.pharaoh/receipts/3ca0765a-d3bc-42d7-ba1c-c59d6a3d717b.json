@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3ca0765a-d3bc-42d7-ba1c-c59d6a3d717b",
+    "token": "e942992291b170aa2941bceaa0c05df8358d6ab8af52bf4a900711178a75eb32",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "d0b674fd46a078ad33c13e49cd71a02840962dd014e31e5933ef346ac65d9400",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8e2071c311e6946fcddae7ee31408b5cc161a1c4e1efc0568a73f90e4c72af9f",
+    "subjects": [
+      {
+        "id": "3ca0765a-d3bc-42d7-ba1c-c59d6a3d717b",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "d0b674fd46a078ad33c13e49cd71a02840962dd014e31e5933ef346ac65d9400"
+      },
+      {
+        "id": "8891a792-175d-45bc-ab63-761eab33b169",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "d25fa239c5fc8a00ed35bb39525a27b411742fc611bc7ea21d6a70fd869b19e5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"字符路径选择与上游「删 Wasm 单 TS 路径」同属 toolchain，但上游正文侧重内核形态，本决策侧重写回来源；关键不矛盾。\",\n      \"suggestion\": \"在 relates 或解读中一句锚定写回场景与 Wasm 删除的并列关系。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"最短编辑路径歧义、jsdiff 8.0.4 基准与只比最终文本会漏检的推导完整。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"开发与发布共用移植实现、jsdiff 对照与许可证随附在正文可验收。\"\n    }\n  },\n  \"summary\": \"锁定 jsdiff 字符路径，移植 Myers 选择保行为。\",\n  \"schema\": 2,\n  \"need\": \"3ca0765a-d3bc-42d7-ba1c-c59d6a3d717b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d0b674fd46a078ad33c13e49cd71a02840962dd014e31e5933ef346ac65d9400\"\n}\n",
+  "recordedAt": "2026-12-07T20:44:27.820Z"
+}

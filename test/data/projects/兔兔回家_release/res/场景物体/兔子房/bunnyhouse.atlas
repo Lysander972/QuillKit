@@ -1,0 +1,90 @@
+
+bunnyhouse.png
+size: 536,602
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: false
+  xy: 251, 1
+  size: 237, 227
+  orig: 237, 227
+  offset: 0, 0
+  index: -1
+body2
+  rotate: false
+  xy: 1, 308
+  size: 260, 221
+  orig: 260, 221
+  offset: 0, 0
+  index: -1
+deco
+  rotate: false
+  xy: 102, 531
+  size: 136, 66
+  orig: 136, 66
+  offset: 0, 0
+  index: -1
+door_frame
+  rotate: false
+  xy: 263, 308
+  size: 119, 122
+  orig: 119, 122
+  offset: 0, 0
+  index: -1
+door_inner
+  rotate: true
+  xy: 341, 531
+  size: 57, 67
+  orig: 57, 67
+  offset: 0, 0
+  index: -1
+ear_l
+  rotate: true
+  xy: 410, 531
+  size: 56, 94
+  orig: 56, 94
+  offset: 0, 0
+  index: -1
+ear_l2
+  rotate: true
+  xy: 1, 531
+  size: 70, 99
+  orig: 70, 99
+  offset: 0, 0
+  index: -1
+ear_r
+  rotate: true
+  xy: 240, 531
+  size: 59, 99
+  orig: 59, 99
+  offset: 0, 0
+  index: -1
+ear_r2
+  rotate: false
+  xy: 451, 308
+  size: 84, 110
+  orig: 84, 110
+  offset: 0, 0
+  index: -1
+floor
+  rotate: true
+  xy: 384, 308
+  size: 121, 65
+  orig: 121, 65
+  offset: 0, 0
+  index: -1
+floor2
+  rotate: true
+  xy: 1, 1
+  size: 305, 142
+  orig: 305, 142
+  offset: 0, 0
+  index: -1
+ground
+  rotate: true
+  xy: 145, 1
+  size: 280, 104
+  orig: 280, 104
+  offset: 0, 0
+  index: -1

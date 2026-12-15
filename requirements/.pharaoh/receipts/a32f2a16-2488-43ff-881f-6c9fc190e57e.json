@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a32f2a16-2488-43ff-881f-6c9fc190e57e",
+    "token": "e71394ce9ca9e8c2748e7838c8a6908abd5e0bcb1f136a27c58b7cabb6a5bff2",
+    "snapshot": {
+      "head": "a357bf0858c8944ff7d461a150950f6c207a6083",
+      "index": "93fff4fe9d7c65b54edb9c07ac79a555cae9f797",
+      "tree": "93fff4fe9d7c65b54edb9c07ac79a555cae9f797",
+      "parents": [
+        "a357bf0858c8944ff7d461a150950f6c207a6083"
+      ]
+    },
+    "fingerprint": "3cd66903d6bd65131f33d7a801dc8d1e5a716cc028c6bc7d2c279727cea349e8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "679914e86a68d56256f3d46ca8b5e5327c4f5fb78a84b9c36ccfd81b96b3c642",
+    "subjects": [
+      {
+        "id": "a32f2a16-2488-43ff-881f-6c9fc190e57e",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "3cd66903d6bd65131f33d7a801dc8d1e5a716cc028c6bc7d2c279727cea349e8"
+      },
+      {
+        "id": "30cc6473-25c8-4616-b1f1-d5c9688da8a6",
+        "type": "design",
+        "relation": "implements",
+        "hash": "56dc69f6c35023885c9cb26bae74d66baf70811d917c8958bd880e59c93b2d6b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现按视图声明解析类型，并复用同一次调用分派；新增 SDK 模拟场景扩展既有状态执行，未改变 UI 身份共享或断言格式。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"GameTestGlobals 将全局值与文件状态放在同一执行作用域，由 FloatScriptExecution 经同次视图按实际签名分派方法，保持上游直接执行和状态隔离选择。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实 MCP 测试在 files/memory 两种模式运行原生方法，逐项断言 Color、日期、容器、UI 及新增 SDK 状态，并单独核对文件快照和失败边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a32f2a16-2488-43ff-881f-6c9fc190e57e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3cd66903d6bd65131f33d7a801dc8d1e5a716cc028c6bc7d2c279727cea349e8\"\n}\n",
+  "recordedAt": "2026-12-09T18:47:38.072Z"
+}

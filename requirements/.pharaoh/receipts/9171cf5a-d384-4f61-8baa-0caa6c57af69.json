@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9171cf5a-d384-4f61-8baa-0caa6c57af69",
+    "token": "82153ca8e5f90cd239e686dbaf00d57a4388e09345d9c09681169137510325f0",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "1cf5c46c77106cdac5589e1fd211cd425137b270d2831b0257cab3b59fbd67ba",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c71680214135ef455ecf91b5a307ad948fd9f0d9f3e0a7df8497ac2a386058e7",
+    "subjects": [
+      {
+        "id": "9171cf5a-d384-4f61-8baa-0caa6c57af69",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "1cf5c46c77106cdac5589e1fd211cd425137b270d2831b0257cab3b59fbd67ba"
+      },
+      {
+        "id": "d12517d4-949f-479d-8acc-e05fbc1afab8",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "831fa763ec765f7249ec1397677182106e9885fb1b5f9618fcbc77df54aa21ac"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与直接上游目标、范围及验收一致：像素表与 layout 边界覆盖上游。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"主张可由正文、Gherkin 或测试声明核对\"\n    }\n  },\n  \"summary\": \"像素表与 layout 边界覆盖上游。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"9171cf5a-d384-4f61-8baa-0caa6c57af69\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1cf5c46c77106cdac5589e1fd211cd425137b270d2831b0257cab3b59fbd67ba\"\n}\n",
+  "recordedAt": "2026-12-07T22:05:49.614Z"
+}

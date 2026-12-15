@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证条目逐项对应实现的双生命周期字段和源码状态事实检查，保留现役架构全量验收范围。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先构造字段缺失、Scope 冲突和 Cache 事实冲突，再经同一解析与事实检查验证拒绝。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正文定位 architecture_files_rules.test.ts 与现役 tools/architecture/**/*.c4，说明每类失败输入及实际检查对象。"
+    }
+  },
+  "schema": 2,
+  "need": "94945be8-6f80-44b7-ad84-98233b5242d4",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "13423334e5583cf2be03e8917e4517dbe691ced046dbc1d1c8672be29fb6dd5c"
+}

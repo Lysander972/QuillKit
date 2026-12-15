@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2694f42c-ea37-45fb-8aec-4f7f618b4645",
+    "token": "cc4271a0af3859a612f2c430b261cae957d3cacdf706515c3c5de18f8f01b903",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "ef12016fc0d4039a9e71fd3e98c85e859733ab523a7bdf2b69ea404a73e47c6b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3ab83edb520b84ebc7d7a41b30b7410271b4c074104b6c485b919dbe8dab51de",
+    "subjects": [
+      {
+        "id": "2694f42c-ea37-45fb-8aec-4f7f618b4645",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "ef12016fc0d4039a9e71fd3e98c85e859733ab523a7bdf2b69ea404a73e47c6b"
+      },
+      {
+        "id": "90b83dc9-3716-4faf-a5fb-c058f679b65e",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "be20d25b0878658d5babb6cf267fcee9850cfcb0c625c865151731ffb5a65cd4"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"两种工作区模式都读取保留用例并验证修改后的实际值和预期值。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"操作使用同一条用例，先后改变脚本运算，能区分重读当前视图和复用过期结果。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"断言明确给出 6 与 5 的差异，检查用例字节和严格度下的跳过记录。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2694f42c-ea37-45fb-8aec-4f7f618b4645\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ef12016fc0d4039a9e71fd3e98c85e859733ab523a7bdf2b69ea404a73e47c6b\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.649Z"
+}

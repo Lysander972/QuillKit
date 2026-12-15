@@ -1,0 +1,36 @@
+model {
+  extend toolkit.workspace.delivery.authoring {
+    change_plan = container '变更计划纯计算' {
+      #common
+      description '视图编辑、重命名、脚本与 Canvas 导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing 调用 Entities 物化内存候选，Entities 从候选及未改变依赖准备语义输入，Editing 调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities 拥有实际基准复核与持久化。计划不读取工程或持有 Scope、缓存、候选状态；资产生成后置。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/delivery/authoring/change_plan'
+        boundedContext 'views'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/delivery/authoring/change_plan/*.ts']
+      }
+    }
+  }
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.project.logic '复用实体快照与统一操作合同'
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.script.analysis.logic '只读符号表与调用图'
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.script.language.format.device_context '复用有序脚本清单的格式读取'
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.script.language.format.local_ast '按语义修改变量、脚本及 Canvas 调用'
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.script.language.format.vocabulary '读取 Canvas 引用格式'
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.script.language.format.code_file '按脚本文件版本选择 Canvas 引用格式'
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.script.language.format.first '重写 BeScript 并保存未修改的原文'
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.canvas.formats.logic '复用 Canvas 二进制与内联转换'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.authoring.change_plan '验证格式编辑、显式操作及重构计划交付的操作与读取基准'
+}
+views {
+  view change_plan of toolkit {
+    title '04a · 变更计划纯计算（设计）'
+    include toolkit.workspace.delivery.authoring.change_plan
+    include toolkit.project.logic
+    include toolkit.script.language.format.local_ast
+    include toolkit.script.language.format.device_context
+    include toolkit.canvas.formats.logic
+    include toolkit.script.analysis
+  }
+}

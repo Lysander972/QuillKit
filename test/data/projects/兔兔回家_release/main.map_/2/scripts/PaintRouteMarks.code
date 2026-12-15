@@ -1,0 +1,110 @@
+begincodeV2
+private:1
+name:PaintRouteMarks
+params:Dict context,List canvases,List predictions,Long gridWidth
+lines:
+Dict marks=fun create.dict()
+List touched=fun create.list()
+Long direction=fun create.long(Long 0)
+Bool directionLoop=fun long.lt(var direction:Long 4)
+while{fun create.bool(var directionLoop)
+  Float predictionIndex=varf Long.direction.toFloat()
+  Dict outcome=varf List.predictions.readDict(var predictionIndex)
+  Bool predictionAvailable=varf Dict.outcome.readBool(String available:Bool 1)
+  if{fun create.bool(var predictionAvailable)
+    Bool failed=varf Dict.outcome.readBool(String failed:Bool 1)
+    Bool moved=varf Dict.outcome.readBool(String moved:Bool 1)
+    if{fun bool.or(var failed:var moved)
+      List path=varf Dict.outcome.readList(String path:Bool 1)
+      Float pathCountFloat=varf List.path.count()
+      Long pathCount=varf Float.pathCountFloat.toLong()
+      Long lastIndex=fun long.minus(var pathCount:Long 1)
+      Long cursor=fun create.long(Long 0)
+      Bool pathLoop=fun long.lt(var cursor:var pathCount)
+      while{fun create.bool(var pathLoop)
+        Float pointIndex=varf Long.cursor.toFloat()
+        Dict point=varf List.path.readDict(var pointIndex)
+        Long pointX=varf Dict.point.readLong(String x:Bool 1)
+        Long pointY=varf Dict.point.readLong(String y:Bool 1)
+        Long pointRow=fun long.multiply(var pointY:var gridWidth)
+        Long pointCell=fun long.add(var pointRow:var pointX)
+        Long pointKind=fun create.long(Long 1)
+        if{fun create.bool(var failed)
+          Long pointKind=fun create.long(Long 3)
+        }
+        Bool atEnd=fun long.equal(var cursor:var lastIndex)
+        Bool openEnd=fun bool.not(var failed)
+        if{fun bool.and(var atEnd:var openEnd)
+          Long pointKind=fun create.long(Long 2)
+        }
+        act 1101.this.RememberRouteMark(var marks:var touched:var pointCell:var pointKind)
+        varf Long.cursor.addEqual(Long 1)
+        Bool pathLoop=fun long.lt(var cursor:var pathCount)
+      }
+      if{fun create.bool(var failed)
+        Long failureX=varf Dict.outcome.readLong(String failureX:Bool 1)
+        Long failureY=varf Dict.outcome.readLong(String failureY:Bool 1)
+        Long failureRow=fun long.multiply(var failureY:var gridWidth)
+        Long failureCell=fun long.add(var failureRow:var failureX)
+        act 1101.this.RememberRouteMark(var marks:var touched:var failureCell:Long 4)
+      }
+    }
+  }
+  varf Long.direction.addEqual(Long 1)
+  Bool directionLoop=fun long.lt(var direction:Long 4)
+}
+UIRect overlay=varf Dict.context.readUIRect(String overlayLayer:Bool 1)
+Bool ordering=fun create.bool(Bool 1)
+while{fun create.bool(var ordering)
+  Float orderCount=varf List.touched.count()
+  Float orderCursor=fun create.float(Float 0)
+  Float orderSelected=fun create.float(Float -1)
+  Long orderCell=fun create.long(Long 0)
+  while{fun float.lt(var orderCursor:var orderCount)
+    Long orderCandidate=varf List.touched.readLong(var orderCursor)
+    Bool orderFirst=fun float.lt(var orderSelected:Float 0)
+    Bool orderEarlier=fun long.lt(var orderCandidate:var orderCell)
+    if{fun bool.or(var orderFirst:var orderEarlier)
+      Float orderSelected=fun create.float(var orderCursor)
+      Long orderCell=fun create.long(var orderCandidate)
+    }
+    varf Float.orderCursor.addEqual(Float 1)
+  }
+  if{fun float.gte(var orderSelected:Float 0)
+    String markedKey=fun create.string(var orderCell)
+    Long markedKind=varf Dict.marks.readLong(var markedKey:Bool 1)
+    Float markedCanvasIndex=varf Long.orderCell.toFloat()
+    Canvas markedCanvas=varf List.canvases.readCanvas(var markedCanvasIndex)
+    UIRect markedCellUi=varf Canvas.markedCanvas.readUIRect(String Cell)
+    Vector3 markedPos=varf UIRect.markedCellUi.getCanvasPos()
+    UIRect ringBlue=varf Canvas.markedCanvas.readUIRect(String Cell/RouteRingBlue)
+    UIRect ringRed=varf Canvas.markedCanvas.readUIRect(String Cell/RouteRingRed)
+    UIRect dotBlue=varf Canvas.markedCanvas.readUIRect(String Cell/RouteDotBlue)
+    UIRect dotRed=varf Canvas.markedCanvas.readUIRect(String Cell/RouteDotRed)
+    Bool showRingBlue=fun long.equal(var markedKind:Long 1)
+    Bool showDotBlue=fun long.equal(var markedKind:Long 2)
+    Bool showRingRed=fun long.equal(var markedKind:Long 3)
+    Bool showDotRed=fun long.equal(var markedKind:Long 4)
+    varf UIRect.ringBlue.active(var showRingBlue)
+    varf UIRect.dotBlue.active(var showDotBlue)
+    varf UIRect.ringRed.active(var showRingRed)
+    varf UIRect.dotRed.active(var showDotRed)
+    UIRect routeMark=varf UIRect.ringBlue.ref()
+    if{fun create.bool(var showDotBlue)
+      UIRect routeMark=varf UIRect.dotBlue.ref()
+    }
+    if{fun create.bool(var showRingRed)
+      UIRect routeMark=varf UIRect.ringRed.ref()
+    }
+    if{fun create.bool(var showDotRed)
+      UIRect routeMark=varf UIRect.dotRed.ref()
+    }
+    varf UIRect.overlay.addSon(var routeMark)
+    varf UIRect.routeMark.setCanvasPos(var markedPos)
+    varf List.touched.remove(var orderSelected)
+  }
+  if{fun float.lt(var orderSelected:Float 0)
+    Bool ordering=fun create.bool(Bool 0)
+  }
+}
+endcode

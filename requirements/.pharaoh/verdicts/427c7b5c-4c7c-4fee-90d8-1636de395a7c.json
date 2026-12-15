@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留用户测试区并从同批工作区产物取方法和语法树，正确区分受限用例解释与模块执行。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "用脚本签名和 AST 求值把输入及失败绑定到真实位置，双模式以同一视图入口重跑。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "DerivedViewPaths.isTestSource、Host.runGameTest 和 GameScriptTests 分类明确，FloatScriptExecution 提供绑定、算术与调用位置。双模式场景核对修改后的实际值。"
+    }
+  },
+  "schema": 2,
+  "need": "427c7b5c-4c7c-4fee-90d8-1636de395a7c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "3e2e2dea0af5ca93b1f4acd7ab2f53497fdc5c2c30c5cd4fb5e40cee615a46a6"
+}

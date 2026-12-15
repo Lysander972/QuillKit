@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "ab7af5c0-1df5-4efb-93c7-bcbca372460b",
+    "token": "f9a235383880fa4fe0c796d9660479e6d2b8eb73c050e23fe4b11341d636e2c6",
+    "snapshot": {
+      "head": "101fd537a9ba212918be676cf70e4fe892584cea",
+      "index": "d222d334c60bec6e4183b941c1aef74a1e53f01e",
+      "tree": "d222d334c60bec6e4183b941c1aef74a1e53f01e",
+      "parents": [
+        "101fd537a9ba212918be676cf70e4fe892584cea"
+      ]
+    },
+    "fingerprint": "0a35baf7ad4f81d311ec010d26e3b1c5b13ffc9aaf35c4e0f8bdadd6bf3d3fe3",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2989d1ab92c1780f2fbf7b541d1dad28849cbad877c307b56c842ac139b9bf9d",
+    "subjects": [
+      {
+        "id": "ab7af5c0-1df5-4efb-93c7-bcbca372460b",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "0a35baf7ad4f81d311ec010d26e3b1c5b13ffc9aaf35c4e0f8bdadd6bf3d3fe3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"摘录保留了四项要求以及文件和实体两层共同忽略以节省时间的目的。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"工程内链接、工程祖先链接和旧版名单分别指向用户原话，具体旧版名单交由解读核对。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"登记正文与当前会话原话逐项对应，行为由下游设计和验证条目证明。\"\n    }\n  },\n  \"summary\": \"摘录保留了四项要求以及文件和实体两层共同忽略以节省时间的目的。\",\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"ab7af5c0-1df5-4efb-93c7-bcbca372460b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0a35baf7ad4f81d311ec010d26e3b1c5b13ffc9aaf35c4e0f8bdadd6bf3d3fe3\"\n}\n",
+  "recordedAt": "2026-12-08T06:00:23.160Z"
+}

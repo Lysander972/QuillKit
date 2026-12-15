@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "017b4a71-be75-4850-879e-1661cfacfc2f",
+    "token": "7fc82d34133c9a6ee3744e0b1622785159effa4a468f2c14fc1dc2d6209437a8",
+    "snapshot": {
+      "head": "e38901123dd4c4a05c4479f68218f65e966e4e45",
+      "index": "ec059fe151d9fd4628846cdcf33c0f1bf1e065f3",
+      "tree": "ec059fe151d9fd4628846cdcf33c0f1bf1e065f3",
+      "parents": [
+        "e38901123dd4c4a05c4479f68218f65e966e4e45"
+      ]
+    },
+    "fingerprint": "89725d436a757895a28e9176b78a9f22a47e40a9ad492f036ab36462d0459292",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "846fdd4cc059f854cb9cba8317121bfe1c1a28488ebd64e3a03ab1dc43060c30",
+    "subjects": [
+      {
+        "id": "017b4a71-be75-4850-879e-1661cfacfc2f",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "89725d436a757895a28e9176b78a9f22a47e40a9ad492f036ab36462d0459292"
+      },
+      {
+        "id": "c6e8bca4-c197-4ee6-8628-4d7329b95845",
+        "type": "design",
+        "relation": "implements",
+        "hash": "7d262eeaf5ec2e631bb7249ea989ba0ed21ffb52e23a35e8e126ef9349fe5976"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"GitHub 默认作业和本地 CI 都传入 regression。手动入口实现设计中的三个专项和全量覆盖率。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"专项以同一 suite 输入约束测试与浏览器步骤。覆盖率比较在采集之后复用 TestMetrics。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"解析器测试验证默认命令和四个选组的条件及顺序。性能组只执行准备和对应测试，Canvas 与覆盖率组另准备 Chromium。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"017b4a71-be75-4850-879e-1661cfacfc2f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"89725d436a757895a28e9176b78a9f22a47e40a9ad492f036ab36462d0459292\"\n}\n",
+  "recordedAt": "2026-12-14T14:56:18.239Z"
+}

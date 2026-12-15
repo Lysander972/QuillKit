@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3b4892d8-3267-47a6-a4a2-0912340cc17a",
+    "token": "b2dfde49af789d6de605d1803be84fac6271a950d3f0862412eb7100436df4fa",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "00d8899cfd125f34e93fb20cd863754f49c47186ff9f9c87fd48755614fe42c8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "0221870cd018a39c85f31ee954325c7deaa89c870869e937b6383cf2cdaace70",
+    "subjects": [
+      {
+        "id": "3b4892d8-3267-47a6-a4a2-0912340cc17a",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "00d8899cfd125f34e93fb20cd863754f49c47186ff9f9c87fd48755614fe42c8"
+      },
+      {
+        "id": "8aca11fa-449d-4e0b-94e0-0b2828607188",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "f5e422a4618a2e12b3cbcea18d69c078a3a4f332e9157b3b61075dfb2c2d42c1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策落实解读：测试检查接入根 ESLint TypeScript AST 与作用域，去除根自检独立路径；与禁止子串冒充逻辑检查的上游范围一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"误伤集合与诊断的取舍、LikeC4 测试用途沿用均有正文依据，结论与上游推导链完整。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"specification.rst 含 Gherkin 与 TKTEST001；StructuralRules.ts 与 style_rules.test.ts 提供可复查实现与行为验证。\"\n    }\n  },\n  \"summary\": \"根 ESLint AST 规则承载测试门禁，与子串禁令一致且有 Gherkin 测试。\",\n  \"schema\": 2,\n  \"need\": \"3b4892d8-3267-47a6-a4a2-0912340cc17a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"00d8899cfd125f34e93fb20cd863754f49c47186ff9f9c87fd48755614fe42c8\"\n}\n",
+  "recordedAt": "2026-12-07T20:33:19.840Z"
+}

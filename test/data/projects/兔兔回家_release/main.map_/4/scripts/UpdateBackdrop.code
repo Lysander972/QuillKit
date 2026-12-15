@@ -1,0 +1,24 @@
+begincodeV2
+name:UpdateBackdrop
+params:UIButton backdrop,Bool wanted
+return:Bool ret
+lines:
+Float alpha=varf UIButton.backdrop.customFloat(String backdropAlpha)
+Float delta=fun time.deltaTime()
+if{fun create.bool(var wanted)
+  Float delta=fun float.division(var delta:Float 0.14)
+  Float alpha=fun float.add(var alpha:var delta)
+}
+if{fun bool.not(var wanted)
+  Float delta=fun float.division(var delta:Float 0.11)
+  Float alpha=fun float.minus(var alpha:var delta)
+}
+Float alpha=fun float.clamp(var alpha:Float 0:Float 1)
+varf UIButton.backdrop.setCustomFloat(String backdropAlpha:var alpha)
+Color color=fun create.color(Color 0,0,0,0)
+Float opacity=fun float.SmoothStep(Float 0:Float 0.4:var alpha)
+varf Color.color.setA(var opacity)
+varf UIButton.backdrop.setColor(var color)
+Bool ret=fun float.gt(var alpha:Float 0)
+Bool ret=fun bool.or(var ret:var wanted)
+endcode

@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "任务注入同一份输入、禁止恶意 JSON 拷贝、静态门禁压制冗余转换，完整落实来源对 tools/test IOC 与静态检查的要求。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "区分任务持有输入、并发隔离与已有对象直消费，推导与原文「防止重复 NIH」一致。",
+      "suggestion": "点名静态规则如何识别「无 reviver 的 JSON 往返」一句即可。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "解读条目；证据在 lint 规则与检查任务实现。",
+      "suggestion": "链接 JSON 往返禁令相关 ESLint 规则 need。"
+    }
+  },
+  "summary": "检查输入所有权解读与工具 IOC 来源一致。",
+  "schema": 2,
+  "need": "068c7c9d-5792-4d0b-b3a5-7497e5393696",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "33343549b24d20214a1e010bf5f255eea63d570a1d3a3daa6fe2ac5b84552648"
+}

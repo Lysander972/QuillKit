@@ -1,0 +1,51 @@
+begincodeV2
+private:1
+name:StartMotion
+params:Dict context,Dict event,Dict timeline,Long motionId,List cancelledMotions
+lines:
+List contextMotions=varf Dict.context.readList(String motions:Bool 1)
+List path=varf Dict.event.readList(String path:Bool 1)
+Float pathCount=varf List.path.count()
+if{fun float.gt(var pathCount:Float 0)
+  Long targetId=varf Dict.event.readLong(String targetId:Bool 1)
+  String key=fun create.string(var targetId)
+  List effects=varf Dict.timeline.readList(String cues:Bool 1)
+  Float countFloat=varf List.contextMotions.count()
+  Long count=varf Float.countFloat.toLong()
+  Long cursor=fun create.long(Long 0)
+  Bool looping=fun long.lt(var cursor:var count)
+  while{fun create.bool(var looping)
+    Float index=varf Long.cursor.toFloat()
+    Dict previous=varf List.contextMotions.readDict(var index)
+    Long previousId=varf Dict.previous.readLong(String id:Bool 1)
+    Float cancelledIndex=varf List.cancelledMotions.find(var previousId)
+    Bool removed=fun float.gte(var cancelledIndex:Float 0)
+    if{fun create.bool(var removed)
+      varf List.contextMotions.remove(var index)
+    }
+    if{fun bool.not(var removed)
+      varf Long.cursor.addEqual(Long 1)
+    }
+    Float countFloat=varf List.contextMotions.count()
+    Long count=varf Float.countFloat.toLong()
+    Bool looping=fun long.lt(var cursor:var count)
+  }
+  String targetType=varf Dict.event.readString(String targetType:Bool 1)
+  String entityKey=fun string.add(String unit@1:var key)
+  Dict entity=act 1101.this.EnsureSceneEntity(var context:var entityKey:var targetType:String animal)
+  Dict motion=fun create.dict()
+  Bool started=fun create.bool(Bool 0)
+  varf Dict.motion.insert(String started:var started)
+  varf Dict.motion.insert(String id:var motionId)
+  varf Dict.motion.insert(String targetId:var targetId)
+  varf Dict.motion.insert(String entity:var entity)
+  Dict targetAfter=varf Dict.event.readDict(String targetAfter:Bool 1)
+  Float nextCue=fun create.float(Float 0)
+  varf Dict.motion.insert(String cues:var effects)
+  varf Dict.motion.insert(String nextCue:var nextCue)
+  varf Dict.motion.insert(String targetAfter:var targetAfter)
+  varf Dict.motion.insert(String timeline:var timeline)
+  varf List.contextMotions.add(var motion)
+  Bool view_dirty=fun create.bool(Bool 1)
+}
+endcode

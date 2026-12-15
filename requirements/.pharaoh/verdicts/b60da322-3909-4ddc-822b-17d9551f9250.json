@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "上游要求用 Unity Mask 而不是简化裁切。解读按 Mask 写入后代通过范围；shader 阈值等是实现细节。",
+      "suggestion": "0.001 alpha、Shadow/Outline 网格移到 decision。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "Mask 而非简化裁切可回溯。",
+      "suggestion": "把材质和网格副本标成实现选择。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Unity Mask 可核对。",
+      "suggestion": "具体 shader 行为另附游戏实现依据。"
+    }
+  },
+  "schema": 2,
+  "need": "b60da322-3909-4ddc-822b-17d9551f9250",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "730a6085ef46599696170401f4f585edceb105271022dd93dba6aca3a359a084"
+}

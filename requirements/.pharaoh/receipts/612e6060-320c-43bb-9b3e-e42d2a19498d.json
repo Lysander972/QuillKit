@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "612e6060-320c-43bb-9b3e-e42d2a19498d",
+    "token": "485a094c4a0b77ff0302891ad4865aa8daa67ddff1bf2454128c478565a85573",
+    "snapshot": {
+      "head": "30ab19d634f84d1e1befd755d98397bb49c37566",
+      "index": "f7abc5dd1b8fccf81d2c13705ef8e6107b8ebbb7",
+      "tree": "f7abc5dd1b8fccf81d2c13705ef8e6107b8ebbb7",
+      "parents": [
+        "30ab19d634f84d1e1befd755d98397bb49c37566"
+      ]
+    },
+    "fingerprint": "33a81f88d7c104dd5bd19dc1f32437fff7a516baf169aaa883ac3d8e2a135617",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7a6eac456a390a88b98338c84e4d7e78e776ab01162f930aad6296e827b71a56",
+    "subjects": [
+      {
+        "id": "612e6060-320c-43bb-9b3e-e42d2a19498d",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "33a81f88d7c104dd5bd19dc1f32437fff7a516baf169aaa883ac3d8e2a135617"
+      },
+      {
+        "id": "b40cc565-7028-4c7d-a152-5d8ae1f94ba3",
+        "type": "source",
+        "relation": "implements",
+        "hash": "022696a31115a2601b0e64dd84394771857ae904fbc048bcd9dd18d64a80c0c8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游三个要求分别落到产物结尾、严格 UTF-8 与统一归一规则，以及 NUL 正文保留。既有普通文本终止语义完整。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从文件字节区分编码、格式和语法，解释 NUL 可由 UTF-8 表示，由此得出读写保留并由格式解析器校验语法。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"FileText 以标准 UTF-8 编解码处理字节，TextNormalization 处理 BOM 和换行，Host 启动及重读测试展示它们按该边界协作。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"612e6060-320c-43bb-9b3e-e42d2a19498d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"33a81f88d7c104dd5bd19dc1f32437fff7a516baf169aaa883ac3d8e2a135617\"\n}\n",
+  "recordedAt": "2026-12-13T07:49:51.639Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "20121c85-2895-4634-bc9f-79cb1053b2e0",
+    "token": "0f3f125f89f933f9fb8ace2c719dc431f1d8674a0d6bd608c0771c44b0df378e",
+    "snapshot": {
+      "head": "30ab19d634f84d1e1befd755d98397bb49c37566",
+      "index": "f7abc5dd1b8fccf81d2c13705ef8e6107b8ebbb7",
+      "tree": "f7abc5dd1b8fccf81d2c13705ef8e6107b8ebbb7",
+      "parents": [
+        "30ab19d634f84d1e1befd755d98397bb49c37566"
+      ]
+    },
+    "fingerprint": "1a42f200b5119b37656adddb3dd7b50969ae99a3913813c96d5b94b82e7d6c0d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "07b1132eabcdf700b5720bdea41987efcc5b247ecd25d72986ba6e280596b52a",
+    "subjects": [
+      {
+        "id": "20121c85-2895-4634-bc9f-79cb1053b2e0",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "1a42f200b5119b37656adddb3dd7b50969ae99a3913813c96d5b94b82e7d6c0d"
+      },
+      {
+        "id": "612e6060-320c-43bb-9b3e-e42d2a19498d",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "33a81f88d7c104dd5bd19dc1f32437fff7a516baf169aaa883ac3d8e2a135617"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"标准编解码、纯函数统一处理换行以及各格式末尾定稿覆盖解读所列边界，读取原始区间的语义也有保留。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"现有原生编解码器、序列化和官方格式器提供了沿用单一边界的直接依据，读取原始换行的坐标理由明确。\",\n      \"suggestion\": \"将标准编解码器直接保留字符的工程例子与上游 NUL 段落互相引用，方便定位。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"FileText 直用 TextDecoder 与 TextEncoder，TextNormalization 提供三个用途，实盘回归证明普通文本归一保留正文并发布脚本视图。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"20121c85-2895-4634-bc9f-79cb1053b2e0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1a42f200b5119b37656adddb3dd7b50969ae99a3913813c96d5b94b82e7d6c0d\"\n}\n",
+  "recordedAt": "2026-12-13T07:49:51.644Z"
+}

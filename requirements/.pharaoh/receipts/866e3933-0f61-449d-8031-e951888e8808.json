@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "866e3933-0f61-449d-8031-e951888e8808",
+    "token": "d9d6c5ad3254c986f11cccb53212a54d21fc82fe716a5be32423fc99412659eb",
+    "snapshot": {
+      "head": "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa",
+      "index": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "tree": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "parents": [
+        "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa"
+      ]
+    },
+    "fingerprint": "d7efd2afa9bc8887c2759aea0fa078b9888c5bcae98c9e2564c045cbf7308c62",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "28e0a722fb33a4aed6fd4118e83c094401de928033010308ceb63bfdb8212f31",
+    "subjects": [
+      {
+        "id": "866e3933-0f61-449d-8031-e951888e8808",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "d7efd2afa9bc8887c2759aea0fa078b9888c5bcae98c9e2564c045cbf7308c62"
+      },
+      {
+        "id": "0215bfb7-af97-4651-b01b-c0d58b667b09",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "78d53218453b216aeb9597feb972486214aba0b7904ab50911c058f036571778"
+      },
+      {
+        "id": "225a5cb6-a977-4384-a16b-79b967dbb2e8",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "1988ce839373338684380936ac1064db44cfbfbd05c868411c10b0d079e99d4f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策同时落实导入纹理坐标与新增 slice2 要求，旧像素切片仍按读取语义处理。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先按 maxSize 得到实际导入宽高，再计算比例裁切与边距，排序依据与上游坐标合同对应。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ImageSlice.pixels、CanvasImageComposition 和资源投影执行该顺序，BDD 与真实像素测试验证缩图后的切片。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"866e3933-0f61-449d-8031-e951888e8808\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d7efd2afa9bc8887c2759aea0fa078b9888c5bcae98c9e2564c045cbf7308c62\"\n}\n",
+  "recordedAt": "2026-12-11T10:24:52.574Z"
+}

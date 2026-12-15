@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "解读覆盖三份 source 的九宫格主体不变、2D 范围、RunningHub/Cloud 与无 Python 依赖等要求，并给出 Comfy Cloud 首入口取舍。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "从真实生成/提交能力推导职责与实施顺序，区分参考资料与正式需求。",
+      "suggestion": "首段标明对应各 source 的编号索引。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "解读层不断言代码已完成，交付由下游设计与实现承接。",
+      "suggestion": "交叉引用 asset 域已登记的 design need。"
+    }
+  },
+  "summary": "资产管线职责解读与三份原文一致。",
+  "schema": 2,
+  "need": "0ddc3ce5-141b-4b03-bdf9-64927bcd220f",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "eafc5b43454548589512ef330bc34e27606f2153d33c01080992e90a5c48a313"
+}

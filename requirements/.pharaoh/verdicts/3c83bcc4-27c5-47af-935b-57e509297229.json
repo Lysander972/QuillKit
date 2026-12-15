@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "前端通过 WorkspacePaths 获得唯一相对路径规则，Host 仍承担系统绝对路径与 IO，实体路径同属 LogicalEntityPaths。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "工程模型已经位于 Host 包内，使用公开子路径接入维持工程模型的纯计算职责，既有类型校验和 Lint 仍适用。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "前端 WorkspacePathBoundary 调用 WorkspacePaths.require，工具链的 TK042 行为用例核对非法拼接和唯一布局入口。"
+    }
+  },
+  "schema": 2,
+  "need": "3c83bcc4-27c5-47af-935b-57e509297229",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5104890ca16e21fae443e8974d7a06183dd04d4d81e568fb6c0de3b1b82beb86"
+}

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "2c0179ec-eb52-4bfe-a243-5fa292d6ddb6",
+    "token": "57fe76afc1242c781c20ba67585e46fc0c2fadecf05e85aaf7ed3cddb709a8b8",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "tree": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "fc56181deabd083fda378661f0f07ba2fd428c501c5c00cb7cc38d9d2bf68f79",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "66951053ece4cd8e134149ac5cb46ae32f3b4d6e250d6bec59b55535b660096d",
+    "subjects": [
+      {
+        "id": "2c0179ec-eb52-4bfe-a243-5fa292d6ddb6",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "fc56181deabd083fda378661f0f07ba2fd428c501c5c00cb7cc38d9d2bf68f79"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"独立 source 摘录用户关于脚本创建、list.json 增删评估、路径相对根与 LSP 缓存的原话，无上游关系可核对，条目本身未改写目标或验收。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"五条要求彼此可定位，但仍是要点式原话而非带场景的验收结构；LSP 慢与加缓存的因果清楚，测试要求表述笼统。\",\n      \"suggestion\": \"把第 1–3 条各补一条可执行 BDD 或验证条目锚点，便于下游 implements 直接核对。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"本条目只陈述应验证/应优化行为，未绑定具体测试或实现证明；符合 source 职责，但证据轴不能给满分。\",\n      \"suggestion\": \"在 implements 或 verification 条目用测试名称或正式入口引用承接第 1–3、5 条验收。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2c0179ec-eb52-4bfe-a243-5fa292d6ddb6\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"fc56181deabd083fda378661f0f07ba2fd428c501c5c00cb7cc38d9d2bf68f79\"\n}\n",
+  "recordedAt": "2026-12-07T20:18:59.494Z"
+}

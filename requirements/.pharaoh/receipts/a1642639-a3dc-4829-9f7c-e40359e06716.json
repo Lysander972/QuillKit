@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a1642639-a3dc-4829-9f7c-e40359e06716",
+    "token": "bfcb301df6dfb218ee8a1b2b2f4b18cfb0a17fe971531399cd27d943d6673282",
+    "snapshot": {
+      "head": "b1bb1a814d4c611faabf4779a6d5ef64d8f9fe79",
+      "index": "5bd8c281c688a92f4394d39bfaa05152729f8d69",
+      "tree": "5bd8c281c688a92f4394d39bfaa05152729f8d69",
+      "parents": [
+        "b1bb1a814d4c611faabf4779a6d5ef64d8f9fe79"
+      ]
+    },
+    "fingerprint": "f2b0e340275a9ba39752702556bf5f5353fd7f68add3ba5bbf011e97480f4bec",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d0fb00c855cf85f7d6a8762d7dcdebb0d845dfa652468505dbeef17a171f72d6",
+    "subjects": [
+      {
+        "id": "a1642639-a3dc-4829-9f7c-e40359e06716",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "f2b0e340275a9ba39752702556bf5f5353fd7f68add3ba5bbf011e97480f4bec"
+      },
+      {
+        "id": "5235fc2c-e67a-4368-8984-9d64e1488509",
+        "type": "design",
+        "relation": "implements",
+        "hash": "c834448e50be17caf75c9fc1ad19aae914ac1ffe62d7fd6447cf48134f8c20b5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现覆盖治理配置与资源的布局，同时保留参考材料。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"第三方资料归独立文档节点，格式工具保留官方字节。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"Pi 目录的 Git 差异核对为空，目录元数据可从聚合模型复查。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a1642639-a3dc-4829-9f7c-e40359e06716\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f2b0e340275a9ba39752702556bf5f5353fd7f68add3ba5bbf011e97480f4bec\"\n}\n",
+  "recordedAt": "2026-12-10T14:33:21.196Z"
+}

@@ -1,0 +1,21 @@
+begincodeV2
+private:1
+name:ApplyEnergyMode
+lines:
+UILabel energyAmount=varf Canvas.energy_panel_canvas.readUILabel(String ModalLayer/EnergyRoot/EnergyPanel/Content/Badge/Amount)
+act 1101./stateless_utils.ApplyUiText(var energyAmount:Color 156,91,16,255,体力徽章琥珀)
+UILabel restartDescription=varf Canvas.restart_canvas.readUILabel(String ModalLayer/RestartRoot/RestartPanel/Content/Description)
+act 1101./stateless_utils.ApplyUiText(var restartDescription:Color 84,73,63,255,灰棕说明)
+UILabel restartEnergy=varf Canvas.restart_canvas.readUILabel(String ModalLayer/RestartRoot/RestartPanel/Content/EnergyBalance/Energy)
+act 1101./stateless_utils.ApplyUiText(var restartEnergy:Color 151,110,45,255,体力数值棕)
+UILabel restartRecoveryLabel=varf Canvas.restart_canvas.readUILabel(String ModalLayer/RestartRoot/RestartPanel/Content/Recovery/Time)
+act 1101./stateless_utils.ApplyUiText(var restartRecoveryLabel:Color 151,110,45,255,体力数值棕)
+UILabel shortageAmount=varf Canvas.energy_panel_canvas.readUILabel(String ModalLayer/EnergyRoot/EnergyPanel/Content/EnergyStatus/AmountRow/Amount)
+act 1101./stateless_utils.ApplyUiText(var shortageAmount:Color 151,110,45,255,体力数值棕)
+UILabel shortageRecoveryLabel=varf Canvas.energy_panel_canvas.readUILabel(String ModalLayer/EnergyRoot/EnergyPanel/Content/EnergyStatus/RecoveryRow/Recovery)
+act 1101./stateless_utils.ApplyUiText(var shortageRecoveryLabel:Color 84,73,63,255,灰棕说明)
+UILabel restartCancel=varf Canvas.restart_canvas.readUILabel(String ModalLayer/RestartRoot/RestartPanel/Content/Actions/Cancel/Label)
+act 1101./stateless_utils.ApplyUiText(var restartCancel:Color 84,59,40,255,正文棕)
+UILabel energyDescription=varf Canvas.energy_panel_canvas.readUILabel(String ModalLayer/EnergyRoot/EnergyPanel/Content/Description)
+act 1101./stateless_utils.ApplyUiText(var energyDescription:Color 84,73,63,255,灰棕说明)
+endcode

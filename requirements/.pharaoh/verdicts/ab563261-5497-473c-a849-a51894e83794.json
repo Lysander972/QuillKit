@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "根 mise 依赖有序执行冻结安装和需求环境同步，Git 生命周期与分批迁移决策的先验收共享环境一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "正文区分 pnpm 安装生命周期、mise 的依赖顺序和 uv 环境准备，各自使用原生入口，满足首批可独立验收。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "WorkspaceInstall 连续作用于独占 Git 夹具，实际读取 core.hooksPath 验证并未换入口，根 mise、配置门禁及严格图构建分别承担依赖准备和图结构验收。",
+      "suggestion": "可在验收段标明每个场景对应的准备入口。"
+    }
+  },
+  "schema": 2,
+  "need": "ab563261-5497-473c-a849-a51894e83794",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "202ca3bd1cb1235b07a92afe2ffeaddae69484b439b021f01570fdf7ce257912"
+}

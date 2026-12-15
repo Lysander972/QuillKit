@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "八项命令、--index-only、--repo 绑定、GitNexusBoundary AST 与 BackgroundScripts 拒旁路与上游 Gherkin 对齐。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从禁止 npx/exec 到唯一 HostProcess 转发的取舍清楚。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "设计内嵌治理门禁 Gherkin；实现列 CheckConfiguration/GitNexusCommand。"
+    }
+  },
+  "summary": "GitNexus 根 CLI 与 AST 旁路门禁。",
+  "schema": 2,
+  "need": "4739d1fb-cd40-4fbb-ba50-1847ad6fd0f3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "cccab359336dcef0a761ae82628fc0341e3617eccb83a03c06e84f27aff32da1"
+}

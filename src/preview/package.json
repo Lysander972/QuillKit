@@ -1,0 +1,22 @@
+{
+  "name": "@toolkit/preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@toolkit/host": "workspace:*",
+    "canvaskit-wasm": "0.42.0",
+    "effect": "4.0.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "quillkit": "workspace:*",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "10.6.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "storybook": "10.6.1",
+    "vite": "7.3.6"
+  }
+}

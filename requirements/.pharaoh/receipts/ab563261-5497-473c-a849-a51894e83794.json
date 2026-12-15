@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ab563261-5497-473c-a849-a51894e83794",
+    "token": "9bc3f408d19d383e8dc40ea8bbd9a54f2f8029c059831fbbaa7819ce2d0a9f93",
+    "snapshot": {
+      "head": "ab5c5d1c52bfc77e22fca7d1244e194ba9ed89ea",
+      "index": "04967c401238c852894062ea074141501d4fa481",
+      "tree": "04967c401238c852894062ea074141501d4fa481",
+      "parents": [
+        "ab5c5d1c52bfc77e22fca7d1244e194ba9ed89ea"
+      ]
+    },
+    "fingerprint": "202ca3bd1cb1235b07a92afe2ffeaddae69484b439b021f01570fdf7ce257912",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "64d99570b9c1735189e0dcdf5e3e097895f8c557268e0a7519e1c06ff4b10a1e",
+    "subjects": [
+      {
+        "id": "ab563261-5497-473c-a849-a51894e83794",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "202ca3bd1cb1235b07a92afe2ffeaddae69484b439b021f01570fdf7ce257912"
+      },
+      {
+        "id": "0fea1910-bd2c-402a-a056-66bbdc955aa4",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "aa808062be3654bac1033eedd6f436536def993b1d464a4180359f0b5a272e4e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"根 mise 依赖有序执行冻结安装和需求环境同步，Git 生命周期与分批迁移决策的先验收共享环境一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"正文区分 pnpm 安装生命周期、mise 的依赖顺序和 uv 环境准备，各自使用原生入口，满足首批可独立验收。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"WorkspaceInstall 连续作用于独占 Git 夹具，实际读取 core.hooksPath 验证并未换入口，根 mise、配置门禁及严格图构建分别承担依赖准备和图结构验收。\",\n      \"suggestion\": \"可在验收段标明每个场景对应的准备入口。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ab563261-5497-473c-a849-a51894e83794\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"202ca3bd1cb1235b07a92afe2ffeaddae69484b439b021f01570fdf7ce257912\"\n}\n",
+  "recordedAt": "2026-12-07T09:46:25.665Z"
+}

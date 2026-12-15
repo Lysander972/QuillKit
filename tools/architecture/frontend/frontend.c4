@@ -1,0 +1,19 @@
+model {
+  extend frontend {
+    packaging = container '扩展清单与构建入口' {
+      #build
+      description '声明 VS Code ESM 扩展入口、原生配置默认值与 Webview UI。日常与正式 VSIX 共用装配。正式命令在独占目录重新链接并压缩 Host 与 Worker 的共享模块，保留独立入口、包内导出与协议。VSIX 包含共享运行依赖、WASM、固定字体、语言资源及同树版本的 Skill，运行时只按扩展位置读取。'
+      metadata { files ['src/frontend/package.json', 'src/frontend/ui/*.html', 'src/frontend/ui/vite.config.mjs'] }
+    }
+    tests = container '前端行为与生命周期测试' {
+      #test
+      description '验证前端交互、配置与宿主释放；不建立生产配置副本。'
+      metadata {
+        sourcePath 'test/modules/vscode-frontend'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/modules/vscode-frontend/*.ts', 'test/modules/vscode-frontend/*.tsx']
+      }
+    }
+  }
+}

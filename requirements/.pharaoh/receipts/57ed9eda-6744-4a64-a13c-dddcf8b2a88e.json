@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "57ed9eda-6744-4a64-a13c-dddcf8b2a88e",
+    "token": "e5cc371c126d251d2bed7bc742d8d46b87b5cb261dce5e1c6b5a5f277ce9d4f3",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "tree": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "d51801f71e0347e3ff403307768459d913b214ef6671dbea79434327184e97ad",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c6b136e4bb02bd302e4b64ec53878f00f33f070a24e11ad3d6ad86d0d15b7e88",
+    "subjects": [
+      {
+        "id": "57ed9eda-6744-4a64-a13c-dddcf8b2a88e",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "d51801f71e0347e3ff403307768459d913b214ef6671dbea79434327184e97ad"
+      },
+      {
+        "id": "c75364d8-f277-42ba-b815-3629b9b2b142",
+        "type": "source",
+        "relation": "implements",
+        "hash": "5544e07c60a4eab003c375cc2fcffda17302c39b54b0ad7dc452bf958b890d0f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"依据工作区统一调度要求，解读明确前驱全部完成、嵌套任务和三个取消阶段，并保留按资源调度与文件代复用。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"父任务占住许可会阻塞子任务，驻留内存扣减会降低并发，由此推出就绪后申请许可、取消及时出队和按实际工作量验收。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"旧队列复现等到占用线程超时，单槽取消、并发线程身份和文件修订复用测试分别验证了等待与浪费。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"57ed9eda-6744-4a64-a13c-dddcf8b2a88e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d51801f71e0347e3ff403307768459d913b214ef6671dbea79434327184e97ad\"\n}\n",
+  "recordedAt": "2026-12-13T13:28:42.437Z"
+}

@@ -1,0 +1,14 @@
+begincodeV2
+private:1
+name:IsCurrentSignDate
+params:String period,Long day
+return:Bool valid
+lines:
+Float year=varf Datetime.task_date.year()
+Float month=varf Datetime.task_date.month()
+String currentPeriod=fun string.Format2(String %1-%2:var year:var month)
+Long daysInMonth=varf Datetime.task_date.daysInMonth()
+Bool samePeriod=fun string.equal(var period:var currentPeriod)
+Bool validDay=fun long.inRange(var day:Long 1:var daysInMonth)
+Bool valid=fun bool.and(var samePeriod:var validDay)
+endcode

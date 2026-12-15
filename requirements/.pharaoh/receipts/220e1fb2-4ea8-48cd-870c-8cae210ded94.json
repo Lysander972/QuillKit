@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "220e1fb2-4ea8-48cd-870c-8cae210ded94",
+    "token": "9e72c7c9364b2d84fedef5a1c051d7fed85b0fc5c37c9f54e1a6d38efe67bb6b",
+    "snapshot": {
+      "head": "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9",
+      "index": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "tree": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "parents": [
+        "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9"
+      ]
+    },
+    "fingerprint": "5322b0630ca8f095ec9ad6a656c4b0628ea210173b3d73d37bb27ea0763cfc36",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1071195b56a5e785e5c8548246e463fcd1195d6315e9b0aa2e0baea75648efe6",
+    "subjects": [
+      {
+        "id": "220e1fb2-4ea8-48cd-870c-8cae210ded94",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "5322b0630ca8f095ec9ad6a656c4b0628ea210173b3d73d37bb27ea0763cfc36"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"摘录保留全局对象合并后的类型与标识符要求，也保留了局部裸声明仅限返回值特殊情况的明确纠偏。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用 Canvas、字典和列表背景区分字段访问与局部声明两项退化，验收指向二者各自的生成结构。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话含避免被迫 as、禁止字符串下标、断言纠偏和返回值例外，均可在会话逐项对应。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"220e1fb2-4ea8-48cd-870c-8cae210ded94\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5322b0630ca8f095ec9ad6a656c4b0628ea210173b3d73d37bb27ea0763cfc36\"\n}\n",
+  "recordedAt": "2026-12-07T05:12:32.255Z"
+}

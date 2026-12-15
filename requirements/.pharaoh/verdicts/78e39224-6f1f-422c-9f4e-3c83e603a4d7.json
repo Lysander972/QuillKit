@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "即时生成和旧写法拒绝、Canvas 路径与静态事件合同继续成立，新增原文中的共享声明、断链诊断和测试均有对应。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从原生源数据保真推出视图保留键，由 TypeScript 按当前声明核验，构造参数形态与原生存储区分。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "双向转换覆盖两种原生带键形态，Host 与独立编译覆盖两类视图的诊断及旧写法。"
+    }
+  },
+  "schema": 2,
+  "need": "78e39224-6f1f-422c-9f4e-3c83e603a4d7",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "c7f749199d1925dd66b08769be4fbfe84e0a68ad3459116a650307a9661452b3"
+}

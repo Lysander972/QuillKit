@@ -1,0 +1,57 @@
+{
+  "ticket": {
+    "id": "0215bfb7-af97-4651-b01b-c0d58b667b09",
+    "token": "47f66e0d88d055f1ff6ede4f4fed3fbd54b3c283d2e3e92c8d63429f30a1f48d",
+    "snapshot": {
+      "head": "5e747a3ecc6e9398baf19b0e57969219fcefd6de",
+      "index": "698b09044212f38f8efa0c3b41c759b78d3dfab9",
+      "tree": "698b09044212f38f8efa0c3b41c759b78d3dfab9",
+      "parents": [
+        "5e747a3ecc6e9398baf19b0e57969219fcefd6de"
+      ]
+    },
+    "fingerprint": "84fa67004eb46aa72dc9a701b0d67d06cb5b43a3bd92234fc478fc4351977cb4",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fa0a7a91fa3e27924b085edb2af7c3bf697200f781d4f46426bdeadb4b189f18",
+    "subjects": [
+      {
+        "id": "0215bfb7-af97-4651-b01b-c0d58b667b09",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "84fa67004eb46aa72dc9a701b0d67d06cb5b43a3bd92234fc478fc4351977cb4"
+      },
+      {
+        "id": "0ca6dcdd-7ae9-4d37-906a-3f1dc0b6016d",
+        "type": "source",
+        "relation": "implements",
+        "hash": "1ef419726337bcf24b59092a5d702ea2f55e17a70efa26867812d42928b989d1"
+      },
+      {
+        "id": "11ae10e0-aa39-4160-8b40-6e507d4e8604",
+        "type": "source",
+        "relation": "implements",
+        "hash": "1e6f8ba235e90e82b2d26899a8633b556c90ce80ef4d647fa930fe296ab6df46"
+      },
+      {
+        "id": "59e99d75-334c-47a5-976a-dd6461d51a6c",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d25431788a52461903654614a10b3b42d6f36b7e8e6f420218161603641bd5a4"
+      },
+      {
+        "id": "e7aec42d-0859-42ab-b6ed-052348e3dd72",
+        "type": "source",
+        "relation": "implements",
+        "hash": "be8373a3ad43de5500c639f0f460901635cc4b16caf4b8445962a0cf6a88e342"
+      },
+      {
+        "id": "ec8fc78b-1da0-457e-bb4d-046c9316ca3b",
+        "type": "source",
+        "relation": "implements",
+        "hash": "df2cc820b29069709ca60bb0e48f077cb5ed25aaf4326815ee4f1e687942da66"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"五份直接来源分别落到四格式无损、TSX 替代 HTML/XML、legacyPos/pos、颜色键与通道、slice/legacySlice 及按 GUID 更新图片元数据；纯格式与工作区生命周期分界与原文一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"出发点写明四种格式与六向服务的不同边界，用户要求的 TSX 入口覆盖迁移原文 HTML 壳，写出规则标明对齐旧版而非另造精度。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"解读正文逐项对应五份来源全文；HTML 退出由 11ae10e0 授权，不把尚未完成的 HtmlViewConversion 空壳当成现行编辑入口。\"\n    }\n  },\n  \"summary\": \"Canvas 格式保真与工作区交付边界覆盖全部直接来源，TSX 替代 HTML 有用户授权。\",\n  \"agent\": \"cursor-agent\",\n  \"model\": \"grok\",\n  \"schema\": 2,\n  \"need\": \"0215bfb7-af97-4651-b01b-c0d58b667b09\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"84fa67004eb46aa72dc9a701b0d67d06cb5b43a3bd92234fc478fc4351977cb4\"\n}\n",
+  "recordedAt": "2026-12-14T11:58:42.095Z"
+}

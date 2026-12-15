@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e21b073f-0452-415c-b0d5-e57cb23be2f5",
+    "token": "70bc1b50e228cea215a35342219eb6f3ddb38107937ca83824a948b5b0c75f90",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "21355561e3886de1003d3ee85af169a3f78b911a144cfc574c8bbb22ba70067d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "278c262622d46a36b89bf6f88aa2e3583af4be25edeba020ee5f881651fe2d8c",
+    "subjects": [
+      {
+        "id": "e21b073f-0452-415c-b0d5-e57cb23be2f5",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "21355561e3886de1003d3ee85af169a3f78b911a144cfc574c8bbb22ba70067d"
+      },
+      {
+        "id": "d08042ee-aa8b-4948-9623-5fdd4ac6c02a",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "0b37b8a8235ed7d5ded643e8c9290059de4485f79c8fe57949719d7b46a08525"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。\",\n      \"suggestion\": \"可补一句未选方案及拒绝理由。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"单一 CPU 产物与正式侧栏场景：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"e21b073f-0452-415c-b0d5-e57cb23be2f5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"21355561e3886de1003d3ee85af169a3f78b911a144cfc574c8bbb22ba70067d\"\n}\n",
+  "recordedAt": "2026-12-07T23:02:43.960Z"
+}

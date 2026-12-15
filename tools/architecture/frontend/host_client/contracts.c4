@@ -1,0 +1,21 @@
+model {
+  extend frontend {
+    host_client = container '浏览器与宿主共享合同' {
+      #common
+      description '提供浏览器与宿主共同消费的通信消息、一键配置目标和展示合同，不依赖 Node 运行时。'
+      metadata {
+        sourcePath 'src/frontend/host_client'
+        boundedContext 'frontend'
+        domainLayer 'shared'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/frontend/host_client/*.ts']
+        publicFiles [
+          'src/frontend/host_client/BrowserHostBridge.ts',
+          'src/frontend/host_client/SetupTargets.ts',
+          'src/frontend/host_client/SidebarMessages.ts'
+        ]
+      }
+    }
+  }
+}

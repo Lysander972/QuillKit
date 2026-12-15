@@ -1,0 +1,14 @@
+guid:96806626ba814ab397bcc57c493d8ac0
+name:兔兔回家
+mainMap:6322cf28a420418fa0fd7fcc249d60e5
+testMechMap:""
+languageExcel:""
+paletteExcel:8948ad1645f646c684aeb58333a4936a
+coverPic:""
+douyinAppID:""
+canvasSize:[1080,1920]
+firstPackageSizeLimitKB:2200
+boolResDebugLog:true
+boolDebugToolInBeta:false
+boolTraceCanvasLoadTime:false
+boolPublishLegacyGameSnapshot:true

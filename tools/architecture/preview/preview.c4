@@ -1,0 +1,25 @@
+model {
+  extend preview {
+    tests = container '产物与场景验证' {
+      #test
+      description '验证展示场景和生成页面行为；不连接真实工程。'
+      metadata {
+        sourcePath 'test/modules/preview'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/modules/preview/*.test.ts', 'test/modules/preview/*.test.tsx']
+      }
+    }
+  }
+}
+
+views {
+  view preview_modules of preview {
+    #onboarding
+    title '公开 Preview · 站点、场景和构建'
+    description '静态站点消费发布的图片，资产构建复用 CPU 渲染生成素材。Storybook 从固定场景装配正式侧栏，场景只实现展示所用的消息合同。'
+    include preview.site, preview.assets, preview.storybook, preview.scenes
+    include resources.preview, frontend.ui
+    include toolkit.canvas.render with { navigateTo canvas_modules }
+  }
+}

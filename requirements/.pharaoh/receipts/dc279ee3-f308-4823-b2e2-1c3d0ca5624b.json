@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "dc279ee3-f308-4823-b2e2-1c3d0ca5624b",
+    "token": "1cce103a7317a3735d59f80b01878c31c9c158002752e191f04271350f6139d5",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "06d9f7552c5f128f1b9e122f9e1eead1ff4bccc9c971bb8081c5304b4a2af8d1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "30b313fb946c91fa7d473f7e78b937baf611a103cfb66a8f3e52b59cb8b2382a",
+    "subjects": [
+      {
+        "id": "dc279ee3-f308-4823-b2e2-1c3d0ca5624b",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "06d9f7552c5f128f1b9e122f9e1eead1ff4bccc9c971bb8081c5304b4a2af8d1"
+      },
+      {
+        "id": "1932752a-e01d-4306-9cd8-4baca1d64509",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "8b6ce2649516d8be67bbf80a3b615b08dd7de0f1eee361c8b7d8bfebdd5b860f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"测试落实线程重叠、故障、取消、预算、关闭和同输入复用。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先占用线程再取消或释放能观察实际排队和在途状态，入口缺失后再提交区分首次和后续错误。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"列有线程数、错误码、文件名、真实编辑输出和不同路径的 PNG 对比，覆盖池与任务结果。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"dc279ee3-f308-4823-b2e2-1c3d0ca5624b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"06d9f7552c5f128f1b9e122f9e1eead1ff4bccc9c971bb8081c5304b4a2af8d1\"\n}\n",
+  "recordedAt": "2026-12-13T17:19:47.172Z"
+}

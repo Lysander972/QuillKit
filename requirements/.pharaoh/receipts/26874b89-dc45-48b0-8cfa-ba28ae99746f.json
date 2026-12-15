@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "26874b89-dc45-48b0-8cfa-ba28ae99746f",
+    "token": "2ea8260563bcf8d4edbc8cd388836501207fdcb91611a3af5d03657538a19310",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "53ed12a796c8b36d3e4a446664e557b7ce432ad5b0544e5b5ff6349e2f40d263",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "102542f86e25d71ed0881e78ec38141a9196a6f8ad13730c78941b97fbfbdbf4",
+    "subjects": [
+      {
+        "id": "26874b89-dc45-48b0-8cfa-ba28ae99746f",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "53ed12a796c8b36d3e4a446664e557b7ce432ad5b0544e5b5ff6349e2f40d263"
+      },
+      {
+        "id": "73d72305-e7f5-4e1f-87cf-bd59a2eafaa9",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "0a4b3a8213bdff10e5185d415ebc0e28cd08d75aae702b018ce98b67cf19d87d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"验收与上游白像素、警告非阻断及编辑原子性一致；未逐条写九宫格/Spine 透明度，由全量对照兜底。\",\n      \"suggestion\": \"正文补一句全量对照覆盖九宫格与 Spine 图页采样前透明度。\"\n    },\n    \"reasoning\": {\n      \"score\": 3,\n      \"reason\": \"CPU/MCP/浏览器三条由上游白图与对照语义推出，正文未逐项映射。\",\n      \"suggestion\": \"补可执行映射或 Gherkin。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"cpu_boundary 比对悬空与显式白图 png 与指纹；host-invocations 悬空警告可预览、损坏解码拒绝写入；legacy_parity 警告不阻断截图。\",\n      \"suggestion\": \"正文引用测试名。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"26874b89-dc45-48b0-8cfa-ba28ae99746f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"53ed12a796c8b36d3e4a446664e557b7ce432ad5b0544e5b5ff6349e2f40d263\"\n}\n",
+  "recordedAt": "2026-12-07T20:08:17.887Z"
+}

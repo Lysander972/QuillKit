@@ -1,0 +1,39 @@
+import type {} from '@toolkit/host/failures'
+import { resolve } from 'node:path'
+import { writeFile } from 'node:fs/promises'
+import { CanvasPreviewBackend } from '@toolkit/host/preview-backend'
+import type { CanvasKit } from 'canvaskit-wasm'
+import { CanvasAssets } from './CanvasAssets.ts'
+import { CanvasExample } from './CanvasExample.ts'
+import { SiteFiles } from './SiteFiles.ts'
+import { Option } from 'effect'
+
+/** @anchor preview-assets */
+export class PreviewAssetBuild {
+  private constructor() {}
+
+  /**
+   * @anchor preview-assets
+   * @throws {import('@toolkit/host/failures').Failure<string, object>} Canvas 或其资源无效。
+   */
+  public static async run(projectFullPath: Option.Option<string>): Promise<void> {
+    if (Option.isSome(projectFullPath)) {
+      const backend: CanvasKit = await CanvasPreviewBackend.initialize()
+      const output: SiteFiles = new SiteFiles(resolve('_build/preview/renderer'))
+      try {
+        await new CanvasAssets(resolve(projectFullPath.value)).build(output, backend)
+      } finally {
+        output.report()
+      }
+      return
+    }
+    await writeFile('res/preview/canvas-demo.png', await CanvasExample.render())
+  }
+
+  static {
+    PreviewAssetBuild.run(Option.fromUndefinedOr(process.argv[2])).catch((error: unknown): void => {
+      console.error(error)
+      process.exitCode = 1
+    })
+  }
+}

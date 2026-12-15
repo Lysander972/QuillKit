@@ -1,0 +1,17 @@
+model {
+  extend toolkit.foundation {
+    hjson = container '统一 Hjson 语法与写出' {
+      #common
+      description '工程和 Canvas 向纯计算层交付文本或结构树。唯一官方 Hjson 边界负责解析、注释和序列化；调用方解释所属领域字段。'
+      metadata {
+        sourcePath 'src/toolkit/foundation/hjson'
+        boundedContext 'foundation'
+        domainLayer 'shared'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/foundation/hjson/*.ts']
+        classes ['src/toolkit/foundation/hjson/HjsonDocument.ts#HjsonDocument']
+      }
+    }
+  }
+}

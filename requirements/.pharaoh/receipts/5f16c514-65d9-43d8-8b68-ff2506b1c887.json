@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "5f16c514-65d9-43d8-8b68-ff2506b1c887",
+    "token": "651f2d4223364c5e31251913455fcc90ce6eaabd9fdbdb01e87482b9c87ce8b1",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "dac99e764197ac3a171521da8fb2a806b7f9d4a6e405abf940c44901d8cb02a5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "baaffa657dd2c6ba531abac90ce3b2a460adb9d6e0db9bf8fd90f2d44199cfcc",
+    "subjects": [
+      {
+        "id": "5f16c514-65d9-43d8-8b68-ff2506b1c887",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "dac99e764197ac3a171521da8fb2a806b7f9d4a6e405abf940c44901d8cb02a5"
+      },
+      {
+        "id": "abea1488-6a28-43a9-a766-45499748e3c6",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "4dc091e2f3c628ce4f5c5b20befc20e51245f1fb0496b3f97446967a90b711fc"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"对照旧引擎的默认与嵌套排版：与直接上游目标、范围及验收一致（本轴 5 分）。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 5 分）。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"主张可由正文/场景/测试声明核对（本轴 5 分）。\"\n    }\n  },\n  \"summary\": \"legacy_geometry/parity 测试声明具体。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"5f16c514-65d9-43d8-8b68-ff2506b1c887\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dac99e764197ac3a171521da8fb2a806b7f9d4a6e405abf940c44901d8cb02a5\"\n}\n",
+  "recordedAt": "2026-12-07T21:07:26.732Z"
+}

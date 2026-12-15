@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "3e7a9c14-6b2d-4f81-a5c8-1d0e4b7f92a6",
+    "token": "42d8f8fcf150dacb391f9d3783979ee0c732cc318fe20961b88428ed3a2613cb",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "aaba39ac87262906c2a47cefbedfa26ca887045707e0642d7e0f0e875c8ad16d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d2654dabf30d1d048adb762511b619afd625d5b79b6e3964ebe9df3646af703e",
+    "subjects": [
+      {
+        "id": "3e7a9c14-6b2d-4f81-a5c8-1d0e4b7f92a6",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "aaba39ac87262906c2a47cefbedfa26ca887045707e0642d7e0f0e875c8ad16d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"source 忠实保留设问与「全局彻底对齐锁死」表述。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"原话未展开判据，闭合依赖下游 interpretation。\",\n      \"suggestion\": \"implements 解读写明 package.json/tsconfig/mise 锁点。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"本条仅用户原话，行为验收在下游 design；符合 source 角色。\",\n      \"suggestion\": \"版本锁 design 绑定 CheckConfiguration 用例。\"\n    }\n  },\n  \"summary\": \"用户要求全局锁死 TS/JS 版本原话。\",\n  \"schema\": 2,\n  \"need\": \"3e7a9c14-6b2d-4f81-a5c8-1d0e4b7f92a6\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"aaba39ac87262906c2a47cefbedfa26ca887045707e0642d7e0f0e875c8ad16d\"\n}\n",
+  "recordedAt": "2026-12-07T20:45:38.957Z"
+}

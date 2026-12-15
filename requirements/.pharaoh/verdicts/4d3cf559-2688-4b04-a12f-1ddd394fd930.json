@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "无直接上游。两条原话分别废弃 draft，并把 read_player_log 改为提示词引导直接读文件。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "未把替代工具实现写成原文。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原话可核对。"
+    }
+  },
+  "schema": 2,
+  "need": "4d3cf559-2688-4b04-a12f-1ddd394fd930",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "ca3aea29ee03418368a78e7089075c8ec46b3022196231195788c16946c71b5c"
+}

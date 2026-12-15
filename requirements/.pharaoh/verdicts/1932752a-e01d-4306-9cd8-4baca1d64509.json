@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "装配、队列、执行入口和关闭均归工作区，候选与发布共享绘制能力。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "分开发送方法表与修订可复用表索引且每次消费当前输入。独立路径结果与共享绘制任务分开管理。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Compute、ComputeWorker、WorkspaceTasks 和 DeliveryProviders 分别对应预算、执行、前驱和接线，转换与预览的持有方明确。"
+    }
+  },
+  "schema": 2,
+  "need": "1932752a-e01d-4306-9cd8-4baca1d64509",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8b6ce2649516d8be67bbf80a3b615b08dd7de0f1eee361c8b7d8bfebdd5b860f"
+}

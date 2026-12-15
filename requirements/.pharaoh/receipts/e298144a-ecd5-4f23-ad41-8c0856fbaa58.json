@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e298144a-ecd5-4f23-ad41-8c0856fbaa58",
+    "token": "850a955809be6359c9ce59841f07a08aebfb44d5ec1406aa2c7a62e327c664e8",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "a9894618521e8ac55552dbcbccf553afee84745cc3e5a4c4efbaf7c37f4e205e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "bdab7e951ac6e2a0e1afc427d88dd1aee6c6e3794cefc1fb3d3a884231d71012",
+    "subjects": [
+      {
+        "id": "e298144a-ecd5-4f23-ad41-8c0856fbaa58",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "a9894618521e8ac55552dbcbccf553afee84745cc3e5a4c4efbaf7c37f4e205e"
+      },
+      {
+        "id": "53b63064-badf-4657-800b-a604040d6731",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "7561a866cfb46e0135f04fe9edae5a74dbfb87f18b6a57abd36991ebfed0d991"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"工程会话拥有内存 Host 与回环，普通文件仍走 Pi 原生接口，满足同一工作目录约束。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以会话开始和关闭界定发现技能、注册工具、取消和释放时机。视图写入沿用 Host 候选校验。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"PiContext 与 PiWorkspace 分别注册提示和服务。安装归档后的真实会话发现 quillkit 并成功调用 mcp__quillkit__read_entities_by_guid。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e298144a-ecd5-4f23-ad41-8c0856fbaa58\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a9894618521e8ac55552dbcbccf553afee84745cc3e5a4c4efbaf7c37f4e205e\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.842Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "abea1488-6a28-43a9-a766-45499748e3c6",
+    "token": "9bd98bb514125cc111238e93bd7cfa4ff2ebeb7b18d28d71121784bfe91aecd2",
+    "snapshot": {
+      "head": "abab3cd7cf68dc95a030a27f8d6bf1e81fa6d0d3",
+      "index": "fa95b796940aaf1968f95b21b1cf5d8771ce97b3",
+      "tree": "fa95b796940aaf1968f95b21b1cf5d8771ce97b3",
+      "parents": [
+        "abab3cd7cf68dc95a030a27f8d6bf1e81fa6d0d3"
+      ]
+    },
+    "fingerprint": "4dc091e2f3c628ce4f5c5b20befc20e51245f1fb0496b3f97446967a90b711fc",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "033a462789d5bc1c91cc4e2047dc0609236374cf2f4eff1d9d7c42fa892d14d3",
+    "subjects": [
+      {
+        "id": "abea1488-6a28-43a9-a766-45499748e3c6",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "4dc091e2f3c628ce4f5c5b20befc20e51245f1fb0496b3f97446967a90b711fc"
+      },
+      {
+        "id": "0ed567d3-6e1b-450d-8f13-d682aa1583f3",
+        "type": "design",
+        "relation": "implements",
+        "hash": "de6d20faa188893433e9a770b7a11c3d702aa8de8dbd256f46fb5897edae7df4"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现落实初始尺寸和分配外框两种语义，后代布局、遮罩、绘制和节点四角采用同一外框。新增会话字体说明对应设计中的共用度量与绘制。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"横向和纵向只移动位置，Grid 先按父宽和单元容量重排直接子节点。保留原尺寸供对照，实绘用分配后的外框；度量由会话提供，节点段落从同一提供器构造。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CPU 排版用例核对父级 Grid 分配宽高和可见像素；文字自动字号用分配后尺寸对照显式尺寸图像。Host 工程覆盖 52 个真实 Canvas 出图用例。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"abea1488-6a28-43a9-a766-45499748e3c6\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4dc091e2f3c628ce4f5c5b20befc20e51245f1fb0496b3f97446967a90b711fc\"\n}\n",
+  "recordedAt": "2026-12-07T13:31:15.582Z"
+}

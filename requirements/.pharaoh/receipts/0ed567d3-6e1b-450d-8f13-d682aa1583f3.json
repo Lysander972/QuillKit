@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0ed567d3-6e1b-450d-8f13-d682aa1583f3",
+    "token": "d190c40db34351ba9e25380935a83e0f34d262886e263708dfdc8e6f4f4f18d0",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "c9de7040636554da3c3422c0b8d54d36e754ba1842099dd5b43be3381c859a69",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "32a0c608289a9c2e243e6568266633cdb20fc0fcf7566025764165a93b1185c5",
+    "subjects": [
+      {
+        "id": "0ed567d3-6e1b-450d-8f13-d682aa1583f3",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "c9de7040636554da3c3422c0b8d54d36e754ba1842099dd5b43be3381c859a69"
+      },
+      {
+        "id": "04358cd2-3d4d-4fd5-b5b0-6f41c0f9e2da",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "1b795c5240b0c012d96bb6ff8ddeba08807ab7b052f5fe831495eb3f081dbb85"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"显式输入、文档校验、单次布局和 CPU 会话结算同属一条渲染链。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"字体注册、视口范围和布局几何进入同一绘制会话，持久化字段与瞬时绘制资源分开。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CanvasUISchema、CpuCanvasLayout、CanvasNodeDispatch、CpuRasterSurface 和 CpuRenderSession 的声明分别对应节点、布局、绘制与结算，场景核对透明画布及失效字体。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0ed567d3-6e1b-450d-8f13-d682aa1583f3\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c9de7040636554da3c3422c0b8d54d36e754ba1842099dd5b43be3381c859a69\"\n}\n",
+  "recordedAt": "2026-12-13T18:14:57.118Z"
+}

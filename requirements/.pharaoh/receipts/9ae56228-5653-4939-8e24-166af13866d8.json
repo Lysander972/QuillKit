@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9ae56228-5653-4939-8e24-166af13866d8",
+    "token": "4df730df695eb8e60121bb007ddff7781584b22da05e8021f5cf8ea8dc6eb034",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "tree": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "e6dc760beb7608415234e7e0607b5d21ddafc8dc99c9834a255c5f01fcbf539c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "0269adf5e7b88e82f02fe03cf61865ac75ea9b3fd2c0cadeb00912cd8007c5cf",
+    "subjects": [
+      {
+        "id": "9ae56228-5653-4939-8e24-166af13866d8",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "e6dc760beb7608415234e7e0607b5d21ddafc8dc99c9834a255c5f01fcbf539c"
+      },
+      {
+        "id": "2722c50e-ca01-4109-a2f3-48801463ce68",
+        "type": "design",
+        "relation": "implements",
+        "hash": "16718a6263cd5d08a673aa75803ff48dab63e45ef8d8f23bd08317f3a7f0b9ef"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同一架构计算提供跳转和文件定位，静态核对从声明节点延伸到服务与展示适配器。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"解析器负责字段和选择器，文件检查器负责所有者、分类与端口关系，控制权可追溯。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ArchitectureRules 和 ArchitectureFiles 由 CheckArchitectureFiles.run 串接。两种展示转换与七项应用服务已登记。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9ae56228-5653-4939-8e24-166af13866d8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e6dc760beb7608415234e7e0607b5d21ddafc8dc99c9834a255c5f01fcbf539c\"\n}\n",
+  "recordedAt": "2026-12-13T17:11:29.180Z"
+}

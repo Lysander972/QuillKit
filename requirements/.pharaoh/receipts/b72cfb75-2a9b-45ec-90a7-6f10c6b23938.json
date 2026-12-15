@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b72cfb75-2a9b-45ec-90a7-6f10c6b23938",
+    "token": "7008d6925e0cd82d2effe7aa08bf89bbdbe6ad40f4e89e0d7dffd02b03323994",
+    "snapshot": {
+      "head": "1501e8ccf994d0b935279118d93447d48f1b2d41",
+      "index": "7c7cec59830ed6ec23fd40daa3be39f0936ebee3",
+      "tree": "7c7cec59830ed6ec23fd40daa3be39f0936ebee3",
+      "parents": [
+        "1501e8ccf994d0b935279118d93447d48f1b2d41"
+      ]
+    },
+    "fingerprint": "3ce8f625cf6aa80369aa697d1042e093d0c5ac8ba31d69e1e676811078672588",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "66346bf7a0d64da02109d82c34d8a6d1ac0a725c685926af2b5270df90155406",
+    "subjects": [
+      {
+        "id": "b72cfb75-2a9b-45ec-90a7-6f10c6b23938",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "3ce8f625cf6aa80369aa697d1042e093d0c5ac8ba31d69e1e676811078672588"
+      },
+      {
+        "id": "3c5400af-2048-44a7-9a31-010be7b48801",
+        "type": "design",
+        "relation": "implements",
+        "hash": "4efc34f97c18e34c68340bdf10332397a7dc20ca8ba585a2c037d50fabc5f5ec"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"WorkspaceMaintenance 统一形成变更意图，投影中的实体事务和资格判定与设计一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"CanvasCorpusFixtures 在用例作用域提供工作副本，正常和异常路径释放。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实自愈验证孤立项从副本清除，原始样本逐字节保持，副本在离开作用域后释放。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b72cfb75-2a9b-45ec-90a7-6f10c6b23938\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3ce8f625cf6aa80369aa697d1042e093d0c5ac8ba31d69e1e676811078672588\"\n}\n",
+  "recordedAt": "2026-12-13T12:12:57.893Z"
+}

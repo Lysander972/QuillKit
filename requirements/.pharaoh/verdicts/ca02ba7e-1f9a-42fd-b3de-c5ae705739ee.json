@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "迁移解读规定唯一 Host Scope、文件事实归实体、视图由 Host 交付，决定逐一指定 WorkspaceUpdates、ProjectEntities、Views 和 Preview 的职责。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "以状态归属分配职责使工作区写请求和监听保持同次交付顺序，复用服务也保留独立计算与资产所有权。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正文连接 0a3fd25a 的实际 MCP 调用和磁盘结果，Host 生命期验证通过真实监听、取消和关闭确认工作区边界。"
+    }
+  },
+  "schema": 2,
+  "need": "ca02ba7e-1f9a-42fd-b3de-c5ae705739ee",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "eacf532c9ecd3bea5c9c931db9396e3d1131b38b24df5f515d0b0be05f666d5d"
+}

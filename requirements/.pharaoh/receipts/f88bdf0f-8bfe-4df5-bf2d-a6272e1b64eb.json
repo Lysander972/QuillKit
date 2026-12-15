@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f88bdf0f-8bfe-4df5-bf2d-a6272e1b64eb",
+    "token": "6070744b675975f963e6cef555dac7eb6faa711fa0b9dc6ed845294b90afe842",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "ce573bfe4419afd67934ca800a56e824a8d3c1b9",
+      "tree": "ce573bfe4419afd67934ca800a56e824a8d3c1b9",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "925b40dea3d466cfe85dcc756277dccf5cfeba5c1765d641ecc3586c9ea0d7f9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4f9359cef074100bf3813a0757d788070d2f6cc041c450f94493ee5dcdc31277",
+    "subjects": [
+      {
+        "id": "f88bdf0f-8bfe-4df5-bf2d-a6272e1b64eb",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "925b40dea3d466cfe85dcc756277dccf5cfeba5c1765d641ecc3586c9ea0d7f9"
+      },
+      {
+        "id": "e738c9bd-27c2-4e50-88fb-b7016cec6046",
+        "type": "design",
+        "relation": "implements",
+        "hash": "18a1148c518119871214dc1503bead8108e7ee85ea1563a9964e8ab9b45aa8de"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"求解器复用正式检查已取得的归属和文件边，检查器对合规候选算分后执行同一阈值。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"依赖扫描在既有入口完成一次，候选复用其全局投影判定。报告和门禁共享比较结果。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式 check 和 --solve 对同一组三处分差均返回失败。两次求解具有相同的分组、分数及诊断。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f88bdf0f-8bfe-4df5-bf2d-a6272e1b64eb\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"925b40dea3d466cfe85dcc756277dccf5cfeba5c1765d641ecc3586c9ea0d7f9\"\n}\n",
+  "recordedAt": "2026-12-11T08:53:43.472Z"
+}

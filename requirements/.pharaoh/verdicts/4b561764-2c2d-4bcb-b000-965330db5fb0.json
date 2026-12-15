@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "参考产物决策承接 SDK、CodeRepo、用户类型、渲染规则信息量和包内压缩要求，保留授权的生成成员差异。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "已有 AST 摘录和完整派生声明可复用，构建期编入文本使发行宿主交付可读参考且运行模块继续压缩，选择与依据逐项对应。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasRendererReference 实际选取八个模块的真实方法，ProjectViews 统一声明交付，Host 与 VSIX 测试覆盖产物树、编译、恢复及全文一致。"
+    }
+  },
+  "agent": "Codex",
+  "schema": 2,
+  "need": "4b561764-2c2d-4bcb-b000-965330db5fb0",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e7488bf130be9bab121d1d992d9267f4b6ea8681e0f6f76fb4e69ee2ef5141e0"
+}

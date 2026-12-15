@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证条目覆盖棘轮未变警告、整项清偿、上游变化提示、部分还债、新增阻断、迁移基线与 Git 隔离，与 5c094519 实现一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "场景清单与实现分工对应。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "requirements verify/debt 测试族可承载；正文未逐条点名文件。",
+      "suggestion": "验证正文列 debt/verify 场景测试路径。"
+    }
+  },
+  "summary": "欠账棘轮验证。",
+  "schema": 2,
+  "need": "29765b94-d7ec-4019-b5ec-f1ddb0d8bb5f",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "faa143c042ff45fd0d19593c773e86ce1e2d9464165cabc64105dfc6d36c360e"
+}

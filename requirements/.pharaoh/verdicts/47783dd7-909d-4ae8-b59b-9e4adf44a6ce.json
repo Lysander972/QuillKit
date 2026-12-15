@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 3,
+      "reason": "决策谈 TS 写回来源区间整批修订；直接上游为 Wasm 删除与 TS 静态结构，未涵盖来源移动语义。",
+      "suggestion": "调整 implements 关系到 ts-view/写回解读。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "整次修订传区间以避免逐语句重复计算的推导自洽。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "决策层；模块落点需下游实现核对。",
+      "suggestion": "补 text/source-range 模块类名或 need。"
+    }
+  },
+  "summary": "语句来源区间移动归入文本模块。",
+  "schema": 2,
+  "need": "47783dd7-909d-4ae8-b59b-9e4adf44a6ce",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d7d34deec64de9705a478eda40064d4213d13af085062d3cfcb3519213fd69aa"
+}

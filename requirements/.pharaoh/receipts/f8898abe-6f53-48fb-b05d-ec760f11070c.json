@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f8898abe-6f53-48fb-b05d-ec760f11070c",
+    "token": "03fd2a569fe99ea60cc5b4af36d2934ca4945cebf270de6225d2f40e14337c57",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "2a9a4cf7f4b64feded7a7e30bd42ac0cc850494d",
+      "tree": "2a9a4cf7f4b64feded7a7e30bd42ac0cc850494d",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "41453ed4b6d0e06b2ba4cc2e8b2b4bf3362f295edcffe4a036e748629a15dcf2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e3db079b303f1631ee13066389355740e682201615b55dbf4c6f6cba4c7c1ea2",
+    "subjects": [
+      {
+        "id": "f8898abe-6f53-48fb-b05d-ec760f11070c",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "41453ed4b6d0e06b2ba4cc2e8b2b4bf3362f295edcffe4a036e748629a15dcf2"
+      },
+      {
+        "id": "6402697f-37fd-42d1-85a4-851912ce32cb",
+        "type": "design",
+        "relation": "implements",
+        "hash": "6a739b40a9b7fd99b611562a027a2e6df8ed49435ba06f46688b64d6f4bb7824"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现说明给出从 open 到 ProjectRoot.validate 和 ProjectSettingsParser 的实际链路，符合设计顺序。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"扩展只负责启停与状态，文件系统检查和严格解码由真实根识别入口承担，字段语义复用工程解析器。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"open 先关闭旧会话，未识别时进入等待并返回，校验成功后才读资源配置。ProjectRoot 的 stat、UTF-8 和解析行为与实现正文一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f8898abe-6f53-48fb-b05d-ec760f11070c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"41453ed4b6d0e06b2ba4cc2e8b2b4bf3362f295edcffe4a036e748629a15dcf2\"\n}\n",
+  "recordedAt": "2026-12-06T23:20:44.691Z"
+}

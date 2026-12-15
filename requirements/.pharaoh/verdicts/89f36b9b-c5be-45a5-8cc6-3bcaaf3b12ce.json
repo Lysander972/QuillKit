@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "单段原话同时约束 SDK 中 BeColor/RGBA 说明与 custom-logic.d.ts 复用 BeScriptArgument，无遗漏或扩权。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "要求直接指向生成声明与类型统一，无隐含选型；bescript-type-declarations 解读承接同一语义。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "用户消息来源可追溯；SdkTypeDeclarations 与相关测试的交付证据在下游解读条目中登记。"
+    }
+  },
+  "summary": "BeColor 与 BeScriptArgument 的用户原话完整入图。",
+  "schema": 2,
+  "need": "89f36b9b-c5be-45a5-8cc6-3bcaaf3b12ce",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "7d5fe76cf82f4047c6348227306b45fede29caab28424ce44daba25c08b23b58"
+}

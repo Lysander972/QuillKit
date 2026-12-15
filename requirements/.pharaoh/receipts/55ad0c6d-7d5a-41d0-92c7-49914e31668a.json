@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "55ad0c6d-7d5a-41d0-92c7-49914e31668a",
+    "token": "e9e457850a566fb22ace8d9ae6b046761377eb5270087d0072c87a2d0476e7f9",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "60cf48a076225fb199b69c58f17f7ed99ad48c193d3310e6894e998274e1d3d5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4580086079d6bd8e38af5ae55b8b68030847f977eebd0f085b7fa24c03f581fc",
+    "subjects": [
+      {
+        "id": "55ad0c6d-7d5a-41d0-92c7-49914e31668a",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "60cf48a076225fb199b69c58f17f7ed99ad48c193d3310e6894e998274e1d3d5"
+      },
+      {
+        "id": "5aacddf0-a559-48f3-b6e5-d0128419d9a3",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d29f7da0703a9ad09834856e8ae87aab4122369ed650e78b249387c7081a86cd"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求用 lint 从机制上阻断恶意反推。解读定义反推为从产物重建源身份，并由门禁非零退出。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"反推定义、拒绝消费方能力和门禁是从机制阻断推出的结论，ESLint 选型留给 decision。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"lint 阻断反推可直接对照上游。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"55ad0c6d-7d5a-41d0-92c7-49914e31668a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"60cf48a076225fb199b69c58f17f7ed99ad48c193d3310e6894e998274e1d3d5\"\n}\n",
+  "recordedAt": "2026-12-06T17:21:26.007Z"
+}

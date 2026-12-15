@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "c9cdf7e4-896f-4087-b21f-679ef633d679",
+    "token": "db692a21cc45b3afc576fff34dce6076203e9b7af8910e2c04062db78c534104",
+    "snapshot": {
+      "head": "578842f2361f7ee73cc7b12979bef7fcf69653d1",
+      "index": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "tree": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "parents": [
+        "578842f2361f7ee73cc7b12979bef7fcf69653d1"
+      ]
+    },
+    "fingerprint": "550795907705b7671d8b61a784e42cfa8b0c2493f51b729ba7ee68e3c3bc3cb6",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "288eec427d9ca04f7c80a8765662b3d66fb4dd0a62a9eb3842910256d7463246",
+    "subjects": [
+      {
+        "id": "c9cdf7e4-896f-4087-b21f-679ef633d679",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "550795907705b7671d8b61a784e42cfa8b0c2493f51b729ba7ee68e3c3bc3cb6"
+      },
+      {
+        "id": "05758451-0850-4e8e-a8be-53f8c939f88e",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "808d89914d80444926df0182e36505ff71ec0eb70972997d2fa9303164f4ad3f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"两种视图模式均覆盖初值、状态变化、引用边界和错误诊断。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以脚本输入、固定期望和重复执行区分赋值语义与运行隔离。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"核对七个断言的名称、类型和结果，单独测试错误身份期望及错误类型初值。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c9cdf7e4-896f-4087-b21f-679ef633d679\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"550795907705b7671d8b61a784e42cfa8b0c2493f51b729ba7ee68e3c3bc3cb6\"\n}\n",
+  "recordedAt": "2026-12-08T16:29:29.133Z"
+}

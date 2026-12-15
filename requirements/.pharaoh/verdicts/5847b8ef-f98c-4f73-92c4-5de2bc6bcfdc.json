@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证计划分别覆盖同级包的根布局、实际锁解析以及真实循环拒绝。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "以隔离工作区运行 pnpm 得到链接，同时加入不同目录关系以区分包依赖环、混合环和合法布局。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "workspace_hygiene_rules.test.ts 的 11 项测试和 workspace_hook_runtime.test.ts 的 1 项测试本次均通过。前者断言原生 pnpm 解析后的报错路径和边类型。"
+    }
+  },
+  "schema": 2,
+  "need": "5847b8ef-f98c-4f73-92c4-5de2bc6bcfdc",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f7aef6b48f6903cc96badf306bfb85ab7fa726d9e9e0c3f8e3ab961e94af9def"
+}

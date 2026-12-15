@@ -1,0 +1,27 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 1,
+      "reason": "解读落实共享官方语法、HjsonDocument 唯一维护者、Zod 分责、字节保留与 Lint 阻断旁路，与用户统一纯函数原文及规范入口/不分叉条款大体同向。但 PR5 规范要求写回平台工程文本 MUST 遵循 SimpleJson 规范化布局且字符串写出委托特定 Hjson.stringify 选项；解读将原版布局仅作历史参考并改为统一官方格式化选项，与直接上游写出验收相悖。又未摘录 hjson@3.2.2 版本锁定，也未正面承接用户「完全收敛、没有任何例外」须核查 guid/实体 json 是否全走 Hjson 的纠偏义务。",
+      "suggestion": "在解读中写明写回平台文本时仍须满足 PR5 SimpleJson 布局及官方 stringify 委托边界，或标明哪条已授权原文改写该 MUST；并补上版本锁与全路径收敛/Lint 门禁的验收表述。"
+    },
+    "reasoning": {
+      "score": 2,
+      "reason": "出发点（工程与 Canvas 共享语法）、角度（解析/结构/字节分责）和结论（领域复用、投影不冒充往返）可回溯到两条上游。禁止手搓与唯一维护者来自用户原文。将 SimpleJson 写出降为历史参考、改用官方格式化选项是解读层取舍，正文未给出相对 PR5 MUST 写出条款的授权链或等价推导。",
+      "suggestion": "补充写出路径取舍：官方选项与 SimpleJson 布局如何同时满足，或明确该条为待决偏离。"
+    },
+    "evidence": {
+      "score": 3,
+      "reason": "解读中的 HjsonDocument 唯一入口、Lint 阻断业务模块直接 import hjson/JSON 旁路可在 src/hjson_format/HjsonDocument.ts 与 tools/lint/style/eslint.config.ts（toolkit-hjson）核对；根依赖 hjson 3.2.2 见 package.json。解读未给出「全仓库无例外收敛」的可验收清单或测试锚点，且写出布局与上游 PR5 的差异尚无正文级验收绑定。",
+      "suggestion": "将全路径收敛与 PR5 写出场景指向下游设计/行为测试或 Lint 规则条目，避免解读单独宣称写出边界却缺验收锚点。"
+    }
+  },
+  "summary": "共享语法与唯一维护者表述有实现侧依据，但与 PR5 SimpleJson 写出 MUST 及全例外收敛义务未对齐，三轴均低于放行线。",
+  "agent": "cursor-agent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "1debd640-c6ca-44e1-828d-02fc324d74cc",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "af72009092f8931a312b36729355fd862c433ae15c91f8c2c2cd42c059f35ea0"
+}

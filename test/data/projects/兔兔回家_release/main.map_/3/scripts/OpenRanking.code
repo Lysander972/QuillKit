@@ -1,0 +1,12 @@
+begincodeV2
+name:OpenRanking
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var page_state:String home)
+  if{fun string.equal(var operation:String none)
+    act 1101.this.ShowRankingSource(Long 0)
+    act 1101.this.BeginOperation(String ranking)
+  }
+}
+endcode

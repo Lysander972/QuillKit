@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "dabe45c5-7597-497b-b1b1-973328cea438",
+    "token": "211efca57de15e04e3388567c005d321c35e2483aa1cff4e250e74774ba8c9a6",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "6567589f6d52aedd43041365877a2e4799f428049a4db0bd8e4a26ea93b4a1e4",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "0f1221240c98b5e01d5d2788614f4317cac0c78464e70d2e46052ac4ecb7c918",
+    "subjects": [
+      {
+        "id": "dabe45c5-7597-497b-b1b1-973328cea438",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "6567589f6d52aedd43041365877a2e4799f428049a4db0bd8e4a26ea93b4a1e4"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"用户 source「工作区生成面与代码仓库能力对齐」为原话摘录，范围由下游解读承接。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"reasoning\": {\n      \"score\": 3,\n      \"reason\": \"原话较短，关键验收口径未在原文内闭合。\",\n      \"suggestion\": \"在 interpretation/design 中补推导链。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"仅用户原话，不含实现或测试指针。\",\n      \"suggestion\": \"由下游 design/verification 绑定可复核验收。\"\n    }\n  },\n  \"summary\": \"工作区生成面与代码仓库能力对齐：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"dabe45c5-7597-497b-b1b1-973328cea438\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6567589f6d52aedd43041365877a2e4799f428049a4db0bd8e4a26ea93b4a1e4\"\n}\n",
+  "recordedAt": "2026-12-07T22:59:16.983Z"
+}

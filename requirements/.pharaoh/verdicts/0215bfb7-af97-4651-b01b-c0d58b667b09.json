@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "五份直接来源分别落到四格式无损、TSX 替代 HTML/XML、legacyPos/pos、颜色键与通道、slice/legacySlice 及按 GUID 更新图片元数据；纯格式与工作区生命周期分界与原文一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "出发点写明四种格式与六向服务的不同边界，用户要求的 TSX 入口覆盖迁移原文 HTML 壳，写出规则标明对齐旧版而非另造精度。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "解读正文逐项对应五份来源全文；HTML 退出由 11ae10e0 授权，不把尚未完成的 HtmlViewConversion 空壳当成现行编辑入口。"
+    }
+  },
+  "summary": "Canvas 格式保真与工作区交付边界覆盖全部直接来源，TSX 替代 HTML 有用户授权。",
+  "agent": "cursor-agent",
+  "model": "grok",
+  "schema": 2,
+  "need": "0215bfb7-af97-4651-b01b-c0d58b667b09",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "84fa67004eb46aa72dc9a701b0d67d06cb5b43a3bd92234fc478fc4351977cb4"
+}

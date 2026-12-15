@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7f6ff1a2-0b83-40b4-91d0-cbee53359604",
+    "token": "21084c38ee20931ed2eac42eb4e770377b6b700cbb7ae29cbe80f0c588e6252b",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "0648154815ec94ffe46940c0bd235425d3dac9a459b0cca5732df2983da73013",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4e806fb94daffb4cf7d4f6fafb138e1fc9dd37d15343cb4b167620766adcf326",
+    "subjects": [
+      {
+        "id": "7f6ff1a2-0b83-40b4-91d0-cbee53359604",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "0648154815ec94ffe46940c0bd235425d3dac9a459b0cca5732df2983da73013"
+      },
+      {
+        "id": "2aeb33e0-b28d-4fd1-b3df-b8a3d5ffa79b",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "b28ed94c4dd5ea498f8d9349433296fd000268de9ade263e4aa4d527a5aa0f0c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与直接上游目标、范围及验收一致：出图与站点构建分离符合上游解读。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文、Gherkin 或测试声明核对\",\n      \"suggestion\": \"指向 docs 站点静态图更新流程。\"\n    }\n  },\n  \"summary\": \"出图与站点构建分离符合上游解读。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"7f6ff1a2-0b83-40b4-91d0-cbee53359604\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0648154815ec94ffe46940c0bd235425d3dac9a459b0cca5732df2983da73013\"\n}\n",
+  "recordedAt": "2026-12-07T21:53:28.757Z"
+}

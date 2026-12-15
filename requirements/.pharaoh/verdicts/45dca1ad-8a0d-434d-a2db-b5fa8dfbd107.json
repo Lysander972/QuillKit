@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现与上游设计一致：快照传入、去重顺序、末尾修订复核、UTF-8 严格解码与整批失败。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从独立读取不占写许可到复核伴生修订的推导与 Gherkin 一致。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "上游含可执行 Gherkin；实现点名 ProjectEntities 与 encode 路径。"
+    }
+  },
+  "summary": "脚本批次读取与末尾基准复核。",
+  "schema": 2,
+  "need": "45dca1ad-8a0d-434d-a2db-b5fa8dfbd107",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f5f66e0cfccfc1ef66328b1994f605cf2eddec5ea07ee2c50d35985aac240f22"
+}

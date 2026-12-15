@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "6c10f901-b679-442c-85ed-f583f325fcc2",
+    "token": "19e98330b4e3cffb2011503881cba907285f61ab8c25c459972f1cbac56a890f",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "74b6bdc55640a7f1689840d85d96fafc4b6b9c15efece2b30b7afc83789319f8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "553f2d2fc69aec037fad4d0ff541bdca45128a1650fdf51d84b13c56b8e7483b",
+    "subjects": [
+      {
+        "id": "6c10f901-b679-442c-85ed-f583f325fcc2",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "74b6bdc55640a7f1689840d85d96fafc4b6b9c15efece2b30b7afc83789319f8"
+      },
+      {
+        "id": "f85731eb-5be6-4528-97fb-a68f5b115dbf",
+        "type": "design",
+        "relation": "implements",
+        "hash": "24d27c2a7bf457cf62a46509bdf014ddb856f1d1783a89ed4658e22bc2b028e9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"单条和多条补丁共用候选事务，脚本与编译诊断独立投影和分页。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"源代发布后形成增量编译结果，读取请求只消费该批次，避免生成第二套编译输入。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"PatchMatcher、DiagnosticsService 与 TsCompilerDiagnostics 的职责和 TS6053 位置用例可以交叉核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"6c10f901-b679-442c-85ed-f583f325fcc2\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"74b6bdc55640a7f1689840d85d96fafc4b6b9c15efece2b30b7afc83789319f8\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.680Z"
+}

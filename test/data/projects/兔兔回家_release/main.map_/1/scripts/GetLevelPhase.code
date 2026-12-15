@@ -1,0 +1,7 @@
+begincodeV2
+name:GetLevelPhase
+return:String phase
+lines:
+String current=varf Dict.level_state.readString(String phase:Bool 1)
+String phase=fun create.string(var current)
+endcode

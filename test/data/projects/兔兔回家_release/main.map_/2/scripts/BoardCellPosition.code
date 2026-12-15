@@ -1,0 +1,18 @@
+begincodeV2
+private:1
+name:BoardCellPosition
+params:Float column,Float row,Float columns,Float rows,Float cellWidth,Float cellHeight,Float spacing
+return:Vector3 position
+lines:
+Float centerColumn=fun float.minus(var columns:Float 1)
+Float centerColumn=fun float.division(var centerColumn:Float 2)
+Float centerRow=fun float.minus(var rows:Float 1)
+Float centerRow=fun float.division(var centerRow:Float 2)
+Float stepX=fun float.add(var cellWidth:var spacing)
+Float stepY=fun float.add(var cellHeight:var spacing)
+Float positionX=fun float.minus(var column:var centerColumn)
+Float positionX=fun float.multiply(var positionX:var stepX)
+Float positionY=fun float.minus(var centerRow:var row)
+Float positionY=fun float.multiply(var positionY:var stepY)
+Vector3 position=fun creatVariable.Vector3(var positionX:var positionY:Float 0)
+endcode

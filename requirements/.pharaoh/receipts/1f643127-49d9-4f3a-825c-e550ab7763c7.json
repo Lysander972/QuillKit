@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "1f643127-49d9-4f3a-825c-e550ab7763c7",
+    "token": "49ecd0e9cbc468506bf166138c4e0c13700e0a8a4c74a73e53a1505cae8914d0",
+    "snapshot": {
+      "head": "30ab19d634f84d1e1befd755d98397bb49c37566",
+      "index": "77c45fe545a0f346c7ae2a6cd2e387f9be7eb37e",
+      "tree": "77c45fe545a0f346c7ae2a6cd2e387f9be7eb37e",
+      "parents": [
+        "30ab19d634f84d1e1befd755d98397bb49c37566"
+      ]
+    },
+    "fingerprint": "e5c48f5abe827bc891d9d9145115fb62ced1a7d2382ddcd81777bab003e167fd",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2f0e443fa7f0ca902f8d12c81a21020bfd410407ed12ab27b75542fd490ee116",
+    "subjects": [
+      {
+        "id": "1f643127-49d9-4f3a-825c-e550ab7763c7",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "e5c48f5abe827bc891d9d9145115fb62ced1a7d2382ddcd81777bab003e167fd"
+      },
+      {
+        "id": "a6123954-72ab-4a29-b79c-7eb40db8d859",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "16a182a3bf3549ac6fad2d7d928fc6c8ae5ac9ab63e8819633f3bddabfc91e14"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"model\": \"unknown\",\n  \"summary\": \"相同需求项目配置和锁文件的快照复用仓库环境，变更时使用快照自身锁定环境。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计落实受管环境自动准备和消费端复用。配置及锁文件逐字一致时共享原生环境，差异时让 uv 读取独立快照；Sphinx 文档和导入始终使用选定树。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"复用同一依赖锁无需为每个短命快照复制环境，改动锁文件则保留 uv 的原生同步和错误行为，满足单树输入边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsSphinx.launch 比较项目配置与锁文件并分别选择环境所有者和图输入。HEAD 与 index 损坏锁文件回归验证隔离，全量测试只出现一次 90 包环境安装。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1f643127-49d9-4f3a-825c-e550ab7763c7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e5c48f5abe827bc891d9d9145115fb62ced1a7d2382ddcd81777bab003e167fd\"\n}\n",
+  "recordedAt": "2026-12-13T08:00:53.019Z"
+}

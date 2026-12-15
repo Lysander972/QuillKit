@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3c109086-b03c-4d7c-986b-de7d60eb5e0a",
+    "token": "fb7015b738353bbcd38d67eea062717df7f7bb8c88ed9da5fdf274925f3de04a",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "3a9b19dd3052db11f6975d4a112bd4bca6319b64949e3873d0d84f09add8cb42",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9daefba0e323417459fd9c6f72071dcc050e111b5eb8d81b9616dd71ed959877",
+    "subjects": [
+      {
+        "id": "3c109086-b03c-4d7c-986b-de7d60eb5e0a",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "3a9b19dd3052db11f6975d4a112bd4bca6319b64949e3873d0d84f09add8cb42"
+      },
+      {
+        "id": "6421738b-5738-4700-8311-c098d9596aea",
+        "type": "design",
+        "relation": "implements",
+        "hash": "6775b9ae601e4dcce97bda1597f1f10fbf3542ba14e1edf65607f44e5b58fa57"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留由发布区确定视图身份、编辑仅接收反向转换和 Host 负责组装三项边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按消费者所需能力裁剪注入，防止重新推导路径或发起生成。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"语言服务使用 findTs 与 generation，编辑依赖 ViewWriteback，禁止导入有四个可执行示例。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3c109086-b03c-4d7c-986b-de7d60eb5e0a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3a9b19dd3052db11f6975d4a112bd4bca6319b64949e3873d0d84f09add8cb42\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.642Z"
+}

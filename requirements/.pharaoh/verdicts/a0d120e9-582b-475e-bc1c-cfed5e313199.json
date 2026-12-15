@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "逐段对照本次会话原话，保留错误启动须拒绝、AGENTS 消歧、压制旁路以及测试和静态检查验收 cmd 的完整约束；来源说明对应连续弹窗的实际上下文。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "条目只登记用户原话与必要上下文，具体 Node 入口和拦截实现留在下游决策，来源没有把实现选择写成用户授权。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "四组引文可直接对照会话，包括最后要求彻底锁死 cmd；新来源被后台进程解读直接 implements 关联。"
+    }
+  },
+  "schema": 2,
+  "need": "a0d120e9-582b-475e-bc1c-cfed5e313199",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "3da4d036e138a27cdf76bc95c3663b23f8dc4fca974b1c1116feded21f382f24"
+}

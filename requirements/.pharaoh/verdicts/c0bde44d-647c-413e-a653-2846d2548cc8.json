@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "普通图片的软遮罩按当前贴图启用，与图片特效设计的源图、遮罩和合成顺序一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "遮罩通过同一资源输入与解码，当前图层处理后再产生特效副本，生命周期归同一 CPU 会话。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "cpu_stages 和 legacy_parity 的完整 RGBA 覆盖遮罩、透明叠层及图片特效，相关渲染回归通过。"
+    }
+  },
+  "schema": 2,
+  "need": "c0bde44d-647c-413e-a653-2846d2548cc8",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "c85b436215cfb4fae9ff3621094893bb38d4a8e68e7da2be757f01ce4228572d"
+}

@@ -1,0 +1,28 @@
+model {
+  extend toolkit.workspace.delivery.presentation {
+    language = container '语言查询业务' {
+      #common
+      description '输入工程相对文档标识、文本版本、完整基准与取消信号，按查询种类接收位置或文档范围；读取同次实体、分析和诊断，交付定义、引用、悬停、诊断、文档链接、符号及语义 token。文档来源与方法绑定分别确定；共享源码查询保留全部实际引用作用域，零件视图使用对应绑定。结果携带文档版本和实际依赖，源定位与生成视图坐标按真实映射交付；LSP 接入层只转换标准消息。实体层拥有工程状态，查询结果不产生第二状态树。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/delivery/presentation/language'
+        applicationServices ['src/toolkit/workspace/delivery/presentation/language/LanguageQueries.ts#LanguageQueriesService']
+        boundedContext 'views'
+        domainLayer 'application'
+        resultCache ['workspace-file-generation', '按文档计算的语义着色', '复用零件 Context，固定区分局部变量和全局变量', '文件代结束释放着色和来源映射']
+        directLifecycle 'workspace-file-generation'
+        aggregateLifecycle 'workspace-file-generation'
+        files ['src/toolkit/workspace/delivery/presentation/language/*.ts']
+        interfaces ['src/toolkit/workspace/delivery/presentation/language/LanguageQueries.ts#LanguageQueriesPort']
+      }
+      source_locations = container '查询来源与位置' {
+        description '由语言发布阶段一次建立脚本来源布局表，查询复用同代布局表及生成视图的行映射。布局表归语言文件代结果持有，随文件代整体释放。'
+        metadata { classes ['src/toolkit/workspace/delivery/presentation/language/LanguageSourceLocations.ts#LanguageSourceLocations', 'src/toolkit/workspace/delivery/presentation/language/LanguageSourceLocations.ts#LanguageSourceLines'] }
+      }
+    }
+    language_tests = container '语言查询合同测试' {
+      #test
+      description '真实实体与诊断服务装配，验证缺少 SDK 时的请求保真及源工程零写入。'
+      metadata { sourcePath 'test/modules/toolkit-language' directLifecycle 'pure' aggregateLifecycle 'pure' files ['test/modules/toolkit-language/*.ts'] }
+    }
+  }
+}

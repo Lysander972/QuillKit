@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "18b06be0-6e8e-4bc4-aa71-69e4969281ec",
+    "token": "59530153bf1394a1b19f740bcaa74bff9bb71b924b9985df1667a1711af272d8",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "466ee14460a641e768cb2d359a89ef426f04e744",
+      "tree": "466ee14460a641e768cb2d359a89ef426f04e744",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "0ffd774dd6fd7096d5d2e83144927a77cc650d5d4b14d0b3aebd94370a417236",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7063e36d6d0bc5ffeb4dfb8bd0429e3fcfcc7bf7f5c70dc5e30623a7fb016332",
+    "subjects": [
+      {
+        "id": "18b06be0-6e8e-4bc4-aa71-69e4969281ec",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "0ffd774dd6fd7096d5d2e83144927a77cc650d5d4b14d0b3aebd94370a417236"
+      },
+      {
+        "id": "edc0e476-5f5d-4735-bbb9-b5783ddd85b7",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "fc55092b7951de54d0e59a84fc5da7c81802452f8a692837d12c99f7257180e6"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游选择在当前图形层处理 Filled/Sliced，避免裁掉普通子节点。设计明确整张裁后 Sprite 映射、ScrollRect 独立视口，以及仅启用 Mask 时再施加图形模板。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"设计分别描述纹理采样、当前图形填充、后代视口和模板裁剪的职责，滚动轴仅影响实际交互，静态按钮文字另按预制体和游戏换行规则布局。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"新场景检查填充内蓝色、填充外仍可见红色后代和旁邻透明像素。cpu_boundary 另测试 Rect/ScrollRect 裁后 Sprite 放大、滚动视口隐藏像素但保留节点几何，并验证禁用轴静态结果不变。\",\n      \"suggestion\": \"在 Filled 描述旁交叉引用贴图填充和后代边界的现有像素验收。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"18b06be0-6e8e-4bc4-aa71-69e4969281ec\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0ffd774dd6fd7096d5d2e83144927a77cc650d5d4b14d0b3aebd94370a417236\"\n}\n",
+  "recordedAt": "2026-12-06T19:38:34.212Z"
+}

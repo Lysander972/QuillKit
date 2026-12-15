@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "组件设计将展示登记、依赖和释放交给 WorkspaceDisplays，Host 组合根提供按源身份读取 TSX 的入口。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "注入 Views.readCanvas 让展示订阅保有自己的资源基准，调度器则独占首次打开与刷新共用的许可。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "WorkspaceServices 构造时接入 ProjectViews.readCanvas，WorkspaceDisplays 的构造类型只接收读取函数，工作区设置和 SDK 参数来自 ProjectEntities 接口。"
+    }
+  },
+  "schema": 2,
+  "need": "412b9ea2-8f77-4bcc-a707-011b267afba3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f164e92d17b15e17229afabe900cec159a95d64613882d7edf8e8fd6ae47b325"
+}

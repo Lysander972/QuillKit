@@ -1,0 +1,20 @@
+begincodeV2
+private:1
+name:PickCell
+return:Long cellIndex
+lines:
+List cells=varf Dict.live_board.readList(String cells:Bool 1)
+Long cellIndex=fun create.long(Long -1)
+Long cursor=fun create.long(Long 0)
+Bool looping=fun long.lt(var cursor:var board_cell_count)
+while{fun create.bool(var looping)
+  Float index=varf Long.cursor.toFloat()
+  UIRect cell=varf List.cells.readUIRect(var index)
+  if{varf UIRect.cell.isPosInside(var press_pos)
+    Long cellIndex=fun create.long(var cursor)
+    fun break()
+  }
+  varf Long.cursor.addEqual(Long 1)
+  Bool looping=fun long.lt(var cursor:var board_cell_count)
+}
+endcode

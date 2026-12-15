@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "修正后的实现正文与上游一致，缓存键显式包括切片投影，资源 revision 由实体和预览核对。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "共享 AST、二进制编解码、工作线程与实体事务的职责清楚，图片 GUID slice2 写入归已有操作集合。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasConversionKey 与 CanvasCacheEntry 计入传输数据，worker 一次解析返回投影，四入口 BDD 与缓存回归核对实际行为。"
+    }
+  },
+  "schema": 2,
+  "need": "540353c9-f32c-4c42-b424-2fa9257ebc25",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "0df307d38404685ddf33be5f0994fa76fa08548f22a50c13a731bf46b7e091f3"
+}

@@ -1,0 +1,63 @@
+{
+  "ticket": {
+    "id": "d1a844b7-4ccd-4768-bacf-4bb6e6b2fb26",
+    "token": "86541eff5986e6c5f0177b5cd8c1b5789cf73a2a14aa4f53eb7b5b72b0c6192e",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "8fa05db98f85eb285bc074e17d18a42a2fda7aa397e3537924df1c535d3f5c85",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fe48b919d7603f4670c4a283e8b14e73bea41154dcb31e59e40c148d5b64c8d4",
+    "subjects": [
+      {
+        "id": "d1a844b7-4ccd-4768-bacf-4bb6e6b2fb26",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "8fa05db98f85eb285bc074e17d18a42a2fda7aa397e3537924df1c535d3f5c85"
+      },
+      {
+        "id": "3914e1f5-53f4-403e-b7c4-422b52a6a2ce",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "3bc331cbc8cb0feddb29820931e9c79e011b26a1d74b89e3a0f28bf30c9bb02b"
+      },
+      {
+        "id": "a801ae5d-c929-4c02-b8a8-ef0b17efdca7",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "b194c6c62ec7f348e92751c77ebfcd94cae6f805bfaef4a5e4b38292cca642c1"
+      },
+      {
+        "id": "b7e4a1c9-2d63-4f18-8a75-6c0e9d3b5f24",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "cef4b1cdd167b7e3660b7f2ed1a4e0f46e18e990b7e105217467cca31edfbbbe"
+      },
+      {
+        "id": "c4af0b45-2af8-4585-ac18-6bcfc697bca7",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "a2f6a0408f4826e8012bc977574219f1f2a2cbdf0e18bd460010a4434e66d7d7"
+      },
+      {
+        "id": "cfac878d-3d45-4ec9-9f36-c801048a8d34",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "19bbe6c45ea1b6b5d1009099681b772ce8e72ba9afbfee1e4705ee28c94de61f"
+      },
+      {
+        "id": "ee53e7ee-b742-4cf6-888e-5241df5b2840",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "b4d974e93a8ef24c8081fbc20cfb71dabd47ecafa3c6cb22ae1b81a1b4eaa809"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"与上游并存但正文较短，可能未逐条覆盖上游全部验收语。\",\n      \"suggestion\": \"对照上游全文补全遗漏的 MUST/场景。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。\",\n      \"suggestion\": \"可补一句未选方案及拒绝理由。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"开发基础统一迁移：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"d1a844b7-4ccd-4768-bacf-4bb6e6b2fb26\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8fa05db98f85eb285bc074e17d18a42a2fda7aa397e3537924df1c535d3f5c85\"\n}\n",
+  "recordedAt": "2026-12-07T22:54:42.414Z"
+}

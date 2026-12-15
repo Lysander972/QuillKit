@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "本条是原话来源。摘录逐字保留历史原句中做法对象、动作和永久条件。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "范围限定为全量变异进入 CI。相邻辱骂和催办不增加持续性要求，也无命令装配要求。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "a80b051e 中同 UUID 的原话包含该连续片段，提交同时移除 CI 全量变异。"
+    }
+  },
+  "schema": 2,
+  "need": "27d7ec02-d0dd-4bc0-8843-d77f296ebdd0",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "cb9646d5b748144d6024d2dfcb5c24e63c0fcad913a4ca403eaa3edb3296b230"
+}

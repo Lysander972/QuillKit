@@ -1,0 +1,27 @@
+begincodeV2
+private:1
+name:GrantResources
+params:List rewards
+lines:
+Float count=varf List.rewards.count()
+Float cursor=fun create.float(Float 0)
+Bool looping=fun float.lt(var cursor:var count)
+while{fun create.bool(var looping)
+  Dict reward=varf List.rewards.readDict(var cursor)
+  String id=varf Dict.reward.readString(String resource:Bool 1)
+  Long amount=varf Dict.reward.readLong(String amount:Bool 1)
+  if{fun string.equal(var id:String energy)
+    =act 1101.this.RecoverEnergy()
+  }
+  Long current=act 1101.this.GetResource(var id)
+  Long updated=fun long.add(var current:var amount)
+  Dict definition=varf Dict.resource_catalog.readDict(var id:Bool 1)
+  String kind=varf Dict.definition.readString(String kind:Bool 1)
+  if{fun string.equal(var kind:String skin)
+    Long updated=fun long.min(var updated:Long 1)
+  }
+  act 1101.this.SetResource(var id:var updated)
+  varf Float.cursor.addEqual(Float 1)
+  Bool looping=fun float.lt(var cursor:var count)
+}
+endcode

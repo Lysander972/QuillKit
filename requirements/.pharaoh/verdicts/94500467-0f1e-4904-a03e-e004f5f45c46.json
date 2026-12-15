@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验收覆盖上游 CpuSpine 实现的包名、皮肤动画、裁剪、混合、图页导入与旧版矩阵差异等全部可观察行为。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从二进制/TSX 往返到像素采样、混合槽位和图页 maxSize 的验收链条与上游推导一致。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正文列出具体 PNG、alpha、兔子工程时刻与图页 UV 边界等可复现断言，并对照上游实现类名。"
+    }
+  },
+  "summary": "Spine 往返、预览输入与 CPU 像素级验收。",
+  "schema": 2,
+  "need": "94500467-0f1e-4904-a03e-e004f5f45c46",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "000e1a6ca43e6f2f5be7b084c37862ab7bdb509053f2a97f0e8b707c5cb84639"
+}

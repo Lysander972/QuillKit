@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游要求只看 setting.json、结构完整否则短路，并描述其他项目卡死。解读落到根文件识别失败即结束服务、禁止目录遍历。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从短路要求推出根文件、内容校验和启动顺序，未把解析器选型写成原文。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "只看 setting.json 与结构完整可直接对照上游。"
+    }
+  },
+  "schema": 2,
+  "need": "2ff75098-3344-4767-af27-5909e6d10692",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "3fa4f108f93c789d51d91af39966b0150e4e3c20e105e5ef2c4f826a146fc541"
+}

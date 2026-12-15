@@ -1,0 +1,83 @@
+
+carrot.png
+size: 230,351
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: false
+  xy: 119, 1
+  size: 103, 167
+  orig: 103, 167
+  offset: 0, 0
+  index: -1
+body_s
+  rotate: false
+  xy: 1, 1
+  size: 116, 181
+  orig: 116, 181
+  offset: 0, 0
+  index: -1
+glow
+  rotate: false
+  xy: 149, 260
+  size: 41, 41
+  orig: 41, 41
+  offset: 0, 0
+  index: -1
+leaf_l
+  rotate: true
+  xy: 1, 314
+  size: 36, 66
+  orig: 36, 66
+  offset: 0, 0
+  index: -1
+leaf_l_s
+  rotate: false
+  xy: 1, 184
+  size: 48, 74
+  orig: 48, 74
+  offset: 0, 0
+  index: -1
+leaf_m
+  rotate: true
+  xy: 61, 260
+  size: 50, 86
+  orig: 50, 86
+  offset: 0, 0
+  index: -1
+leaf_m_s
+  rotate: true
+  xy: 112, 184
+  size: 58, 94
+  orig: 58, 94
+  offset: 0, 0
+  index: -1
+leaf_r
+  rotate: false
+  xy: 1, 260
+  size: 58, 52
+  orig: 58, 52
+  offset: 0, 0
+  index: -1
+leaf_r_s
+  rotate: true
+  xy: 51, 184
+  size: 64, 59
+  orig: 64, 59
+  offset: 0, 0
+  index: -1
+ripple
+  rotate: false
+  xy: 192, 260
+  size: 37, 37
+  orig: 37, 37
+  offset: 0, 0
+  index: -1
+star4
+  rotate: false
+  xy: 69, 314
+  size: 13, 13
+  orig: 13, 13
+  offset: 0, 0
+  index: -1

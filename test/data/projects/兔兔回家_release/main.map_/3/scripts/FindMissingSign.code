@@ -1,0 +1,19 @@
+begincodeV2
+private:1
+name:FindMissingSign
+return:String key
+lines:
+String key=fun create.string(String )
+Float todayFloat=varf Datetime.task_date.day()
+Long today=varf Float.todayFloat.toLong()
+Long day=fun create.long(Long 1)
+while{fun long.lt(var day:var today)
+  Dict entry=act 1101.this.ReadSignDay(var day)
+  String state=varf Dict.entry.readString(String state:Bool 1)
+  if{fun string.equal(var state:String missed)
+    String key=varf Dict.entry.readString(String date:Bool 1)
+    fun break()
+  }
+  varf Long.day.addEqual(Long 1)
+}
+endcode

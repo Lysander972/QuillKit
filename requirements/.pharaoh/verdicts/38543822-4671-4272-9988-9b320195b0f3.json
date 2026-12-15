@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证沿同一正式检查入口检查真实归属与真实导入，可观察到分差引发的拒绝和内聚划分的通过。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "两次检查复用完全相同的四个 TypeScript 文件和两条导入，只改变 LikeC4 层级。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RST BDD 场景执行通过。扁平结构为 66.16 分，最佳两组划分为 100.00 分，实测前者退出 1、后者退出 0。"
+    }
+  },
+  "schema": 2,
+  "need": "38543822-4671-4272-9988-9b320195b0f3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b1807a117c2389df36ce050c663cf88702ea19ac08171d07a861a19e4c0d26a7"
+}

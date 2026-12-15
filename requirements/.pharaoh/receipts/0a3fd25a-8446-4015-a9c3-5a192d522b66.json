@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0a3fd25a-8446-4015-a9c3-5a192d522b66",
+    "token": "353528ae783edb82ede5d2909a943e89520e0c2dce0b2235c67fbb3e602d99f1",
+    "snapshot": {
+      "head": "115742b5b41a9dcf3da3847cd9059e221a817340",
+      "index": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
+      "tree": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
+      "parents": [
+        "115742b5b41a9dcf3da3847cd9059e221a817340"
+      ]
+    },
+    "fingerprint": "e68fcee60e70e9454f88c9e868c4438cdb9893a4ecd3e10757917db418f734e7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "55ffba5e2b23a881fd3eba0bd93ad8563b82f8ed2559ad3aa17dd91b6b13d1ed",
+    "subjects": [
+      {
+        "id": "0a3fd25a-8446-4015-a9c3-5a192d522b66",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "e68fcee60e70e9454f88c9e868c4438cdb9893a4ecd3e10757917db418f734e7"
+      },
+      {
+        "id": "1b1754d8-2931-4ee1-9427-ed2e1ac112b0",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "bdf2f9db23a0e0e7da0c5d341e375fa4d2fbaf0baf491dde282ce965c09e5a13"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验收覆盖全局队列、最新匹配、写入量、缓存版本和中断重读，性能统计口径与本次设计一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"普通脚本六次热调用算术平均与大型单文件一次完整调用分别对应实际负载，文件断言保持独立。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"测试六次均写入 78 字节并保留阶段统计，既有采样 129/131/145/156/141/151 的平均为 142.17 ms，可直接复算。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0a3fd25a-8446-4015-a9c3-5a192d522b66\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e68fcee60e70e9454f88c9e868c4438cdb9893a4ecd3e10757917db418f734e7\"\n}\n",
+  "recordedAt": "2026-12-10T11:14:10.414Z"
+}

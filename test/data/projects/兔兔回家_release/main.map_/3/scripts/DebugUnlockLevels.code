@@ -1,0 +1,19 @@
+begincodeV2
+name:DebugUnlockLevels
+lines:
+Dict progress=varf Dict.save_data.readDict(String levelProgress:Bool 1)
+Float count=varf List.level_ids.count()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  Long id=varf List.level_ids.readLong(var index)
+  String key=fun create.string(var id)
+  Dict record=varf Dict.progress.readDict(var key:Bool 1)
+  Bool unlocked=fun create.bool(Bool 1)
+  varf Dict.record.insert(String unlocked:var unlocked)
+  varf Float.index.addEqual(Float 1)
+}
+fun map.localSave()
+if{fun string.equal(var page_state:String level_select)
+  act 1101.this.RefreshLevels()
+}
+endcode

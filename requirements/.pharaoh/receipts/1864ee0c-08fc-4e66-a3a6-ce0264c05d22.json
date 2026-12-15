@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "1864ee0c-08fc-4e66-a3a6-ce0264c05d22",
+    "token": "caefdc6607d1fe0d51af64416cdddedecbcba946ca48e33601167ac68308c62b",
+    "snapshot": {
+      "head": "e26862f821bdd839c65fef7eaf9a9cf27bed03f8",
+      "index": "988a287596ee33980c9d8874d263ef1d0c123e0e",
+      "tree": "988a287596ee33980c9d8874d263ef1d0c123e0e",
+      "parents": [
+        "e26862f821bdd839c65fef7eaf9a9cf27bed03f8"
+      ]
+    },
+    "fingerprint": "542e4607d79cbace670abfbdd45c017a3a3dc2da60dfe765a04c81a36acd996a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a50da0f534280beb0844f3ff2941a8ca6fa4076fe08391ed37165151b709dd2e",
+    "subjects": [
+      {
+        "id": "1864ee0c-08fc-4e66-a3a6-ce0264c05d22",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "542e4607d79cbace670abfbdd45c017a3a3dc2da60dfe765a04c81a36acd996a"
+      },
+      {
+        "id": "9f2dbb60-a154-4c45-a6f3-25ad0b8fd04d",
+        "type": "source",
+        "relation": "implements",
+        "hash": "420248143f9dbb4c51443477c6c788bbe343e75d1f9485f34c311ee1d2c486b5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"解读逐项承接实际包、包内模块、固定顶层形状和成熟依赖分析门禁。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"从实际包与包内模块分别导出目录归属与真实依赖校验，现有解读可回溯到上游的两层范围。\",\n      \"suggestion\": \"将入口可达性归入设计选择，便于读者定位具体指标的选型正文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"工作区四个成员及架构文件测试支撑顶层形状，设计中的可达性场景支撑包内模块承诺。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1864ee0c-08fc-4e66-a3a6-ce0264c05d22\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"542e4607d79cbace670abfbdd45c017a3a3dc2da60dfe765a04c81a36acd996a\"\n}\n",
+  "recordedAt": "2026-12-10T04:47:25.330Z"
+}

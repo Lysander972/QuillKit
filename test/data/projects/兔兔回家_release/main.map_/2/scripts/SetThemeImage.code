@@ -1,0 +1,10 @@
+begincodeV2
+private:1
+name:SetThemeImage
+params:Canvas canvas,String slot,String key
+return:Bool hasImage
+lines:
+String path=fun string.Format1(String Cell/%1:var slot)
+UIRawImage destination=varf Canvas.canvas.readUIRawImage(var path)
+Bool hasImage=act 1101.this.ApplyThemeImage(var destination:var key)
+endcode

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留上游要求的原文到产物的可核对图和实际纠偏，并纳入低分棘轮。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "说明旧治理的重复成本及按既有评分轴和 Git 快照比较的选择。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "单一图和三轴配置由需求构建产出，审计及分数比较由 CLI 回归验证。"
+    }
+  },
+  "schema": 2,
+  "need": "b616041f-b3d5-4fad-80eb-9de1d4b206ce",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "42a86c3c1de1580442c3104e3ddc70f8fea423abcebbac39856672400e62efed"
+}

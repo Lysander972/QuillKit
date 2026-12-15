@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "无直接上游。code-block 原话同时给出业务与测试均须迁移，目标与范围完整。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "摘录是用户原话，未把迁移方式或目录选择写成原文要求。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正文仅含可核对的原话摘录，与标题一致。"
+    }
+  },
+  "schema": 2,
+  "need": "0caeaf27-665c-48ff-a2f2-7ef18f388552",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "14be8c726cd88b396405457719ee9122a690fa8b5545c5872bb440dd3380ed9f"
+}

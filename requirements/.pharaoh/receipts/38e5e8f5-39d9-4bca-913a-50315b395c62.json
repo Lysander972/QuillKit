@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "38e5e8f5-39d9-4bca-913a-50315b395c62",
+    "token": "adcb156151182edba6df26b124decf5341169f6c52f35297cc89157a0bddce1b",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "92be8397423ac424ab64e57a8bef6c332ab2a00cd3d94df2ab25eae41b21d70c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b03011d91f6e0d17406878f3564da3f33d77593d9aca537d663b06cdc29287ab",
+    "subjects": [
+      {
+        "id": "38e5e8f5-39d9-4bca-913a-50315b395c62",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "92be8397423ac424ab64e57a8bef6c332ab2a00cd3d94df2ab25eae41b21d70c"
+      },
+      {
+        "id": "52f11bc0-a4f2-4de0-9084-86c5b9e15dd0",
+        "type": "design",
+        "relation": "implements",
+        "hash": "6ae55b558faa2f99f7f603f52300bcd6553941daba1005e5a620b41f0aeb06c3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现将 CheckTask 基线比较与上游棘轮设计及 15 分阈值对齐\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"SonarJS 结构化诊断加 TypeScript 语法身份配对说明清楚\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask.run 对实现源码调用 complexity.check(source,previous)\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"38e5e8f5-39d9-4bca-913a-50315b395c62\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"92be8397423ac424ab64e57a8bef6c332ab2a00cd3d94df2ab25eae41b21d70c\"\n}\n",
+  "recordedAt": "2026-12-07T20:30:38.078Z"
+}

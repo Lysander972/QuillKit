@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "009c49ff-a4fb-46ef-8121-ea53df73af19",
+    "token": "b33c9619d9bb976f3e9896d75e72c56347510eee3003845a1f4e21215e53075f",
+    "snapshot": {
+      "head": "5e747a3ecc6e9398baf19b0e57969219fcefd6de",
+      "index": "698b09044212f38f8efa0c3b41c759b78d3dfab9",
+      "tree": "698b09044212f38f8efa0c3b41c759b78d3dfab9",
+      "parents": [
+        "5e747a3ecc6e9398baf19b0e57969219fcefd6de"
+      ]
+    },
+    "fingerprint": "74d60ec59758bb14f73cdc337af2358ed96f2e0bcb2e7bbcf680d85920591059",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "80062841e83212abaa4afdf7e337e748ac6a7882b557eab4d2942dc9cce107ec",
+    "subjects": [
+      {
+        "id": "009c49ff-a4fb-46ef-8121-ea53df73af19",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "74d60ec59758bb14f73cdc337af2358ed96f2e0bcb2e7bbcf680d85920591059"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"条目为无直接上游的用户来源记录，两条要求分别约束派生产物职责结构和 SDK 压缩双射，目标、范围与验收可独立核对。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从用户授权出发，把产物合同与压缩映射分成可验收的两项，未把下游生成器选型写成原文要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文登记来源为当前会话用户消息，下游解读 cc1efbde 指向旧版 TS 产物文档，来源语义完整可复查。\"\n    }\n  },\n  \"summary\": \"旧版 TS 产物职责与单一压缩双射的用户原文入图，无上游偏离。\",\n  \"agent\": \"cursor-agent\",\n  \"model\": \"grok\",\n  \"schema\": 2,\n  \"need\": \"009c49ff-a4fb-46ef-8121-ea53df73af19\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"74d60ec59758bb14f73cdc337af2358ed96f2e0bcb2e7bbcf680d85920591059\"\n}\n",
+  "recordedAt": "2026-12-14T11:58:42.085Z"
+}

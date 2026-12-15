@@ -1,0 +1,64 @@
+begincodeV2
+name:DebugSetResources
+params:List ids,List texts
+return:Bool valid
+lines:
+String operation=act 1101.this.GetOperation()
+Bool valid=fun create.bool(Bool 1)
+List values=fun create.list()
+Float count=varf List.ids.count()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  String id=varf List.ids.readString(var index)
+  String text=varf List.texts.readString(var index)
+  Long amount=varf String.text.toLong()
+  String canonical=fun create.string(var amount)
+  Bool acceptable=fun string.equal(var text:var canonical)
+  Bool nonnegative=fun long.gte(var amount:Long 0)
+  Bool acceptable=fun bool.and(var acceptable:var nonnegative)
+  if{fun string.equal(var id:String energy)
+    Bool withinEnergy=fun long.lte(var amount:Long 5)
+    Bool acceptable=fun bool.and(var acceptable:var withinEnergy)
+  }
+  Dict resource=varf Dict.resource_catalog.readDict(var id:Bool 1)
+  String kind=varf Dict.resource.readString(String kind:Bool 1)
+  if{fun string.equal(var kind:String skin)
+    Bool withinSkin=fun long.lte(var amount:Long 1)
+    Bool acceptable=fun bool.and(var acceptable:var withinSkin)
+  }
+  Bool valid=fun bool.and(var valid:var acceptable)
+  varf List.values.add(var amount)
+  varf Float.index.addEqual(Float 1)
+}
+if{fun create.bool(var valid)
+  Long previousEnergy=act 1101.this.GetResource(String energy)
+  Float index=fun create.float(Float 0)
+  while{fun float.lt(var index:var count)
+    String resourceId=varf List.ids.readString(var index)
+    Long value=varf List.values.readLong(var index)
+    act 1101.this.SetResource(var resourceId:var value)
+    varf Float.index.addEqual(Float 1)
+  }
+  Long skinIndex=varf Dict.save_data.readLong(String skinId:Bool 1)
+  Float skinPosition=varf Long.skinIndex.toFloat()
+  Dict skin=varf List.skin_catalog.readDict(var skinPosition)
+  String appliedResource=varf Dict.skin.readString(String resource:Bool 1)
+  Long appliedAmount=act 1101.this.GetResource(var appliedResource)
+  if{fun long.equal(var appliedAmount:Long 0)
+    Long defaultSkin=fun create.long(Long 0)
+    varf Dict.save_data.insert(String skinId:var defaultSkin)
+    Long skin_selected=fun create.long(var defaultSkin)
+  }
+  Long currentEnergy=act 1101.this.GetResource(String energy)
+  if{fun long.notEqual(var previousEnergy:var currentEnergy)
+    Datetime now=fun time.datetime()
+    Long seconds=varf Datetime.now.unixTime()
+    varf Dict.save_data.insert(String energyTime:var seconds)
+  }
+  fun map.localSave()
+  act 1101.this.UpdateEnergy()
+  if{fun string.equal(var operation:String skin)
+    act 1101.this.RefreshSkin()
+  }
+}
+endcode

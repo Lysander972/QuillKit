@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "值类型和属主注册沿用原 SDK 声明和同一个解释器，覆盖精度、复制、序列化、过滤与不支持项。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "把 storage 和 bases 放在显式元数据中，用原签名与压缩表分派，容器共享字节协议，单次用例独立保存响应。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "SdkDocument.prepare、SdkTypeDeclarations.valueClass 和 GameTestSerialization 的投影贯通声明与调用，SdkValueSteps.verify 对实际两种模式运行值与失败案例。"
+    }
+  },
+  "schema": 2,
+  "need": "6338728d-0bca-4b96-9cc0-9f9af5069aad",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "366d8f6ca124b489462f5dfd9b23cc8466b59e2356f6e996ca4dbc1ca464b882"
+}

@@ -1,0 +1,57 @@
+{
+  "ticket": {
+    "id": "03dd7af4-46d2-4974-b1e4-7d503e6ffa23",
+    "token": "3bc38c1882dd20407c416d7d3d2473c730949fcc9d28bf15be12d57cb871df9d",
+    "snapshot": {
+      "head": "5e747a3ecc6e9398baf19b0e57969219fcefd6de",
+      "index": "94006b008a511230cd26cdf5cb8c0712df518589",
+      "tree": "94006b008a511230cd26cdf5cb8c0712df518589",
+      "parents": [
+        "5e747a3ecc6e9398baf19b0e57969219fcefd6de"
+      ]
+    },
+    "fingerprint": "84092e6ff26f51fac53282dd8b19795f1aefc045a818669c766492f0cc0eafe4",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8be185a4d82e7ba0f1c4fdb872f10384e70d00bfad0602cbabcb398fe32b2b71",
+    "subjects": [
+      {
+        "id": "03dd7af4-46d2-4974-b1e4-7d503e6ffa23",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "84092e6ff26f51fac53282dd8b19795f1aefc045a818669c766492f0cc0eafe4"
+      },
+      {
+        "id": "62d374e7-2073-4fd3-900f-06d0cc5d52d9",
+        "type": "source",
+        "relation": "implements",
+        "hash": "f730672b46906cb5c163d482379959ea314c1879f4711f61babc0f6ed32159db"
+      },
+      {
+        "id": "a03ba35e-fc79-4ab2-a756-2be183f13983",
+        "type": "source",
+        "relation": "implements",
+        "hash": "f0aa5d0b5162bc1a694581be3b93bb1d314c9c05aa834612b1ac165156be934b"
+      },
+      {
+        "id": "b16ea372-3ac3-4171-b293-7c18030954eb",
+        "type": "source",
+        "relation": "implements",
+        "hash": "5b78248bc602eec8dc0fbcc86fb62d062f69dc0db92f6d3a11acd2a723b0d7e8"
+      },
+      {
+        "id": "b2144c32-e0cf-4e2c-a67e-ebed8903e906",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d9aaf0818a4e0c295bd6fae4a728337c64172f2470d11e9d91f7f700c9bde6cf"
+      },
+      {
+        "id": "b3135ca9-e695-4421-aec0-eed2896a03d5",
+        "type": "source",
+        "relation": "implements",
+        "hash": "6706e3f2f960c18be11fd03abfbfc4d804447aa15dc80f0a1d1059089c03fc52"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"覆盖三层、转义、夹具往返、注释提升，以及第三层改用整树官方打印。迁移 spec 仍含片段缓存 MUST，本条按后续来源覆盖同范围旧冲突。\",\n      \"suggestion\": \"在结论写明第三层缓存以 b16ea372 为准，62d374e7 对应章节不再作为现行验收。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分 Chevrotain 第一层、显式 Basis 第二层和官方 printer 第三层，并标明用户覆盖自研缓存。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"解读由五条来源支持，未把测试冒充本条完成。TsViewPrinter 调用 printFile。本条未列出实现 need。\",\n      \"suggestion\": \"在结论列出 BescriptConverter、DeviceTsConverter、TsViewPrinter 的实现标识。\"\n    }\n  },\n  \"summary\": \"解读与多来源一致，需标明缓存章节覆盖。\",\n  \"schema\": 2,\n  \"need\": \"03dd7af4-46d2-4974-b1e4-7d503e6ffa23\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"84092e6ff26f51fac53282dd8b19795f1aefc045a818669c766492f0cc0eafe4\"\n}\n",
+  "recordedAt": "2026-12-14T12:00:06.426Z"
+}

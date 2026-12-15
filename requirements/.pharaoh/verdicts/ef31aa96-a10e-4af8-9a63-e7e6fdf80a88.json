@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "两个服务的候选所有权和依赖版本分别受检，对应实体事务的两项独立条件。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先保持文件基准一致验证签发身份，再外部修改清单验证真实版本冲突。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "entity_runtime 与 semantic_read 比较工程字节和实读结果，files 观察缓存命中时的单次元数据查询。"
+    }
+  },
+  "schema": 2,
+  "need": "ef31aa96-a10e-4af8-9a63-e7e6fdf80a88",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "1181d13aa82dfa362a08ce1217d6a44bac93286598d98eb73f0489c59b3634a0"
+}

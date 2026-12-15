@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "fd19bc8b-5d68-4aed-bdcd-16cf776db3bc",
+    "token": "176dc9d542d1bc6c73bc3ff57cf0c0ab9bb6ad67373b6745ed3788ddffee668b",
+    "snapshot": {
+      "head": "d6dd0a6b645bcc4265adacebc77d41d139c409c9",
+      "index": "488eb8a71ca11e85a383e36feec1e0b483265885",
+      "tree": "488eb8a71ca11e85a383e36feec1e0b483265885",
+      "parents": [
+        "d6dd0a6b645bcc4265adacebc77d41d139c409c9"
+      ]
+    },
+    "fingerprint": "60be93bcf51fc03a578ab512fc0f3b1ad4c5bb2b7e0cd91e53a3909359d5b855",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7e2a49966740d83038ce77d7d429f1a5ba16f13db229911c535bd3823230cf96",
+    "subjects": [
+      {
+        "id": "fd19bc8b-5d68-4aed-bdcd-16cf776db3bc",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "60be93bcf51fc03a578ab512fc0f3b1ad4c5bb2b7e0cd91e53a3909359d5b855"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原文保留 Pi 独立装配、同名工具、工作区边界和统一提交，逐项对应本次编辑入口与失败验收要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"第 2、4、5 项区分原生工具交互、发布范围及受管内容的写入控制权。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实写回、失败原字节、独立启动和生命周期均有明确的观察对象。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"fd19bc8b-5d68-4aed-bdcd-16cf776db3bc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"60be93bcf51fc03a578ab512fc0f3b1ad4c5bb2b7e0cd91e53a3909359d5b855\"\n}\n",
+  "recordedAt": "2026-12-13T08:40:01.017Z"
+}

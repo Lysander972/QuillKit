@@ -1,0 +1,7 @@
+begincodeV2
+name:ChangeLevelPage
+params:Long direction
+lines:
+act 1101.this.PlayButtonAudio()
+act 1101.this.NavigateLevelPage(var direction)
+endcode

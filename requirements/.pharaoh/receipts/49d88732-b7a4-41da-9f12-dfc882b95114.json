@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "49d88732-b7a4-41da-9f12-dfc882b95114",
+    "token": "ced8bada74238087faa712bd121ea7487f80192dadb4a4c706cf5152dd8a5e37",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "0dd10b2de731c3c34c3e7a1b90371a84b85de40cf79b2d03f7ef3abc7aa3150b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "206f2eb7bae6c094f00395412060892cc2f51b2f7aec668bc3b61dd65ed35dc1",
+    "subjects": [
+      {
+        "id": "49d88732-b7a4-41da-9f12-dfc882b95114",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "0dd10b2de731c3c34c3e7a1b90371a84b85de40cf79b2d03f7ef3abc7aa3150b"
+      },
+      {
+        "id": "0caeaf27-665c-48ff-a2f2-7ef18f388552",
+        "type": "source",
+        "relation": "implements",
+        "hash": "14be8c726cd88b396405457719ee9122a690fa8b5545c5872bb440dd3380ed9f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"上游要求业务与测试都迁移。解读落实为同时交付行为与测试；“复用旧测试有效场景”是额外验收条件。\",\n      \"suggestion\": \"把复用旧测试移到 decision，或标明这是设计选择。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"模块选择交给下游，主结论可回溯；复用旧测试未标成选择。\",\n      \"suggestion\": \"区分原文“测试也需迁移”与复用旧夹具的设计。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"双迁移可从上游核对。\",\n      \"suggestion\": \"旧测试复用另给决策依据。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"49d88732-b7a4-41da-9f12-dfc882b95114\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0dd10b2de731c3c34c3e7a1b90371a84b85de40cf79b2d03f7ef3abc7aa3150b\"\n}\n",
+  "recordedAt": "2026-12-06T17:20:49.582Z"
+}

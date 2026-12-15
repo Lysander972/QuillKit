@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证对照统一 FormatCommand 实现的检查与修复，覆盖原生排版、FileText 编码和边界文件，并保留坏语法连续失败和坏 UTF-8 字节。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "成功路径从 Cli.run 进入同一实现并实际执行原生格式器，失败路径通过 Node 子进程核对真实退出码和输出；场景取消信号替代独立硬超时，重复坏语法调用继续验证格式器不会错误复用失败。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正式格式化及三个定向格式用例通过。实际夹具核对只读不改、修复后通过、再次修复零字节变化、损坏语法两次检查和两次修复均失败且保持字节，非法 UTF-8 保留原字节，修正后的语法恢复。"
+    }
+  },
+  "schema": 2,
+  "need": "4c99563e-f972-40fc-8e99-90f9d19bd795",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "415fc151cc0b3f6e6e00686de3e6647f41a729ac4b78cd2643e6e2f01f616243"
+}

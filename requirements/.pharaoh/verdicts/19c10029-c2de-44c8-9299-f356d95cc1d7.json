@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现保留动作加结果的实例计数、逐 UUID 及整体覆盖棘轮、受检树隔离与场景执行。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从同一图构建的 gherkin.json 读取场景，保留统一 parse 编译和覆盖计算，重复 AST 扫描被移除。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RequirementsDebt.run/original 与 verifyStrict 消费同次产物，BddDesign 和 regressions 负责原有计量与倒退诊断。"
+    }
+  },
+  "schema": 2,
+  "need": "19c10029-c2de-44c8-9299-f356d95cc1d7",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "896929495f124a04248166dba612cd0506afa8f7cdd909e9371e3234d2c6d926"
+}

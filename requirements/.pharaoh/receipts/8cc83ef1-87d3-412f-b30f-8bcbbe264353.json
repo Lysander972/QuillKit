@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8cc83ef1-87d3-412f-b30f-8bcbbe264353",
+    "token": "9bd08e0984b0ecd4d564b01f66dffc2588c516ff38ae4c2e7964913f8e80d4e8",
+    "snapshot": {
+      "head": "73cb11603401e6360f28637954a0f568e720e5bf",
+      "index": "a2e8e8a87cec75158792618840e44600a473fa49",
+      "tree": "a2e8e8a87cec75158792618840e44600a473fa49",
+      "parents": [
+        "73cb11603401e6360f28637954a0f568e720e5bf"
+      ]
+    },
+    "fingerprint": "921707b75d9c6f7f7c70e5df795ecf534bcc4755635b86afce9566a11dc0de99",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "99795f814164999fad521ebb04ee7e00b7d97777b03e7a15403fbd3f176910fb",
+    "subjects": [
+      {
+        "id": "8cc83ef1-87d3-412f-b30f-8bcbbe264353",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "921707b75d9c6f7f7c70e5df795ecf534bcc4755635b86afce9566a11dc0de99"
+      },
+      {
+        "id": "c2cc3e56-0ec8-40c2-820d-b9b622f27aac",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "35d3c40b293612fb4499ab8a9f7cb7580f325951af904a9974e50bba795187e6"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留区解决上游提出的 GUID 干扰、用例持久性和视图边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"比较工程根目录及 views 的干扰，选择独立 tests 保留区。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"现有 Float 场景检验原字节和脚本更新，MCP 测试检验编辑入口。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8cc83ef1-87d3-412f-b30f-8bcbbe264353\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"921707b75d9c6f7f7c70e5df795ecf534bcc4755635b86afce9566a11dc0de99\"\n}\n",
+  "recordedAt": "2026-12-11T15:57:57.974Z"
+}

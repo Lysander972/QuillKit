@@ -1,0 +1,31 @@
+model {
+  extend toolkit.workspace.delivery.presentation {
+    references = container '脚本和工具参考' {
+      #common
+      description '生成固定 SDK 声明、Canvas 节点类型与 CanvasRenderer 参考，并生成随工程文件代更新的脚本仓库、工程公开逻辑及工程实体视图。固定支持正文由工作区静态资源服务持有，实体相关内容沿用工程文件代动态生成。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/delivery/presentation/views/references'
+        boundedContext 'views'
+        domainLayer 'presentation'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/delivery/presentation/views/references/*.ts']
+        classes ['src/toolkit/workspace/delivery/presentation/views/references/ScriptReferences.ts#ScriptReferences']
+        staticMethods ['src/toolkit/workspace/delivery/presentation/views/references/ToolkitSupportReferences.ts#CanvasTypesReference.declare', 'src/toolkit/workspace/delivery/presentation/views/references/CanvasRendererReference.ts#CanvasRendererReference.read']
+      }
+    }
+  }
+  toolkit.workspace.delivery.presentation.references -> toolkit.canvas.formats.logic
+  toolkit.workspace.delivery.presentation.references -> toolkit.project.logic
+  toolkit.workspace.delivery.presentation.references -> toolkit.script.language.format.second
+  toolkit.workspace.delivery.presentation.references -> toolkit.script.language.format.vocabulary
+  toolkit.workspace.delivery.presentation.references -> toolkit.script.semantic
+  toolkit.workspace.delivery.presentation.references -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.presentation.references -> toolkit.workspace.state.entities.sources
+  toolkit.workspace.delivery.presentation.references -> toolkit.canvas.render
+  toolkit.workspace.delivery.presentation.references -> toolkit.foundation.failures
+  toolkit.workspace.delivery.presentation.references -> toolkit.foundation.text
+  tools.cli -> toolkit.workspace.delivery.presentation.references '构建期生成渲染参考文本'
+  frontend.tests -> toolkit.workspace.delivery.presentation.references '比较发行参考与开发生成器的完整正文'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.presentation.references '固定资源行为计数测试'
+}

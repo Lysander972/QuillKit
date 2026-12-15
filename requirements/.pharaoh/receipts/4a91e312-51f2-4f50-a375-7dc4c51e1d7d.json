@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "4a91e312-51f2-4f50-a375-7dc4c51e1d7d",
+    "token": "6973222c2155cc771d21fa12d0f895cd6419cba2f84d2d7408ab033c79184419",
+    "snapshot": {
+      "head": "f2329e4653a11cdd3e1f41a3c344d5b0d3acfc16",
+      "index": "645824366008007526507e630fc2c201ef824975",
+      "tree": "645824366008007526507e630fc2c201ef824975",
+      "parents": [
+        "f2329e4653a11cdd3e1f41a3c344d5b0d3acfc16"
+      ]
+    },
+    "fingerprint": "bbef09cab18e87749c7df36485681655956e56988a65083792d63d0d5be72e99",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4b054544b113eb2ffed02bae9a3227ebf1c90314116e4acc1eeeb4b2639de1cd",
+    "subjects": [
+      {
+        "id": "4a91e312-51f2-4f50-a375-7dc4c51e1d7d",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "bbef09cab18e87749c7df36485681655956e56988a65083792d63d0d5be72e99"
+      },
+      {
+        "id": "e0be7742-fd1d-45bd-9c7f-7bb129150adb",
+        "type": "design",
+        "relation": "implements",
+        "hash": "a848dd853d41d944324870fa1286c30e7bb1d996c89226dd663f7e4f5b28a0f5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"领取、事务消费、发布、Git 继承和按输入区别清理对应正式证明设计。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"批次把自身投影和上游作者正文分开，令牌以有效内容决定可用性，输入快照仍锁定每次命令。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原子令牌场景和真实 Git 搬迁回归分别验证一次消费和纯重命名继承，发布收据沿同一入口生成。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4a91e312-51f2-4f50-a375-7dc4c51e1d7d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"bbef09cab18e87749c7df36485681655956e56988a65083792d63d0d5be72e99\"\n}\n",
+  "recordedAt": "2026-12-10T22:28:18.025Z"
+}

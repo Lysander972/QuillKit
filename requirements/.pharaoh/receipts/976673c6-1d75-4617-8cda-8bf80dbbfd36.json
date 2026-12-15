@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "976673c6-1d75-4617-8cda-8bf80dbbfd36",
+    "token": "41f0508518f2375276c2d136746e9c4a480f86af1e43c6a1abb30fb8e6398960",
+    "snapshot": {
+      "head": "e26862f821bdd839c65fef7eaf9a9cf27bed03f8",
+      "index": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
+      "tree": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
+      "parents": [
+        "e26862f821bdd839c65fef7eaf9a9cf27bed03f8"
+      ]
+    },
+    "fingerprint": "4536a1f717a2dbfdfb3ef17408c96ae744261bb9c0556c7afaa165d8399a5a9d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fc715334051c89459ec8c172bcfc73836fecdbf2d82095384c51315f2ee4f732",
+    "subjects": [
+      {
+        "id": "976673c6-1d75-4617-8cda-8bf80dbbfd36",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "4536a1f717a2dbfdfb3ef17408c96ae744261bb9c0556c7afaa165d8399a5a9d"
+      },
+      {
+        "id": "3c83bcc4-27c5-47af-935b-57e509297229",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "5104890ca16e21fae443e8974d7a06183dd04d4d81e568fb6c0de3b1b82beb86"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计逐项对应决定中的 WorkspacePaths、LogicalEntityPaths 与 MCP 派生路径入口，各消费者继续使用同一规则。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"工程相对路径校验和系统路径转换分别由工程模型和前端边界承担，实体布局与派生根均有可观察结果。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实布局场景覆盖机械 GUID 与索引、两类零件事件目录、合法派生根和拒绝穿出派生根。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"976673c6-1d75-4617-8cda-8bf80dbbfd36\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4536a1f717a2dbfdfb3ef17408c96ae744261bb9c0556c7afaa165d8399a5a9d\"\n}\n",
+  "recordedAt": "2026-12-10T04:58:49.278Z"
+}

@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "与直接上游目标、范围及验收一致：区分公开能力与内部 PR 格式，未扩张外部贡献。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "推导与结论可回溯，设计选择与用户要求区分明确"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张可由正文、Gherkin 或测试声明核对",
+      "suggestion": "链接 contributing/PR 格式 BDD 场景。"
+    }
+  },
+  "summary": "区分公开能力与内部 PR 格式，未扩张外部贡献。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "8a7e4df6-41e9-48ce-9579-dbb25ef48de4",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "14a4b7b752c31fb0c036d5453249534405229cbe7c26e018ac9b3321aba6ac4b"
+}

@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:RenderReplayBoardViewport
+params:Long stepCount
+lines:
+Float columns=varf Dict.replay_board.readFloat(String columns:Bool 1)
+Float rows=varf Dict.replay_board.readFloat(String rows:Bool 1)
+act 1101.this.FitReplayArea(var columns:var rows:var stepCount)
+UIRect area=varf Canvas.solution_canvas.readUIRect(String Overlay/SolutionPanel/ReplayArea)
+UIRect board=varf Canvas.solution_canvas.readUIRect(String Overlay/SolutionPanel/ReplayArea/Board)
+UIRect grid=varf Canvas.solution_canvas.readUIRect(String Overlay/SolutionPanel/ReplayArea/Board/GridLayout)
+=act 1101.this.RelayoutBoard(var replay_board:var board:var grid:var area)
+endcode

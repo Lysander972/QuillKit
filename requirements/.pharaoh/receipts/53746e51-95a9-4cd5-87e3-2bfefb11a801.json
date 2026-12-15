@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "53746e51-95a9-4cd5-87e3-2bfefb11a801",
+    "token": "9b60dea3cbd23f740196f0c1bedc44b0a7d57d2e6fbe7cd9f755ea1669407781",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "tree": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "978f7601e8c982944bf6e15258b505d59c830037aab0038fb1f0f87aaf2df9eb",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "02551501556d2e77dc9066909063784087a79a5c933e4702c07d20032d846a42",
+    "subjects": [
+      {
+        "id": "53746e51-95a9-4cd5-87e3-2bfefb11a801",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "978f7601e8c982944bf6e15258b505d59c830037aab0038fb1f0f87aaf2df9eb"
+      },
+      {
+        "id": "e648215c-c062-4ecc-9328-a81d580b7bab",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "2ba2ada63e02128dab58a4bc98fc3b31c0be5d124d4879a9d3d5967e7b73e76d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"固定字体仍从 Git 检出的 res/fonts 唯一源点进入源码和发行。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"共同 stageCanvasFont 在写入发行包前用 CanvasKit 验证实际字节；静态工作流子目录移动不改变字体来源。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式场景用发行 Medium 字体渲染中文，64×64 PNG 中有可见字形。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"53746e51-95a9-4cd5-87e3-2bfefb11a801\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"978f7601e8c982944bf6e15258b505d59c830037aab0038fb1f0f87aaf2df9eb\"\n}\n",
+  "recordedAt": "2026-12-11T09:39:21.988Z"
+}

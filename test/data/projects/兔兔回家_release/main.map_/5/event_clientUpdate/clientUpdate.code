@@ -1,0 +1,6 @@
+begincodeV2
+name:clientUpdate
+lines:
+UIRect root=varf Canvas.gm_canvas.readUIRect(String Root)
+varf UIRect.root.moveToTop()
+endcode

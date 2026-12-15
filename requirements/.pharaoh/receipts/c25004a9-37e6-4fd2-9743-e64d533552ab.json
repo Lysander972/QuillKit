@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "c25004a9-37e6-4fd2-9743-e64d533552ab",
+    "token": "8ef0644de89609ce6ebdd87d47e4f2df2c61cc5e257d9b73b76d8a1f5c8babf6",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "d28999b0bbf954572645b21a5a9b95b84824f267e77c6b9d24231b961be35096",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "5cf0adb3f91295f3eac82ace9ae5aa5b03a48a5451a1d8a9047bfd043d51fcdc",
+    "subjects": [
+      {
+        "id": "c25004a9-37e6-4fd2-9743-e64d533552ab",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "d28999b0bbf954572645b21a5a9b95b84824f267e77c6b9d24231b961be35096"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"用户 source「异常类型、结构化字段和 Lint 约束原文」为原话摘录，范围由下游解读承接。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"reasoning\": {\n      \"score\": 3,\n      \"reason\": \"原话较短，关键验收口径未在原文内闭合。\",\n      \"suggestion\": \"在 interpretation/design 中补推导链。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"仅用户原话，不含实现或测试指针。\",\n      \"suggestion\": \"由下游 design/verification 绑定可复核验收。\"\n    }\n  },\n  \"summary\": \"异常类型、结构化字段和 Lint 约束原文：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"c25004a9-37e6-4fd2-9743-e64d533552ab\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d28999b0bbf954572645b21a5a9b95b84824f267e77c6b9d24231b961be35096\"\n}\n",
+  "recordedAt": "2026-12-07T22:44:01.871Z"
+}

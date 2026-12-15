@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "9870f0fa-1e39-4e75-a46e-69d290d87ad9",
+    "token": "29f51cd2962c1c176742bb91c40f1a4c22431cd3e2cff4a91101c7543d237006",
+    "snapshot": {
+      "head": "9b5a6735a8a6a56ab009c37b11e4d67cb0c5da87",
+      "index": "879abdc0bba3fcb788f0a8e184b8a59b90b1cdb8",
+      "tree": "879abdc0bba3fcb788f0a8e184b8a59b90b1cdb8",
+      "parents": [
+        "9b5a6735a8a6a56ab009c37b11e4d67cb0c5da87"
+      ]
+    },
+    "fingerprint": "3f800ff07d29e658eccbab2519c4fdbd571ce898ae6155b493432849c55614f0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "786a51c909820b73689ce42c13dbd415b6d4799ec315de6f09065c793a944211",
+    "subjects": [
+      {
+        "id": "9870f0fa-1e39-4e75-a46e-69d290d87ad9",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "3f800ff07d29e658eccbab2519c4fdbd571ce898ae6155b493432849c55614f0"
+      },
+      {
+        "id": "a2e4e126-1e82-41f6-95a1-d168c3445a50",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "2586fcb4761b07be2a60fa5423b1b2620ae1ca4e41ee135da14a1322c80a02d7"
+      },
+      {
+        "id": "b25bd254-69a6-4c66-9649-679183f5e821",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "1ab96f66dd644c766d726a308215cc49264cc63053ab4fba8349b6f11ca53dd2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标、范围和验收与直接上游一致，包含首屏响应、真实阶段、计时、进度条、切换保留和单向状态。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"阶段事实来自实际 Host 执行点，视图总数来自声明，计时来自宿主单调时钟，设计选择与用户要求分开。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"主线相关前端、Host、SDK、视图和 VSIX 测试均通过，行为验证覆盖真实启动和发布产物。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9870f0fa-1e39-4e75-a46e-69d290d87ad9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3f800ff07d29e658eccbab2519c4fdbd571ce898ae6155b493432849c55614f0\"\n}\n",
+  "recordedAt": "2026-12-07T11:38:24.820Z"
+}

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "ebec740d-15d0-4555-a89c-b0d6083ed0ef",
+    "token": "2915ec6be583f6db54aab3af7850116460e245f6ccf9abc8eb2dd04ea157949f",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "5d8039b7eba10dab6a9059fb6a34d206d55d1b65a323b27c3d3590cb2324fe2e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "56abdca969ba5fba4824c65048a3cabaa3b54448ee9c8a04cb4177c6a99bfc9f",
+    "subjects": [
+      {
+        "id": "ebec740d-15d0-4555-a89c-b0d6083ed0ef",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "5d8039b7eba10dab6a9059fb6a34d206d55d1b65a323b27c3d3590cb2324fe2e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"产品标识更新为 QuillKit，保留 MCP 执行、普通 TypeScript 用例和固定依赖范围。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"更名仅影响驱动所属产品，执行主体、反馈方式与依赖维护方均有原文依据。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"测试专题说明 run_game_tests 的输入与反馈，技能入口将脚本测试列为 QuillKit 能力。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ebec740d-15d0-4555-a89c-b0d6083ed0ef\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5d8039b7eba10dab6a9059fb6a34d206d55d1b65a323b27c3d3590cb2324fe2e\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.852Z"
+}

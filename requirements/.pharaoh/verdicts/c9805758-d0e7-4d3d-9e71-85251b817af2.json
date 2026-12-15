@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "覆盖普通文件、参考忽略、脚本和前端安装"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "以索引判断版本归属，以字节往返判断内容保真"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "扩展与配置测试通过，脚本回归给出具体文件及只读断言"
+    }
+  },
+  "schema": 2,
+  "need": "c9805758-d0e7-4d3d-9e71-85251b817af2",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e4a9e92aed05384c0236184eca394ed74a2522bc62871284edf1e48bbcf6ea2a"
+}

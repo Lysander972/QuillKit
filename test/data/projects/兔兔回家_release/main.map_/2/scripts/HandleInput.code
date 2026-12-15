@@ -1,0 +1,72 @@
+begincodeV2
+private:1
+name:HandleInput
+params:Dict frame
+lines:
+if{varf UIButton.gesture_surface.isDown()
+  if{fun bool.not(var dragging)
+    Vector3 pressPos=varf UIButton.gesture_surface.touchPos(Bool 0)
+    varf Vector3.press_pos.set(var pressPos)
+    Bool canMove=varf Dict.frame.readBool(String canMove:Bool 1)
+    Bool dragging=fun create.bool(var canMove)
+    Long pickedCell=act 1101.this.PickCell()
+    Long press_cell=fun create.long(var pickedCell)
+    Bool tutorialInput=varf Dict.frame.readBool(String tutorialInput:Bool 1)
+    Bool selectCell=fun long.gte(var pickedCell:Long 0)
+    if{fun create.bool(var tutorialInput)
+      Dict tutorial=varf Dict.frame.readDict(String tutorial:Bool 1)
+      List openCells=varf Dict.tutorial.readList(String openCells:Bool 1)
+      Float found=varf List.openCells.find(var pickedCell)
+      Bool openCell=fun float.gte(var found:Float 0)
+      Bool dragging=fun bool.and(var canMove:var openCell)
+      Bool selectCell=fun create.bool(Bool 0)
+    }
+    if{fun create.bool(var selectCell)
+      Long cellX=fun long.mod(var pickedCell:var board_columns)
+      Float row=fun long.division(var pickedCell:var board_columns)
+      Float row=varf Float.row.floor()
+      Long cellY=varf Float.row.toLong()
+      Bool selected=act 1101./lobby.SelectCell(var cellX:var cellY)
+      if{fun create.bool(var selected)
+        Bool dragging=fun create.bool(Bool 1)
+      }
+    }
+  }
+}
+if{varf UIButton.gesture_surface.isRelease()
+  if{fun create.bool(var dragging)
+    Vector3 releasePos=varf UIButton.gesture_surface.touchPos(Bool 0)
+    Vector3 currentLocal=varf UIRect.game_root.posToLocal(var releasePos)
+    Vector3 pressLocal=varf UIRect.game_root.posToLocal(var press_pos)
+    Float __n_2=varf Vector3.currentLocal.x()
+    Float __n_3=varf Vector3.pressLocal.x()
+    Float deltaX=fun float.minus(var __n_2:var __n_3)
+    Float __n_4=varf Vector3.currentLocal.y()
+    Float __n_5=varf Vector3.pressLocal.y()
+    Float deltaY=fun float.minus(var __n_4:var __n_5)
+    Float absX=varf Float.deltaX.abs()
+    Float absY=varf Float.deltaY.abs()
+    Long direction=fun create.long(Long -1)
+    if{fun float.gte(var absX:var absY)
+      if{fun float.gte(var deltaX:Float 12)
+        Long direction=fun create.long(Long 1)
+      }
+      if{fun float.lte(var deltaX:Float -12)
+        Long direction=fun create.long(Long 0)
+      }
+    }
+    if{fun float.lt(var absX:var absY)
+      if{fun float.gte(var deltaY:Float 12)
+        Long direction=fun create.long(Long 3)
+      }
+      if{fun float.lte(var deltaY:Float -12)
+        Long direction=fun create.long(Long 2)
+      }
+    }
+    if{fun long.gte(var direction:Long 0)
+      act 1101./lobby.SubmitMove(var direction:var press_cell)
+    }
+    Bool dragging=fun create.bool(Bool 0)
+  }
+}
+endcode

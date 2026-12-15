@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "7e016fb0-b416-412c-a434-b2b76581bbbf",
+    "token": "2caa38d349a9620e9f684211a7214fb17c1164aaea2bce8d5f0f81bf81f4cfda",
+    "snapshot": {
+      "head": "a5ac3f70cefa107bd5c2673dcf5f350190de3302",
+      "index": "418351e81b241b712891805af12ef098b5a8e600",
+      "tree": "418351e81b241b712891805af12ef098b5a8e600",
+      "parents": [
+        "a5ac3f70cefa107bd5c2673dcf5f350190de3302"
+      ]
+    },
+    "fingerprint": "f1780392b1ffa5f8ed6fc5356d9b368fbb240a68e03d08730cabb41ac750254a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "647b0e6d8f4b5ab7a696eec0d1a9e1edc04850aed2bfacc95aac02bba205b68d",
+    "subjects": [
+      {
+        "id": "7e016fb0-b416-412c-a434-b2b76581bbbf",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "f1780392b1ffa5f8ed6fc5356d9b368fbb240a68e03d08730cabb41ac750254a"
+      },
+      {
+        "id": "6874788f-3f0c-4a99-b74b-e002fdd99279",
+        "type": "source",
+        "relation": "implements",
+        "hash": "074d0bac10cc5bb90bf32268b264a04791df4e2717a2108f2c556d92c7263d62"
+      },
+      {
+        "id": "a0d120e9-582b-475e-bc1c-cfed5e313199",
+        "type": "source",
+        "relation": "implements",
+        "hash": "3da4d036e138a27cdf76bc95c3663b23f8dc4fca974b1c1116feded21f382f24"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整核对两个直接来源，覆盖隐藏选项不可忽略或覆写、根 pnpm 到 Node 的启动链以及新增 cmd 全面禁止和 AGENTS 唯一入口要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从反复弹窗推导受维护入口的导入、传递和实际参数约束，从彻底禁止 cmd 推导隐藏窗口仍须拒绝解释器，并明确用接受与拒绝程序验收。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"BackgroundProcess 检查作用域引用与实际选项，BackgroundScripts 检查脚本 AST；Windows 真实 pnpm 多层转发、失败退出和解释器拒绝测试对应正文各项行为。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7e016fb0-b416-412c-a434-b2b76581bbbf\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f1780392b1ffa5f8ed6fc5356d9b368fbb240a68e03d08730cabb41ac750254a\"\n}\n",
+  "recordedAt": "2026-12-10T09:08:59.794Z"
+}

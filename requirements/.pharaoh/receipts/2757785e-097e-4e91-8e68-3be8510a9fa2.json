@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2757785e-097e-4e91-8e68-3be8510a9fa2",
+    "token": "4d2a4eb8957d5b453d26104234ac610e858da3afb2cd7f7b0715c34b3b61931e",
+    "snapshot": {
+      "head": "91dd697aed8cd77b6c38e9c4983e750730f677cb",
+      "index": "2c23b3186f9fb4deeefe7345af8df8147dd2dd89",
+      "tree": "2c23b3186f9fb4deeefe7345af8df8147dd2dd89",
+      "parents": [
+        "91dd697aed8cd77b6c38e9c4983e750730f677cb"
+      ]
+    },
+    "fingerprint": "8a000bf73619ef96e6ee91ac3268fc66c3c198c80fc28391207dcc75b28d02f4",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b5c19447fbaffd5ff6b7cef21c00d69fb7046c52135c954ac9f1c38ee4c3cd27",
+    "subjects": [
+      {
+        "id": "2757785e-097e-4e91-8e68-3be8510a9fa2",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "8a000bf73619ef96e6ee91ac3268fc66c3c198c80fc28391207dcc75b28d02f4"
+      },
+      {
+        "id": "5f225707-276e-4270-a139-d4ad199eb23a",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "261e2e4ab30d3c7ed52714fbe45533915317dc72bd15514bf0468fde495b80b0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计按直接决策使用二值 CSS 路径处理透明洞，并保留滚动视口的矩形职责；缩小作用范围到布局后代。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"覆盖像素和原图透明度分别计算，原图与偏移阴影、描边取并集并聚合同一行相邻像素；同步提交路径符合无需图像 URL 的取舍。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实际归档引擎的 commitCoverage 用半透明像素、透明邻点和一像素偏移生成 CSS 路径，断言区间端点、连续像素数与源图 RGBA 不变。旧版像素对照覆盖九宫格、空心圆角及嵌套。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2757785e-097e-4e91-8e68-3be8510a9fa2\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8a000bf73619ef96e6ee91ac3268fc66c3c198c80fc28391207dcc75b28d02f4\"\n}\n",
+  "recordedAt": "2026-12-07T06:57:13.587Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "同时落实静态检测、诊断两处出处、导入排除、来源处豁免及恢复两个词法阈值。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "根据用户后续要求更新阈值选择，既有规则与阈值职责分开描述。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "锁定版 README 明示 5 行与 50 词元默认值。CheckDuplication 移除两项覆盖，其他静态选项继续传递。"
+    }
+  },
+  "schema": 2,
+  "need": "d9041c93-e129-42e6-aeff-6ddc547a694e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b"
+}

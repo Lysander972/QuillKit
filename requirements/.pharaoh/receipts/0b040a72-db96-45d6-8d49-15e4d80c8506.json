@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0b040a72-db96-45d6-8d49-15e4d80c8506",
+    "token": "5e00b99f2c21b663f2824bdb92d17cec020ad0bfcfb61c6d1d56d4bc91cbb254",
+    "snapshot": {
+      "head": "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b",
+      "index": "32200f02c8c20e346704d996c16c5ca5c9a7bd34",
+      "tree": "32200f02c8c20e346704d996c16c5ca5c9a7bd34",
+      "parents": [
+        "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b"
+      ]
+    },
+    "fingerprint": "73fd47385dc60413a011930e8db10c7df8a022859920d534a006e03724412aeb",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d1609c2442dd0b092b9762f2cd1e3ec291d97e1324c1ce71968d2f1ec1d4f42c",
+    "subjects": [
+      {
+        "id": "0b040a72-db96-45d6-8d49-15e4d80c8506",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "73fd47385dc60413a011930e8db10c7df8a022859920d534a006e03724412aeb"
+      },
+      {
+        "id": "bea0799c-c35d-4ba5-9b18-9c5b2aeadf59",
+        "type": "design",
+        "relation": "implements",
+        "hash": "43c94df76d018a595860117769dfd901bc60228765ec0296260b097e2f115c77"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"生成的 delay 标注、单帧即时响应与跨帧等待的诊断符合直接设计。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"脚本入口检查等待性质，在执行前隔离跨帧行为，现有诊断返回原生视图位置。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"SDK 覆盖场景读取真实声明并验证严格与非严格的跨帧反馈，值类型场景验证即时过滤。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0b040a72-db96-45d6-8d49-15e4d80c8506\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"73fd47385dc60413a011930e8db10c7df8a022859920d534a006e03724412aeb\"\n}\n",
+  "recordedAt": "2026-12-10T16:55:36.325Z"
+}

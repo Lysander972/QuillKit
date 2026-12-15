@@ -1,0 +1,80 @@
+begincodeV2
+private:1
+name:InitSaveSchema
+lines:
+String schemaText=fun readExcel2_String(Long 4:String 原文:String 游戏配置)
+Dict save_schema=fun create.dict()
+varf Dict.save_schema.fromJson(var schemaText)
+List rootRules=varf Dict.save_schema.readList(String root:Bool 1)
+act 1101.this.RepairSaveFields(var save_data:var rootRules:Bool 0)
+Dict taskStates=varf Dict.save_data.readDict(String taskEngineV3:Bool 1)
+List taskRules=varf Dict.save_schema.readList(String tasks:Bool 1)
+act 1101.this.RepairSaveFields(var taskStates:var taskRules:Bool 0)
+Dict dynamicTasks=varf Dict.taskStates.readDict(String dynamicTasks:Bool 1)
+List dynamicKeys=varf Dict.dynamicTasks.names()
+Float dynamicCount=varf List.dynamicKeys.count()
+Float dynamicIndex=fun create.float(Float 0)
+Dict sampleTypes=fun create.dict()
+Dict sampleDict=fun create.dict()
+varf Dict.sampleTypes.insert(String dict:var sampleDict)
+String expectedDict=varf Dict.sampleTypes.types(String dict)
+List entryRules=varf Dict.save_schema.readList(String dynamicTaskEntry:Bool 1)
+while{fun float.lt(var dynamicIndex:var dynamicCount)
+  String dynamicKey=varf List.dynamicKeys.readString(var dynamicIndex)
+  String actualType=varf Dict.dynamicTasks.types(var dynamicKey)
+  Bool entryValid=fun string.equal(var actualType:var expectedDict)
+  if{fun create.bool(var entryValid)
+    Dict entry=varf Dict.dynamicTasks.readDict(var dynamicKey:Bool 1)
+    Bool entryValid=act 1101.this.IsSaveShapeValid(var entry:var entryRules)
+    if{fun create.bool(var entryValid)
+      Dict definition=varf Dict.entry.readDict(String task:Bool 1)
+      Bool entryValid=act 1101.this.IsDynamicTaskValid(var definition:var save_schema)
+    }
+  }
+  if{fun bool.not(var entryValid)
+    varf Dict.dynamicTasks.remove(var dynamicKey)
+  }
+  varf Float.dynamicIndex.addEqual(Float 1)
+}
+List taskKeys=varf Dict.taskStates.names()
+Float taskCount=varf List.taskKeys.count()
+Float taskIndex=fun create.float(Float 0)
+List factRules=varf Dict.save_schema.readList(String completionFact:Bool 1)
+List factDataRules=varf Dict.save_schema.readList(String completionData:Bool 1)
+while{fun float.lt(var taskIndex:var taskCount)
+  String taskKey=varf List.taskKeys.readString(var taskIndex)
+  Float factPrefix=varf String.taskKey.find(String fact@1:Bool 0)
+  if{fun float.Approximately(var factPrefix:Float 0)
+    String factType=varf Dict.taskStates.types(var taskKey)
+    Bool factValid=fun string.equal(var factType:var expectedDict)
+    if{fun create.bool(var factValid)
+      Dict fact=varf Dict.taskStates.readDict(var taskKey:Bool 1)
+      Bool factValid=act 1101.this.IsSaveShapeValid(var fact:var factRules)
+      if{fun create.bool(var factValid)
+        Dict factData=varf Dict.fact.readDict(String data:Bool 1)
+        Bool factValid=act 1101.this.IsSaveShapeValid(var factData:var factDataRules)
+      }
+    }
+    if{fun bool.not(var factValid)
+      varf Dict.taskStates.remove(var taskKey)
+    }
+  }
+  varf Float.taskIndex.addEqual(Float 1)
+}
+Bool hasActiveLevel=varf Dict.save_data.contains(String activeLevel)
+if{fun create.bool(var hasActiveLevel)
+  Dict sample=fun create.dict()
+  Dict sampleValue=fun create.dict()
+  varf Dict.sample.insert(String snapshot:var sampleValue)
+  String expectedType=varf Dict.sample.types(String snapshot)
+  String actualType=varf Dict.save_data.types(String activeLevel)
+  Bool activeValid=fun string.equal(var actualType:var expectedType)
+  if{fun create.bool(var activeValid)
+    Dict snapshot=varf Dict.save_data.readDict(String activeLevel:Bool 1)
+    Bool activeValid=act 1101.this.IsSavedSnapshotValid(var snapshot:var save_schema)
+  }
+  if{fun bool.not(var activeValid)
+    varf Dict.save_data.remove(String activeLevel)
+  }
+}
+endcode

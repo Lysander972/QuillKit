@@ -1,0 +1,25 @@
+begincodeV2
+name:ConfirmRestart
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String restart_confirm)
+  Long energy=act 1101.this.RecoverEnergy()
+  if{fun long.lte(var energy:Long 0)
+    act 1101.this.BeginOperation(String energy_shortage)
+  }
+  if{fun long.gt(var energy:Long 0)
+    Bool restarted=act 1101./logical.RestartLevel()
+    if{fun create.bool(var restarted)
+      act 1101.this.ApplyRememberedGuide()
+      act 1101.this.SpendEnergy(var energy)
+      Dict snapshot=act 1101./logical.GetSnapshot()
+      Long levelId=varf Dict.snapshot.readLong(String levelId:Bool 1)
+      act 1101.this.OpenTutorial(var levelId:Bool 1)
+      act 1101.this.SaveActiveLevel(var snapshot)
+      act 1101.this.FinishOperation()
+      act 1101.this.UpdateEnergy()
+    }
+  }
+}
+endcode

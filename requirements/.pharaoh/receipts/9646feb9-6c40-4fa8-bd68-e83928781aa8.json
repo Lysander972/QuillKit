@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9646feb9-6c40-4fa8-bd68-e83928781aa8",
+    "token": "5fdf0bb99bb99b6a2f12406d1edc282511a1d825d5b2775fdb8ef4e14a9d11e1",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "68946b06aeee261c60223f8c614985c6af855e0a70bf047522f95cb4ed54860e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "268cbe5b252aea7b329484545cb63fdac5230c4c91eedabdd1ba547580b4e0ff",
+    "subjects": [
+      {
+        "id": "9646feb9-6c40-4fa8-bd68-e83928781aa8",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "68946b06aeee261c60223f8c614985c6af855e0a70bf047522f95cb4ed54860e"
+      },
+      {
+        "id": "e795a46f-43f1-49d4-8c04-380f9eefd1c7",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "02b06d0f749d208a7284e76e4de5d709e3c825e841868b562d08f9c76029afb1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与上游 Any 参数槽解读一致，并明确不放宽属主/赋值检查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从 SDK 签名投影与继承放宽风险的推导合理。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"决策正文自洽；具体规则落点在 lint/类型检查实现。\",\n      \"suggestion\": \"点名 bescript 参数槽校验模块或 ESLint 规则 need。\"\n    }\n  },\n  \"summary\": \"宽参数槽仅作用于实参变量校验。\",\n  \"schema\": 2,\n  \"need\": \"9646feb9-6c40-4fa8-bd68-e83928781aa8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"68946b06aeee261c60223f8c614985c6af855e0a70bf047522f95cb4ed54860e\"\n}\n",
+  "recordedAt": "2026-12-07T22:14:09.334Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "完整保留用户列出的两项改动及测试要求，来源为当前会话用户消息。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原文同时约束 SDK 构造和两个调色板引用，断链由 TypeScript 检查发现，对照解读可逐项核对。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原文与用户消息逐项一致，相关改动及验收由后续解读和验证条目承接。"
+    }
+  },
+  "schema": 2,
+  "need": "b1cfb33a-b43a-4619-9d59-ff97cf84290b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "efb8cdfa7a14cd1a07d3e135234d72b98efedfda8d66f8bdb899c5604f1f88e9"
+}

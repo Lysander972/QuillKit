@@ -1,0 +1,31 @@
+begincodeV2
+private:1
+name:RefreshMusicAudio
+lines:
+Bool enabled=varf Dict.save_data.readBool(String musicEnabled:Bool 1)
+if{fun create.bool(var music_starting)
+  Float duration=varf Struct.music_playback.getFloat(String time:Bool 1)
+  if{fun float.gte(var duration:Float 0)
+    Long music_audio_id=varf Struct.music_playback.getLong(String id:Bool 1)
+    Bool music_starting=fun create.bool(Bool 0)
+    Bool music_playing=fun create.bool(Bool 1)
+  }
+}
+if{fun bool.not(var enabled)
+  if{fun create.bool(var music_playing)
+    fun audio.stopAudioFile(var music_audio_id)
+    Bool music_playing=fun create.bool(Bool 0)
+  }
+  fun break()
+}
+Bool busy=fun bool.or(var music_playing:var music_starting)
+if{fun bool.not(var busy)
+  Bool music_starting=fun create.bool(Bool 1)
+  Struct music_playback=fun create.struct()
+  Long __n_1=fun create.long(Long 0)
+  varf Struct.music_playback.set(String id:var __n_1)
+  Float __n_2=fun create.float(Float -1)
+  varf Struct.music_playback.set(String time:var __n_2)
+  Struct music_playback=fun audio.playAudioFile(String 背景循环音.ogg:Vector3 0,0,0:Float 0.65:Bool 0:Bool 1)
+}
+endcode

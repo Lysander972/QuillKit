@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "8c272f53-5a94-4788-b19f-a8f8943c98dc",
+    "token": "f2e41edd57a570bdcd4e3b769cce3a2e8050e5736e05391ac3d5d38a9a0cd599",
+    "snapshot": {
+      "head": "5eb02b4b7da8d2465084253cf0cece8831349891",
+      "index": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "tree": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "parents": [
+        "5eb02b4b7da8d2465084253cf0cece8831349891"
+      ]
+    },
+    "fingerprint": "8303fb255c0a45e142256ac25ecce30a5a1205b0c6903ccff7131fd835e45745",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e7967f64144de419aef5bf504a416d3200bfad02002d6708316ced45da62ab6a",
+    "subjects": [
+      {
+        "id": "8c272f53-5a94-4788-b19f-a8f8943c98dc",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "8303fb255c0a45e142256ac25ecce30a5a1205b0c6903ccff7131fd835e45745"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"技能归主仓库，参考资料仍独立\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按当前产品名调整路径并保留按需查阅条件\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"新目录下技能入口已进入 Git 索引\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8c272f53-5a94-4788-b19f-a8f8943c98dc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8303fb255c0a45e142256ac25ecce30a5a1205b0c6903ccff7131fd835e45745\"\n}\n",
+  "recordedAt": "2026-12-15T10:53:41.618Z"
+}

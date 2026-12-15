@@ -1,0 +1,21 @@
+model {
+  extend toolkit.workspace.delivery {
+    staticResources = container '工作区静态资源服务' {
+      #common
+      description '工作区 Scope 持有发行字体、CPU 后端、固定 SDK 声明、Canvas 节点类型、CanvasRenderer 参考、编译配置及复用的 Canvas 文字测量会话。固定支持正文在工作区生命周期内装配一次；工程文件相关正文由视图和诊断按已发布文件代生成。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/delivery/resources'
+        boundedContext 'views'
+        domainLayer 'application'
+        resource ['workspace', '字体、SDK 声明与文字测量会话', '复用固定发行输入', '工作区关闭释放会话和声明']
+        directLifecycle 'workspace'
+        aggregateLifecycle 'workspace'
+        files ['src/toolkit/workspace/delivery/resources/*.ts']
+        staticMethods ['src/toolkit/workspace/delivery/resources/StaticWorkspaceResources.ts#StaticWorkspaceResources.open']
+      }
+    }
+  }
+  toolkit.workspace.delivery.staticResources -> toolkit.canvas.render '复用固定字体构建文字测量会话'
+  toolkit.workspace.delivery.staticResources -> toolkit.workspace.state.entities.formats '持有固定参考正文类型'
+  toolkit.workspace.delivery.staticResources -> specifications.runtime
+}

@@ -1,0 +1,69 @@
+
+portal_violet.png
+size: 126,116
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+violet_frame
+  rotate: false
+  xy: 1, 1
+  size: 62, 63
+  orig: 62, 63
+  offset: 0, 0
+  index: -1
+violet_swirl
+  rotate: false
+  xy: 65, 1
+  size: 59, 59
+  orig: 59, 59
+  offset: 0, 0
+  index: -1
+violet_beam
+  rotate: false
+  xy: 100, 66
+  size: 6, 24
+  orig: 6, 24
+  offset: 0, 0
+  index: -1
+violet_rays
+  rotate: false
+  xy: 1, 66
+  size: 31, 31
+  orig: 31, 31
+  offset: 0, 0
+  index: -1
+violet_glow
+  rotate: false
+  xy: 34, 66
+  size: 31, 31
+  orig: 31, 31
+  offset: 0, 0
+  index: -1
+violet_back
+  rotate: false
+  xy: 108, 66
+  size: 17, 17
+  orig: 17, 17
+  offset: 0, 0
+  index: -1
+violet_sweep
+  rotate: true
+  xy: 67, 66
+  size: 31, 31
+  orig: 31, 31
+  offset: 0, 0
+  index: -1
+violet_core
+  rotate: false
+  xy: 1, 99
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+violet_dust
+  rotate: false
+  xy: 19, 99
+  size: 4, 4
+  orig: 4, 4
+  offset: 0, 0
+  index: -1

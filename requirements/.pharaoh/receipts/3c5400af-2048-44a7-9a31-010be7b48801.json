@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3c5400af-2048-44a7-9a31-010be7b48801",
+    "token": "f0d440168d80b36ff3c1fd08feb9c455e7d9796a493ba159e9fa054f8e3ffea7",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "4be27490633bc4ba7943e4a2e0a2105da101e21f04f625271b6b15f011ac6a9a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "ccaaa9247b1571df37ff8bc24339019c0c4fb89ed6a039deaaea6b62afac6e80",
+    "subjects": [
+      {
+        "id": "3c5400af-2048-44a7-9a31-010be7b48801",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "4be27490633bc4ba7943e4a2e0a2105da101e21f04f625271b6b15f011ac6a9a"
+      },
+      {
+        "id": "ded4e677-851a-4803-acbc-6b0762d76aa8",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "4e984d9163b5ef1d310efb4c8e094877c3abddc02d708ae49e6e202103120b31"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"源文本规范化、伴生资格、已有版本和原子替换分别复用项目路径与文件基准。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先对照同批库存，再提交差异并从实盘重读，避免改变保留区和合法二进制。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"WorkspaceMaintenance.capture、reconcileFile、guid 与 LogicalEntityPaths.needsGuid 直接对应规则，启动和刷新两个场景核对实际字节与身份。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3c5400af-2048-44a7-9a31-010be7b48801\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4be27490633bc4ba7943e4a2e0a2105da101e21f04f625271b6b15f011ac6a9a\"\n}\n",
+  "recordedAt": "2026-12-13T17:25:52.151Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "官方 AST/Cucumber 的选择对应同一规范来源和消除重复执行的两项上游。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "已有能力、RST 之外格式、独立 feature、自研解析器及 runner 的取舍在正文中明确。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Sphinx 适配器使用 Need/literal_block 节点，官方 Gherkin 与 Cucumber 承担语法和执行，未建立第二套语法。"
+    }
+  },
+  "schema": 2,
+  "need": "7cb1ca4d-3d65-4b7a-9c7b-0bf8a9f2f236",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "cd8fda52d6c7ada3f41ff607ecaf73a355e61ae422db05cb4ed8ad6666617bb3"
+}

@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:ReleaseSceneEntity
+params:Dict context,String key
+lines:
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+varf UIRect.root.del(Float 0)
+varf Dict.entities.remove(var key)
+endcode

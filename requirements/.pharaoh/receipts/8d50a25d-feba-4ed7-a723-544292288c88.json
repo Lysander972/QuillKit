@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8d50a25d-feba-4ed7-a723-544292288c88",
+    "token": "6bbe19f1525db08c2904f567a87ca8d73da243e11b473ff78c594ab3f7ebe30c",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "d2663f7b02c093debaa994de0a20a2adf274af2f009de234eadf01cb4b568621",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "dd3145fb08c19f2390cae65bada6043142ea49c0dbe8d0738a3be8d01216adea",
+    "subjects": [
+      {
+        "id": "8d50a25d-feba-4ed7-a723-544292288c88",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "d2663f7b02c093debaa994de0a20a2adf274af2f009de234eadf01cb4b568621"
+      },
+      {
+        "id": "f439ba5d-c42b-4346-a21b-7691cda77944",
+        "type": "design",
+        "relation": "implements",
+        "hash": "22e4c911e3250129fcabd4ff1153051d8b15718db363e8db1d61d87c380af9c1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"与直接上游目标、范围及验收一致：实现仅一句，依赖上游 workflow。\",\n      \"suggestion\": \"展开 docs 站点构建/发布步骤与失败码。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\",\n      \"suggestion\": \"区分 Vite 构建与显式出图触发点。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"缺少可复核的验证或下游导航锚点\",\n      \"suggestion\": \"链接根 scripts 中站点相关入口测试。\"\n    }\n  },\n  \"summary\": \"实现仅一句，依赖上游 workflow。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"8d50a25d-feba-4ed7-a723-544292288c88\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d2663f7b02c093debaa994de0a20a2adf274af2f009de234eadf01cb4b568621\"\n}\n",
+  "recordedAt": "2026-12-07T22:02:15.787Z"
+}

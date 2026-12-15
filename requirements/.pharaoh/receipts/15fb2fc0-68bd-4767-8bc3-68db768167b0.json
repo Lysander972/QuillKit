@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "15fb2fc0-68bd-4767-8bc3-68db768167b0",
+    "token": "6bcc1600b22a7e02282d41b25a7a49fdc1140f70ec770cb110e49c28850a6f74",
+    "snapshot": {
+      "head": "d528e823a3f57680626ca82335631de36b57ecc7",
+      "index": "62c61840d7fc24f2588afbe121a0a182c7f6d068",
+      "tree": "62c61840d7fc24f2588afbe121a0a182c7f6d068",
+      "parents": [
+        "d528e823a3f57680626ca82335631de36b57ecc7"
+      ]
+    },
+    "fingerprint": "cab836b7fb59d0a4cee0f02e10b015659c34cc4523db93fd059c74f75fe7c5d9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7bd2b30d64fca79306d66155ffd63ed5b89f813b3e3fa6b66e8d05df0aed0d29",
+    "subjects": [
+      {
+        "id": "15fb2fc0-68bd-4767-8bc3-68db768167b0",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "cab836b7fb59d0a4cee0f02e10b015659c34cc4523db93fd059c74f75fe7c5d9"
+      },
+      {
+        "id": "37a53278-be60-434f-8d29-34ce1369c046",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d457fa42d629618272209b09c7d5bfefbc08cf3ac88324f8553718e450f0157d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"将缺能自愈、旧能自愈、已有避免空转分别落实为自动准备、变更更新、完整复用。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从触发条件推到测试入口责任；独立核对各组输入是控制空转的设计方向。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"三种状态均有可观察结果，分别对应产物生成、内容更新与构建跳过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"15fb2fc0-68bd-4767-8bc3-68db768167b0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cab836b7fb59d0a4cee0f02e10b015659c34cc4523db93fd059c74f75fe7c5d9\"\n}\n",
+  "recordedAt": "2026-12-09T20:16:07.220Z"
+}

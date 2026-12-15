@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "b007018f-e185-4f1a-86ed-0a43e94307cc",
+    "token": "1ac498fde15ef3cc6c485271145cfbdd42a0c5874ab5caaef09fe8c1c9817c16",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "363d93d3bc4b9773458498e8334b456a49a568d1ecbfe27c32b6c6ac5032d16e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4fdc2c96f2983f871b5bb2100ff7969ec2f66eb25541cc5fbaa9221d23684af3",
+    "subjects": [
+      {
+        "id": "b007018f-e185-4f1a-86ed-0a43e94307cc",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "363d93d3bc4b9773458498e8334b456a49a568d1ecbfe27c32b6c6ac5032d16e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"用户 source「TextPro 艺术字与不可见字号警告」为原话摘录，范围由下游解读承接。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"reasoning\": {\n      \"score\": 3,\n      \"reason\": \"原话较短，关键验收口径未在原文内闭合。\",\n      \"suggestion\": \"在 interpretation/design 中补推导链。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"仅用户原话，不含实现或测试指针。\",\n      \"suggestion\": \"由下游 design/verification 绑定可复核验收。\"\n    }\n  },\n  \"summary\": \"TextPro 艺术字与不可见字号警告：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"b007018f-e185-4f1a-86ed-0a43e94307cc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"363d93d3bc4b9773458498e8334b456a49a568d1ecbfe27c32b6c6ac5032d16e\"\n}\n",
+  "recordedAt": "2026-12-07T22:35:05.618Z"
+}

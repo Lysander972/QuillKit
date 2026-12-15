@@ -1,0 +1,258 @@
+
+rabbit.png
+size: 215,566
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm_l
+  rotate: false
+  xy: 137, 365
+  size: 55, 49
+  orig: 55, 49
+  offset: 0, 0
+  index: -1
+arm_r
+  rotate: false
+  xy: 1, 451
+  size: 28, 44
+  orig: 28, 44
+  offset: 0, 0
+  index: -1
+arm_r_s
+  rotate: false
+  xy: 53, 365
+  size: 39, 55
+  orig: 39, 55
+  offset: 0, 0
+  index: -1
+body
+  rotate: true
+  xy: 1, 142
+  size: 121, 209
+  orig: 121, 209
+  offset: 0, 0
+  index: -1
+body_s
+  rotate: true
+  xy: 1, 1
+  size: 139, 213
+  orig: 139, 213
+  offset: 0, 0
+  index: -1
+dust
+  rotate: false
+  xy: 31, 451
+  size: 42, 35
+  orig: 42, 35
+  offset: 0, 0
+  index: -1
+ear_l
+  rotate: false
+  xy: 137, 265
+  size: 59, 90
+  orig: 59, 90
+  offset: 0, 0
+  index: -1
+ear_l_s
+  rotate: false
+  xy: 1, 265
+  size: 67, 98
+  orig: 67, 98
+  offset: 0, 0
+  index: -1
+ear_r
+  rotate: false
+  xy: 1, 365
+  size: 50, 84
+  orig: 50, 84
+  offset: 0, 0
+  index: -1
+ear_r_s
+  rotate: false
+  xy: 70, 265
+  size: 65, 94
+  orig: 65, 94
+  offset: 0, 0
+  index: -1
+eye_l
+  rotate: true
+  xy: 157, 528
+  size: 13, 16
+  orig: 13, 16
+  offset: 0, 0
+  index: -1
+eye_l_closed
+  rotate: true
+  xy: 175, 528
+  size: 13, 16
+  orig: 13, 16
+  offset: 0, 0
+  index: -1
+eye_l_dizzy
+  rotate: true
+  xy: 193, 528
+  size: 13, 16
+  orig: 13, 16
+  offset: 0, 0
+  index: -1
+eye_l_hi
+  rotate: true
+  xy: 1, 552
+  size: 13, 16
+  orig: 13, 16
+  offset: 0, 0
+  index: -1
+eye_l_up
+  rotate: true
+  xy: 19, 552
+  size: 13, 16
+  orig: 13, 16
+  offset: 0, 0
+  index: -1
+eye_r
+  rotate: true
+  xy: 55, 552
+  size: 9, 15
+  orig: 9, 15
+  offset: 0, 0
+  index: -1
+eye_r_closed
+  rotate: true
+  xy: 72, 552
+  size: 9, 15
+  orig: 9, 15
+  offset: 0, 0
+  index: -1
+eye_r_dizzy
+  rotate: false
+  xy: 146, 528
+  size: 9, 15
+  orig: 9, 15
+  offset: 0, 0
+  index: -1
+eye_r_hi
+  rotate: true
+  xy: 89, 552
+  size: 9, 15
+  orig: 9, 15
+  offset: 0, 0
+  index: -1
+eye_r_up
+  rotate: true
+  xy: 106, 552
+  size: 9, 15
+  orig: 9, 15
+  offset: 0, 0
+  index: -1
+foot_l
+  rotate: false
+  xy: 66, 497
+  size: 44, 25
+  orig: 44, 25
+  offset: 0, 0
+  index: -1
+foot_l_ s
+  rotate: false
+  xy: 111, 451
+  size: 55, 33
+  orig: 55, 33
+  offset: 0, 0
+  index: -1
+foot_r
+  rotate: false
+  xy: 138, 497
+  size: 50, 22
+  orig: 50, 22
+  offset: 0, 0
+  index: -1
+foot_r_s
+  rotate: false
+  xy: 1, 528
+  size: 50, 22
+  orig: 50, 22
+  offset: 0, 0
+  index: -1
+heart
+  rotate: false
+  xy: 168, 451
+  size: 33, 30
+  orig: 33, 30
+  offset: 0, 0
+  index: -1
+mouth
+  rotate: true
+  xy: 116, 528
+  size: 16, 13
+  orig: 16, 13
+  offset: 0, 0
+  index: -1
+mouth_o
+  rotate: true
+  xy: 131, 528
+  size: 16, 13
+  orig: 16, 13
+  offset: 0, 0
+  index: -1
+mouth_wave
+  rotate: false
+  xy: 37, 552
+  size: 16, 13
+  orig: 16, 13
+  offset: 0, 0
+  index: -1
+star4
+  rotate: false
+  xy: 75, 451
+  size: 34, 34
+  orig: 34, 34
+  offset: 0, 0
+  index: -1
+star_mid
+  rotate: false
+  xy: 112, 497
+  size: 24, 24
+  orig: 24, 24
+  offset: 0, 0
+  index: -1
+star_mini
+  rotate: false
+  xy: 73, 528
+  size: 20, 20
+  orig: 20, 20
+  offset: 0, 0
+  index: -1
+tail
+  rotate: true
+  xy: 21, 497
+  size: 28, 43
+  orig: 28, 43
+  offset: 0, 0
+  index: -1
+tail_s
+  rotate: false
+  xy: 94, 365
+  size: 41, 50
+  orig: 41, 50
+  offset: 0, 0
+  index: -1
+text_minus1
+  rotate: false
+  xy: 95, 528
+  size: 19, 20
+  orig: 19, 20
+  offset: 0, 0
+  index: -1
+text_q
+  rotate: false
+  xy: 1, 497
+  size: 18, 29
+  orig: 18, 29
+  offset: 0, 0
+  index: -1
+text_z
+  rotate: false
+  xy: 53, 528
+  size: 18, 21
+  orig: 18, 21
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "72555fca-1052-432b-973c-6be41567d823",
+    "token": "d1a67e89de2e4e213e40aa0a9a4e5f8e537534c1477bb9dd585b2eeee295cf8b",
+    "snapshot": {
+      "head": "cfe770a383aa0c4cb140f571451db54f7371d72f",
+      "index": "e351ea22d6ca41c6fb14af61fd2da393bc8132e0",
+      "tree": "e351ea22d6ca41c6fb14af61fd2da393bc8132e0",
+      "parents": [
+        "cfe770a383aa0c4cb140f571451db54f7371d72f"
+      ]
+    },
+    "fingerprint": "cc10eaee67e5afa500b53208b8fd519b2f9e2b6ea9cdb17c89217b3c4e42e70d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3fc60d9daeddf80ce01cd721dd13910aa8a96f7bba392914856bd07595b4b041",
+    "subjects": [
+      {
+        "id": "72555fca-1052-432b-973c-6be41567d823",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "cc10eaee67e5afa500b53208b8fd519b2f9e2b6ea9cdb17c89217b3c4e42e70d"
+      },
+      {
+        "id": "1959b881-4c77-4f34-92cc-51349e566271",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "db995b7c49a5e0ac816f50ee04b1c6cc943ca3d829c8d23aafee12db66b662bf"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐条比较当前树与 HEAD 的身份、前向依据、正式意见和结构缺口，保留已清偿义务回归、补证明和显式基线各自的判定。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"一次报告内按条目分组后再比较类别、关系及 have，避免全图扫描。直接由同次正式意见校验的缺失集合确定已登记身份，维持结构与低分两条约束。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsDebt.reportSubjects、compareGaps 与 RequirementsGaps.gaps 覆盖结构及审核义务。真实仓库回归验证 HEAD/index 隔离、无 HEAD、旧账、新增、局部清偿、重命名与签名变化。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"72555fca-1052-432b-973c-6be41567d823\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cc10eaee67e5afa500b53208b8fd519b2f9e2b6ea9cdb17c89217b3c4e42e70d\"\n}\n",
+  "recordedAt": "2026-12-13T15:54:45.014Z"
+}

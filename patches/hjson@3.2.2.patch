@@ -1,0 +1,162 @@
+diff --git a/lib/hjson-comments.js b/lib/hjson-comments.js
+index 343bcef2b4a636842f8b7d3802c1a4215aab00d8..32d4d1bcdabd21332285d4f1ed1366d58b1adef5 100644
+--- a/lib/hjson-comments.js
++++ b/lib/hjson-comments.js
+@@ -57,6 +57,7 @@ function extractComments(value, root) {
+ 
+   if (root && comments && comments.r) {
+     res.r=makeComment(comments.r[0], comments.r[1]);
++    any=any||res.r;
+   }
+ 
+   return any?res:undefined;
+@@ -77,6 +78,7 @@ function mergeComments(comments, value) {
+   var dropped=[];
+   merge(comments, value, dropped, []);
+ 
++  dropped=dropped.filter(Boolean);
+   // append dropped comments:
+   if (dropped.length>0) {
+     var text=rootComment(value, null, 1);
+@@ -98,6 +100,6 @@ function saveComment(res, key, item, col) {
+ function droppedComment(path, c) {
+   var res=makeComment(c.b, c.a);
+-  res.path=path;
++  if (res) res.path=path;
+   return res;
+ }
+ 
+diff --git a/lib/hjson-parse.js b/lib/hjson-parse.js
+index bd1a91282b486c1b670f6a1960f443b1757e7847..5c761c47c836523331133090164f2259b248c217 100644
+--- a/lib/hjson-parse.js
++++ b/lib/hjson-parse.js
+@@ -340,10 +340,10 @@ module.exports = function(source, opt) {
+         // assuming ch === '{'
+         next();
+         cAt = at;
+-      } else cAt = 1;
++      }
+ 
+       white();
+-      if (comments) nextComment = getComment(cAt, true).join('\n');
++      if (comments && !withoutBraces) nextComment = getComment(cAt, true).join('\n');
+       if (ch === '}' && !withoutBraces) {
+         if (comments) comments.e = [nextComment];
+         next();
+@@ -375,7 +375,10 @@ module.exports = function(source, opt) {
+         white();
+       }
+ 
+-      if (withoutBraces) return object;
++      if (withoutBraces) {
++        if (comments && nextComment) comments.r = ["", "\n" + nextComment];
++        return object;
++      }
+       else error("End of input while parsing an object (missing '}')");
+     } catch (e) {
+       e.hint=e.hint||errorClosingHint(object);
+@@ -402,9 +405,10 @@ module.exports = function(source, opt) {
+     if (ch) error("Syntax error, found trailing characters");
+     if (keepComments) {
+       var b = c.join('\n'), a = getComment(cAt).join('\n');
+-      if (a || b) {
+-        var comments = common.createComment(v, common.getComment(v));
+-        comments.r = [b, a];
++      var comments = v == null ? undefined : common.getComment(v);
++      var footer = comments && comments.r ? comments.r[1] : "";
++      if (a || b || footer) {
++        common.createComment(v, comments).r = [b, footer + a];
+       }
+     }
+     return v;
+diff --git a/lib/hjson-stringify.js b/lib/hjson-stringify.js
+index 6d800aff33c10b504b8c40ac9b19008a0d4a77e7..64deaea37a264af8d04f2b2b85e23d12d0005392 100644
+--- a/lib/hjson-stringify.js
++++ b/lib/hjson-stringify.js
+@@ -28,6 +28,7 @@ module.exports = function(data, opt) {
+   var eol = common.EOL;
+   var indent = '  ';
+   var keepComments = false;
++  var emitRootBraces = true;
+   var bracesSameLine = false;
+   var quoteKeys = false;
+   var quoteStrings = false;
+@@ -43,6 +44,7 @@ module.exports = function(data, opt) {
+ 
+     if (opt.eol === '\n' || opt.eol === '\r\n') eol = opt.eol;
+     keepComments = opt.keepWsc;
++    emitRootBraces = opt.emitRootBraces !== false;
+     condense = opt.condense || 0;
+     bracesSameLine = opt.bracesSameLine;
+     quoteKeys = opt.quotes === 'all' || opt.quotes === 'keys';
+@@ -240,10 +242,11 @@ module.exports = function(data, opt) {
+         if (keepComments) comments = common.getComment(value);
+ 
+         var isArray = Object.prototype.toString.apply(value) === '[object Array]';
++        var omitBraces = isRootObject && !isArray && !emitRootBraces;
+ 
+         // Make an array to hold the partial results of stringifying this object value.
+         var mind = gap;
+-        gap += indent;
++        if (!omitBraces) gap += indent;
+         var eolMind = eol + mind;
+         var eolGap = eol + gap;
+         var prefix = noIndent || bracesSameLine ? '' : eolMind;
+@@ -331,10 +334,11 @@ module.exports = function(data, opt) {
+             if (comments) {
+               c = comments.c[k]||[];
+               ca = commentOnThisLine(c[1]);
+-              partial.push(makeComment(c[0], "\n") + eolGap);
++              var before = makeComment(c[0], omitBraces && i === 0 ? "" : eol);
++              partial.push(before + (omitBraces && i === 0 && !before ? '' : eolGap));
+               if (cpartial && (c[0] || c[1] || ca)) cpartial = null;
+             }
+-            else partial.push(eolGap);
++            else if (!omitBraces || i !== 0) partial.push(eolGap);
+ 
+             wrapLen = 0;
+             v = value[k];
+@@ -359,6 +363,12 @@ module.exports = function(data, opt) {
+               cwrapLen += wrapLen;
+             }
+           }
++          if (omitBraces) {
++            if (length === 0 && comments && comments.e) partial.push(makeComment(comments.e[0], ""));
++            gap = mind;
++            return partial.join('');
++          }
++
+           if (length === 0) {
+             // when empty
+             if (comments && comments.e) partial.push(makeComment(comments.e[0], "\n") + eolMind);
+@@ -387,14 +397,13 @@ module.exports = function(data, opt) {
+ 
+   runDsf = dsf.loadDsf(dsfDef, 'stringify');
+ 
+-  var res = "";
+   var comments = keepComments ? comments = (common.getComment(data) || {}).r : null;
+-  if (comments && comments[0]) res = comments[0] + '\n';
+ 
+   // get the result of stringifying the data.
+-  res += str(data, null, true, true);
++  var res = str(data, null, true, true);
++  if (comments && comments[0]) res = comments[0] + (res ? eol + res : "");
+ 
+   if (comments) res += comments[1]||"";
+ 
+-  return res;
++  return keepComments ? res.replace(/\r\n|\r|\n/g, eol) : res;
+ };
+diff --git a/lib/hjson.js b/lib/hjson.js
+index 928f55fc5fa1c65993d402e12aba531a148e76fb..089c7289533f06c7803cc9c8f69f799592aba621 100644
+--- a/lib/hjson.js
++++ b/lib/hjson.js
+@@ -76,7 +76,7 @@
+         dsf         array of DSF (see Hjson.dsf)
+ 
+         emitRootBraces
+-                    obsolete: will always emit braces
++                    false omits the braces around the root object.
+ 
+         sortProps
+                     When serializing objects into hjson, order the keys based on

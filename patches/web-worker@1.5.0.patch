@@ -1,0 +1,44 @@
+diff --git a/dist/node/index.cjs b/dist/node/index.cjs
+index b2f0fd1dd828ab65011143266cd30a9fcfcee8c4..0ffad6615769e471ab49c142597504c33b92be4e 100644
+--- a/dist/node/index.cjs
++++ b/dist/node/index.cjs
+@@ -52,7 +52,7 @@ var WORKER = Symbol.for("worker"), EVENTS = Symbol.for("events"), EventTarget =
+ function Event(type, target) {
+   this.type = type, this.timeStamp = Date.now(), this.target = this.currentTarget = this.data = null;
+ }
+-var node_default = typeof Worker == "function" ? Worker : threads__default.default.isMainThread ? mainThread() : workerThread(), baseUrl = url.pathToFileURL(process.cwd() + "/");
++var node_default = typeof Worker == "function" ? Worker : threads__default.default.workerData?.webWorker === true ? workerThread() : mainThread(), baseUrl = url.pathToFileURL(process.cwd() + "/");
+ function mainThread() {
+   class Worker2 extends EventTarget {
+     constructor(url$1, options) {
+@@ -63,7 +63,7 @@ function mainThread() {
+       /^data:/.test(url$1) ? mod = url$1 : mod = url.fileURLToPath(new url.URL(url$1, baseUrl));
+       let worker = new threads__default.default.Worker(
+         url.fileURLToPath(importMetaUrl),
+-        { workerData: { mod, name, type } }
++        { workerData: { webWorker: true, mod, name, type } }
+       );
+       Object.defineProperty(this, WORKER, {
+         value: worker
+diff --git a/src/node/index.js b/src/node/index.js
+index e41d2ea46a3484ac760e5302ccc5725cdec6834d..5da9b9bfabe585f0820a947cec9e2f77cddbe63e 100644
+--- a/src/node/index.js
++++ b/src/node/index.js
+@@ -72,7 +72,7 @@ function Event(type, target) {
+ 
+ // this module is used self-referentially on both sides of the
+ // thread boundary, but behaves differently in each context.
+-export default typeof Worker === 'function' ? Worker : threads.isMainThread ? mainThread() : workerThread();
++export default typeof Worker === 'function' ? Worker : threads.workerData?.webWorker === true ? workerThread() : mainThread();
+ 
+ const baseUrl = pathToFileURL(process.cwd() + '/');
+ 
+@@ -104,7 +104,7 @@ function mainThread() {
+ 			}
+ 			const worker = new threads.Worker(
+ 				fileURLToPath(import.meta.url),
+-				{ workerData: { mod, name, type } }
++				{ workerData: { webWorker: true, mod, name, type } }
+ 			);
+ 			Object.defineProperty(this, WORKER, {
+ 				value: worker

@@ -1,0 +1,26 @@
+begincodeV2
+private:1
+name:ResizeUi
+params:Vector3 size
+lines:
+Vector3 ui_size=varf Vector3.size.copy()
+// 锁 X：虚拟高度写入各界面根，全局根只统一缩放。
+Float width=varf Vector3.size.x()
+Float height=varf Vector3.size.y()
+Float scale=fun float.division(var width:Float 1080)
+Float designHeight=fun float.division(var height:var scale)
+Vector3 designSize=fun creatVariable.Vector3(Float 1080:var designHeight:Float 1)
+Float rootCount=varf List.interface_roots.count()
+Float rootIndex=fun create.float(Float 0)
+Bool hasRoot=fun float.lt(var rootIndex:var rootCount)
+while{fun create.bool(var hasRoot)
+  UIRect interfaceRoot=varf List.interface_roots.readUIRect(var rootIndex)
+  varf UIRect.interfaceRoot.size(var designSize)
+  varf Float.rootIndex.addEqual(Float 1)
+  Bool hasRoot=fun float.lt(var rootIndex:var rootCount)
+}
+act 1101./stateless_utils.FitCoverBackground(var lobby_root:Float 0.5625)
+varf UIRect.ui_root.scale(var scale)
+act 1101.this.ApplyLevelSelectViewport()
+act 1101./display.ApplyViewport()
+endcode

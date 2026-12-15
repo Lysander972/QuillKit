@@ -1,0 +1,22 @@
+begincodeV2
+name:BeginSolution
+lines:
+String currentPhase=varf Dict.level_state.readString(String phase:Bool 1)
+if{fun string.equal(var currentPhase:String playing)
+  String phase=fun create.string(String solution_confirm)
+  Bool solutionUnlocked=varf Dict.level_state.readBool(String solutionUnlocked:Bool 1)
+  if{fun create.bool(var solutionUnlocked)
+    String phase=fun create.string(String solution_show)
+    Long hintUsed=varf Dict.level_state.readLong(String hintUsed:Bool 1)
+    varf Long.hintUsed.addEqual(Long 1)
+    varf Dict.level_state.insert(String hintUsed:var hintUsed)
+  }
+  varf Dict.level_state.insert(String phase:var phase)
+  String hintNudgeState=varf Dict.level_state.readString(String hintNudgeState:Bool 1)
+  if{fun string.equal(var hintNudgeState:String visible)
+    String hintNudgeState=fun create.string(String dismissed)
+    varf Dict.level_state.insert(String hintNudgeState:var hintNudgeState)
+  }
+  varf Long.revision.addEqual(Long 1)
+}
+endcode

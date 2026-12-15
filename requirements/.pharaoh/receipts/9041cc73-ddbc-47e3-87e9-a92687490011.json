@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "9041cc73-ddbc-47e3-87e9-a92687490011",
+    "token": "c12073bef92f90e8beed441a20d955cae1d0903459a6aa73b7a9770ac80331d4",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "351ceb6c0a794a29485bd2896e87d9e3f89bb6f362fcb51a814224c7fc0795d7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "07582d3253d904baa7253953b61af28b89ed94e097efd502f65d18f28e81a36e",
+    "subjects": [
+      {
+        "id": "9041cc73-ddbc-47e3-87e9-a92687490011",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "351ceb6c0a794a29485bd2896e87d9e3f89bb6f362fcb51a814224c7fc0795d7"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"无直接上游。该条要求旧版多阶段模糊以减少误匹配，自身完整；残留序号 1. 表明它原属列表。\",\n      \"suggestion\": \"把列表序号移到引文外，或把同一次列表的相邻原话作为分开的 code-block 补足。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把匹配阶段或实现写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9041cc73-ddbc-47e3-87e9-a92687490011\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"351ceb6c0a794a29485bd2896e87d9e3f89bb6f362fcb51a814224c7fc0795d7\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.145Z"
+}

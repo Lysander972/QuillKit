@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "edc0e476-5f5d-4735-bbb9-b5783ddd85b7",
+    "token": "2dc43b0eaabc31456617dd420a4648da662b5b1544ca2ad548a6c5535f19ea19",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "fc55092b7951de54d0e59a84fc5da7c81802452f8a692837d12c99f7257180e6",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f09b0b9c6e7f8acce0ac4c5eea387d21fc541426e87f81ce37ba114686ba5cd4",
+    "subjects": [
+      {
+        "id": "edc0e476-5f5d-4735-bbb9-b5783ddd85b7",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "fc55092b7951de54d0e59a84fc5da7c81802452f8a692837d12c99f7257180e6"
+      },
+      {
+        "id": "a5189bbb-da30-44ae-8b06-8d7c02580772",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "0dba0bc7642e4d2f7dee8b3e3b53b502a28fc2bc029232854e4f0a37aecf4c01"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"与上游并存但正文较短，可能未逐条覆盖上游全部验收语。\",\n      \"suggestion\": \"对照上游全文补全遗漏的 MUST/场景。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。\",\n      \"suggestion\": \"可补一句未选方案及拒绝理由。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"在图形层处理 Filled 和 Sliced：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"edc0e476-5f5d-4735-bbb9-b5783ddd85b7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"fc55092b7951de54d0e59a84fc5da7c81802452f8a692837d12c99f7257180e6\"\n}\n",
+  "recordedAt": "2026-12-07T23:10:49.188Z"
+}

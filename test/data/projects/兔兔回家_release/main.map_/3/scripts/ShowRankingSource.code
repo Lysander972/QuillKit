@@ -1,0 +1,22 @@
+begincodeV2
+private:1
+name:ShowRankingSource
+params:Long source
+lines:
+Bool overall=fun long.equal(var source:Long 0)
+fun map.ShowMiniGameRank(var ranking_view:var overall)
+varf UIRawImage.ranking_view.active(var overall)
+UILabel unavailable=varf Canvas.ranking_canvas.readUILabel(String ModalLayer/RankingPanel/Content/Unavailable)
+Bool showUnavailable=fun bool.not(var overall)
+varf UILabel.unavailable.active(var showUnavailable)
+Long cursor=fun create.long(Long 0)
+Bool looping=fun long.lt(var cursor:Long 3)
+while{fun create.bool(var looping)
+  String selectedPath=fun string.Format1(String ModalLayer/RankingPanel/Tabs/Tab%1/Surface/Selected:var cursor)
+  UIRect selectedSurface=varf Canvas.ranking_canvas.readUIRect(var selectedPath)
+  Bool selected=fun long.equal(var cursor:var source)
+  varf UIRect.selectedSurface.active(var selected)
+  varf Long.cursor.addEqual(Long 1)
+  Bool looping=fun long.lt(var cursor:Long 3)
+}
+endcode

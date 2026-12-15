@@ -1,0 +1,14 @@
+begincodeV2
+private:1
+name:RefreshDebugResources
+lines:
+Float count=varf List.gm_resource_ids.count()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  String id=varf List.gm_resource_ids.readString(var index)
+  UIInput input=varf List.gm_resource_inputs.readUIInput(var index)
+  Long amount=act 1101./lobby.DebugReadResource(var id)
+  varf UIInput.input.setText(var amount)
+  varf Float.index.addEqual(Float 1)
+}
+endcode

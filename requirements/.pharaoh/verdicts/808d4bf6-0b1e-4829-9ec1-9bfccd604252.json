@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "与直接上游目标、范围及验收一致：环境布局原话摘录完整。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "推导与结论可回溯，设计选择与用户要求区分明确"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张可由正文、Gherkin 或测试声明核对",
+      "suggestion": "注明 domains 正文与 sources 同步状态。"
+    }
+  },
+  "summary": "环境布局原话摘录完整。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "808d4bf6-0b1e-4829-9ec1-9bfccd604252",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "92971b49bf3c8fedb0fe5d39cc80eec2eacd7b62a23ea736a5545d42c291e2ca"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "方法内只消费既有 AST、绑定和类型依据，跨方法检查基于完整图的静态边，资源存在性由工作区提供。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "强连通分量用于找候选环，真实回链排除入环边和动态回调，变量规则保留实际声明位置。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ScriptLint.inspect、VariableLint、CallGraphLint.cycle 和 DiagnosticsService.missingResources 与分层一致，三组场景按源码位置和级别验证。"
+    }
+  },
+  "schema": 2,
+  "need": "812c75e5-1ad6-4d7d-9874-2c2310d8532d",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "cb58fb04a70be94b7cfefbd4a38d90c30e68f86773793ee16b2db355006c80d5"
+}

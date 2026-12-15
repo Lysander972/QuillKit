@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "60c4432b-ec21-4d0d-beef-a9499f4c0dd6",
+    "token": "de5457003645abc29803f880a21b151f42b23e1dd6e442bbc7bff7deae0658e8",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "00a532a701c273db0b6a9b1db5524fa00dc24997b95e81d8863db6c9a090a83e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4214ed8e0be44d10a656f34c95b4cc0e4cd50940acb2d97865df6af21978ac29",
+    "subjects": [
+      {
+        "id": "60c4432b-ec21-4d0d-beef-a9499f4c0dd6",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "00a532a701c273db0b6a9b1db5524fa00dc24997b95e81d8863db6c9a090a83e"
+      },
+      {
+        "id": "6ca8c2ca-8dd4-4ff3-9234-53b2f4b22fed",
+        "type": "design",
+        "relation": "implements",
+        "hash": "d7a158e9750eee211e745025ec4eb86a8301450a2bb4258d3512bfea5b4baac8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同一 Host 支持预览、语言连接与配置计划，保留开发清单中的 QuillKit 身份。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先检查协议与服务器表再交付写入计划，符合分目标安装和取消释放职责。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"SetupTargets 的三类目标均校验 quillkit，测试覆盖无效地址、损坏配置和用户级 Skill 写入。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"60c4432b-ec21-4d0d-beef-a9499f4c0dd6\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"00a532a701c273db0b6a9b1db5524fa00dc24997b95e81d8863db6c9a090a83e\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.789Z"
+}

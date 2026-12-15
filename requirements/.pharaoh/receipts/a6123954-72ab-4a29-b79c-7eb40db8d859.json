@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "a6123954-72ab-4a29-b79c-7eb40db8d859",
+    "token": "2811316cc2db46a3722a7f159b141562a2ed5187b3654007b72822a1f467a22a",
+    "snapshot": {
+      "head": "dd7247d0329c050cdd80ac2b15cb27d28e5fd3e5",
+      "index": "b51d337290bd89a6f90123576d0ed44858addcf5",
+      "tree": "b51d337290bd89a6f90123576d0ed44858addcf5",
+      "parents": [
+        "dd7247d0329c050cdd80ac2b15cb27d28e5fd3e5"
+      ]
+    },
+    "fingerprint": "16a182a3bf3549ac6fad2d7d928fc6c8ae5ac9ab63e8819633f3bddabfc91e14",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9ac9e1a63e708e9a47ee61c81c902d701a2f12ab386e600330ba5068f4dcc332",
+    "subjects": [
+      {
+        "id": "a6123954-72ab-4a29-b79c-7eb40db8d859",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "16a182a3bf3549ac6fad2d7d928fc6c8ae5ac9ab63e8819633f3bddabfc91e14"
+      },
+      {
+        "id": "77acbdab-b642-400b-b35a-5691c3902d64",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "48232a0fdd1782d59326a812ef3f0af0d32fb0ce5d95a06d7c08a259863d33f0"
+      },
+      {
+        "id": "be8e9b84-2ef1-4373-85ab-6b1e91e3d060",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "1739fcb4d21866c7193e00580e9fcb6b1b24bbcb405c7f426d3da07867a17ba6"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"直接上游要求统一管理工具、锁定版本并让每个消费入口补齐缺失依赖。正文保留原生目录与缓存约束，并覆盖新增的首次消费要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"正文选择在 mise、pnpm 和 uv 的原生入口分别自愈，显式 prepare 仍负责统一同步，运行入口复用相同锁定状态和缓存。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"mise.toml、pnpm-workspace.yaml 和 uv 运行入口分别实现对应职责，冷环境 Gherkin 验收已实际通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a6123954-72ab-4a29-b79c-7eb40db8d859\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"16a182a3bf3549ac6fad2d7d928fc6c8ae5ac9ab63e8819633f3bddabfc91e14\"\n}\n",
+  "recordedAt": "2026-12-12T00:39:37.934Z"
+}

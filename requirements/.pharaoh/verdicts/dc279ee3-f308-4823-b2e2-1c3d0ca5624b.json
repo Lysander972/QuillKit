@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "测试落实线程重叠、故障、取消、预算、关闭和同输入复用。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先占用线程再取消或释放能观察实际排队和在途状态，入口缺失后再提交区分首次和后续错误。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "列有线程数、错误码、文件名、真实编辑输出和不同路径的 PNG 对比，覆盖池与任务结果。"
+    }
+  },
+  "schema": 2,
+  "need": "dc279ee3-f308-4823-b2e2-1c3d0ca5624b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "06d9f7552c5f128f1b9e122f9e1eead1ff4bccc9c971bb8081c5304b4a2af8d1"
+}

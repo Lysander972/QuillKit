@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "标准参数仍按原值输入，路径、名称、创建和重构范围继续明示；共用规则移到同一 SDK 初始化入口。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "普通参数由 SDK 编码，各工具说明保留用途和非显然边界，共用说明集中消除重复。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "官方客户端实际接收初始化 instructions；名称方括号仍按字面子串匹配，未改变查询行为。"
+    }
+  },
+  "schema": 2,
+  "need": "706d3a28-288e-4f2d-bccb-74694db61942",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f3db75a042ae8b03a45bdf7895fbdc973e6902519a8cd1f851a621787f9559ab"
+}

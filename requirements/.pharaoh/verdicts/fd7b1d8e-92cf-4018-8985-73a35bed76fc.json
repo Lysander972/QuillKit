@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 3,
+      "reason": "与上游并存但正文较短，可能未逐条覆盖上游全部验收语。",
+      "suggestion": "对照上游全文补全遗漏的 MUST/场景。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "主要推导可回溯；设计与实现选择已与用户要求区分。",
+      "suggestion": "按理由核对正文或绑定后复审该轴。"
+    },
+    "evidence": {
+      "score": 3,
+      "reason": "主张有部分依据，仍缺可定位的验收或实现锚点。",
+      "suggestion": "链接 verification 或实现类/测试。"
+    }
+  },
+  "summary": "对照旧路径并解包运行真实差异行为：发现必需项偏差，须按各轴建议纠偏后复审。",
+  "schema": 2,
+  "need": "fd7b1d8e-92cf-4018-8985-73a35bed76fc",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "abab8655dd386363405b0bb14e9b12c00af0ee8821f9c5ad325ca72a0858c28e"
+}

@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "以完整路径声明驱动生成和清理，独立 CPU 工作和 IO 分别推进，单路径校验及顺序约束对应解读。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "复用现有池及异步文件层，独立任务按预算推进，父子路径才构成交付约束。",
+      "suggestion": "在决策正文增加运行时线程预算设计的链接。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "实盘用例同时挂起慢产物和无关旧目录枚举，已就绪文件先落盘。同字节文件保留原身份，旧目录清除。Node 主线程拒绝正式 Worker 入口，TS 转换和 Canvas 首帧经过正式构建执行。",
+      "suggestion": "在决策正文注明对应的视图、前端和线程测试入口，以便定位证据。"
+    }
+  },
+  "schema": 2,
+  "need": "4b3652d7-028a-45c9-859c-fb371844991e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b3d6064e175c2732c5cf1da29f2df652b5fa3f203e0a58b0b2f36e7c339e4c17"
+}

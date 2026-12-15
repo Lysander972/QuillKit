@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保持本地版本管理及参考独立"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "已有普通文件和忽略机制满足要求，复用 gitlink 入口"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "前端及 Pi 均读取同一技能树，打包测试通过"
+    }
+  },
+  "schema": 2,
+  "need": "d89d0b40-7705-4c7c-a075-0ff077e18a34",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e26518cc0b7b270374c77d380af71a4c26f5f377d72113e56968538a3f92b8ac"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8a2edc66-7206-4507-944c-0dca7fbb43f1",
+    "token": "0c3465c795b32dade3e90ec8613db7fa6bb11e0109462ee110204c624bf000b4",
+    "snapshot": {
+      "head": "e90d2ba212d38207610025dc994ef5fbdc6e7c74",
+      "index": "6f22bd9d71632538d40b4ccd6158f19585127c9d",
+      "tree": "6f22bd9d71632538d40b4ccd6158f19585127c9d",
+      "parents": [
+        "e90d2ba212d38207610025dc994ef5fbdc6e7c74"
+      ]
+    },
+    "fingerprint": "c4243f1bc1fd745486d5460e932fd12d76e55260449894fed03c3bab2f712412",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "df135cec3be1dc95d6b0a767c9f7836caa7bb074212bfd63b7c282ea6eb810b3",
+    "subjects": [
+      {
+        "id": "8a2edc66-7206-4507-944c-0dca7fbb43f1",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "c4243f1bc1fd745486d5460e932fd12d76e55260449894fed03c3bab2f712412"
+      },
+      {
+        "id": "984c5449-d200-4852-94e8-0c2d55cbaa6d",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "e281954f2528b5bafcc45353d071a202ab60d1eee6cded6ef27b414825491392"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计把 Code Maat、Atom、ESLint 和 XState 决策应用到既定输入，逐项确定第一父提交历史、TS 视图切片、原生报告及运行时状态路径。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同一 Java 驱动 Code Maat 与 Atom，报告保留原生输出。TS 视图切片用于定位数据依赖，写入权仍由独立权限与行为合同判断。状态可达性直接从生产模型求得。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"MaintainabilityReport 实际用固定 HEAD 获取最近 500 条第一父路径历史，调用 Code Maat、SonarJS、ESLint 和 Atom，原生报告保存到 _build/maintainability。CI 在 push 时归档同次结果。正式 BDD 调用实际 XState 模型枚举所有公开状态并验证恢复拒绝取消和可结算。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8a2edc66-7206-4507-944c-0dca7fbb43f1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c4243f1bc1fd745486d5460e932fd12d76e55260449894fed03c3bab2f712412\"\n}\n",
+  "recordedAt": "2026-12-07T15:06:15.628Z"
+}

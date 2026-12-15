@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "逐项落实审计收敛和能力域组织中对历史欠账、变更触发及直接关系的约束。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "比较全量阻断、总数豁免和逐义务比较，选择不会转移额度的 Git 基线。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RequirementsDebt.compare 继续比较条目正文和前向关系，并独立比较低分轴。"
+    }
+  },
+  "schema": 2,
+  "need": "1959b881-4c77-4f34-92cc-51349e566271",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "db995b7c49a5e0ac816f50ee04b1c6cc943ca3d829c8d23aafee12db66b662bf"
+}

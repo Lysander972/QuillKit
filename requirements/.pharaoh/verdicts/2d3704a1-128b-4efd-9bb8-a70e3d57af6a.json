@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "现状声明依次校验、布局、绘制、编码、释放，与 CPU 设计和 Preview 的零秒 Host 出图合同一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "预览准备资源并缓存同次输入，渲染入口负责从文档计算布局和光栅化，几何从当前绘制返回，资源结算绑定本次会话。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasRenderer.render 经 CpuRenderSession.draw 交付 PNG 和同次节点几何；Host 回归用真实独立视图编辑、展示刷新与工程 Canvas 验证交付。"
+    }
+  },
+  "schema": 2,
+  "need": "2d3704a1-128b-4efd-9bb8-a70e3d57af6a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d9057407f82948319140bafe5d527f270537e5f0bc8e0fdcbb524021816e710f"
+}

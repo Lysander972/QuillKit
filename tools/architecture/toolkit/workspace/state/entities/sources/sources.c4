@@ -1,0 +1,47 @@
+model {
+  extend toolkit.workspace.state.entities {
+    sources = container '工程来源与读取基准' {
+      #common
+      description '按稳定文件树装配来源、语义和读取基准。文件代只复用解析结果，素材正文从同代树取得。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/state/entities/sources'
+        boundedContext 'workspace'
+        domainLayer 'application'
+        resultCache ['workspace-file-generation', '脚本解析结果与 Canvas 资源元数据', '按同代只读实体复用解析结果，资源正文引用唯一文件树节点', '实体和文件代结束后由弱引用释放']
+        index ['workspace-file-generation', '图片 GUID 到资源实体的索引、工作簿行和颜色表解析结果', '经实体引用同代文件树节点，预览与诊断共用一次解析', '随文件代释放索引与引用']
+        directLifecycle 'workspace-file-generation'
+        aggregateLifecycle 'workspace-file-generation'
+        files ['src/toolkit/workspace/state/entities/sources/*.ts']
+        classes ['src/toolkit/workspace/state/entities/sources/EntitySources.ts#EntitySources']
+      }
+    }
+  }
+}
+model {
+  extend toolkit.workspace.state.entities.sources {
+    canvas_resources = container 'Canvas 资源事实读取' {
+      description '从显式快照读取资源、伴生元数据、工程设置及文件修订；只持有实体读取接口，视图和渲染共享纹理元数据解析。'
+      metadata { classes ['src/toolkit/workspace/state/entities/sources/EntityCanvasResources.ts#EntityCanvasResources'] }
+    }
+  }
+}
+model {
+  extend toolkit.workspace.state.entities.sources {
+    assembly = container '逻辑来源与单次归属装配' {
+      description 'LogicalEntitySources 按格式声明读取来源。EntityDeclarations 按输入文件与目录生成实体声明并记录同次归属；EntityAssembly 收集实体和诊断，通过实体目录登记父级并生成最终快照。归属查询交付只读集合，状态仅在本次装配内存续。'
+      metadata { classes ['src/toolkit/workspace/state/entities/sources/LogicalEntitySources.ts#LogicalEntitySources', 'src/toolkit/workspace/state/entities/sources/EntityAssembly.ts#EntityDeclarations', 'src/toolkit/workspace/state/entities/sources/EntityAssembly.ts#EntityAssembly'] }
+    }
+  }
+  toolkit.workspace.state.entities.sources -> toolkit.foundation.failures
+  toolkit.workspace.state.entities.sources -> toolkit.canvas.render '通过共享工作簿及颜色表读取器建立同代资源索引'
+  toolkit.workspace.state.entities.sources -> toolkit.foundation.hjson
+  toolkit.workspace.state.entities.sources -> toolkit.project.logic
+  toolkit.workspace.state.entities.sources -> toolkit.script.analysis.logic
+  toolkit.workspace.state.entities.sources -> toolkit.script.language.format.local_ast
+  toolkit.workspace.state.entities.sources -> toolkit.script.language.format.device_context
+  toolkit.workspace.state.entities.sources -> toolkit.script.language.format.first
+  toolkit.workspace.state.entities.sources -> toolkit.script.semantic
+  toolkit.workspace.state.entities.sources -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.state.entities.sources -> toolkit.workspace.state.files
+  toolkit.workspace.state.entities.sources -> toolkit.canvas.formats.logic '读取图片 GUID 的切片元数据'
+}

@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证覆盖实现承诺的一次目录枚举、受管预读、按索引装配、预算内并发，以及伴生变化后的新快照。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "用真实夹具拦截 PlatformFiles.directory/read，把归并次数和重叠读取对应到 EntitySources 只消费已发布树的设计。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "EntityScanTrace 与 EntityScanSteps 断言目录各一次且索引读取重叠；entity_runtime 断言未索引零件不装配、伴生每批一次、刷新后历史快照九宫格不变，以及并发实体读取零文件系统访问。"
+    }
+  },
+  "summary": "冷扫描归并与读取重叠由真实平台拦截和快照断言锁定。",
+  "agent": "cursor-agent",
+  "model": "grok",
+  "schema": 2,
+  "need": "02e85edd-74fe-4ab1-8500-8f3587142ef3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "330fe49e019402c82c8b542be6d4af35a1061325012a241a6529c0da72c21b31"
+}

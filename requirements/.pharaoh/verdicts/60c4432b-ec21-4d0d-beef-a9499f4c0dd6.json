@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "同一 Host 支持预览、语言连接与配置计划，保留开发清单中的 QuillKit 身份。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先检查协议与服务器表再交付写入计划，符合分目标安装和取消释放职责。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "SetupTargets 的三类目标均校验 quillkit，测试覆盖无效地址、损坏配置和用户级 Skill 写入。"
+    }
+  },
+  "schema": 2,
+  "need": "60c4432b-ec21-4d0d-beef-a9499f4c0dd6",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "00a532a701c273db0b6a9b1db5524fa00dc24997b95e81d8863db6c9a090a83e"
+}

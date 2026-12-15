@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "407c75eb-2b2b-4f4a-a4c9-00fef2ba6b0c",
+    "token": "e1e2ff3002e5233fde21014e697804dd17b92ea4bc26a1aaf5fdcf2d3b9c4a0f",
+    "snapshot": {
+      "head": "d6dd0a6b645bcc4265adacebc77d41d139c409c9",
+      "index": "488eb8a71ca11e85a383e36feec1e0b483265885",
+      "tree": "488eb8a71ca11e85a383e36feec1e0b483265885",
+      "parents": [
+        "d6dd0a6b645bcc4265adacebc77d41d139c409c9"
+      ]
+    },
+    "fingerprint": "e948131793f6b8c6e4395b6c06aedb6c861aa2556b6bb703d4d95a9f9428a00e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "eee656f80bffdf130921d8c437139479c3619e778192794362ee6a574138ab52",
+    "subjects": [
+      {
+        "id": "407c75eb-2b2b-4f4a-a4c9-00fef2ba6b0c",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "e948131793f6b8c6e4395b6c06aedb6c861aa2556b6bb703d4d95a9f9428a00e"
+      },
+      {
+        "id": "13edf708-91e8-4ea1-b7e9-0d3d33758373",
+        "type": "source",
+        "relation": "implements",
+        "hash": "13629ff68849a18b1d190efbfe9f0c2aa000067e4de5f49c5d0a56d521153e98"
+      },
+      {
+        "id": "fd19bc8b-5d68-4aed-bdcd-16cf776db3bc",
+        "type": "source",
+        "relation": "implements",
+        "hash": "60be93bcf51fc03a578ab512fc0f3b1ad4c5bb2b7e0cd91e53a3909359d5b855"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"两份来源分别限定工程原文与视图的读取，以及原生工具的编辑职责。解读覆盖测试源码、脚本、视图、普通文件及工程外路径。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从会话与工程归属推导提交权，解释 memory 仅是装配选择，保留统一注册和原生读交互。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"以失败时磁盘字节、同一工作区立即读取、工具可达性及资源关闭作为可观察边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"407c75eb-2b2b-4f4a-a4c9-00fef2ba6b0c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e948131793f6b8c6e4395b6c06aedb6c861aa2556b6bb703d4d95a9f9428a00e\"\n}\n",
+  "recordedAt": "2026-12-13T08:40:01.026Z"
+}

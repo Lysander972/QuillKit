@@ -1,0 +1,26 @@
+{
+  "status": "unavailable",
+  "platformContractRelativePath": "requirements/domains/toolkit-runtime/specification.rst",
+  "upstream": [
+    {
+      "repository": "https://github.com/Comfy-Org/workflow_templates",
+      "revision": "cdccb2ee7a7cd0baee4630cf7186283a98ab408f"
+    },
+    {
+      "repository": "https://github.com/Comfy-Org/ComfyUI",
+      "revision": "06c67806bcb36789a1e8e1278c6a764b389ff858"
+    }
+  ],
+  "workflows": [],
+  "examples": [
+    {
+      "settingsRelativePath": "comfy-cloud-z-image-turbo.settings.json",
+      "upstreamRevision": "5a0d3d5fe921e72d3dfcaa6627f45ee95bacd150",
+      "upstreamPaths": [
+        "benchmarks/image_z_image_turbo.json",
+        "blueprints/remove_background_birefnet.json"
+      ]
+    }
+  ],
+  "reason": "TODO: 在显式选定的 Comfy 提供者上验证 API graph、节点、模型、输入输出角色与真实产物后登记生产条目"
+}

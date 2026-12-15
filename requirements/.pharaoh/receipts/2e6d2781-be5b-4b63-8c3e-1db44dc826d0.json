@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2e6d2781-be5b-4b63-8c3e-1db44dc826d0",
+    "token": "59d67a170bbbffd772f20b082dc31c2e834725f9ad33647ac41e431937d9a396",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "tree": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "3aab0da0e340f72ca30b5d4640248db5fee6a5c73ed4d910c4470688c2ca850f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "219605ab280d5534cd63c5f0def4ce6d976d8120fb9ab35565f30556820203e4",
+    "subjects": [
+      {
+        "id": "2e6d2781-be5b-4b63-8c3e-1db44dc826d0",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "3aab0da0e340f72ca30b5d4640248db5fee6a5c73ed4d910c4470688c2ca850f"
+      },
+      {
+        "id": "7b748b0b-fe50-4e66-91b1-ce1465dbc0f7",
+        "type": "design",
+        "relation": "implements",
+        "hash": "ea427c4658e8eedd46384c4c9667e120ce00ef41daa44b2a110b36b984b75bc9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现与上游设计一致：RichTextParser 处理反斜杠 n 换行，CpuCanvasNodes 将 lineSpacing 转为段落行高并上下均分，字形轮廓/填充与段落装饰阴影分工与设计相符。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"从设计行距公式到 CanvasKit 段落系数的映射在实现一句带过，未写清百分之一字号单位的换算细节。\",\n      \"suggestion\": \"在实现正文补一行 lineSpacing 到 CanvasKit 段落系数的换算公式，与设计百分之一字号单位对齐。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"上游含像素级 Gherkin；实现声明类名与行为，假定既有 canvas 测试覆盖行距场景，本条未复述测试结果。\",\n      \"suggestion\": \"引用承载 TextPro 行距 Gherkin 的测试文件或场景标题。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2e6d2781-be5b-4b63-8c3e-1db44dc826d0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3aab0da0e340f72ca30b5d4640248db5fee6a5c73ed4d910c4470688c2ca850f\"\n}\n",
+  "recordedAt": "2026-12-07T20:20:39.596Z"
+}

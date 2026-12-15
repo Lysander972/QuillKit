@@ -1,0 +1,33 @@
+begincodeV2
+private:1
+name:ReadLevelExecution
+return:Dict execution
+lines:
+Dict execution=fun create.dict()
+String phase=act 1101./logical.GetLevelPhase()
+Bool inLevel=fun string.equal(var page_state:String level)
+Bool settled=fun string.equal(var page_transition_kind:String none)
+Bool debugClosed=fun bool.not(var debug_paused)
+Float operationCount=varf List.operation_stack.count()
+Bool operationClosed=fun float.lte(var operationCount:Float 0)
+Bool advance=fun bool.and2(var inLevel:var settled:var debugClosed:var operationClosed)
+Bool playing=fun string.equal(var phase:String playing)
+Bool result=act 1101.this.IsResultPhase(var phase)
+Bool draining=fun float.lt(var result_wait_elapsed:Float 2)
+Bool draining=fun bool.and(var result:var draining)
+Bool live=fun bool.or(var playing:var draining)
+Bool live=fun bool.and(var live:var advance)
+Bool tutorialActive=varf Dict.tutorial_view.contains(String action)
+Bool freePlay=fun bool.not(var tutorialActive)
+Bool logic=fun bool.and1(var playing:var advance:var freePlay)
+String playbackState=varf Dict.solution_playback.readString(String state:Bool 1)
+Bool replayPlaying=fun string.equal(var playbackState:String playing)
+Bool replayFinished=fun string.equal(var playbackState:String finished)
+Bool replaySceneActive=fun bool.or(var replayPlaying:var replayFinished)
+Bool showingSolution=fun string.equal(var phase:String solution_show)
+Bool replayRunning=fun bool.and1(var advance:var showingSolution:var replaySceneActive)
+varf Dict.execution.insert(String replayRunning:var replayRunning)
+varf Dict.execution.insert(String advance:var advance)
+varf Dict.execution.insert(String logicRunning:var logic)
+varf Dict.execution.insert(String presentationRunning:var live)
+endcode

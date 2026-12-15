@@ -1,0 +1,48 @@
+begincodeV2
+private:1
+name:NavigateLevelPage
+params:Long direction
+lines:
+Bool allowed=act 1101.this.CanBrowseLevels()
+if{fun bool.not(var allowed)
+  fun break()
+}
+Long nextPage=fun long.add(var level_page:var direction)
+Float count=varf List.level_ids.count()
+Float capacity=varf Long.level_page_capacity.toFloat()
+Float pages=fun float.division(var count:var capacity)
+Float pages=varf Float.pages.ceiling()
+Long pageCount=varf Float.pages.toLong()
+if{fun long.gte(var nextPage:Long 0)
+  if{fun long.lt(var nextPage:var pageCount)
+    Bool level_page_pressed=fun create.bool(Bool 0)
+    Bool level_page_tap=fun create.bool(Bool 0)
+    Long level_page=fun create.long(var nextPage)
+    Long firstIndex=fun long.multiply(var level_page:var level_page_capacity)
+    varf Dict.save_data.insert(String levelSelectIndex:var firstIndex)
+    fun map.localSave()
+    Long level_transition_direction=fun create.long(var direction)
+    Float level_transition_time=fun create.float(Float 0)
+    Bool level_transition=fun create.bool(Bool 1)
+    if{fun long.equal(var level_active_panel:Long 0)
+      Long level_panel_page1=fun create.long(var nextPage)
+    }
+    if{fun long.equal(var level_active_panel:Long 1)
+      Long level_panel_page0=fun create.long(var nextPage)
+    }
+    act 1101.this.RefreshLevels()
+    UIRect viewport=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout)
+    Vector3 size=varf UIRect.viewport.getSize()
+    Float width=varf Vector3.size.x()
+    Float directionFloat=varf Long.direction.toFloat()
+    Float startX=fun float.multiply(var width:var directionFloat)
+    Vector3 startPos=fun creatVariable.Vector3(var startX:Float 0:Float 0)
+    UIRect target=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout/LevelGrid2)
+    if{fun long.equal(var level_active_panel:Long 1)
+      UIRect target=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout/LevelGrid)
+    }
+    varf UIRect.target.setCanvasPos(var startPos)
+    varf UIRect.target.active(Bool 1)
+  }
+}
+endcode

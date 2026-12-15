@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "2d3704a1-128b-4efd-9bb8-a70e3d57af6a",
+    "token": "6080ff586bd0a09b4fa49f17d17bc1c48af95b39f43906d2e9ebd1e450149838",
+    "snapshot": {
+      "head": "abab3cd7cf68dc95a030a27f8d6bf1e81fa6d0d3",
+      "index": "fa95b796940aaf1968f95b21b1cf5d8771ce97b3",
+      "tree": "fa95b796940aaf1968f95b21b1cf5d8771ce97b3",
+      "parents": [
+        "abab3cd7cf68dc95a030a27f8d6bf1e81fa6d0d3"
+      ]
+    },
+    "fingerprint": "d9057407f82948319140bafe5d527f270537e5f0bc8e0fdcbb524021816e710f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "87232fd3543e052646318dab40d5d197ded1112cde33aeb15430dfe78271a24d",
+    "subjects": [
+      {
+        "id": "2d3704a1-128b-4efd-9bb8-a70e3d57af6a",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "d9057407f82948319140bafe5d527f270537e5f0bc8e0fdcbb524021816e710f"
+      },
+      {
+        "id": "0ed567d3-6e1b-450d-8f13-d682aa1583f3",
+        "type": "design",
+        "relation": "implements",
+        "hash": "de6d20faa188893433e9a770b7a11c3d702aa8de8dbd256f46fb5897edae7df4"
+      },
+      {
+        "id": "399c6d45-82d4-440f-b0ff-4340fd89847e",
+        "type": "design",
+        "relation": "implements",
+        "hash": "8aea7393557f056eee45e0dae127ddb5939bb81004601eb5631261b36fd60b1f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"现状声明依次校验、布局、绘制、编码、释放，与 CPU 设计和 Preview 的零秒 Host 出图合同一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"预览准备资源并缓存同次输入，渲染入口负责从文档计算布局和光栅化，几何从当前绘制返回，资源结算绑定本次会话。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CanvasRenderer.render 经 CpuRenderSession.draw 交付 PNG 和同次节点几何；Host 回归用真实独立视图编辑、展示刷新与工程 Canvas 验证交付。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2d3704a1-128b-4efd-9bb8-a70e3d57af6a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d9057407f82948319140bafe5d527f270537e5f0bc8e0fdcbb524021816e710f\"\n}\n",
+  "recordedAt": "2026-12-07T13:31:15.621Z"
+}

@@ -1,0 +1,17 @@
+begincodeV2
+name:ApplySkin
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String skin)
+  Float index=varf Long.skin_selected.toFloat()
+  Dict theme=varf List.skin_catalog.readDict(var index)
+  String resourceId=varf Dict.theme.readString(String resource:Bool 1)
+  Long owned=act 1101.this.GetResource(var resourceId)
+  if{fun long.gt(var owned:Long 0)
+    varf Dict.save_data.insert(String skinId:var skin_selected)
+    fun map.localSave()
+    act 1101.this.RefreshSkin()
+  }
+}
+endcode

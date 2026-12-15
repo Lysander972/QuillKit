@@ -1,0 +1,26 @@
+model {
+  extend toolkit.assets.delivery.image_processing {
+    processing = container '贴图合成、产物校验与切片预览' {
+      #common
+      description '按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有 CanvasDocument 并复用 CPU toolkit.canvas.render。'
+      metadata {
+        sourcePath 'src/toolkit/assets/delivery/image_processing/processing'
+        boundedContext 'assets'
+        domainLayer 'application'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/assets/delivery/image_processing/processing/*.ts']
+      }
+      inspection = container '确定性合成与内容校验' {
+
+        description '九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。普通图片校验实际格式、尺寸和 alpha，Spine 按整组资源校验关联和动作。'
+        metadata { interfaces ['src/toolkit/assets/delivery/image_processing/processing/AssetProcessing.ts#AssetProcessing'] }
+      }
+      slice = container 'Canvas 九宫格预览' {
+
+        description '输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。模板像素几何转换为候选 PNG 的比例切片元数据，与 CanvasDocument 一起交给唯一 CPU toolkit.canvas.render 输出多尺寸 PNG。'
+        metadata { signatures ['src/toolkit/assets/delivery/image_processing/processing/AssetProcessing.ts#AssetProcessing.renderSlice'] }
+      }
+    }
+  }
+}

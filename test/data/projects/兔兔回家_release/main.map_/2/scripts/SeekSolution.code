@@ -1,0 +1,7 @@
+begincodeV2
+name:SeekSolution
+params:Long targetStep
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.SeekSolution(var targetStep)
+endcode

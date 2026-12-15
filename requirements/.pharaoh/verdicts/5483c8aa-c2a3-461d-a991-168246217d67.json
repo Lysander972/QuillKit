@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实际配置入口执行 TOML 字段和名称检查，文档构建成功后调用同一检查器处理正文。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "名称映射维护条目身份，生成文档结构用于隔离代码及元数据，合并保留已有直接关系。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CheckConfiguration 与 RequirementsCli 的实际调用以及需求构建输出可定位字段、引用和关系检查。"
+    }
+  },
+  "schema": 2,
+  "need": "5483c8aa-c2a3-461d-a991-168246217d67",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "6f40458f5bbe7dde823bdc882f87edae1446f7cb3e5b8fdba73993662e688f54"
+}

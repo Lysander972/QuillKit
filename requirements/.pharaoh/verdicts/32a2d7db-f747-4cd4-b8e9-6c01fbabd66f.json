@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "引文对应本会话全量测试、解释必要性、根治耗时和自愈要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "背景将实际测量、耗时解释与环境自愈连在同一目标下。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原话可与当前用户消息逐段核对，正文没有把优化计划声明为完成。"
+    }
+  },
+  "schema": 2,
+  "need": "32a2d7db-f747-4cd4-b8e9-6c01fbabd66f",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "6a06752a129054a84cf82fec2dbcd31d4815597de012606e004490f79031629a"
+}

@@ -1,0 +1,24 @@
+{
+  "agent": "Codex",
+  "model": "unknown",
+  "summary": "Sphinx 和 Gherkin AST 入口按配置锁定结果选择 uv 项目环境。",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现保留 RequirementsSphinx 和 ExecutableRequirements 的唯一 uv run 入口，并将快照路径与环境路径分别传递。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "项目文件和锁完全一致时复用准备好的根环境，历史配置变化时仍由该快照的 uv 项目自愈，避免把受检内容换成当前工作树。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "真实 HEAD/index 锁文件测试通过，完整 Vitest 回归通过并记录需求安装次数下降。"
+    }
+  },
+  "schema": 2,
+  "need": "79dcf66a-1d12-4cb4-84af-4e21bde4f14a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "6ae80fd835385b31eae97fd48b194528a554766b2bf96e31f503cf16b78d0812"
+}

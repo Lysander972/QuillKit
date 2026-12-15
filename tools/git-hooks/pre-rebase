@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+sh tools/git-hooks/workspace-prepare
+if [ -n "$2" ]; then
+  node tools/workspace.mjs exec -- pnpm requirements rewrite-start "$2"
+else
+  node tools/workspace.mjs exec -- pnpm requirements rewrite-start
+fi

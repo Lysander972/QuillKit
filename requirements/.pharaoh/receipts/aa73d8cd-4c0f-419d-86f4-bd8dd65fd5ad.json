@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "aa73d8cd-4c0f-419d-86f4-bd8dd65fd5ad",
+    "token": "2017f5540135a12897f440016554bf44e4d6cd4a18b19a59c967f838b43a2dcd",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "cbf7d7cb002b92c9f0e5015c020aa81124b5be62e23e4378b6cbec19771415b1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b95edc98765b77a7d564c516c1c33aaea92a03c076666ca37bbe34a6ceb7a206",
+    "subjects": [
+      {
+        "id": "aa73d8cd-4c0f-419d-86f4-bd8dd65fd5ad",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "cbf7d7cb002b92c9f0e5015c020aa81124b5be62e23e4378b6cbec19771415b1"
+      },
+      {
+        "id": "49d88732-b7a4-41da-9f12-dfc882b95114",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "0dd10b2de731c3c34c3e7a1b90371a84b85de40cf79b2d03f7ef3abc7aa3150b"
+      },
+      {
+        "id": "9041cc73-ddbc-47e3-87e9-a92687490012",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "a5eafbd3add2500b1c429c93327cbd833b300581acb358821753780e7b9d343a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。\",\n      \"suggestion\": \"可补一句未选方案及拒绝理由。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"在唯一 PatchMatcher 中恢复旧版匹配阶段：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"aa73d8cd-4c0f-419d-86f4-bd8dd65fd5ad\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cbf7d7cb002b92c9f0e5015c020aa81124b5be62e23e4378b6cbec19771415b1\"\n}\n",
+  "recordedAt": "2026-12-07T22:32:46.349Z"
+}

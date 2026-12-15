@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "5276f7a3-ba3d-4d2e-a6c3-c3016884de81",
+    "token": "31a8eb7d5a81cc3cfdca930ac24b4c9a29796ea8d4f0a0541edd78447ae772cc",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "044525396bffd3096593742705dcb8e2b67ba9b184039965a2babda34b108075",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "708a56d23ca0998da56fd71daa9487a9179e506e02e963661ac639a63e7e2385",
+    "subjects": [
+      {
+        "id": "5276f7a3-ba3d-4d2e-a6c3-c3016884de81",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "044525396bffd3096593742705dcb8e2b67ba9b184039965a2babda34b108075"
+      },
+      {
+        "id": "9486cf18-1a3b-4a34-b8c4-4d6fc27dbecf",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "77d59c0025eaaf8d021792e45b462e8893980122533a79f73a7a3633a13e2ff1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证覆盖产品位图、容器和视图图标，也包含首页与分享图检查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"分开验证原始文件可解码、安装路径可读及图形辨识度，可发现路径正确但内容错误。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"VSIX 集成测试沿安装路径比对三处字节。分享图预览可见 QuillKit 和技术定位，图形保持 Q 形轮廓。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5276f7a3-ba3d-4d2e-a6c3-c3016884de81\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"044525396bffd3096593742705dcb8e2b67ba9b184039965a2babda34b108075\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.782Z"
+}

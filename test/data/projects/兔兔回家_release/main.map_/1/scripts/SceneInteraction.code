@@ -1,0 +1,14 @@
+begincodeV2
+private:1
+name:SceneInteraction
+params:String layer,Long x,Long y,Float at,Bool impact,String action
+return:Dict interaction
+lines:
+Dict interaction=fun create.dict()
+varf Dict.interaction.insert(String layer:var layer)
+varf Dict.interaction.insert(String x:var x)
+varf Dict.interaction.insert(String y:var y)
+varf Dict.interaction.insert(String at:var at)
+varf Dict.interaction.insert(String impact:var impact)
+varf Dict.interaction.insert(String action:var action)
+endcode

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "枚举实现条目约束设计校验阶段和节点投影，复用原生字段的声明并保留输入文档，和本次加明的字体输入规则分别作用于文档与资源。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "以持久化整数的枚举域作为校验边界，布局、特性和文字对齐消费同一成员，避免校验认可而绘制未知的值。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasDocumentValidator 的枚举检查在 CpuCanvasLayout 前执行，CPU 阶段边界以真实渲染入口覆盖合法枚举及越界输入。"
+    }
+  },
+  "schema": 2,
+  "need": "464b914f-6690-4b76-86ff-82913e76606e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "dec132c9e7d158497ecac85ecb7bb6048040b5c94f5992c21739939e6cc41685"
+}

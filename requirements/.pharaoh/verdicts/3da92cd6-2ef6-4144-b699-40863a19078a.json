@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "选型同时落实源码来源追踪和恒定条件检测，继续使用可复现的本机检查。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "既有 TestEvidenceRules 收集具名读入口，Semgrep 扩充命名空间及局部赋值，SonarJS 复用已锁定的断言分析。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "根依赖已锁定 SonarJS，Semgrep 版本和解析出的依赖落在 uv 锁中，规则原生测试与门禁读取同一 YAML。"
+    }
+  },
+  "schema": 2,
+  "need": "3da92cd6-2ef6-4144-b699-40863a19078a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9836d181f04fef89cb199bebb70bf9696bd9bca1dd0db2933ec3b3ccdb3998c3"
+}

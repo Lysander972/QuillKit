@@ -1,0 +1,125 @@
+
+import_source.png
+size: 648,610
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: false
+  xy: 428, 1
+  size: 219, 178
+  orig: 219, 178
+  offset: 0, 0
+  index: -1
+body.x
+  rotate: true
+  xy: 182, 1
+  size: 293, 244
+  orig: 293, 244
+  offset: 0, 0
+  index: -1
+bush_l
+  rotate: true
+  xy: 61, 550
+  size: 34, 54
+  orig: 34, 54
+  offset: 0, 0
+  index: -1
+bush_l.x
+  rotate: false
+  xy: 395, 453
+  size: 54, 69
+  orig: 54, 69
+  offset: 0, 0
+  index: -1
+bush_r
+  rotate: true
+  xy: 86, 453
+  size: 90, 69
+  orig: 90, 69
+  offset: 0, 0
+  index: -1
+comb
+  rotate: false
+  xy: 283, 453
+  size: 110, 72
+  orig: 110, 72
+  offset: 0, 0
+  index: -1
+comb.x
+  rotate: true
+  xy: 1, 313
+  size: 138, 106
+  orig: 138, 106
+  offset: 0, 0
+  index: -1
+dipper
+  rotate: false
+  xy: 451, 453
+  size: 116, 64
+  orig: 116, 64
+  offset: 0, 0
+  index: -1
+door
+  rotate: false
+  xy: 109, 313
+  size: 117, 114
+  orig: 117, 114
+  offset: 0, 0
+  index: -1
+drip
+  rotate: false
+  xy: 239, 453
+  size: 42, 76
+  orig: 42, 76
+  offset: 0, 0
+  index: -1
+drip.x
+  rotate: false
+  xy: 228, 313
+  size: 87, 108
+  orig: 87, 108
+  offset: 0, 0
+  index: -1
+ear_l
+  rotate: true
+  xy: 1, 550
+  size: 59, 58
+  orig: 59, 58
+  offset: 0, 0
+  index: -1
+ear_l.x
+  rotate: false
+  xy: 157, 453
+  size: 80, 79
+  orig: 80, 79
+  offset: 0, 0
+  index: -1
+ear_r
+  rotate: true
+  xy: 569, 453
+  size: 61, 61
+  orig: 61, 61
+  offset: 0, 0
+  index: -1
+ear_r.x
+  rotate: true
+  xy: 1, 453
+  size: 95, 83
+  orig: 95, 83
+  offset: 0, 0
+  index: -1
+ground
+  rotate: false
+  xy: 317, 313
+  size: 275, 103
+  orig: 275, 103
+  offset: 0, 0
+  index: -1
+ground.x
+  rotate: true
+  xy: 1, 1
+  size: 310, 179
+  orig: 310, 179
+  offset: 0, 0
+  index: -1

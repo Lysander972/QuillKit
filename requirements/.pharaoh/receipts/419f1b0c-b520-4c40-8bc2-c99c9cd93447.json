@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "419f1b0c-b520-4c40-8bc2-c99c9cd93447",
+    "token": "391a0700cfe2632ca75af3d23e19e24dfc0af5bcfe925628d1802d67f9ff0b82",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "b457de82ba201aabedfd2d868d6c981f811660c53e9079903a219f5e0478302f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d97770852985667366e8e9b9a2b9828c80a9aea6840568480824f8380ec03cac",
+    "subjects": [
+      {
+        "id": "419f1b0c-b520-4c40-8bc2-c99c9cd93447",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "b457de82ba201aabedfd2d868d6c981f811660c53e9079903a219f5e0478302f"
+      },
+      {
+        "id": "f706dc30-dd25-487c-abf9-3a16a79e1158",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "235ad56fb2436d29779be232eaf84a8e2b278042c8676355329568301b42b83b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"由视图全局声明确定变量类型，区分标量值、引用身份和未绑定状态。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"初值在每次执行重新配置，Long 格式保留精度，类型与标识共同决定引用相等。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"GameTestGlobals.configure 和 assertions 贯穿值构造与比较，GameScriptTests.run 只接收当前视图和语法能力，双模式场景核对同一初值。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"419f1b0c-b520-4c40-8bc2-c99c9cd93447\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b457de82ba201aabedfd2d868d6c981f811660c53e9079903a219f5e0478302f\"\n}\n",
+  "recordedAt": "2026-12-13T17:35:28.457Z"
+}

@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证条目沿用实现要求的正式根 ESLint 配置，验证共享目标与共享 mock 的诊断，以及每用例独占目录和替身的放行结果。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "场景分别传入可运行的 ESLint 输入并断言诊断位置或无诊断，区分规则拒绝和正常隔离两条路径。BDD 文件输入同时验证扩展扫描所用的配置。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "定稿的正式 BDD 入口执行含十个场景的 RST 块通过，覆盖 BDD 中的夹具写入、Host 自愈、并发套件复用目录和共享替身。两份现有门禁测试共三十三例通过。"
+    }
+  },
+  "agent": "Codex",
+  "model": "GPT-6",
+  "schema": 2,
+  "need": "6dbe3599-e22b-430f-9c94-f328384eb84c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "aa5e39f3f881cbea6da355214b6cc2de325bfb4a93896c47124293bca310ed3b"
+}

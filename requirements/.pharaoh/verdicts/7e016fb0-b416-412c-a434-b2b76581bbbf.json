@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "完整核对两个直接来源，覆盖隐藏选项不可忽略或覆写、根 pnpm 到 Node 的启动链以及新增 cmd 全面禁止和 AGENTS 唯一入口要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从反复弹窗推导受维护入口的导入、传递和实际参数约束，从彻底禁止 cmd 推导隐藏窗口仍须拒绝解释器，并明确用接受与拒绝程序验收。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "BackgroundProcess 检查作用域引用与实际选项，BackgroundScripts 检查脚本 AST；Windows 真实 pnpm 多层转发、失败退出和解释器拒绝测试对应正文各项行为。"
+    }
+  },
+  "schema": 2,
+  "need": "7e016fb0-b416-412c-a434-b2b76581bbbf",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f1780392b1ffa5f8ed6fc5356d9b368fbb240a68e03d08730cabb41ac750254a"
+}

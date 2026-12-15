@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "工作区读取与发布仍共享队列，同代编译和字体资源仍归诊断与静态资源服务。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "新增的 reconcile 标识只影响何时核对文件版本。源代不变仍沿用已有产物，诊断跟随源代而非观察事件。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "投影变化仅为 ProjectEntities.refresh 的核对参数。复核 WorkspaceUpdates.refresh 按 sourceChanged 通知诊断，Host 与实体回归验证内存和文件模式。"
+    }
+  },
+  "schema": 2,
+  "need": "26fe97c4-a84f-4c51-8d22-088ea24e9b2a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "a128c498f0d95e877f542d3ef98482da947aa0c14641f252125b2af3027e854b"
+}

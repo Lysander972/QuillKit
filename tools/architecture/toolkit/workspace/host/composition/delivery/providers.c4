@@ -1,0 +1,20 @@
+model {
+  toolkit.workspace.host.composition.providers -> specifications.runtime
+  toolkit.workspace.host.composition.providers -> toolkit.foundation.failures '声明交付服务装配失败类型'
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.compute.performance '计量文件交付耗时'
+  extend toolkit.workspace.host.composition {
+    providers = container '交付服务注册' {
+      #common
+      description '在唯一 Nest 工作区上下文内注册交付层服务。所有提供者共享文件代、计算池和资源释放栈。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/host/composition/delivery'
+        boundedContext 'host'
+        domainLayer 'composition'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/host/composition/delivery/*.ts']
+        staticMethods ['src/toolkit/workspace/host/composition/delivery/DeliveryProviders.ts#DeliveryProviders.register']
+      }
+    }
+  }
+}

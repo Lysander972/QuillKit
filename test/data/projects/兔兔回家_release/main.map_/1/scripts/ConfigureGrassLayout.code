@@ -1,0 +1,109 @@
+begincodeV2
+private:1
+name:ConfigureGrassLayout
+params:Dict definition
+lines:
+Dict orientationGrid=varf Dict.definition.readDict(String grid:Bool 1)
+Long orientationWidth=varf Dict.orientationGrid.readLong(String width:Bool 1)
+Long orientationHeight=varf Dict.orientationGrid.readLong(String height:Bool 1)
+// 宽大于高时顺时针旋转地图，逻辑坐标随棋盘一并旋转。
+if{fun long.gt(var orientationWidth:var orientationHeight)
+  Dict orientationLayers=varf Dict.definition.readDict(String layers:Bool 1)
+  String orientationTerrain=fun create.string(String terrain)
+  String orientationObstacle=fun create.string(String obstacle)
+  String orientationMarker=fun create.string(String marker)
+  String orientationUnit=fun create.string(String unit)
+  String orientationGadget=fun create.string(String gadget)
+  String orientationGoal=fun create.string(String goal)
+  List orientationLayerNames=fun create.list6(var orientationTerrain:var orientationObstacle:var orientationMarker:var orientationUnit:var orientationGadget:var orientationGoal)
+  Long orientationLayerCursor=fun create.long(Long 0)
+  Bool orientationLayerLoop=fun long.lt(var orientationLayerCursor:Long 6)
+  while{fun create.bool(var orientationLayerLoop)
+    Float orientationLayerIndex=varf Long.orientationLayerCursor.toFloat()
+    String orientationLayerName=varf List.orientationLayerNames.readString(var orientationLayerIndex)
+    Dict orientationLayer=varf Dict.orientationLayers.readDict(var orientationLayerName:Bool 1)
+    List orientationItems=varf Dict.orientationLayer.readList(String items:Bool 1)
+    Long orientationItemCursor=fun create.long(Long 0)
+    Float orientationItemCountFloat=varf List.orientationItems.count()
+    Long orientationItemCount=varf Float.orientationItemCountFloat.toLong()
+    Bool orientationItemLoop=fun long.lt(var orientationItemCursor:var orientationItemCount)
+    while{fun create.bool(var orientationItemLoop)
+      Float orientationItemIndex=varf Long.orientationItemCursor.toFloat()
+      Dict orientationItem=varf List.orientationItems.readDict(var orientationItemIndex)
+      List orientationPosition=varf Dict.orientationItem.readList(String pos:Bool 1)
+      Long orientationX=varf List.orientationPosition.readLong(Float 0)
+      Long orientationY=varf List.orientationPosition.readLong(Float 1)
+      Long rotatedX=fun long.add(var orientationHeight:Long -1)
+      Long rotatedX=fun long.minus(var rotatedX:var orientationY)
+      Long rotatedY=fun create.long(var orientationX)
+      List rotatedPosition=fun create.list2(var rotatedX:var rotatedY)
+      varf Dict.orientationItem.insert(String pos:var rotatedPosition)
+      if{fun string.equal(var orientationLayerName:String gadget)
+        if{varf Dict.orientationItem.contains(String dest)
+          List orientationDestination=varf Dict.orientationItem.readList(String dest:Bool 1)
+          Long destinationX=varf List.orientationDestination.readLong(Float 0)
+          Long destinationY=varf List.orientationDestination.readLong(Float 1)
+          Long rotatedDestinationX=fun long.add(var orientationHeight:Long -1)
+          Long rotatedDestinationX=fun long.minus(var rotatedDestinationX:var destinationY)
+          Long rotatedDestinationY=fun create.long(var destinationX)
+          List rotatedDestination=fun create.list2(var rotatedDestinationX:var rotatedDestinationY)
+          varf Dict.orientationItem.insert(String dest:var rotatedDestination)
+        }
+      }
+      if{fun string.equal(var orientationLayerName:String terrain)
+        if{varf Dict.orientationItem.contains(String exit)
+          String orientationExit=varf Dict.orientationItem.readString(String exit:Bool 1)
+          String rotatedExit=fun create.string(var orientationExit)
+          if{fun string.equal(var orientationExit:String left)
+            String rotatedExit=fun create.string(String up)
+          }
+          if{fun string.equal(var orientationExit:String right)
+            String rotatedExit=fun create.string(String down)
+          }
+          if{fun string.equal(var orientationExit:String up)
+            String rotatedExit=fun create.string(String right)
+          }
+          if{fun string.equal(var orientationExit:String down)
+            String rotatedExit=fun create.string(String left)
+          }
+          varf Dict.orientationItem.insert(String exit:var rotatedExit)
+        }
+      }
+      varf Long.orientationItemCursor.addEqual(Long 1)
+      Bool orientationItemLoop=fun long.lt(var orientationItemCursor:var orientationItemCount)
+    }
+    varf Long.orientationLayerCursor.addEqual(Long 1)
+    Bool orientationLayerLoop=fun long.lt(var orientationLayerCursor:Long 6)
+  }
+  Long landscapeWidth=fun create.long(var orientationHeight)
+  Long landscapeHeight=fun create.long(var orientationWidth)
+  varf Dict.orientationGrid.insert(String width:var landscapeWidth)
+  varf Dict.orientationGrid.insert(String height:var landscapeHeight)
+}
+// 普通障碍的原始格子固定无草地；房子与次数石头显示草地。碎裂、撤销与恢复存档均不改变该布局。
+List grassless_cells=fun create.list()
+Dict grid=varf Dict.definition.readDict(String grid:Bool 1)
+Long width=varf Dict.grid.readLong(String width:Bool 1)
+Dict layers=varf Dict.definition.readDict(String layers:Bool 1)
+Dict layer=varf Dict.layers.readDict(String obstacle:Bool 1)
+List items=varf Dict.layer.readList(String items:Bool 1)
+Float count=varf List.items.count()
+Float cursor=fun create.float(Float 0)
+while{fun float.lt(var cursor:var count)
+  Dict item=varf List.items.readDict(var cursor)
+  Bool counted=fun create.bool(Bool 0)
+  if{varf Dict.item.contains(String type)
+    String obstacleType=varf Dict.item.readString(String type:Bool 1)
+    Bool counted=fun string.equal(var obstacleType:String counted)
+  }
+  if{fun bool.not(var counted)
+    List position=varf Dict.item.readList(String pos:Bool 1)
+    Long x=varf List.position.readLong(Float 0)
+    Long y=varf List.position.readLong(Float 1)
+    Long index=fun long.multiply(var y:var width)
+    Long index=fun long.add(var index:var x)
+    varf List.grassless_cells.add(var index)
+  }
+  varf Float.cursor.addEqual(Float 1)
+}
+endcode

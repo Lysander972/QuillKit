@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "真实 HTTP 测试覆盖实现条目的初始化说明及视图、查询、资产参数原文交付。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "用二进制写回结果、字面名称查询和前端真实握手直接观察语义，避免检查实现字符。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "定向回归中原文参数与前端 Host 测试通过，说明可从协议初始化读取而且字面和正文保持正确。"
+    }
+  },
+  "schema": 2,
+  "need": "84943ebe-9446-4ca7-913a-7d257aeab85b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "ece104b2e8bc8ff3aae85233cde4ebb1dc2b00d4cc384ca82493fb4b16b58f74"
+}

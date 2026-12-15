@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留了文件目标与 mock 状态两条隔离约束，原始语料只读，真实文件验收在专属工作区。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原文的并发目的落实为共享路径和测试替身的边界，工具选型留给设计。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正文明确了禁止写目标和独占场景的可观察行为。"
+    }
+  },
+  "schema": 2,
+  "need": "a321bf58-b111-4d10-a72c-ba67ca8e5845",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "da82d987b1341f94e00ba6ec0964d407ac28534e85f9bfd07b6e504b84c0593c"
+}

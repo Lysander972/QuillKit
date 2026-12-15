@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "d906d215-9055-46a3-8131-e0f56a048d92",
+    "token": "9c0159f87e00fd039584e989bf10c4f8ebc2b7fd1da98c7d429c5edc125a4b2a",
+    "snapshot": {
+      "head": "5eb02b4b7da8d2465084253cf0cece8831349891",
+      "index": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "tree": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "parents": [
+        "5eb02b4b7da8d2465084253cf0cece8831349891"
+      ]
+    },
+    "fingerprint": "0a0ac0acf35f4238303861ae8881b37ef24793d20f1e8a3e7c4252a9a8531674",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "00352977e83aae24680ea6e770872d107877fcf023e5307904c38a031dbe1791",
+    "subjects": [
+      {
+        "id": "d906d215-9055-46a3-8131-e0f56a048d92",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "0a0ac0acf35f4238303861ae8881b37ef24793d20f1e8a3e7c4252a9a8531674"
+      },
+      {
+        "id": "e54cf704-2749-4779-a87e-008b290b6315",
+        "type": "design",
+        "relation": "implements",
+        "hash": "f643b9991ea8331e8b6dcdf52875f648a3fae4b7ae820ba03e5dbe460489dbd3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"领域注册与进程装配职责对应目录设计\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"共用块结构避免再次解析，诊断经 IPC 返回\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"注册签名与执行器的显式 register 参数相符\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d906d215-9055-46a3-8131-e0f56a048d92\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0a0ac0acf35f4238303861ae8881b37ef24793d20f1e8a3e7c4252a9a8531674\"\n}\n",
+  "recordedAt": "2026-12-15T10:53:41.640Z"
+}

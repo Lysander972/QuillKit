@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "4daaa620-4afb-442f-b215-45a63f4bfc32",
+    "token": "17647a7655bdd4453124e14e97dd3795d419f4728d4ae46c4afb3d89f8b1b9a5",
+    "snapshot": {
+      "head": "38955951b287d9dd209c0130e61342569dd057c5",
+      "index": "0cbd72ff51462dad6790894cb3b51146e23eb3d4",
+      "tree": "0cbd72ff51462dad6790894cb3b51146e23eb3d4",
+      "parents": [
+        "38955951b287d9dd209c0130e61342569dd057c5"
+      ]
+    },
+    "fingerprint": "be1476d4a3bac9e5d6b88b35582a69685fa8baca55acdf2fb36b0fd4474fabde",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "492fe3fdef83536c423d8f6ede788f3d1426a9641badd887234b3ee6a9c0b957",
+    "subjects": [
+      {
+        "id": "4daaa620-4afb-442f-b215-45a63f4bfc32",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "be1476d4a3bac9e5d6b88b35582a69685fa8baca55acdf2fb36b0fd4474fabde"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"用户指定移除 workspace_status、read_view，要求原生文件工具与 MCP/Pi 分别发布子集；四项逐点保留范围和真实入口验收。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原文只记录需要保持的外部行为。标准客户端使用已交付文件、Pi 使用原生虚拟文件的表述保留了深度集成的实际读取条件。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RuntimeMcpSteps 验证旧名无法枚举或调用，Pi 发行包断言回环与会话工具名单，随后使用原生 read 和 edit 验证内容及写回。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4daaa620-4afb-442f-b215-45a63f4bfc32\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"be1476d4a3bac9e5d6b88b35582a69685fa8baca55acdf2fb36b0fd4474fabde\"\n}\n",
+  "recordedAt": "2026-12-11T18:35:42.744Z"
+}

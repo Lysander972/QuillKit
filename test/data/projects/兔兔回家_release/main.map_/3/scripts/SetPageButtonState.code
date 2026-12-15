@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:SetPageButtonState
+params:String path,Bool available
+lines:
+String availablePath=fun string.Format1(String %1/Surface/Available:var path)
+UIRect availableSurface=varf Canvas.level_select_canvas.readUIRect(var availablePath)
+String unavailablePath=fun string.Format1(String %1/Surface/Unavailable:var path)
+UIRect unavailableSurface=varf Canvas.level_select_canvas.readUIRect(var unavailablePath)
+Bool unavailable=fun bool.not(var available)
+varf UIRect.availableSurface.active(var available)
+varf UIRect.unavailableSurface.active(var unavailable)
+endcode

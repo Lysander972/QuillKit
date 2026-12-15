@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "无直接上游。原话要求旧版 Mask 用 Unity Mask，并否定已知错误的简化裁切。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "未把具体 Mask 节点写成原文。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原话可核对。"
+    }
+  },
+  "schema": 2,
+  "need": "beb96a45-6a88-40f3-97fd-fa61284f2e39",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8effbe382b4ec40ea570244273aad97ce888afe0aac4b27450a985efc168e186"
+}

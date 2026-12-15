@@ -1,0 +1,132 @@
+model {
+  extend toolkit.workspace.host.composition.logic {
+    lifecycle = container '唯一工作区生命周期' {
+      description 'Host.open 建立工作区 Scope 和唯一配置输入；Host.close 取消调用并释放实体、监听和计算池。'
+      metadata { staticMethods ['src/toolkit/workspace/host/composition/Host.ts#Host.open'] methods ['src/toolkit/workspace/host/composition/Host.ts#Host.close'] }
+    }
+    requests = container '受控调用入口' {
+      description 'Host 将请求绑定工作区 Scope，传递调用方取消信号，并把业务结果投影为调用摘要；InvocationRecords 独占调用起止事件和终态分类。'
+      metadata { privateMethods ['src/toolkit/workspace/host/composition/Host.ts#Host.execute'] methods ['src/toolkit/workspace/host/composition/Host.ts#Host.close'] }
+    }
+    composition = container '服务组合根' {
+      description '装配唯一 files 和 watcher，等待监听 ready 后创建实体，再装配视图与业务。视图层提供共用转换实例的发布和反向转换入口；组合根不直接依赖具体转换。所有业务入口通过同一 Host。'
+      metadata { classes ['src/toolkit/workspace/host/composition/WorkspaceServices.ts#WorkspaceModule'] }
+    }
+    refresh = container '唯一文件变化主动调度' {
+      description '在唯一工作区生命周期消费监听批次，调用实体分类与源重读，先交付 Views 派生批次，再将同次实体事实交给展示订阅和 LanguageQueries 的同代发布引用。源与派生分类归 Entities，两种模式的同代发布归 Views，展示失效归订阅，语言服务每代固定从同一 Context 计算着色，绘制归 Preview/Renderer。监听、编辑提交和资产确认的派生交付按批次许可串行。展示登记、首次读取和展示刷新共用展示许可。更新批次先持有批次许可，再取得展示许可。提交由实体实际重读并交付变化，Host 复用该结果。请求中断后的收尾保留实际变化与错误。生命周期节点负责启动与关闭本循环。'
+      metadata { methods ['src/toolkit/workspace/host/composition/WorkspaceUpdates.ts#WorkspaceUpdates.start', 'src/toolkit/workspace/host/composition/WorkspaceUpdates.ts#WorkspaceUpdates.commitEdit'] privateMethods ['src/toolkit/workspace/host/composition/WorkspaceUpdates.ts#WorkspaceUpdates.watch'] }
+    }
+  }
+  extend toolkit.workspace.host.composition.logic {
+    asset_commands = container 'Host 资产命令与工程提交协调' {
+
+      description '受理确认后保持工作区调用生命周期，向资产服务提供串行的编辑提交能力。候选固定、确认终态和入库 GUID 归资产服务，编辑提交与视图刷新沿用工作区同一入口。'
+      metadata { methods ['src/toolkit/workspace/host/composition/Host.ts#Host.applyCanvasAssets', 'src/toolkit/workspace/host/composition/Host.ts#Host.confirmAsset', 'src/toolkit/workspace/host/composition/Host.ts#Host.commit'] }
+    }
+  }
+  extend toolkit.workspace {
+    host = container 'Host 调度' {
+      description '工作区打开时建立唯一 Scope 和服务组合根，接管文件事件、请求与取消，限制 CPU 工作量，关闭时释放服务和 Worker。'
+      composition = container '工作区 Host' {
+        #build
+        description '拥有单工作区服务生命周期、共享装配与受控入口；领域事实由实体服务提供。'
+        metadata { files ['src/toolkit/package.json'] }
+        logic = container 'Host 组合根与受控入口' {
+          #common
+          description '每个工作区一个 NestJS 独立应用上下文。组合根以具名服务和构造器注入装配，Host 持有业务端口，请求按 AbortSignal 取消，关闭时释放服务。'
+          metadata {
+            sourcePath 'src/toolkit/workspace/host/composition'
+            boundedContext 'host'
+            domainLayer 'composition'
+            resource ['workspace', 'NestJS 上下文、AsyncDisposableStack 与工作区服务', '由唯一资源所有者按依赖关系登记服务，统一管理启动和关闭', '关闭时等待任务结束，按构造逆序逐个等待原生资源释放']
+            directLifecycle 'workspace'
+            aggregateLifecycle 'workspace'
+            files ['src/toolkit/workspace/host/composition/*.ts']
+          }
+        }
+        tests = container 'Host 行为测试' {
+          #test
+          description '验证 Host 启动、工程状态读取、取消和释放；隔离测试资源。'
+          metadata {
+            sourcePath 'test/modules/toolkit-host'
+            directLifecycle 'pure'
+            aggregateLifecycle 'pure'
+            files ['test/modules/toolkit-host/*.test.ts']
+          }
+        }
+      }
+    }
+  }
+  toolkit.workspace.host.release_inputs -> toolkit.workspace.compute.compute '按宿主发行资源加载 CanvasKit'
+  toolkit.workspace.host.composition.logic -> toolkit.foundation.failures
+  toolkit.workspace.host.composition.tests -> toolkit.foundation.failures
+  toolkit.workspace.host.composition.tests -> toolkit.foundation.text '核对正文解码和 BOM 保留'
+  toolkit.workspace.host.composition.invocations -> toolkit.foundation.failures
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.compute.performance
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.compute.performance
+  toolkit.workspace.host.composition.invocations -> toolkit.workspace.compute.performance
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.state.files 'Host 装配并单一消费文件变化；工程业务 IO 归实体'
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.state.entities.service 'Host 主动重读实体；WorkspaceServices 读取状态'
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.presentation.service '交付同次源快照与派生纠偏路径，汇总实际发布错误'
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.inspection.diagnostics 'WorkspaceServices.ts 装配诊断与受控业务入口'
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.authoring.editing 'WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令'
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.inspection.preview '组合根装配工作区共享预览'
+  toolkit.workspace.host.composition.logic -> specifications.runtime
+  toolkit.workspace.host.composition.tests -> toolkit.project.logic
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.host.composition.logic '经真实组合根装配并读取编辑服务'
+  toolkit.workspace.host.composition.tests -> toolkit.script.language.format.test_support
+  toolkit.workspace.host.composition.tests -> toolkit.script.language.format.second
+  toolkit.workspace.host.composition.tests -> toolkit.script.language.format.first '独立序列化验证实体反向语义'
+  toolkit.workspace.host.composition.tests -> toolkit.script.language.format.third
+  toolkit.workspace.host.composition.tests -> toolkit.script.language.format.device_context
+  toolkit.workspace.host.composition.tests -> toolkit.script.language.format.vocabulary
+  toolkit.workspace.host.composition.tests -> toolkit.script.lint
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.state.files '验证文件监听的主动取用合同'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.state.entities.service
+  toolkit.workspace.host.composition.tests -> mcp.logic '实际调用 patch 匹配空壳验证明确失败与顺序输入保真'
+  toolkit.workspace.host.composition.tests -> toolkit.script.semantic '真实分析和三层往返验证共享源码、跨零件依赖与机械核心'
+  toolkit.workspace.host.composition.tests -> toolkit.script.analysis.logic '运行实际符号与调用分析验证零件语义装配'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.presentation.canvas
+  toolkit.workspace.host.composition.tests -> toolkit.canvas.formats.logic '真实文档转换与二进制输入保真验证'
+  toolkit.workspace.host.composition.tests -> toolkit.foundation.hjson '验证 Hjson 读写与注释'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.presentation.ts
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.presentation.tsx '验证完整 TSX 正向装配、反向转换与真实文件写回'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.presentation.service
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.compute.compute
+  toolkit.workspace.host.composition.tests -> tools.cli '解析 LikeC4 函数线程声明并与真实执行核对'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.inspection.diagnostics '真实 Host 验证诊断输入依赖与业务分派'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.authoring.editing '验证编辑与重构候选、过期基准拒绝及提交后的实际重读'
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.inspection.preview '真实工程验证资源变更刷新面板与 TSX' {
+    metadata {
+    }
+  }
+  toolkit.workspace.host.composition.tests -> toolkit.script.language.format.local_ast
+  toolkit.workspace.host.composition.tests -> fixtures.workspace '复用独占文件测试工程及写入统计'
+  toolkit.workspace.host.composition.tests -> fixtures
+}
+
+views {
+  view host_layer of toolkit.workspace.host {
+    #onboarding
+    title 'Host 调度 · Scope、请求和计算'
+    description 'Host 独占工作区 Scope，接收文件批次与用户请求。一次调用有自己的记录与取消，CPU 池在 Scope 结束时关闭。'
+    include toolkit.workspace.host.composition.logic with { navigateTo workspace_lifecycle }
+    include toolkit.workspace.compute with { navigateTo runtime_support_layer }
+    include toolkit.workspace.host.composition.providers
+    include toolkit.workspace.host.composition.invocations
+    include toolkit.workspace.host.release_inputs
+    include toolkit.workspace.state.files, toolkit.workspace.delivery
+  }
+}
+
+model {
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.host.composition.providers '注册交付服务'
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.compute.compute
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.presentation.service
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.inspection.diagnostics
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.presentation.language
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.inspection.preview
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.authoring.editing
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.state.entities.service
+}

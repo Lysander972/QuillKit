@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "准确保留 Canvas 测试反复被 LFS 卡住、工作区可迁移及准备路径收敛三项要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从工作树仅含指针及 CI 单独下载的事实，推导同一源码检出需要交付可用字体，并将存储方式留给设计。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "修复前测试访问指针并报字体加载失败，普通 Git 归档复现完整字体交付。"
+    }
+  },
+  "schema": 2,
+  "need": "09e3a43c-faf2-4bb7-813b-cb6e8e23276d",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "38db74908078b27a16902ca11a601e7857ca8839a1b41284336096fb27803824"
+}

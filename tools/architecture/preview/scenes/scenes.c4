@@ -1,0 +1,9 @@
+model {
+  extend preview {
+    scenes = container '正式侧栏固定场景' {
+      #common
+      description '为正式侧栏提供确定模拟宿主；不替换正式 UI 实现。'
+      metadata { sourcePath 'src/preview/scenes' boundedContext 'preview' domainLayer 'presentation' directLifecycle 'pure' aggregateLifecycle 'pure' files ['src/preview/scenes/PreviewScenario.ts', 'src/preview/scenes/SidebarPreview.tsx'] }
+    }
+  }
+}

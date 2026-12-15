@@ -1,0 +1,26 @@
+model {
+  extend frontend {
+    plugin = container 'VS Code 宿主与工作区接入' {
+      #common
+      description '绑定原生配置、webview 与同一 Host 生命周期；组件经具名入口获取和关闭，调用方以 try/finally 持有资源；组件按具名业务入口接受 AbortSignal，组件与 Host 的取消信号合并到当前请求。Canvas 预览订阅 Host 的具名快照，Webview 使用同一渲染引擎持续播放。'
+      metadata {
+        sourcePath 'src/frontend/plugin'
+        boundedContext 'frontend'
+        domainLayer 'composition'
+        resource ['component', '扩展注册、面板及 Host 会话', '绑定 VS Code 生命周期', '切换工程或停用扩展时释放']
+        directLifecycle 'component'
+        aggregateLifecycle 'component'
+        files ['src/frontend/plugin/*.ts']
+        entries ['src/frontend/plugin/extension.ts']
+      }
+      call_log = container 'VS Code 标题操作和调用记录页' {
+        description '单行原生侧栏标题右侧提供调用记录、输出日志和 Host 重启。CallLogPanel 持有唯一编辑器标签页和 Host 调用快照订阅。'
+        metadata { classes ['src/frontend/plugin/CallLogPanel.ts#CallLogPanel'] }
+      }
+      canvas_preview = container '同一 Host 的 Canvas 展示宿主' {
+        description 'CanvasPreviewProvider 订阅同一 Host，接收首帧、节点几何与可选播放数据。画面在可用宽高内等比适配。宽面板默认展开节点树，顶部允许切换。Host 按源与素材变化交付快照，指纹一致跳过渲染。Webview 独立调度共享绘制会话；面板关闭释放订阅。'
+        metadata { classes ['src/frontend/plugin/CanvasPreview.ts#CanvasPreviewProvider'] }
+      }
+    }
+  }
+}

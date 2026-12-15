@@ -1,0 +1,35 @@
+begincodeV2
+private:1
+name:MoveEvent
+params:Dict outcome,Long targetId,String targetType,String kind,Dict targetAfter
+return:Dict event
+lines:
+Dict event=fun create.dict()
+varf Dict.event.insert(String kind:var kind)
+varf Dict.event.insert(String targetId:var targetId)
+varf Dict.event.insert(String targetType:var targetType)
+Long fromX=varf Dict.outcome.readLong(String fromX:Bool 1)
+Long fromY=varf Dict.outcome.readLong(String fromY:Bool 1)
+List path=varf Dict.outcome.readList(String path:Bool 1)
+String reason=varf Dict.outcome.readString(String reason:Bool 1)
+List effects=varf Dict.outcome.readList(String effects:Bool 1)
+varf Dict.event.insert(String effects:var effects)
+varf Dict.event.insert(String fromX:var fromX)
+varf Dict.event.insert(String fromY:var fromY)
+varf Dict.event.insert(String path:var path)
+varf Dict.event.insert(String reason:var reason)
+String stopReason=varf Dict.outcome.readString(String stopReason:Bool 1)
+Long collisionTarget=varf Dict.outcome.readLong(String collisionTarget:Bool 1)
+Long collisionX=varf Dict.outcome.readLong(String failureX:Bool 1)
+Long collisionY=varf Dict.outcome.readLong(String failureY:Bool 1)
+varf Dict.event.insert(String stopReason:var stopReason)
+varf Dict.event.insert(String collisionTarget:var collisionTarget)
+varf Dict.event.insert(String collisionX:var collisionX)
+varf Dict.event.insert(String collisionY:var collisionY)
+Dict targetSnapshot=varf Dict.targetAfter.clone()
+varf Dict.event.insert(String targetAfter:var targetSnapshot)
+List interactions=varf Dict.outcome.readList(String interactions:Bool 1)
+String arrivalState=varf Dict.outcome.readString(String arrivalState:Bool 1)
+varf Dict.event.insert(String interactions:var interactions)
+varf Dict.event.insert(String arrivalState:var arrivalState)
+endcode

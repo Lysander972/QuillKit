@@ -1,0 +1,23 @@
+model {
+  extend toolkit.workspace.delivery.inspection {
+    diagnostics = container '诊断业务' {
+      #common
+      description '从 Host 启动到关闭持续消费工程刷新，独立于打开文档和调用请求。诊断层持有最近一批完整诊断及增量 TypeScript 编译程序，并复用工作区静态资源服务持有的固定 Canvas 文字测量会话。read_lint 读取同一批结果；同一工作区文件代每项诊断计算一次，已有更新时等待该批收敛。'
+      metadata {
+
+        sourcePath 'src/toolkit/workspace/delivery/inspection/diagnostics'
+        applicationServices ['src/toolkit/workspace/delivery/inspection/diagnostics/Diagnostics.ts#DiagnosticsService']
+        boundedContext 'views'
+        domainLayer 'application'
+        resultCache ['workspace-file-generation', '完整调用图与诊断结果', '从共享 Context 组装零件和载体级调用关系，供同代查询复用', '换代释放整张图和诊断']
+        taskQueue ['workspace-file-generation', '当前代唯一诊断任务及取消信号', '发布时启动，读请求等待同一结果', '换代或关闭取消，不排队保留历史快照']
+        resource ['workspace', '增量 TypeScript 编译程序', '维护编译器增量状态', '替换失效输入，关闭时释放程序']
+        directLifecycle ['workspace', 'workspace-file-generation']
+        aggregateLifecycle ['workspace', 'workspace-file-generation']
+        files ['src/toolkit/workspace/delivery/inspection/diagnostics/*.ts']
+      }
+    }
+  }
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.foundation.failures '归一诊断批次的读取错误'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.workspace.delivery.staticResources '复用工作区静态字体与 Canvas 文字测量会话'
+}

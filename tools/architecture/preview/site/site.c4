@@ -1,0 +1,9 @@
+model {
+  extend preview {
+    site = container '展示主页' {
+      #common
+      description 'Canvas 区域读取预先生成并保存的单张 PNG；站点不装配插件或调用渲染器。'
+      metadata { sourcePath 'src/preview/site' boundedContext 'preview' domainLayer 'presentation' directLifecycle 'pure' aggregateLifecycle 'pure' files ['src/preview/site/*.tsx', 'src/preview/site/*.html', 'src/preview/site/vite.config.mjs'] entries ['src/preview/site/main.tsx'] }
+    }
+  }
+}

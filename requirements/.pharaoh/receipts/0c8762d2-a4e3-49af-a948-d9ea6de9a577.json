@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "0c8762d2-a4e3-49af-a948-d9ea6de9a577",
+    "token": "aeefdb086ba42bf1fb10dc839c8a732d911dd08ee43a595da8a8726a5e36ed74",
+    "snapshot": {
+      "head": "dc75dfcc3928d4b53a3e2797457321d637262c46",
+      "index": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "tree": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "parents": [
+        "dc75dfcc3928d4b53a3e2797457321d637262c46",
+        "fd9789fb63a283c09955ce617f68ca2228a32550"
+      ]
+    },
+    "fingerprint": "69cdf698fe332e6cac190b1138feccc57b1ce913c90ede9eae4f05bb84a6e7f8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b5b4ee7765cf50c2097ddd950b406ffe25ff1af0447e7cd54ab5e9536f1581b8",
+    "subjects": [
+      {
+        "id": "0c8762d2-a4e3-49af-a948-d9ea6de9a577",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "69cdf698fe332e6cac190b1138feccc57b1ce913c90ede9eae4f05bb84a6e7f8"
+      },
+      {
+        "id": "2c811949-94fa-46fe-baa7-af8cbd7082b1",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "f8ecbc179ddaf3f5044d48e9e50e00a0367735c0d1fb9ca7e98e52b1fa86ffce"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证覆盖输入投影、平台方法适用性、打包后的声明交付和真实工程的写回。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"独立签名样本区分平台元数据与工作区状态，发行签名验收使用真实程序及工具输出。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"SDK 检查和正式场景核对压缩签名、泛型、实参数量边界，扩展集成从实际打包入口运行并检验声明。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0c8762d2-a4e3-49af-a948-d9ea6de9a577\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"69cdf698fe332e6cac190b1138feccc57b1ce913c90ede9eae4f05bb84a6e7f8\"\n}\n",
+  "recordedAt": "2026-12-11T05:08:07.166Z"
+}

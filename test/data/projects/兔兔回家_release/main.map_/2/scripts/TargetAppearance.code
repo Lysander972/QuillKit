@@ -1,0 +1,39 @@
+begincodeV2
+private:1
+name:TargetAppearance
+params:String targetType
+return:Dict appearance
+lines:
+Dict appearance=fun create.dict()
+String text=fun create.string(var targetType)
+String name=fun create.string(var targetType)
+Color color=fun create.color(Color 255,249,232,255,目标奶油底)
+if{fun string.equal(var targetType:String rabbit)
+  String text=fun create.string(String [兔])
+  String name=fun create.string(String 兔子)
+  Color color=varf Dict.board_palette.readColor(String rabbit:Bool 1)
+}
+if{fun string.equal(var targetType:String squirrel)
+  String text=fun create.string(String [松])
+  String name=fun create.string(String 松鼠)
+  Color color=varf Dict.board_palette.readColor(String squirrel:Bool 1)
+}
+if{fun string.equal(var targetType:String bear)
+  String text=fun create.string(String [熊])
+  String name=fun create.string(String 小熊)
+  Color color=varf Dict.board_palette.readColor(String bear:Bool 1)
+}
+if{fun string.equal(var targetType:String sheep)
+  String text=fun create.string(String [羊])
+  String name=fun create.string(String 绵羊)
+  Color color=varf Dict.board_palette.readColor(String sheep:Bool 1)
+}
+if{fun string.equal(var targetType:String beaver)
+  String text=fun create.string(String [狸])
+  String name=fun create.string(String 河狸)
+  Color color=varf Dict.board_palette.readColor(String beaver:Bool 1)
+}
+varf Dict.appearance.insert(String text:var text)
+varf Dict.appearance.insert(String name:var name)
+varf Dict.appearance.insert(String color:var color)
+endcode

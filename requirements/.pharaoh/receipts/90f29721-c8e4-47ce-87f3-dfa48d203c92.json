@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "90f29721-c8e4-47ce-87f3-dfa48d203c92",
+    "token": "4768bbb4f138220f170fd34ff6d7afd946878a41d9e54a34985022f8278875b3",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "f51dd70ad008b0897f8f1917c287d528b1a90106d973a8693f655ed8ef3902a0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "27aa71f90f65a9052b2d892b1989579ffdd4041b2e33ccf4d0f640087b7c89e9",
+    "subjects": [
+      {
+        "id": "90f29721-c8e4-47ce-87f3-dfa48d203c92",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "f51dd70ad008b0897f8f1917c287d528b1a90106d973a8693f655ed8ef3902a0"
+      },
+      {
+        "id": "8a3b7124-9b4e-4359-95d2-47a45bc57dd5",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "f193945df8238f5853ebd388fba542243d709a3b8923758620aba43ed51856b5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与直接上游目标、范围及验收一致：常量表继承决策论证充分。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文、Gherkin 或测试声明核对\",\n      \"suggestion\": \"指向常量表相关测试锚点。\"\n    }\n  },\n  \"summary\": \"常量表继承决策论证充分。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"90f29721-c8e4-47ce-87f3-dfa48d203c92\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f51dd70ad008b0897f8f1917c287d528b1a90106d973a8693f655ed8ef3902a0\"\n}\n",
+  "recordedAt": "2026-12-07T22:05:31.704Z"
+}

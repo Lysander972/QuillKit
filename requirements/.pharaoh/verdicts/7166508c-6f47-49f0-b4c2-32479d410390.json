@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 2,
+      "reason": "受审「LSP 语义 token、共享绑定与取消验收」缺少 implements 上游，parent_fit 无法确认范围锚定。",
+      "suggestion": "补读上游全文并对照 implements 范围逐条核对验收语后复审。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "设计正文给出可核对的行为/场景描述（约 161 字符），推导链在快速阅读下可回溯到条目自身陈述。",
+      "suggestion": "补充关键取舍与未覆盖边缘场景的说明。"
+    },
+    "evidence": {
+      "score": 2,
+      "reason": "「LSP 语义 token、共享绑定与取消验收」本次领取未附带非空 projections，实现锚定证据不足。",
+      "suggestion": "补齐 LikeC4/源码检视绑定并运行对应用例后再登记高分。"
+    }
+  },
+  "summary": "批量过期凭据清偿：基于 audit 领取包快速重评。",
+  "schema": 2,
+  "need": "7166508c-6f47-49f0-b4c2-32479d410390",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b0e3993ed289f5cb7529503b7f6197e78956a8789884b2c5c3233fe53a123714"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "扩展包用例从工作区 Canvas 打开预览，将 Host 的实际快照交给 Webview 会话，加测旧工程的二进制骨架并保留 JSON 骨架、Git URI 修订对比与 LSP 回归。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "以页面帧时钟推进同一份快照，直接观察显示像素和可见层，分别在动画中途、循环起点与清屏后核对会话行为。二进制骨架覆盖真实图集、纹理及 3.8 骨架解码。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "extension.test.ts 运行正式 VSIX 的编辑器入口和打包播放器，在没有 Node Buffer 的页面环境断言两种骨架的中间帧像素变化、循环点与起始像素相等、清空取消帧调度。实测 VSIX 集成测试及归档预算测试通过。"
+    }
+  },
+  "schema": 2,
+  "need": "9ef68aa1-d9b2-431c-87d9-bdf739ffe413",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "0de199e017f440e766592eb95efdfae53dbe5d22fd796b9adfbd00906cd5fe25"
+}

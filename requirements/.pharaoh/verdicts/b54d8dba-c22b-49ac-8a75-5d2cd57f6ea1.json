@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "沿用类型、容器和全局函数范围，单列用户允许排除的 PerlinNoise。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "底层存储与复制分开，Base64 追溯 Registry 编码，噪声例外来自补充要求。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "解读给出 SDK 声明、容器往返和不支持诊断三类可观察判据。"
+    }
+  },
+  "schema": 2,
+  "need": "b54d8dba-c22b-49ac-8a75-5d2cd57f6ea1",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "1aaaea00209d166a49554babbe826d97175d201dc64e790addc4070143cc64c6"
+}

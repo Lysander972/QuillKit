@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "cb4db3a4-431f-440a-a1e6-b4dc52bc8c0b",
+    "token": "26dce4ed6d67fa1da525a7ba50259e268a9c4ef0f36399278a29de606ab8e4d9",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "tree": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "69a7cccc8506d99e38eb9611f9ebe1bc0608d06305b118214be0c301c1a3f602",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "cf8647e42fdd3c17a4b989a2686e405cd23298bd76365ab0e668c53b5aa5695f",
+    "subjects": [
+      {
+        "id": "cb4db3a4-431f-440a-a1e6-b4dc52bc8c0b",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "69a7cccc8506d99e38eb9611f9ebe1bc0608d06305b118214be0c301c1a3f602"
+      },
+      {
+        "id": "09f7a994-2096-4997-89fe-39f57cebe8aa",
+        "type": "design",
+        "relation": "implements",
+        "hash": "0067401115996157fc94df0f6472d30e25137330fca93d8f143b902e1024634e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现涵盖只读文件节点、候选副本、逻辑快照切片、语义发布和结构规则约束。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"通过原始引用比较避免复制整组脚本，只有修改过的候选读取写副本，同修订节点随文件树共享。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ProjectFileTree、ChangePlan 与 CandidateSourceFiles 的调用路径对应正文，文件、实体运行时及语义回归验证读取、变更和隔离。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"cb4db3a4-431f-440a-a1e6-b4dc52bc8c0b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"69a7cccc8506d99e38eb9611f9ebe1bc0608d06305b118214be0c301c1a3f602\"\n}\n",
+  "recordedAt": "2026-12-13T13:28:42.535Z"
+}

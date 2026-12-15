@@ -1,0 +1,37 @@
+model {
+  extend toolkit.workspace.delivery.authoring {
+    editing = container '编辑业务' {
+      #common
+      description '通过注入的只读视图和反向转换准备视图编辑、重构和资产导入候选。Editing 校验 Canvas，扩展实际读取基准，将候选交给唯一实体事务。Host 仅编排工作区执行顺序并消费实际重读结果。'
+      metadata {
+
+        sourcePath 'src/toolkit/workspace/delivery/authoring/editing'
+        applicationServices ['src/toolkit/workspace/delivery/authoring/editing/Editing.ts#EditingService']
+        boundedContext 'views'
+        domainLayer 'application'
+        draft ['workspace-file-generation', '可写候选和内联布局引用', '把视图编辑绑定到实体签发的写副本', '换代失去提交资格，候选引用释放后回收']
+        directLifecycle 'workspace-file-generation'
+        aggregateLifecycle 'workspace-file-generation'
+        files ['src/toolkit/workspace/delivery/authoring/editing/*.ts']
+        publicFiles ['src/toolkit/workspace/delivery/authoring/editing/Editing.ts']
+      }
+    }
+  }
+  extend toolkit.workspace.delivery.authoring.editing {
+    candidate_ownership = container '工作区编辑候选归属' {
+      description '编辑实例按签发对象持有文件变更和待校验 Canvas。调用方只取得基准与诊断；当前工作区只有在识别所签发候选后才校验并提交。'
+      metadata { interfaces ['src/toolkit/workspace/delivery/authoring/editing/Editing.ts#EditingCandidate'] methods ['src/toolkit/workspace/delivery/authoring/editing/Editing.ts#EditingService.commit'] }
+    }
+    candidate_analysis = container '候选语义核验' {
+      description '比较原始与候选语义，检查新增诊断与实际受影响绑定，并交付新增的内联 Canvas。读取语句和参数由 LocalAstCalls 提供，分析不持有工作区状态或写入权限。'
+      metadata { staticMethods ['src/toolkit/workspace/delivery/authoring/editing/EditingCandidateAnalysis.ts#EditingCandidateAnalysis.compare'] }
+    }
+  }
+  extend toolkit.workspace.delivery.authoring.editing {
+    asset_import = container '工程资产导入准备' {
+
+      description '消费已校验产物和明确写入意图，按 CreatAI 格式准备统一 EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片 GUID，模板像素几何转换为该图片的 slice2 比例元数据，以实体重读交付实际结果。'
+      metadata { signatures ['src/toolkit/workspace/delivery/authoring/editing/Editing.ts#EditingPort.importAsset', 'src/toolkit/workspace/delivery/authoring/editing/Editing.ts#EditingPort.applyCanvasAssets'] }
+    }
+  }
+}

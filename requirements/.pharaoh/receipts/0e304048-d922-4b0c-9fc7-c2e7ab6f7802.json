@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "0e304048-d922-4b0c-9fc7-c2e7ab6f7802",
+    "token": "eb81cbf55775d6019b04fba39f6b2e58a3d7342c08bb53a9ff5061a9d3703f53",
+    "snapshot": {
+      "head": "7cb2aed9158a158bd905ff22f5cefa9fc366c9c6",
+      "index": "eed6d88dab03d0b2de6ede11077c12ff3f467051",
+      "tree": "eed6d88dab03d0b2de6ede11077c12ff3f467051",
+      "parents": [
+        "7cb2aed9158a158bd905ff22f5cefa9fc366c9c6"
+      ]
+    },
+    "fingerprint": "cf781bf1ac4cd01d814dd9994c9a094ade477a906a51674ae132292006bcb8bf",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1d7b182184343211149794270f52ea7e999521466c5855697bd8e262f3520068",
+    "subjects": [
+      {
+        "id": "0e304048-d922-4b0c-9fc7-c2e7ab6f7802",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "cf781bf1ac4cd01d814dd9994c9a094ade477a906a51674ae132292006bcb8bf"
+      },
+      {
+        "id": "0b07fac4-9c91-41e8-b7f0-247a45890dbe",
+        "type": "design",
+        "relation": "implements",
+        "hash": "05f57ef087107ad8553d77febf75efbfe54b9fb5e050487fec9acfa65a16df35"
+      },
+      {
+        "id": "96840b50-0dbe-41d9-8805-e7613236017f",
+        "type": "design",
+        "relation": "implements",
+        "hash": "477d1b30ce7cb84170fbea060616edef0514a88221b4d1b2f0acc29b725b373b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"统一 CLI、独立 Git 树、同树验证及正式审计分别对应两个上游的调度和输入合同。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先固定 Git 快照并由选定树读取配置，登记输入通过校验后才生成投影，同一树用于后续 Sphinx 和登记。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsCli.run 固定受检树并在结束复查，review 部分通过延迟加载图衔接 stdin 校验。真实 CLI 综合用例验证 HEAD/index、暂存源码失效和同树证明。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0e304048-d922-4b0c-9fc7-c2e7ab6f7802\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cf781bf1ac4cd01d814dd9994c9a094ade477a906a51674ae132292006bcb8bf\"\n}\n",
+  "recordedAt": "2026-12-10T12:13:27.164Z"
+}

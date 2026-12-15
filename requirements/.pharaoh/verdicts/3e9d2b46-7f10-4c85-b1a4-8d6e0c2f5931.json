@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "覆盖登记调用、无计算、同级越权和未登记文件，包含注释豁免。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "保留导入而移除计算或改在另一方法执行，可以区分文件许可和方法许可。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "架构用例通过，哈希设计的两个 ESLint 场景分别定位第 1 和第 7 行错误。"
+    }
+  },
+  "schema": 2,
+  "need": "3e9d2b46-7f10-4c85-b1a4-8d6e0c2f5931",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9c424f14ac821a2b623dc748b8bc8afa73d90cafb76474417f3d69a0797ad115"
+}

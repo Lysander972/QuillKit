@@ -1,0 +1,38 @@
+begincodeV2
+private:1
+name:RememberRouteMark
+params:Dict marks,List touched,Long cellIndex,Long kind
+lines:
+String key=fun create.string(var cellIndex)
+Long nextKind=fun create.long(var kind)
+Bool known=varf Dict.marks.contains(var key)
+if{fun bool.not(var known)
+  varf List.touched.add(var cellIndex)
+}
+if{fun create.bool(var known)
+  Long previousKind=varf Dict.marks.readLong(var key:Bool 1)
+  Bool previousDot=fun long.equal(var previousKind:Long 2)
+  if{fun long.equal(var previousKind:Long 4)
+    Bool previousDot=fun create.bool(Bool 1)
+  }
+  Bool nextRing=fun long.equal(var kind:Long 1)
+  if{fun long.equal(var kind:Long 3)
+    Bool nextRing=fun create.bool(Bool 1)
+  }
+  if{fun bool.and(var previousDot:var nextRing)
+    Long nextKind=fun create.long(var previousKind)
+  }
+  Bool previousRing=fun bool.not(var previousDot)
+  if{fun bool.and(var previousRing:var nextRing)
+    Bool blueRing=fun long.equal(var previousKind:Long 1)
+    if{fun long.equal(var kind:Long 1)
+      Bool blueRing=fun create.bool(Bool 1)
+    }
+    Long nextKind=fun create.long(Long 3)
+    if{fun create.bool(var blueRing)
+      Long nextKind=fun create.long(Long 1)
+    }
+  }
+}
+varf Dict.marks.insert(var key:var nextKind)
+endcode

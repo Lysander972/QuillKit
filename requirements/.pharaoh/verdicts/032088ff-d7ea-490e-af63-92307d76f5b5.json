@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "根配置直接声明四种原生扩展名，保留单一 mise 入口，与非交互 Windows 命令搜索的修复决策一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "决策定位 pnpm 和 node 无扩展名解析失败，设计将所需扩展名集中在根环境，配置门禁锁定同一序列。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原始 mise 配置获得零诊断。隔离夹具只保留 EXE 后，真实配置检查返回 1，并给出缺少 Windows 命令脚本搜索扩展名的诊断。workspace.mjs 直接启动 mise。"
+    }
+  },
+  "schema": 2,
+  "need": "032088ff-d7ea-490e-af63-92307d76f5b5",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "1e3efd2e54eebbe1bba44f88152f9e6b43d557daca98bc852859123edc52ea9e"
+}

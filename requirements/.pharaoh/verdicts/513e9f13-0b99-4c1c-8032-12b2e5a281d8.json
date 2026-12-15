@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证启动、重试、重启、面板恢复、进度和分发资源，覆盖扩展实现的交付点。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "用真实扫描保留可见进行中的计时，再对照已完成用时和视图计数。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "打包测试执行标题栏命令并核对重启地址，组件测试核对进度和状态，解包产物实际生成 PNG。"
+    }
+  },
+  "schema": 2,
+  "need": "513e9f13-0b99-4c1c-8032-12b2e5a281d8",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "601b170cf21fe55448e63f23773b5c6da694260535bc3e8e4e51a6024b2ad6ab"
+}

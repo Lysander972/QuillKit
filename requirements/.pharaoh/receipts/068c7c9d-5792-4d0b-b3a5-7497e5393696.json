@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "068c7c9d-5792-4d0b-b3a5-7497e5393696",
+    "token": "e18f38099fbfefc9f0f59f58119d3f231fcfce76f986ac3318e691c52ae7183c",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "33343549b24d20214a1e010bf5f255eea63d570a1d3a3daa6fe2ac5b84552648",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "346cb5a7d8b051b7dec3090549ea3b111a77a6c3e5f9a9cd2ace93ccdf9b0f60",
+    "subjects": [
+      {
+        "id": "068c7c9d-5792-4d0b-b3a5-7497e5393696",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "33343549b24d20214a1e010bf5f255eea63d570a1d3a3daa6fe2ac5b84552648"
+      },
+      {
+        "id": "9c2407fc-0e36-407a-b1a4-6327416618d9",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d15221019d8c0b0b60c1979f27b837abd8f50cf4edf7304303846b33ed993fb9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"任务注入同一份输入、禁止恶意 JSON 拷贝、静态门禁压制冗余转换，完整落实来源对 tools/test IOC 与静态检查的要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"区分任务持有输入、并发隔离与已有对象直消费，推导与原文「防止重复 NIH」一致。\",\n      \"suggestion\": \"点名静态规则如何识别「无 reviver 的 JSON 往返」一句即可。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"解读条目；证据在 lint 规则与检查任务实现。\",\n      \"suggestion\": \"链接 JSON 往返禁令相关 ESLint 规则 need。\"\n    }\n  },\n  \"summary\": \"检查输入所有权解读与工具 IOC 来源一致。\",\n  \"schema\": 2,\n  \"need\": \"068c7c9d-5792-4d0b-b3a5-7497e5393696\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"33343549b24d20214a1e010bf5f255eea63d570a1d3a3daa6fe2ac5b84552648\"\n}\n",
+  "recordedAt": "2026-12-07T19:39:53.965Z"
+}

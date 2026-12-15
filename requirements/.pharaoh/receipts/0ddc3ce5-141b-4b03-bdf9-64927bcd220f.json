@@ -1,0 +1,45 @@
+{
+  "ticket": {
+    "id": "0ddc3ce5-141b-4b03-bdf9-64927bcd220f",
+    "token": "5dba87f93eb00146790cf95aa94804378601d68794b71780ef3b5dd3c5d242da",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "eafc5b43454548589512ef330bc34e27606f2153d33c01080992e90a5c48a313",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e4ff13eb6503dadbbb9596c7ba6329f6fedd14f2a03f19c7311f42446535f341",
+    "subjects": [
+      {
+        "id": "0ddc3ce5-141b-4b03-bdf9-64927bcd220f",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "eafc5b43454548589512ef330bc34e27606f2153d33c01080992e90a5c48a313"
+      },
+      {
+        "id": "1f924c8a-7d31-4fd0-8b67-45d8b5ae05a9",
+        "type": "source",
+        "relation": "implements",
+        "hash": "a2f081cca0428a7d0e558f03917a2853db314e8c2443b6c0bf7d4079b5e5e987"
+      },
+      {
+        "id": "9ddd56f4-b0e1-4807-929d-f79e83aee678",
+        "type": "source",
+        "relation": "implements",
+        "hash": "55578912616cdf3b65bccada57014770c3d97be41fdb2a7c613d9292274e05c6"
+      },
+      {
+        "id": "9e4abb7e-7ad6-4d9c-ae49-3047e98a04cb",
+        "type": "source",
+        "relation": "implements",
+        "hash": "4018a10a6161d5f1c2b1ad6b1f11fee5b1fc5321e81c2de95a8cec9efed0cf41"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"解读覆盖三份 source 的九宫格主体不变、2D 范围、RunningHub/Cloud 与无 Python 依赖等要求，并给出 Comfy Cloud 首入口取舍。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"从真实生成/提交能力推导职责与实施顺序，区分参考资料与正式需求。\",\n      \"suggestion\": \"首段标明对应各 source 的编号索引。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"解读层不断言代码已完成，交付由下游设计与实现承接。\",\n      \"suggestion\": \"交叉引用 asset 域已登记的 design need。\"\n    }\n  },\n  \"summary\": \"资产管线职责解读与三份原文一致。\",\n  \"schema\": 2,\n  \"need\": \"0ddc3ce5-141b-4b03-bdf9-64927bcd220f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"eafc5b43454548589512ef330bc34e27606f2153d33c01080992e90a5c48a313\"\n}\n",
+  "recordedAt": "2026-12-07T19:53:29.417Z"
+}

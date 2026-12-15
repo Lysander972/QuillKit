@@ -1,0 +1,144 @@
+min_version = "2026.12.0"
+
+[settings]
+exec_auto_install = true
+experimental = true
+
+[settings.task]
+source_freshness_hash_contents = true
+cache_dir = "_build/mise-task-cache"
+cache_max_size = "128MB"
+
+[settings.node]
+mirror_url = "https://mirrors.huaweicloud.com/nodejs/"
+
+[settings.npm]
+package_manager = "npm"
+
+[env]
+NODE_OPTIONS = '--require="{{ config_root | replace(from="\\", to="/") }}/tools/pnpm-windows-process.mjs" {{ get_env(name="NODE_OPTIONS", default="") }}'
+PATHEXT = ".COM;.EXE;.BAT;.CMD"
+NPM_CONFIG_REGISTRY = "https://registry.npmmirror.com/"
+UV_DEFAULT_INDEX = "https://mirrors.aliyun.com/pypi/simple"
+UV_PYTHON_INSTALL_MIRROR = "https://registry.npmmirror.com/-/binary/python-build-standalone"
+PLAYWRIGHT_DOWNLOAD_HOST = "https://registry.npmmirror.com/-/binary/playwright"
+PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT = "30000"
+
+[tools]
+node = "24.23.0"
+"npm:pnpm" = "11.1.2"
+
+[tools."http:uv"]
+version = "0.11.8"
+url = 'https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/{{ version }}/uv-{{ arch(x64="x86_64", arm64="aarch64") }}-{{ os(linux="unknown-linux-gnu.tar.gz", macos="apple-darwin.tar.gz", windows="pc-windows-msvc.zip") }}'
+
+[vars]
+code_maat_version = "1.0.4"
+
+[tasks.prepare]
+lock = "{{ config_root }}/node_modules"
+run = "node tools/workspace.mjs exec -- pnpm install --frozen-lockfile --prefer-offline --optimistic-repeat-install"
+
+[tasks."prepare:requirements"]
+depends = ["prepare"]
+run = "uv sync --project requirements --locked --managed-python"
+
+[tasks."prepare:browser"]
+depends = ["prepare"]
+run = "node node_modules/playwright/cli.js install --only-shell chromium"
+
+[tasks."prepare:browser-system"]
+depends = ["prepare"]
+run = "node node_modules/playwright/cli.js install-deps chromium"
+
+[tasks."prepare:ci"]
+depends = ["prepare:requirements", "prepare:browser"]
+
+[tasks."check:ci:local"]
+depends = ["prepare:requirements"]
+run = "node tools/workspace.mjs exec -- pnpm check:ci:local"
+
+[tasks."check:commit"]
+depends = ["prepare:requirements"]
+run = "node tools/workspace.mjs exec -- pnpm check:commit"
+
+[tasks."check:message"]
+run = "node tools/workspace.mjs exec -- pnpm check:message"
+
+[tasks."check:lint"]
+depends = ["prepare"]
+run = "node tools/workspace.mjs exec -- pnpm check:lint"
+
+[tasks."test:mutation"]
+depends = ["prepare:ci"]
+run = "node tools/workspace.mjs exec -- pnpm test:mutation"
+
+[tasks."prepare:mutation:sandbox"]
+run = [
+  "git init --quiet",
+  "node tools/workspace.mjs exec -- pnpm install --offline --frozen-lockfile --ignore-scripts",
+  "node tools/workspace.mjs exec -- pnpm requirements:prepare",
+  "node tools/workspace.mjs run build:test-artifacts",
+]
+
+[tasks."build:preview"]
+depends = ["prepare"]
+lock = "{{ config_root }}/_build/preview/site"
+sources = [
+  "src/**",
+  "tools/architecture/**",
+  "res/**",
+  "src/preview/site/vite.config.mjs",
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "patches/**",
+  "tools/pnpm-windows-process.mjs",
+  "!**/node_modules/**",
+]
+outputs = ["_build/preview/site"]
+cache = { enabled = true }
+run = "node tools/workspace.mjs exec -- pnpm run build:preview:site"
+
+[tasks."build:integration"]
+depends = ["prepare"]
+lock = "{{ config_root }}/_build/integration/toolkit.vsix"
+sources = [
+  "src/**",
+  "tools/cli/**",
+  "tools/pnpm-windows-process.mjs",
+  "res/**",
+  "LICENSE",
+  "src/frontend/ui/vite.config.mjs",
+  "tsconfig.json",
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "patches/**",
+  "!**/node_modules/**",
+]
+outputs = ["_build/frontend/development", "_build/integration/toolkit-pi.tgz", "_build/integration/toolkit.vsix"]
+cache = { enabled = true }
+run = [
+  "node tools/workspace.mjs exec -- pnpm run build:frontend",
+  "node tools/workspace.mjs exec -- pnpm run build:pi",
+  "node tools/workspace.mjs exec -- pnpm run package:frontend:release _build/integration/toolkit.vsix",
+]
+
+[tasks."build:test-artifacts"]
+depends = ["build:preview", "build:integration"]
+
+[tasks."report:maintainability"]
+run = "node tools/workspace.mjs exec -- pnpm report:maintainability"
+
+[tasks."report:maintainability".tools]
+java = "zulu-25.34.17.0"
+
+[tasks."report:maintainability".tools."http:code-maat"]
+version = "{{ vars.code_maat_version }}"
+url = "https://gh-proxy.com/https://github.com/adamtornhill/code-maat/releases/download/v{{ vars.code_maat_version }}/code-maat-{{ vars.code_maat_version }}-standalone.jar"
+bin = "code-maat.jar"
+checksum = "sha256:4287ae2034901844450f769547bc4497a0da1a6d1c7fa6fadc858705e6743b5f"
+
+[tasks."report:maintainability".env]
+TOOLKIT_CODE_MAAT = "{{ tools['code-maat'].path }}/code-maat.jar"

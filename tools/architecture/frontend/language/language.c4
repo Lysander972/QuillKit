@@ -1,0 +1,16 @@
+model {
+  extend frontend {
+    language = container '标准语言服务接入' {
+      #common
+      description 'VS Code 通过进程内标准 LSP 使用同一 Host。Toolkit 在编辑器提供的语法呈现和只读语言查询均由 LSP 交付。Host 提供语义及范围，接入层拥有消息连接和客户端生命周期。'
+      metadata {
+        sourcePath 'src/frontend/language'
+        boundedContext 'frontend'
+        domainLayer 'presentation'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/frontend/language/*.ts']
+      }
+    }
+  }
+}

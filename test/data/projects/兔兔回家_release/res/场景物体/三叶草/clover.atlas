@@ -1,0 +1,104 @@
+
+clover.png
+size: 290,638
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+A
+  rotate: true
+  xy: 1, 1
+  size: 257, 257
+  orig: 257, 257
+  offset: 0, 0
+  index: -1
+crumb
+  rotate: false
+  xy: 132, 551
+  size: 19, 19
+  orig: 19, 19
+  offset: 0, 0
+  index: -1
+leaf_left
+  rotate: false
+  xy: 105, 364
+  size: 86, 91
+  orig: 86, 91
+  offset: 0, 0
+  index: -1
+leaf_left_b1
+  rotate: false
+  xy: 193, 364
+  size: 86, 91
+  orig: 86, 91
+  offset: 0, 0
+  index: -1
+leaf_left_b2
+  rotate: true
+  xy: 1, 551
+  size: 86, 91
+  orig: 86, 91
+  offset: 0, 0
+  index: -1
+leaf_right
+  rotate: false
+  xy: 1, 460
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+leaf_right_b1
+  rotate: false
+  xy: 92, 460
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+leaf_right_b2
+  rotate: false
+  xy: 183, 460
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+leaf_top
+  rotate: true
+  xy: 1, 260
+  size: 102, 94
+  orig: 102, 94
+  offset: 0, 0
+  index: -1
+leaf_top_b1
+  rotate: true
+  xy: 97, 260
+  size: 102, 94
+  orig: 102, 94
+  offset: 0, 0
+  index: -1
+leaf_top_b2
+  rotate: false
+  xy: 1, 364
+  size: 102, 94
+  orig: 102, 94
+  offset: 0, 0
+  index: -1
+ring
+  rotate: false
+  xy: 193, 260
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+spark
+  rotate: false
+  xy: 94, 551
+  size: 36, 36
+  orig: 36, 36
+  offset: 0, 0
+  index: -1
+stem
+  rotate: false
+  xy: 260, 1
+  size: 22, 103
+  orig: 22, 103
+  offset: 0, 0
+  index: -1

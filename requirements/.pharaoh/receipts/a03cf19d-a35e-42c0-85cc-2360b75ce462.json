@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a03cf19d-a35e-42c0-85cc-2360b75ce462",
+    "token": "0ecc0846d2c91198b7cce6de01ec6743271be46431fc72d41526476e32176f02",
+    "snapshot": {
+      "head": "9cd61a70a068bc0af56de1c7083d3389ffd421e0",
+      "index": "51050d6e157a7e743bd6a145b77720b3acb049fd",
+      "tree": "51050d6e157a7e743bd6a145b77720b3acb049fd",
+      "parents": [
+        "9cd61a70a068bc0af56de1c7083d3389ffd421e0"
+      ]
+    },
+    "fingerprint": "21eb8ba689d5dddda0a70a4cffbd3f1653706ee1e7a4b2425092a8ab78a9a14e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2744d39f842d217b415bd68418dca10e56588e5b42a217cb6b8ae70d5d7b2828",
+    "subjects": [
+      {
+        "id": "a03cf19d-a35e-42c0-85cc-2360b75ce462",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "21eb8ba689d5dddda0a70a4cffbd3f1653706ee1e7a4b2425092a8ab78a9a14e"
+      },
+      {
+        "id": "353817a5-1311-4ccd-8d19-94899a19b687",
+        "type": "source",
+        "relation": "implements",
+        "hash": "7f6422a6d02b9a98c798a71692d2188f93afca26be075c8d7c70e0ae0546dbc8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"解读保留不看源码时不装配、打开时准备整库以及复用实体缓存，并将新快照刷新延迟到后续 code 打开或请求。\",\n      \"suggestion\": \"补充打开文档后的刷新消费路径导航。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从整库语义装配成本和发布快照失效推导出按需刷新，并区分用户目标与实现取舍。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"实体容量一的语义缓存以快照和 SDK 为键，语言查询与视图共用；LSP 打开预热及实体变更后重算有对应实现和协议测试。\",\n      \"suggestion\": \"补充实体刷新后活动文档触发新请求的路径说明。\"\n    }\n  },\n  \"summary\": \"解读将原文要求转为按实体快照复用的懒刷新策略。\",\n  \"schema\": 2,\n  \"need\": \"a03cf19d-a35e-42c0-85cc-2360b75ce462\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"21eb8ba689d5dddda0a70a4cffbd3f1653706ee1e7a4b2425092a8ab78a9a14e\"\n}\n",
+  "recordedAt": "2026-12-10T19:23:42.389Z"
+}

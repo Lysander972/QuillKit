@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留区解决上游提出的 GUID 干扰、用例持久性和视图边界。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "比较工程根目录及 views 的干扰，选择独立 tests 保留区。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "现有 Float 场景检验原字节和脚本更新，MCP 测试检验编辑入口。"
+    }
+  },
+  "schema": 2,
+  "need": "8cc83ef1-87d3-412f-b30f-8bcbbe264353",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "921707b75d9c6f7f7c70e5df795ecf534bcc4755635b86afce9566a11dc0de99"
+}

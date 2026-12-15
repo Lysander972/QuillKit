@@ -1,0 +1,41 @@
+begincodeV2
+private:1
+name:ApplyDependencyEvent
+params:Dict definition,Dict event,String progressKey
+return:Long progress
+lines:
+Long progress=fun create.long(Long 0)
+if{varf Dict.task_states.contains(var progressKey)
+  Long progress=varf Dict.task_states.readLong(var progressKey:Bool 1)
+}
+Dict facts=varf Dict.event.readDict(String data:Bool 1)
+String completedInstance=varf Dict.facts.readString(String instance:Bool 1)
+String scope=varf Dict.definition.readString(String scope:Bool 1)
+String scopeDay=varf Dict.event.readString(String scopeDay:Bool 1)
+Dict params=varf Dict.definition.readDict(String params:Bool 1)
+List dependencies=varf Dict.params.readList(String dependencies:Bool 1)
+Float count=varf List.dependencies.count()
+Float index=fun create.float(Float 0)
+Bool looping=fun float.lt(var index:var count)
+while{fun create.bool(var looping)
+  String dependencyId=varf List.dependencies.readString(var index)
+  Dict dependency=fun create.dict()
+  varf Dict.dependency.insert(String id:var dependencyId)
+  varf Dict.dependency.insert(String scope:var scope)
+  Long start=varf Dict.definition.readLong(String start:Bool 1)
+  varf Dict.dependency.insert(String start:var start)
+  String dependencyKey=act 1101.this.TaskInstanceKey(var dependency:var scopeDay)
+  if{fun string.equal(var completedInstance:var dependencyKey)
+    String countedKey=fun string.Format2(String %1@1dependency@1%2:var progressKey:var dependencyKey)
+    Bool counted=varf Dict.task_states.contains(var countedKey)
+    if{fun bool.not(var counted)
+      Bool mark=fun create.bool(Bool 1)
+      varf Dict.task_states.insert(var countedKey:var mark)
+      varf Long.progress.addEqual(Long 1)
+      varf Dict.task_states.insert(var progressKey:var progress)
+    }
+  }
+  varf Float.index.addEqual(Float 1)
+  Bool looping=fun float.lt(var index:var count)
+}
+endcode

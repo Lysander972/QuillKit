@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证涵盖上游文本编码、格式定稿、实体候选和产物字节。NUL 新增实盘验收同时经过读取、归一、候选编码和写回。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "带真实 NUL、BOM 和 CRLF 的源文件经过正常启动及监听，检查可区分继续运行、保留字节和格式修复三个结果。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "updates.test.ts 在修复前按原入口复现 FileText.requireNoNul 抛错，修复后通过。逻辑实体和仓库文本测试同时验证错误编码仍失败。"
+    }
+  },
+  "schema": 2,
+  "need": "9f8460b5-4fe3-49e3-88f8-29282d9229d3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "859dcaf3ca793040bddd28923900cffc24bbe7d009623f6c92edbccc1b043327"
+}

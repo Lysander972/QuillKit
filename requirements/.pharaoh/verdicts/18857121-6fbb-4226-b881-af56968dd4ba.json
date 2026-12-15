@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证列举开发工具测试范围，与两份实现现状正文的分工一致。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "验证声明各检查不替代业务验收，边界清楚。",
+      "suggestion": "一句映射到 check:* 子命令。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "tools 与 CI 测试集可对照。",
+      "suggestion": "补典型 test 路径。"
+    }
+  },
+  "summary": "根工作流验证覆盖实现现状。",
+  "schema": 2,
+  "need": "18857121-6fbb-4226-b881-af56968dd4ba",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "31da37989a908e3373a5def77c0a91f0b2494a62ea1c0f6c5134c3f7b588e873"
+}

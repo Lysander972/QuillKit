@@ -1,0 +1,17 @@
+begincodeV2
+name:EndLevel
+return:Bool ended
+lines:
+Bool ended=act 1101.this.CanEndLevel()
+if{fun create.bool(var ended)
+  varf Dict.level_state.clear()
+  String phase=fun create.string(String inactive)
+  Long selectedTarget=fun create.long(Long -1)
+  varf Dict.level_state.insert(String phase:var phase)
+  varf Dict.level_state.insert(String selectedTarget:var selectedTarget)
+  varf List.history.clear()
+  varf List.presentation_queue.clear()
+  act 1101.this.ResetSolutionReplay()
+  varf Long.revision.addEqual(Long 1)
+}
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a7bf909e-6521-4b55-a8c6-5d1075d75582",
+    "token": "85d8ff4373f916842169fb95eaa2d4caaa9c34977c78fbcca0690ae97cf4467e",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "tree": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "f0c208820794781ec4141f04e5d42c5ecff92cc62d03433f974211c3924e7637",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "0b52e64f213818642c9428673a5373732ecd43f55b5110d42d6bc9905218b733",
+    "subjects": [
+      {
+        "id": "a7bf909e-6521-4b55-a8c6-5d1075d75582",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "f0c208820794781ec4141f04e5d42c5ecff92cc62d03433f974211c3924e7637"
+      },
+      {
+        "id": "ca02ba7e-1f9a-42fd-b3de-c5ae705739ee",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "eacf532c9ecd3bea5c9c931db9396e3d1131b38b24df5f515d0b0be05f666d5d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"语义装配遵循工作区控制权划分，只处理显式快照、分析和平台输入。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同一仓库源共享 AST；方法绑定、GUID、顺序以及跨机械身份由各零件和平台依据保持。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实 Gherkin 验证两个零件的绑定同 AST，以及缺失来源交付清单位置和绑定名称。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a7bf909e-6521-4b55-a8c6-5d1075d75582\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f0c208820794781ec4141f04e5d42c5ecff92cc62d03433f974211c3924e7637\"\n}\n",
+  "recordedAt": "2026-12-11T09:43:26.523Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "55ec7375-4f6d-421e-a0ae-e9109dd115d8",
+    "token": "c4aeaf0b76b1cbf6dd572ff416bdc4adfd88f9ba1bb7d1adfc333961ffaff2ca",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "8468355f302734d795a19bfa3779ca48c70043262d28d1874221c941623e64c9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d2c0ccc5474db1ec3bfd7275ade6ccd0da47e844925a55b567e88bb7e63d70f2",
+    "subjects": [
+      {
+        "id": "55ec7375-4f6d-421e-a0ae-e9109dd115d8",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "8468355f302734d795a19bfa3779ca48c70043262d28d1874221c941623e64c9"
+      },
+      {
+        "id": "032088ff-d7ea-490e-af63-92307d76f5b5",
+        "type": "design",
+        "relation": "implements",
+        "hash": "1e3efd2e54eebbe1bba44f88152f9e6b43d557daca98bc852859123edc52ea9e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"修复 mise 执行环境：与直接上游目标、范围及验收一致（本轴 5 分）。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 5 分）。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"主张可由正文/场景/测试声明核对（本轴 5 分）。\"\n    }\n  },\n  \"summary\": \"PATHEXT 与 CheckConfiguration 及上游 Gherkin 对齐。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"55ec7375-4f6d-421e-a0ae-e9109dd115d8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8468355f302734d795a19bfa3779ca48c70043262d28d1874221c941623e64c9\"\n}\n",
+  "recordedAt": "2026-12-07T21:02:31.924Z"
+}

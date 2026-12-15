@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "43445daa-9a1c-45ba-8178-d56c3a86b9ba",
+    "token": "958ccc1e5dddae072520c8b9e9751c1c0e478a2f157136c71958ea5e8d23a880",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "f34c0042ab937a181dbc3a19f67946a2ad4f4959a3dfebcc7993a9ddbb5102e3",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fd60f2792d451e72d28d4fbbc05ac83dd69bc884048d774078757e6aab84abaf",
+    "subjects": [
+      {
+        "id": "43445daa-9a1c-45ba-8178-d56c3a86b9ba",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "f34c0042ab937a181dbc3a19f67946a2ad4f4959a3dfebcc7993a9ddbb5102e3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"source 指向 requirements/sources/workspace-files/spec.md 并嵌入合同开头，与 PR4 迁移一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"实体层与 Host 装配职责划分在 Purpose 段清楚。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"spec.md 与 WorkspacePaths 唯一声明在正文 REQUIREMENT 可对照。\"\n    }\n  },\n  \"summary\": \"workspace-files 源规范全文迁移。\",\n  \"schema\": 2,\n  \"need\": \"43445daa-9a1c-45ba-8178-d56c3a86b9ba\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f34c0042ab937a181dbc3a19f67946a2ad4f4959a3dfebcc7993a9ddbb5102e3\"\n}\n",
+  "recordedAt": "2026-12-07T20:47:45.667Z"
+}

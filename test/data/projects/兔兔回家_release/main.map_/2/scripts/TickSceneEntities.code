@@ -1,0 +1,28 @@
+begincodeV2
+private:1
+name:TickSceneEntities
+params:Dict context,Float delta
+lines:
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+List keys=varf Dict.entities.names()
+Float count=varf List.keys.count()
+Float cursor=fun create.float(Float 0)
+while{fun float.lt(var cursor:var count)
+  String key=varf List.keys.readString(var cursor)
+  Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+  if{fun float.gt(var delta:Float 0)
+    Bool transient=varf Dict.entity.readBool(String transient:Bool 1)
+    if{fun create.bool(var transient)
+      Float elapsed=varf Dict.entity.readFloat(String elapsed:Bool 1)
+      varf Float.elapsed.addEqual(var delta)
+      varf Dict.entity.insert(String elapsed:var elapsed)
+      act 1101.this.SetSceneState(var entity:String :String finish:Bool 0)
+      String lifetime=varf Dict.entity.readString(String lifetime:Bool 1)
+      if{fun string.equal(var lifetime:String finished)
+        act 1101.this.ReleaseSceneEntity(var context:var key)
+      }
+    }
+  }
+  varf Float.cursor.addEqual(Float 1)
+}
+endcode

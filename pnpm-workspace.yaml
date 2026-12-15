@@ -1,0 +1,43 @@
+packages:
+  - src/frontend
+  - src/mcp
+  - src/pi_plugin
+  - src/preview
+  - src/toolkit
+allowBuilds:
+  '@ladybugdb/core': true
+  '@google/genai': false
+  '@vscode/vsce-sign': false
+  better-sqlite3: true
+  esbuild: true
+  fsevents: false
+  gitnexus: true
+  protobufjs: false
+  tree-sitter: true
+  '@scarf/scarf': false
+  onnxruntime-node: true
+  tree-sitter-c-sharp: true
+  tree-sitter-cpp: true
+  tree-sitter-go: true
+  tree-sitter-java: true
+  tree-sitter-javascript: true
+  tree-sitter-php: true
+  tree-sitter-python: true
+  tree-sitter-ruby: true
+  tree-sitter-rust: true
+  tree-sitter-typescript: true
+patchedDependencies:
+  '@stryker-mutator/core@10.0.0': patches/@stryker-mutator__core@10.0.0.patch
+  '@vscode/vsce@4.1.1': patches/@vscode__vsce@4.1.1.patch
+  hjson@3.2.2: patches/hjson@3.2.2.patch
+  playwright-core@1.60.0: patches/playwright-core@1.60.0.patch
+  tree-kill@1.2.2: patches/tree-kill@1.2.2.patch
+  web-worker@1.5.0: patches/web-worker@1.5.0.patch
+  vite@7.3.6: patches/vite@7.3.6.patch
+nodeLinker: hoisted
+dedupeDirectDeps: true
+verifyDepsBeforeRun: install
+useStderr: true
+frozenLockfile: true
+shellEmulator: true
+pmOnFail: error

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "7e760d43-afa8-4715-ae53-f0e2be33fe10",
+    "token": "e5915ae2ed1a629437e4bcdb9824e9fd2fef6513845ae6561d73c4456d208441",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "16a552d9b94a92993abe546bbe1480e999c36ecdfe315bb651f538cc4d29e82f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "61e723bd5b8555eca4f1fb18c89c4cbef0f1330670f23b74d811ec24414db21f",
+    "subjects": [
+      {
+        "id": "7e760d43-afa8-4715-ae53-f0e2be33fe10",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "16a552d9b94a92993abe546bbe1480e999c36ecdfe315bb651f538cc4d29e82f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话要求站点不依赖具体插件内容，只依赖渲染并保存的一张图。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把出图命令写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7e760d43-afa8-4715-ae53-f0e2be33fe10\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"16a552d9b94a92993abe546bbe1480e999c36ecdfe315bb651f538cc4d29e82f\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:58.772Z"
+}

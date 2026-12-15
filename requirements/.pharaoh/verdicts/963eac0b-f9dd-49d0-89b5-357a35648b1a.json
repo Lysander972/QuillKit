@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现聚焦标题和正文的本地检查"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "显式事件输入区分配置和内容错误"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "投影中 run 接收事件文件，validate 接收标题和可选正文"
+    }
+  },
+  "schema": 2,
+  "need": "963eac0b-f9dd-49d0-89b5-357a35648b1a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5efd4bb6fdd75168589bcf1139f18cb0b08a4dcb84fda24b408ce5d1553c4531"
+}

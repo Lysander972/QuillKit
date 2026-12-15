@@ -1,0 +1,31 @@
+begincodeV2
+private:1
+name:ClaimActivityTask
+params:String taskId,Long taskStart
+return:Bool claimed
+lines:
+Bool claimed=fun create.bool(Bool 0)
+Datetime now=fun time.datetime()
+Long timestamp=varf Datetime.now.unixTime()
+Float count=varf List.activity_definitions.count()
+Float index=fun create.float(Float 0)
+Bool looping=fun float.lt(var index:var count)
+while{fun create.bool(var looping)
+  Dict definition=varf List.activity_definitions.readDict(var index)
+  String id=varf Dict.definition.readString(String id:Bool 1)
+  if{fun string.equal(var id:var taskId)
+    Long start=varf Dict.definition.readLong(String start:Bool 1)
+    Long end=varf Dict.definition.readLong(String end:Bool 1)
+    Bool started=fun long.gte(var timestamp:var start)
+    Bool beforeEnd=fun long.lt(var timestamp:var end)
+    Bool samePeriod=fun long.equal(var start:var taskStart)
+    if{fun bool.and1(var started:var beforeEnd:var samePeriod)
+      List reward=varf Dict.activity_rewards.readList(var taskId:Bool 1)
+      String key=act 1101.this.TaskInstanceKey(var definition:var task_day)
+      Bool claimed=act 1101.this.ClaimTaskReward(var key:var reward)
+    }
+  }
+  varf Float.index.addEqual(Float 1)
+  Bool looping=fun float.lt(var index:var count)
+}
+endcode

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "5aacddf0-a559-48f3-b6e5-d0128419d9a3",
+    "token": "ca00de3e0a077440972b74af8d896c8f763f91d37d758c332225e4dc26053f86",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "d29f7da0703a9ad09834856e8ae87aab4122369ed650e78b249387c7081a86cd",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9bba35b1eb8b210553dd6ded673479c7663b8155f2cd1f0e7c57d7047e602e1b",
+    "subjects": [
+      {
+        "id": "5aacddf0-a559-48f3-b6e5-d0128419d9a3",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "d29f7da0703a9ad09834856e8ae87aab4122369ed650e78b249387c7081a86cd"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话要求用 lint 从机制上阻断恶意反推，目标与约束完整。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把具体规则条目或工具选型写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"第一人称原话可直接核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5aacddf0-a559-48f3-b6e5-d0128419d9a3\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d29f7da0703a9ad09834856e8ae87aab4122369ed650e78b249387c7081a86cd\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.136Z"
+}

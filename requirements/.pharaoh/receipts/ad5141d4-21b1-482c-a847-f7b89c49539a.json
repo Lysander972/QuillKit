@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ad5141d4-21b1-482c-a847-f7b89c49539a",
+    "token": "04b9afa6b99af9b159d9ac167c412b87d021f29bd4349b8a89e92c86f1982f0a",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "8a2cc712bcb6f70f5bad4f86d30ee4ce40591ea60d85b5bf4320b7b35c19e57b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8835ea9fb64ec2c4ba6818205e559a6509f3327193a7a03f891e92850246d027",
+    "subjects": [
+      {
+        "id": "ad5141d4-21b1-482c-a847-f7b89c49539a",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "8a2cc712bcb6f70f5bad4f86d30ee4ce40591ea60d85b5bf4320b7b35c19e57b"
+      },
+      {
+        "id": "4d241015-0824-4704-8c0e-80d7e9a10875",
+        "type": "design",
+        "relation": "implements",
+        "hash": "290aff940978691e3e0669c3de4ec683c1d0e47decd462d8636cb2ff38d8b66e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"主要推导可回溯；设计与实现选择已与用户要求区分。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"本次领取无设计投影，实现锚定证据不足。\",\n      \"suggestion\": \"补齐 LikeC4/源码绑定后再登记高分。\"\n    }\n  },\n  \"summary\": \"类型化曲线参数与全局变量：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"ad5141d4-21b1-482c-a847-f7b89c49539a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8a2cc712bcb6f70f5bad4f86d30ee4ce40591ea60d85b5bf4320b7b35c19e57b\"\n}\n",
+  "recordedAt": "2026-12-07T22:34:30.434Z"
+}

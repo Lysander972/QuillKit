@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "完整派生树及用户报告的刷屏均在解读中落实，过期批次重读后按最新快照交付。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从源文件权威和整区声明推出失效批次停止，由 Host 重读后统一刷新，错误分类具有明确依据。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "WorkspaceUpdates 处理 BaselineConflict 并比较快照进展，真实发布竞争场景验证新 Canvas 和 GUID 收敛且日志为空。"
+    }
+  },
+  "schema": 2,
+  "need": "14bd319d-4fcb-44d5-b4d2-ad12a6e5709c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "835331f77a5bc847673b7747553a57532739b37207d409b4ba5c0ca036a03446"
+}

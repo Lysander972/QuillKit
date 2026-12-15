@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留文档原文，换行在解析阶段解释，统一字体和相对行距交给 CPU 文字布局。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "换行先于段落构造，按字号计算的间距同时影响两行位置。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RichTextParser.parse 登记为静态方法，CpuCanvasNodes.text 与绘制入口投影连贯，场景按左右区分别验收 21 行和 19 行。"
+    }
+  },
+  "schema": 2,
+  "need": "7b748b0b-fe50-4e66-91b1-ce1465dbc0f7",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9fb44d6cacb5610cf82f52e181e5a9e92d559665c89b19bedfb515200eef5376"
+}

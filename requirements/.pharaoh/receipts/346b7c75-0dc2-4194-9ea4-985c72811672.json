@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "346b7c75-0dc2-4194-9ea4-985c72811672",
+    "token": "eea02c9207ecaae60dc09de687513c4d2c92daee30e325e70021a0702b276f5b",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "f17e91e81bb168728a49c04c4956dd78c7e59861ac89298f9b84aa09d5e8ed29",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e4b9dd18629c114da77b15fa0bc3ae81b877f6ba358e362a1eeceefe3bc1c9c0",
+    "subjects": [
+      {
+        "id": "346b7c75-0dc2-4194-9ea4-985c72811672",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "f17e91e81bb168728a49c04c4956dd78c7e59861ac89298f9b84aa09d5e8ed29"
+      },
+      {
+        "id": "464b914f-6690-4b76-86ff-82913e76606e",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "dec132c9e7d158497ecac85ecb7bb6048040b5c94f5992c21739939e6cc41685"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证用例覆盖上游枚举校验各字段域外整数\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"直接构造原生文档经共享出图入口拒绝并报告路径\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"cpu_boundary.test.ts 存在并断言越界枚举\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"346b7c75-0dc2-4194-9ea4-985c72811672\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f17e91e81bb168728a49c04c4956dd78c7e59861ac89298f9b84aa09d5e8ed29\"\n}\n",
+  "recordedAt": "2026-12-07T20:29:04.539Z"
+}

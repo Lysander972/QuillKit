@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "根设置预检在加载工作区资源前，缺失、无效和有效分别处理。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "根目录解析先于 Host 扫描可避免误识别嵌套工程，失败仍能重试。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ExtensionLifecycle.open、ProjectRoot.validate 与 ProjectSettingsParser.parse 对应入口和字段校验，根与子目录有对照场景。"
+    }
+  },
+  "schema": 2,
+  "need": "6402697f-37fd-42d1-85a4-851912ce32cb",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d8e6fe175ac099030cd7bbefd647b3db7de2098b5c564e0127c0b6e05a3cdb9b"
+}

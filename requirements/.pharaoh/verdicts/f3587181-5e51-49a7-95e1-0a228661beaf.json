@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "方法注册表和完整静态调用图落实于纯 lint 层，Canvas GUID 校验在工作区诊断层，匹配设计边界。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "Graphlib Tarjan 找到静态强连通分量，再用回路交付确切调用位置；保留现行 high 指标策略和 floorOpen 标记。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "真实脚本 BDD 断言环内两个调用点恰好报错、环入口和回调无递归诊断，并验收未用局部声明的行号。"
+    }
+  },
+  "schema": 2,
+  "need": "f3587181-5e51-49a7-95e1-0a228661beaf",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9324dece9da8664898c0a060b416839b25a5c046bc26360a6a832b5abff44024"
+}

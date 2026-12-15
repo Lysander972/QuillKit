@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e9a4ebe8-27ef-4a39-b109-eee8836e0ee6",
+    "token": "9b2270453df77368d6fbf13d2ad4451dd08660478032068812b5357cda6c0fb7",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "1685dc39a15039b9efb8b9bd144fa6960c5740bfb781d4ca8abac6caffb5144d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "65d981da6128c5e766904f416d74a21e3cfd69a002f5a16d72936567d1fe85db",
+    "subjects": [
+      {
+        "id": "e9a4ebe8-27ef-4a39-b109-eee8836e0ee6",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "1685dc39a15039b9efb8b9bd144fa6960c5740bfb781d4ca8abac6caffb5144d"
+      },
+      {
+        "id": "d4a9bfe4-b403-4104-bbbb-78de3ee0f5a1",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "950a8bcf9cb4e75e1781668aca8ddc07b35c50514a674ebafbb290b898c4fccc"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"官方语法边界集中处理文档、注释、数字和根节点排版，消费方保留领域校验。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把原文路径与规范写出分开，重复写出验证注释归属及字节稳定。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"HjsonDocument 的 read、text 和 sequence 与 shared 层纯计算声明匹配，场景包括首尾注释、空对象和保留定界的根列表。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e9a4ebe8-27ef-4a39-b109-eee8836e0ee6\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1685dc39a15039b9efb8b9bd144fa6960c5740bfb781d4ca8abac6caffb5144d\"\n}\n",
+  "recordedAt": "2026-12-13T17:35:28.488Z"
+}

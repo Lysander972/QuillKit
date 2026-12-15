@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "59e6c1fa-8f56-4cb2-a711-8303092b847a",
+    "token": "c99e9858f75c3a7817674f421cd9245084241217acded8cd4c46ac317a16e741",
+    "snapshot": {
+      "head": "68dea5995fe34a80e0c6fe1c927d9582a3b34cba",
+      "index": "98e704c217e5d0a9494fe79faf1b90bb2c57d31f",
+      "tree": "98e704c217e5d0a9494fe79faf1b90bb2c57d31f",
+      "parents": [
+        "68dea5995fe34a80e0c6fe1c927d9582a3b34cba"
+      ]
+    },
+    "fingerprint": "a182554b24bc5c63fae744682b447872484ab854366c097afed0793f95640414",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "bc68bfd2b37cc058ef2389b40f3b2673e111e32396feaa8918669053c9dfccd5",
+    "subjects": [
+      {
+        "id": "59e6c1fa-8f56-4cb2-a711-8303092b847a",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "a182554b24bc5c63fae744682b447872484ab854366c097afed0793f95640414"
+      },
+      {
+        "id": "c53356f5-5a73-4cff-a890-9fcc8367ca80",
+        "type": "design",
+        "relation": "implements",
+        "hash": "870feb725484e0f92b57ddd6d3ce159d227d24eab2ec9478d2b4a10f245025be"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现沿用设计规定的目录快照和逻辑装配顺序。已读取 GUID 原文留在扫描快照，普通资产装配直接解析该文本。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用同批已读内容消除重复 IO，文件版本仍由原始扫描读取边界校验。结构索引和索引零件仍按现有批次并发读取。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实体行为测试和冷扫描 BDD 均运行真实 ProjectFiles，断言普通资产伴生读取次数、公开 GUID 身份和图片切片，且刷新后身份与切片更新。\"\n    }\n  },\n  \"summary\": \"实现复用扫描已读 GUID 原文，删除逻辑装配的逐资产重复读取。\",\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"59e6c1fa-8f56-4cb2-a711-8303092b847a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a182554b24bc5c63fae744682b447872484ab854366c097afed0793f95640414\"\n}\n",
+  "recordedAt": "2026-12-12T05:57:41.873Z"
+}

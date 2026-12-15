@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "15392307-c8a2-4b92-8c3c-173400d85050",
+    "token": "2809fd5aca3e0a212b6012bc9fa1601fb2217decde6a12e0c5b8ff7aa6304241",
+    "snapshot": {
+      "head": "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d",
+      "index": "e1cb5b651682643859b47e6c1c91211651d594af",
+      "tree": "e1cb5b651682643859b47e6c1c91211651d594af",
+      "parents": [
+        "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d"
+      ]
+    },
+    "fingerprint": "b857a0768e90ac9a123e83dccf6212eb46e856276f37358e0c15bb956ffaf649",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2ada6f7ff3e31da7a1712bd77eab856232c5d91eaea1997a2014a929a42a0a83",
+    "subjects": [
+      {
+        "id": "15392307-c8a2-4b92-8c3c-173400d85050",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "b857a0768e90ac9a123e83dccf6212eb46e856276f37358e0c15bb956ffaf649"
+      },
+      {
+        "id": "f7e8286d-b7e0-487a-af75-d42b69401f17",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "77d52fa35ac64ccba5b7936a952da1832557209c6b18084b0a8dd5016d07b28d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时落实上游的有效事实完整性与规模验证，使用实际工具调用观察条件字段。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"选择复用官方 SDK、回环 HTTP 和 Cucumber；字节度量只提供规模，以原生文件结果和独立的结构断言提供质量依据。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"定向命令的真实运行可见公共说明、工具 schema 和三种结果的报告，图片字节单独计量。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"15392307-c8a2-4b92-8c3c-173400d85050\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b857a0768e90ac9a123e83dccf6212eb46e856276f37358e0c15bb956ffaf649\"\n}\n",
+  "recordedAt": "2026-12-09T11:48:50.487Z"
+}

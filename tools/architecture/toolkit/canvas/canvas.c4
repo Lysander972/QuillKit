@@ -1,0 +1,12 @@
+views {
+  view canvas_modules {
+    #onboarding
+    title 'Canvas · 文档、转换与绘制'
+    description '纯格式层把二进制、Hjson 和 TSX 转成共享文档。工作区管理来源基准、资源读取和渲染输入。CPU 渲染输出首帧和节点几何。'
+    include toolkit.canvas.formats.logic
+    include toolkit.workspace.delivery.presentation.canvas, toolkit.workspace.delivery.presentation.tsx
+    include toolkit.workspace.delivery.inspection.preview with { navigateTo preview_flow }
+    include toolkit.canvas.render with { navigateTo canvas_render }
+    include preview.assets with { navigateTo preview_modules }
+  }
+}

@@ -1,0 +1,8 @@
+begincodeV2
+name:DebugClearTutorial
+lines:
+Dict tutorials=varf Dict.save_data.readDict(String tutorialProgress:Bool 1)
+varf Dict.tutorials.clear()
+Dict tutorial_view=fun create.dict()
+fun map.localSave()
+endcode

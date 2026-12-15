@@ -1,0 +1,72 @@
+model {
+  extend toolkit.script.language {
+    execution = container '离线脚本求值与变量状态' {
+      #common
+      description '消费零件 TS 视图，按声明构建本次执行的全局状态并断言结果。SDK 模拟按 VarFunc 与 GlobalFunc 命名空间及属主组织，覆盖 SDK 注册的数值、字符串、Vector3、曲线、日期、容器和 UI 调用。Number 保留 Float 或 Long 的实际类型，Struct 引用式读取绑定与 delay 明确不受离线模拟支持。'
+      metadata {
+        sourcePath 'src/toolkit/script/language/execution'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/language/execution/**/*.ts']
+      }
+      string_md5 = container 'SDK 字符串 MD5' {
+        description '按 SDK 合同返回 UTF-8 文本的 MD5 摘要。'
+        metadata {
+          hash 'md5'
+          privateStaticMethods ['src/toolkit/script/language/execution/sdk/GlobalFunc/String.ts#GameTestGlobalStringCalls.md5']
+        }
+      }
+    }
+  }
+  extend toolkit.project.logic {
+    game_test_sources = container '游戏测试源码保留区' {
+      description '按工程相对路径划分用户维护的测试源码和派生视图。保留区接入普通文件工具和测试输入，派生发布不清理或写入该区。'
+      metadata {
+        staticMethods ['src/toolkit/project/DerivedViewPaths.ts#DerivedViewPaths.isTestSource']
+      }
+    }
+  }
+  extend toolkit.workspace.host.composition.logic {
+    game_tests = container '游戏脚本测试执行' {
+      description '由 Host 执行保留区用例并交付断言和位置。'
+      metadata {
+        methods ['src/toolkit/workspace/host/composition/Host.ts#Host.runGameTest']
+        classes ['src/toolkit/workspace/host/composition/GameScriptTests.ts#GameScriptTests']
+      }
+    }
+    game_state_models = container '游戏状态机建模' {
+      #todo
+      description '复用现成状态机工具从玩法模型生成事件路径，交给同一脚本测试入口断言可观察结果。'
+      metadata {
+        privateMethods ['src/toolkit/workspace/host/composition/Host.ts#Host.execute']
+        todo '用一个多阶段玩法验证状态模型和实际脚本转换'
+      }
+    }
+  }
+  extend toolkit.workspace.delivery.inspection.diagnostics {
+    game_script_duplication = container '游戏脚本查重' {
+      #todo
+      description '按业务正文和脚本源身份组织扫描输入，通过 jscpd 检出独立重复片段并映射回可编辑视图。'
+      metadata {
+        classes ['src/toolkit/workspace/delivery/inspection/diagnostics/Diagnostics.ts#DiagnosticsService']
+        todo '通过 MCP 交付工程脚本查重报告'
+      }
+    }
+  }
+  toolkit.workspace.host.composition.logic -> toolkit.script.language.execution '从正式 TS 视图执行脚本并定位断言'
+  toolkit.script.language.execution -> toolkit.script.language.format.third '复用正式视图的结构和定位'
+  toolkit.script.language.execution -> toolkit.script.language.format.second '读取全局变量的公开投影合同'
+  toolkit.script.language.execution -> toolkit.script.language.format.vocabulary '限制用例容器成员的声明类型'
+  toolkit.script.language.execution -> toolkit.script.language.format.local_ast '识别 SDK 调用类别'
+  toolkit.script.language.execution -> toolkit.sdk_registry 'mock 登记对应 Registry 的原始签名'
+  toolkit.workspace.host.release_inputs -> toolkit.script.language.execution '注入 SDK 支持查询'
+  toolkit.script.language.execution -> toolkit.foundation.typescript '检查用例和视图语法'
+  toolkit.script.language.execution -> toolkit.foundation.hjson '解析与输出 SDK 容器文本'
+  toolkit.script.language.execution -> toolkit.canvas.formats.logic '复用 float32 最短十进制文本'
+  tools.runtime_bdd -> toolkit.script.language.format.vocabulary '构造原生脚本字符串参数'
+  tools.runtime_bdd -> toolkit.foundation.failures '记录用例失败的诊断和原始原因'
+  toolkit.script.language.execution -> toolkit.foundation.failures
+  toolkit.script.language.execution -> specifications.runtime
+}

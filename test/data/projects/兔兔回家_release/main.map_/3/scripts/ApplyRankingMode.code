@@ -1,0 +1,8 @@
+begincodeV2
+private:1
+name:ApplyRankingMode
+lines:
+varf UIRawImage.ranking_view.setColor(Color 255,255,255,255,贴图原色)
+UILabel rankingUnavailable=varf Canvas.ranking_canvas.readUILabel(String ModalLayer/RankingPanel/Content/Unavailable)
+act 1101./stateless_utils.ApplyUiText(var rankingUnavailable:Color 151,110,75,255,浅棕说明)
+endcode

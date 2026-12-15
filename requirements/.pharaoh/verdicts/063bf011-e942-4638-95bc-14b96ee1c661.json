@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "按图片 alpha 取样合成偏移副本，规避矩形 box-shadow 与节点滤镜串扰，符合上游按实际透明度决定特效的范围（纠偏图片阴影描边，不含文字几何）。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "旧版 SVG 滤镜与新版 CPU 合成并述，同 alpha 规则避免串联阴影，推导闭合。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "技术路线可对照 canvas 图片层实现；未在本条引 PNG 回归。",
+      "suggestion": "交叉链接图片特效相关的 cpu_boundary 或 parity 测试 need。"
+    }
+  },
+  "summary": "图片偏移副本决策与透明度解读一致。",
+  "schema": 2,
+  "need": "063bf011-e942-4638-95bc-14b96ee1c661",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "fde451705344346e361757c079f0800034dd8e8a28e2a3df93ebdd1027e59c00"
+}

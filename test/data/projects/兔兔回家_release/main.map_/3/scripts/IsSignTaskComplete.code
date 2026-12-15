@@ -1,0 +1,10 @@
+begincodeV2
+private:1
+name:IsSignTaskComplete
+params:Dict task
+return:Bool complete
+lines:
+String taskInstance=act 1101.this.TaskInstanceKey(var task:var task_day)
+String completeKey=fun string.Format1(String complete@1%1:var taskInstance)
+Bool complete=varf Dict.task_states.contains(var completeKey)
+endcode

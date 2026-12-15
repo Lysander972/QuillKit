@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "e7aec42d-0859-42ab-b6ed-052348e3dd72",
+    "token": "bc11949a0c930430bb738d3a12410c03105634de4d847cab7a1e96c414c6c0d9",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "2baecd7750fbc9b7d408e659a56d96a9ee535f2d93c6d15aa5b58a1b84b9eeb1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b240db96841fb91ca3622b0160c42864acee505aeb0cdf2f64c77b4d3560e4f9",
+    "subjects": [
+      {
+        "id": "e7aec42d-0859-42ab-b6ed-052348e3dd72",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "2baecd7750fbc9b7d408e659a56d96a9ee535f2d93c6d15aa5b58a1b84b9eeb1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话给出旧版 pos 只读、新版 Pos 可读写的边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把字段实现写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e7aec42d-0859-42ab-b6ed-052348e3dd72\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2baecd7750fbc9b7d408e659a56d96a9ee535f2d93c6d15aa5b58a1b84b9eeb1\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.225Z"
+}

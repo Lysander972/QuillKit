@@ -1,0 +1,40 @@
+begincodeV2
+private:1
+name:CreateBoardContext
+params:UIRect movementLayer
+return:Dict context
+lines:
+Dict context=fun create.dict()
+Bool configured=fun create.bool(Bool 0)
+varf Dict.context.insert(String configured:var configured)
+Float clock=fun create.float(Float 0)
+List contextMotions=fun create.list()
+List canvases=fun create.list()
+List cells=fun create.list()
+List labels=fun create.list()
+List guides=fun create.list()
+List texts=fun create.list()
+varf Dict.context.insert(String motions:var contextMotions)
+varf Dict.context.insert(String canvases:var canvases)
+varf Dict.context.insert(String cells:var cells)
+varf Dict.context.insert(String labels:var labels)
+varf Dict.context.insert(String guides:var guides)
+varf Dict.context.insert(String texts:var texts)
+varf Dict.context.insert(String clock:var clock)
+varf Dict.context.insert(String movementLayer:var movementLayer)
+UIRect objectLayout=varf UIRect.movementLayer.getSonUIRect(String ObjectLayout)
+UIRect groundLayer=varf UIRect.objectLayout.getSonUIRect(String Ground)
+UIRect sceneLayer=varf UIRect.objectLayout.getSonUIRect(String Entities)
+UIRect buildingLayer=varf UIRect.objectLayout.getSonUIRect(String Buildings)
+UIRect itemLayer=varf UIRect.objectLayout.getSonUIRect(String Items)
+UIRect characterLayer=varf UIRect.objectLayout.getSonUIRect(String Characters)
+UIRect overlayLayer=varf UIRect.objectLayout.getSonUIRect(String Overlay)
+Dict entities=fun create.dict()
+varf Dict.context.insert(String groundLayer:var groundLayer)
+varf Dict.context.insert(String sceneLayer:var sceneLayer)
+varf Dict.context.insert(String buildingLayer:var buildingLayer)
+varf Dict.context.insert(String itemLayer:var itemLayer)
+varf Dict.context.insert(String characterLayer:var characterLayer)
+varf Dict.context.insert(String overlayLayer:var overlayLayer)
+varf Dict.context.insert(String entities:var entities)
+endcode

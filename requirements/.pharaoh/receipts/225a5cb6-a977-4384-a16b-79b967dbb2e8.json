@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "225a5cb6-a977-4384-a16b-79b967dbb2e8",
+    "token": "3cab078cea8a60ec5a39a4277e8f91ddd370e3de059518cfc4cf7b24e6297d10",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c8293ac44b545f1c4e62e013125f8a58e3365d4d",
+      "tree": "c8293ac44b545f1c4e62e013125f8a58e3365d4d",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "1988ce839373338684380936ac1064db44cfbfbd05c868411c10b0d079e99d4f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c78bf6ffed0d86203525f558b055b9034f447c281e0fe78acc7e5bab0963b813",
+    "subjects": [
+      {
+        "id": "225a5cb6-a977-4384-a16b-79b967dbb2e8",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "1988ce839373338684380936ac1064db44cfbfbd05c868411c10b0d079e99d4f"
+      },
+      {
+        "id": "31fee524-4d37-4d9a-876d-735bbdf0b07b",
+        "type": "source",
+        "relation": "implements",
+        "hash": "ccbbf361da3b7f773ac08dd31a1aa9b93f44fd8aae23a180f22a4ac48061c2d9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游记录 60 边距九宫格只剩左下角。解读要求按导入后坐标计算裁切边距，调查数字交给决策。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从故障现象推到导入后坐标，取证数字不冒充原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"60 边距与只剩左下角可对照上游。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"225a5cb6-a977-4384-a16b-79b967dbb2e8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1988ce839373338684380936ac1064db44cfbfbd05c868411c10b0d079e99d4f\"\n}\n",
+  "recordedAt": "2026-12-06T17:23:40.050Z"
+}

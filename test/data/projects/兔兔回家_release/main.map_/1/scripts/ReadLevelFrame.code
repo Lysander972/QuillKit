@@ -1,0 +1,37 @@
+begincodeV2
+name:ReadLevelFrame
+return:Dict frame
+lines:
+Dict frame=fun create.dict()
+Long levelEpoch=fun create.long(var level_epoch)
+varf Dict.frame.insert(String levelEpoch:var levelEpoch)
+String phase=varf Dict.level_state.readString(String phase:Bool 1)
+String framePhase=fun create.string(var phase)
+varf Dict.frame.insert(String phase:var framePhase)
+Bool canPlay=fun string.equal(var phase:String playing)
+varf Dict.frame.insert(String canPlay:var canPlay)
+Long selectedTarget=varf Dict.level_state.readLong(String selectedTarget:Bool 1)
+Long frameTarget=fun create.long(var selectedTarget)
+varf Dict.frame.insert(String selectedTarget:var frameTarget)
+Bool hasTarget=fun long.gte(var selectedTarget:Long 0)
+Bool canMove=fun bool.and(var canPlay:var hasTarget)
+varf Dict.frame.insert(String canMove:var canMove)
+Bool canPredict=fun create.bool(Bool 0)
+if{fun create.bool(var canMove)
+  Bool canPredict=varf Dict.level_state.readBool(String guideEnabled:Bool 1)
+  Bool canPredict=fun create.bool(var canPredict)
+}
+varf Dict.frame.insert(String canPredict:var canPredict)
+if{fun string.notEqual(var phase:String inactive)
+  Long timeRemaining=varf Dict.level_state.readLong(String timeRemaining:Bool 1)
+  varf Dict.frame.insert(String timeRemaining:var timeRemaining)
+  Float timeRemainder=varf Dict.level_state.readFloat(String timeRemainder:Bool 1)
+  varf Dict.frame.insert(String timeRemainder:var timeRemainder)
+  Float durationMs=varf Dict.level_state.readFloat(String durationMs:Bool 1)
+  varf Dict.frame.insert(String durationMs:var durationMs)
+}
+Float presentationCount=varf List.presentation_queue.count()
+varf Dict.frame.insert(String presentationCount:var presentationCount)
+Long frameRevision=fun create.long(var revision)
+varf Dict.frame.insert(String revision:var frameRevision)
+endcode

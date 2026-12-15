@@ -1,0 +1,19 @@
+model {
+  extend frontend {
+    ui = container '侧栏主页与调用记录页面' {
+      #common
+      description '侧栏消费扩展宿主快照，展示配置卡、版本卡、实际启动阶段与用时、可计数进度、会话和分类工具。切换侧栏保留页面上下文。调用记录在独立页面展示，并提供展开、复制和清空。Canvas 页消费快照，在可见时运行共享的持续绘制会话。'
+      metadata {
+        sourcePath 'src/frontend/ui'
+        boundedContext 'frontend'
+        domainLayer 'presentation'
+        resource ['component', 'Canvas 播放会话与取消信号', '在当前预览页面绘制选定布局', '切换布局、清空或离开页面时取消并关闭会话']
+        directLifecycle 'component'
+        aggregateLifecycle 'component'
+        files ['src/frontend/ui/*.tsx', 'src/frontend/ui/CanvasPreviewPlayer.ts']
+        publicFiles ['src/frontend/ui/Sidebar.tsx', 'src/frontend/ui/CallLog.tsx']
+        entries ['src/frontend/ui/main.tsx', 'src/frontend/ui/CanvasPreviewPlayer.ts']
+      }
+    }
+  }
+}

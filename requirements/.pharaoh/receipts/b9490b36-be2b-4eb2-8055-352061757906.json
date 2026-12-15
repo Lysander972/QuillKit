@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b9490b36-be2b-4eb2-8055-352061757906",
+    "token": "1a83b53dbc30ebfc6ed8c471cb5e60e1e112173c8c020ad0d271d1d01222d5d8",
+    "snapshot": {
+      "head": "38955951b287d9dd209c0130e61342569dd057c5",
+      "index": "0cbd72ff51462dad6790894cb3b51146e23eb3d4",
+      "tree": "0cbd72ff51462dad6790894cb3b51146e23eb3d4",
+      "parents": [
+        "38955951b287d9dd209c0130e61342569dd057c5"
+      ]
+    },
+    "fingerprint": "b63c2b6c63277334b330fe492659d7284ec29a9ed86ddfacda8a4873793b5a5c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9cc6143769a382334d652caa9c363bb2dce5565d032905e2df4764c906890081",
+    "subjects": [
+      {
+        "id": "b9490b36-be2b-4eb2-8055-352061757906",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "b63c2b6c63277334b330fe492659d7284ec29a9ed86ddfacda8a4873793b5a5c"
+      },
+      {
+        "id": "43848503-f99b-4b54-a8e2-11b983061f56",
+        "type": "design",
+        "relation": "implements",
+        "hash": "fac617ba0333f2ee8a59b69920bfe943c520512d8d1206b35df461d7a6bada82"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现保留有界快照、原生生命周期与具名摘要，工程状态仅走可取消的内部 Host 请求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"WorkspaceServices 装配一个记录服务。业务入口选取摘要；CallLogPanel 读取冻结状态；状态读取不再通过具名记录路径。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"Host 回归各终态通过，正式 HTTP 取消验证唯一完成及请求清理。FrontendProcess 仍将调用端取消转到所属请求 Fiber。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b9490b36-be2b-4eb2-8055-352061757906\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b63c2b6c63277334b330fe492659d7284ec29a9ed86ddfacda8a4873793b5a5c\"\n}\n",
+  "recordedAt": "2026-12-11T18:37:32.303Z"
+}

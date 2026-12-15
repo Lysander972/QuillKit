@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "9aa17f6d-ade5-485c-8b86-0ef4f65c0046",
+    "token": "1c9a4163b101752f82d2b65cec17d3c23dcc4e2eb6850673a01d0de1b9fa8a90",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "b08f253c8a51c9466dd88bc03108e67bcc66b6c874e27e9758103ce38ac633b7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f606eddc1008569e7b941d53a605a9b0b5444eea694e23ecc06eb9a480f5deaf",
+    "subjects": [
+      {
+        "id": "9aa17f6d-ade5-485c-8b86-0ef4f65c0046",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "b08f253c8a51c9466dd88bc03108e67bcc66b6c874e27e9758103ce38ac633b7"
+      },
+      {
+        "id": "0c48ab37-e408-4071-8ba9-01747c9585a2",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "cd07f881ebc578e53a25750709e0e0f057d58f72b67a1656e92bd27e26adc888"
+      },
+      {
+        "id": "cd4e6716-fde8-4df8-9e63-59a13bb9d147",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "be9a8f7ecff6b65939141f2bb393298083aa3d35377d829ee5a712eed265ce2a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"按调用方注册业务，候选在工作区队列中校验和提交，符合协议与并发两项依据。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按最新视图匹配并在提交前渲染，明确匹配丢失、取消与写回后刷新失败的边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"McpToolProtocol 注册受众，HttpMcpSession 负责关闭请求，commitEdit 持有写入顺序。场景覆盖二次匹配、拒写与独立 GET。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9aa17f6d-ade5-485c-8b86-0ef4f65c0046\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b08f253c8a51c9466dd88bc03108e67bcc66b6c874e27e9758103ce38ac633b7\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.813Z"
+}

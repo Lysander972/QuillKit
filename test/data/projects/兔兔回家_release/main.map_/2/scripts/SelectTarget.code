@@ -1,0 +1,8 @@
+begincodeV2
+name:SelectTarget
+params:Long targetIndex
+lines:
+if{fun bool.not(var dragging)
+  act 1101./lobby.SelectTarget(var targetIndex)
+}
+endcode

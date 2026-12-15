@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "5fd5d6af-5e6b-4803-9aa1-638889a57606",
+    "token": "2b7749b14770100294ed4d91b523b1014fe1caa14778052d8c9f4a8946d786a9",
+    "snapshot": {
+      "head": "a5ac3f70cefa107bd5c2673dcf5f350190de3302",
+      "index": "7da14ebaf24b260f5d803619637d0b89f8c57d87",
+      "tree": "7da14ebaf24b260f5d803619637d0b89f8c57d87",
+      "parents": [
+        "a5ac3f70cefa107bd5c2673dcf5f350190de3302"
+      ]
+    },
+    "fingerprint": "041884cd4e940b157a7d5f8cbed992b90d81420b75d80198d90365403447f65a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "65c207484ccbdf4e81007b84858e9f05ce6861eab4cd3f50c5513f802fa7e59f",
+    "subjects": [
+      {
+        "id": "5fd5d6af-5e6b-4803-9aa1-638889a57606",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "041884cd4e940b157a7d5f8cbed992b90d81420b75d80198d90365403447f65a"
+      },
+      {
+        "id": "cc95a6b2-3423-48b8-b9de-11226d833f41",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "ca7cf87b5dfe7f382066c98fd00888da7641ea1169935d8cb629e72ff671d253"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证正文逐项对应实现的源码诊断、配置漂移、受管依赖启动和 Windows 运行时边界，验收覆盖正常执行和失败结果。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"ESLint 运行实际规则，pnpm 使用真实生命周期；独立 Node 通过默认与具名导入覆盖同步和异步接口，原生参数重载用真实 Node 执行结果验收。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"定向测试 12 项全部通过，pnpm 嵌套返回 stderr 与退出码 7，cmd 请求返回 1，shell 与绝对 cmd 路径在启动前抛出指定错误；Stryker 实际清理 worker，静态规则有正反例。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5fd5d6af-5e6b-4803-9aa1-638889a57606\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"041884cd4e940b157a7d5f8cbed992b90d81420b75d80198d90365403447f65a\"\n}\n",
+  "recordedAt": "2026-12-10T09:08:59.830Z"
+}

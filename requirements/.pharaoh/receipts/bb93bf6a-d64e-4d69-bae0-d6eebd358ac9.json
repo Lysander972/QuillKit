@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "bb93bf6a-d64e-4d69-bae0-d6eebd358ac9",
+    "token": "9dd7b4ccedc05367a6e2ac2bede132827168ac32e59aa3684d019e0a34c81fc5",
+    "snapshot": {
+      "head": "91dd697aed8cd77b6c38e9c4983e750730f677cb",
+      "index": "d6fc6f9cfbea29f4fea23b9e53778bfd5d7ec55e",
+      "tree": "d6fc6f9cfbea29f4fea23b9e53778bfd5d7ec55e",
+      "parents": [
+        "91dd697aed8cd77b6c38e9c4983e750730f677cb"
+      ]
+    },
+    "fingerprint": "c8abfa268becd5efe53dfcb83648bd64cfccd3b1de85b463164b18c8d1dbf205",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9358871e39c8ba58ce5e09e46a5e3301cd688a0d1c0fb188c6648f820bee84ab",
+    "subjects": [
+      {
+        "id": "bb93bf6a-d64e-4d69-bae0-d6eebd358ac9",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "c8abfa268becd5efe53dfcb83648bd64cfccd3b1de85b463164b18c8d1dbf205"
+      },
+      {
+        "id": "399c6d45-82d4-440f-b0ff-4340fd89847e",
+        "type": "design",
+        "relation": "implements",
+        "hash": "8aea7393557f056eee45e0dae127ddb5939bb81004601eb5631261b36fd60b1f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"范围贴合设计中由 Preview 组装实际资源、只读工程实体、调用共享 renderer 和交付首帧的边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"资源和颜色由实体快照给出，预览以同次基准为缓存依据，向 Host 返回绘制结果以供订阅和发布。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CanvasPreview 的 prepare 与 renderPrepared 均由真实 Host 使用。新场景解码首帧并检查等指纹短路，现有纹理回归检查 PNG 像素和实际资源基准。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"bb93bf6a-d64e-4d69-bae0-d6eebd358ac9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c8abfa268becd5efe53dfcb83648bd64cfccd3b1de85b463164b18c8d1dbf205\"\n}\n",
+  "recordedAt": "2026-12-07T06:10:32.281Z"
+}

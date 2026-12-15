@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ebca3961-c20e-4286-8d60-4e1cb10c468a",
+    "token": "f3029454f87c8eed135a0bbe36b586d47c5da9f9e3ca6a4796b8bd6d5f4fb333",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "a8b6bb4dfeb5fdc0243b9ae4ec89fb9abb1872cbfd3b8eb7cd075874ea9e9ea1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f093f574aaf73eac371c259972c91b9f4384df00dee630d2705bc84284dbed33",
+    "subjects": [
+      {
+        "id": "ebca3961-c20e-4286-8d60-4e1cb10c468a",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "a8b6bb4dfeb5fdc0243b9ae4ec89fb9abb1872cbfd3b8eb7cd075874ea9e9ea1"
+      },
+      {
+        "id": "170132a3-9ff5-448e-b336-c3940cc8a1b3",
+        "type": "source",
+        "relation": "implements",
+        "hash": "53da4571de9080546ddc5318f05df9d4490b42b0045828d6bb1925f6abd59fa9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游五类白名单与解读逐项对应，并否定因已在仓库而自动公开。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从归属推导到按内容核对，文件处置不增加原文没有的审批。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"五类名单可直接对照上游引文。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ebca3961-c20e-4286-8d60-4e1cb10c468a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a8b6bb4dfeb5fdc0243b9ae4ec89fb9abb1872cbfd3b8eb7cd075874ea9e9ea1\"\n}\n",
+  "recordedAt": "2026-12-06T17:20:49.611Z"
+}

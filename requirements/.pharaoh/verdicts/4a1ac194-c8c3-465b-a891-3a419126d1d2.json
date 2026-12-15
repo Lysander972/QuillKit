@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策落实 file-entities 解读：MST 派生、Schematics 候选、提交后 IO 重读、temp/toolkit 声明。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从避免内存冒充权威到 files/memory 分工的推导完整。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "决策正文充分；BDD 在 40c223cc 等 verification。",
+      "suggestion": "交叉引用实体候选 verification id。"
+    }
+  },
+  "summary": "文件权威、完整基准与 temp/toolkit 期望树。",
+  "schema": 2,
+  "need": "4a1ac194-c8c3-465b-a891-3a419126d1d2",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "760152c15a1d9cdb2ba9aa0768b7016274681733139b9c22a5df5d9a430a9579"
+}

@@ -1,0 +1,42 @@
+model {
+  extend toolkit.workspace.state.entities {
+    transactions = container '候选与文件事务' {
+      #common
+      description '实体候选按 Schematics 声明树生成差量，派生交付按同代视图声明生成差量。两者向工作区调度声明目录、移动、伴生文件和清单的依赖，完成后按变更范围回填唯一文件树。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/state/entities/transactions'
+        boundedContext 'workspace'
+        domainLayer 'application'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/state/entities/transactions/*.ts']
+        classes ['src/toolkit/workspace/state/entities/transactions/EntityChange.ts#EntityChange']
+        methods ['src/toolkit/workspace/state/entities/transactions/EntityChange.ts#DerivedEntityChange.commit']
+      }
+    }
+  }
+}
+model {
+  extend toolkit.workspace.state.entities.transactions {
+    source_maintenance = container '源文件自动修复' {
+      description '从稳定树声明文本规范化和缺失 GUID 的差量，使用实体候选提交，再核对受影响目录。'
+      metadata { classes ['src/toolkit/workspace/state/entities/transactions/WorkspaceMaintenance.ts#WorkspaceMaintenance'] }
+    }
+    candidate_sources = container '内存候选读取' {
+      description '以候选差量覆盖只读稳定树，记录分析发现的依赖并交回事务核对。'
+      metadata { classes ['src/toolkit/workspace/state/entities/transactions/CandidateSourceFiles.ts#CandidateSourceFiles'] }
+    }
+  }
+  toolkit.workspace.state.entities.transactions -> toolkit.canvas.formats.logic
+  toolkit.workspace.state.entities.transactions -> toolkit.foundation.failures
+  toolkit.workspace.state.entities.transactions -> toolkit.foundation.hjson
+  toolkit.workspace.state.entities.transactions -> toolkit.foundation.text
+  toolkit.workspace.state.entities.transactions -> toolkit.project.logic
+  toolkit.workspace.state.entities.transactions -> toolkit.script.language.format.device_context
+  toolkit.workspace.state.entities.transactions -> toolkit.script.language.format.code_file
+  toolkit.workspace.state.entities.transactions -> toolkit.workspace.compute.compute '执行实体和派生产物的依赖图'
+  toolkit.workspace.state.entities.transactions -> toolkit.workspace.compute.performance
+  toolkit.workspace.state.entities.transactions -> toolkit.workspace.state.entities.sources
+  toolkit.workspace.state.entities.transactions -> toolkit.workspace.state.files
+  toolkit.workspace.state.entities.transactions -> toolkit.workspace.state.entities.formats '按路径消费就绪的派生实体'
+}

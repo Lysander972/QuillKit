@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ce4bc401-637e-47c0-9e2f-a6f2bb423ada",
+    "token": "f3a882eca16985178df4f372f525b37bcb509e0972bcff294309735bbf4e5e5a",
+    "snapshot": {
+      "head": "5eb02b4b7da8d2465084253cf0cece8831349891",
+      "index": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "tree": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "parents": [
+        "5eb02b4b7da8d2465084253cf0cece8831349891"
+      ]
+    },
+    "fingerprint": "cf99c6c676ad520130cc04ed9c045157ebfd5d9970c068dceb52ac27fed41454",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e84a3186d840120add6a4cf1f9d34684061f45c4487c2c66691ac3b323b933a6",
+    "subjects": [
+      {
+        "id": "ce4bc401-637e-47c0-9e2f-a6f2bb423ada",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "cf99c6c676ad520130cc04ed9c045157ebfd5d9970c068dceb52ac27fed41454"
+      },
+      {
+        "id": "d89d0b40-7705-4c7c-a075-0ff077e18a34",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "e26518cc0b7b270374c77d380af71a4c26f5f377d72113e56968538a3f92b8ac"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同树普通文件与可选资料符合决策\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以索引和残留子模块登记区分正确与错误状态\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"manual 投影指向 res/QuillKit，场景覆盖忽略和拒绝\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ce4bc401-637e-47c0-9e2f-a6f2bb423ada\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cf99c6c676ad520130cc04ed9c045157ebfd5d9970c068dceb52ac27fed41454\"\n}\n",
+  "recordedAt": "2026-12-15T10:53:41.633Z"
+}

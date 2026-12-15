@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a767af1c-78dd-4211-b9b8-e9ed97d859fe",
+    "token": "eb379db2cb9a2067966f8afcf7d6eefa3dd5fc7751622710f65fb90d532eec76",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "2c48262ad4043af14292230bcc0b5c42a1daa63e3a62a9c7560d4089c9a7b2f0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "650cc93b1dc8ae91f4003621f2149e559bbac7d28752c5581aad743598567864",
+    "subjects": [
+      {
+        "id": "a767af1c-78dd-4211-b9b8-e9ed97d859fe",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "2c48262ad4043af14292230bcc0b5c42a1daa63e3a62a9c7560d4089c9a7b2f0"
+      },
+      {
+        "id": "5b8cfc64-5bd7-4f0a-b986-5bef0380438a",
+        "type": "design",
+        "relation": "implements",
+        "hash": "cfcb9dcdc57a78e3ed6ee98af07423a2131827b28640334a442149556a5c2aad"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"主要推导可回溯；设计与实现选择已与用户要求区分。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"本次领取无设计投影，实现锚定证据不足。\",\n      \"suggestion\": \"补齐 LikeC4/源码绑定后再登记高分。\"\n    }\n  },\n  \"summary\": \"格式与提交入口装配实现现状：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"a767af1c-78dd-4211-b9b8-e9ed97d859fe\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2c48262ad4043af14292230bcc0b5c42a1daa63e3a62a9c7560d4089c9a7b2f0\"\n}\n",
+  "recordedAt": "2026-12-07T22:30:21.204Z"
+}

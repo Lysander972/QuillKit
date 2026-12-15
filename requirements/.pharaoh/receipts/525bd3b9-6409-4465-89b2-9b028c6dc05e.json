@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "525bd3b9-6409-4465-89b2-9b028c6dc05e",
+    "token": "5eed83785931a07037b41dc69787eb5e003122dce203a50babc130e0d0ae8765",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "923b7505fd3609b1271d705062a7a2d1635503bde2da8202b80e1e0169d15108",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4b3e902a5e47d922ae3ba99565b0e4b7616637341e6b89d91810daca80212fa4",
+    "subjects": [
+      {
+        "id": "525bd3b9-6409-4465-89b2-9b028c6dc05e",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "923b7505fd3609b1271d705062a7a2d1635503bde2da8202b80e1e0169d15108"
+      },
+      {
+        "id": "c25004a9-37e6-4fd2-9743-e64d533552ab",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d28999b0bbf954572645b21a5a9b95b84824f267e77c6b9d24231b961be35096"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"解读完整覆盖上游四项要求：禁裸 Error、Lint 约束、按类型定属性、分字段承载信息；未缩小或扩张范围。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从调用方识别失败与字段边界出发，推导具名异常与按类型读取，并将载体与 Lint 细节合理划归设计。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张限于解读层，未冒充已实现；边界字段归属设计的表述可被设计条目核对，仅可补充指向具体设计条目的导航。\",\n      \"suggestion\": \"在解读末句点名将实现/Lint 约束的设计 requirement id 或标题，便于检视证据导航。\"\n    }\n  },\n  \"summary\": \"解读忠实覆盖异常结构化原文，推导清楚，证据边界诚实。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"525bd3b9-6409-4465-89b2-9b028c6dc05e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"923b7505fd3609b1271d705062a7a2d1635503bde2da8202b80e1e0169d15108\"\n}\n",
+  "recordedAt": "2026-12-07T20:50:03.305Z"
+}

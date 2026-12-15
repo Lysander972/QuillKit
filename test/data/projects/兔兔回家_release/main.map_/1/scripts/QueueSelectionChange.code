@@ -1,0 +1,42 @@
+begincodeV2
+private:1
+name:QueueSelectionChange
+params:Long previousTarget
+lines:
+Long selectedTarget=varf Dict.level_state.readLong(String selectedTarget:Bool 1)
+if{fun long.notEqual(var previousTarget:var selectedTarget)
+  List interactions=fun create.list()
+  Dict runtime=varf Dict.level_state.readDict(String runtimeData:Bool 1)
+  Dict layers=varf Dict.runtime.readDict(String layers:Bool 1)
+  Dict unitLayer=varf Dict.layers.readDict(String unit:Bool 1)
+  List units=varf Dict.unitLayer.readList(String items:Bool 1)
+  Long side=fun create.long(Long 0)
+  while{fun long.lt(var side:Long 2)
+    Long targetId=fun create.long(var previousTarget)
+    String action=fun create.string(String doubt)
+    if{fun long.equal(var side:Long 1)
+      Long targetId=fun create.long(var selectedTarget)
+      String action=fun create.string(String select)
+    }
+    if{fun long.gte(var targetId:Long 0)
+      Float targetIndex=varf Long.targetId.toFloat()
+      Dict unit=varf List.units.readDict(var targetIndex)
+      Bool done=varf Dict.unit.readBool(String done:Bool 1)
+      if{fun bool.not(var done)
+        List position=varf Dict.unit.readList(String pos:Bool 1)
+        Long x=varf List.position.readLong(Float 0)
+        Long y=varf List.position.readLong(Float 1)
+        Dict interaction=act 1101.this.SceneInteraction(String unit:var x:var y:Float 0:Bool 0:var action)
+        varf Dict.interaction.insert(String targetId:var targetId)
+        varf List.interactions.add(var interaction)
+      }
+    }
+    varf Long.side.addEqual(Long 1)
+  }
+  Dict event=fun create.dict()
+  String kind=fun create.string(String selection)
+  varf Dict.event.insert(String kind:var kind)
+  varf Dict.event.insert(String interactions:var interactions)
+  varf List.presentation_queue.add(var event)
+}
+endcode

@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "3a196301-81cf-4f7d-bc4c-78e0fff638a9",
+    "token": "89d26b9a86766a4f8ac2cfb0b30b890056cc30db91ff000dacf614e2a06c9d57",
+    "snapshot": {
+      "head": "e38901123dd4c4a05c4479f68218f65e966e4e45",
+      "index": "ec059fe151d9fd4628846cdcf33c0f1bf1e065f3",
+      "tree": "ec059fe151d9fd4628846cdcf33c0f1bf1e065f3",
+      "parents": [
+        "e38901123dd4c4a05c4479f68218f65e966e4e45"
+      ]
+    },
+    "fingerprint": "75adff3d14ee196fc9b040a03a79e8556a24c44a0c80f938674f0fc91418e313",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "97717f5fc6e170a3863119824ec1a7cf6bb092e77142a48c8bcd53d71c7e18e6",
+    "subjects": [
+      {
+        "id": "3a196301-81cf-4f7d-bc4c-78e0fff638a9",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "75adff3d14ee196fc9b040a03a79e8556a24c44a0c80f938674f0fc91418e313"
+      },
+      {
+        "id": "b8c6e8a2-e433-4773-bb92-760e4dbf05f4",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "95488c96569a2f6b5c25944cc5d8398e82d5643124b9773fa4529cb67dc7498f"
+      },
+      {
+        "id": "fc20c546-2cab-4ded-86ce-f8ef845914f2",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "daf4b4cb8fe8f3ef563d928e05a002b35371e5a30db76567f0244c77b84189d2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"分别保留默认回归和可单独触发的耗时专项，全量变异继续由本地入口执行。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"沿用现成 Vitest 项目。部分套件无法与全量覆盖率基线比较，因此覆盖率采集和比较在同一专项工作流执行。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"默认与专项步骤调用同一测试入口。性能专项目标、完整覆盖率及棘轮命令均在工作流中有对应执行路径。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3a196301-81cf-4f7d-bc4c-78e0fff638a9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"75adff3d14ee196fc9b040a03a79e8556a24c44a0c80f938674f0fc91418e313\"\n}\n",
+  "recordedAt": "2026-12-14T14:56:18.231Z"
+}

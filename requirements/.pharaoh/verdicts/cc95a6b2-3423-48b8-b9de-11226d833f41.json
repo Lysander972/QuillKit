@@ -1,0 +1,22 @@
+{
+  "agent": "Codex",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "ESLint、配置守卫和预加载实现承接后台进程设计的启动边界。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "宿主按实际工具安装位置执行，依赖守卫使用实际启动语法和选项，CPU 密集任务继续通过正式调度。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "合并后的 pnpm 锁保留 Vite 和 VSCE 托管补丁，Node 预加载与同步 API 拒绝以及 ESLint 命令路径测试均在根入口执行。"
+    }
+  },
+  "schema": 2,
+  "need": "cc95a6b2-3423-48b8-b9de-11226d833f41",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "ca7cf87b5dfe7f382066c98fd00888da7641ea1169935d8cb629e72ff671d253"
+}

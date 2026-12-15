@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原文保持两段关于变量初态、类型边界和引用身份的要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "上下文仍为现有 MCP 离线测试中的全局变量。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "当前会话中的两段原话可逐字对应。"
+    }
+  },
+  "schema": 2,
+  "need": "2eb021bc-d043-4cb2-a5aa-c50e92d984bb",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f4c98c241a72c7c5024a3f0f24c2f1a7751e52c340a061192aa805af04af6fcf"
+}

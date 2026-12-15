@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "78e39224-6f1f-422c-9f4e-3c83e603a4d7",
+    "token": "8d15f4d369f0a23417d0b14ceede415d6aa4c0ccc54bc05ce69afe97cc5b8d38",
+    "snapshot": {
+      "head": "e90d2ba212d38207610025dc994ef5fbdc6e7c74",
+      "index": "f38744e12817851d9c72837e98545c217e54b7cc",
+      "tree": "f38744e12817851d9c72837e98545c217e54b7cc",
+      "parents": [
+        "e90d2ba212d38207610025dc994ef5fbdc6e7c74"
+      ]
+    },
+    "fingerprint": "c7f749199d1925dd66b08769be4fbfe84e0a68ad3459116a650307a9661452b3",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "21ffb0ea2f5d44a5127da393b4ce12e2d3afdf1662ced2884545185140380634",
+    "subjects": [
+      {
+        "id": "78e39224-6f1f-422c-9f4e-3c83e603a4d7",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "c7f749199d1925dd66b08769be4fbfe84e0a68ad3459116a650307a9661452b3"
+      },
+      {
+        "id": "4043a8e8-c17e-4f4a-abd2-aa878853ea02",
+        "type": "source",
+        "relation": "implements",
+        "hash": "2a8e58dedeac083bd213758241dea6b1d5f86aa522c1f76b391fab3fadb3b0c8"
+      },
+      {
+        "id": "b1cfb33a-b43a-4619-9d59-ff97cf84290b",
+        "type": "source",
+        "relation": "implements",
+        "hash": "efb8cdfa7a14cd1a07d3e135234d72b98efedfda8d66f8bdb899c5604f1f88e9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"即时生成和旧写法拒绝、Canvas 路径与静态事件合同继续成立，新增原文中的共享声明、断链诊断和测试均有对应。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从原生源数据保真推出视图保留键，由 TypeScript 按当前声明核验，构造参数形态与原生存储区分。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"双向转换覆盖两种原生带键形态，Host 与独立编译覆盖两类视图的诊断及旧写法。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"78e39224-6f1f-422c-9f4e-3c83e603a4d7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c7f749199d1925dd66b08769be4fbfe84e0a68ad3459116a650307a9661452b3\"\n}\n",
+  "recordedAt": "2026-12-07T15:23:22.688Z"
+}

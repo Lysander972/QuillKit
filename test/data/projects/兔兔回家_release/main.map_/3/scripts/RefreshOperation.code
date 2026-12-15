@@ -1,0 +1,34 @@
+begincodeV2
+private:1
+name:RefreshOperation
+lines:
+String state=act 1101.this.GetOperation()
+act 1101./stateless_utils.ApplyButtonsMode(var ui_buttons)
+if{fun string.equal(var state:String settings)
+  act 1101.this.ApplySettingsMode()
+  act 1101.this.RefreshSettings()
+}
+if{fun string.equal(var state:String achievements)
+  act 1101.this.RefreshAchievements()
+}
+if{fun string.equal(var state:String activity)
+  act 1101.this.RefreshActivity()
+}
+if{fun string.equal(var state:String sign_in)
+  act 1101.this.RefreshSignIn()
+}
+if{fun string.equal(var state:String skin)
+  act 1101.this.RefreshSkin()
+}
+Bool energyWindow=fun string.equal(var state:String energy_shortage)
+Bool restartWindow=fun string.equal(var state:String restart_confirm)
+if{fun bool.or(var energyWindow:var restartWindow)
+  act 1101.this.ApplyEnergyMode()
+}
+if{fun string.equal(var state:String ranking)
+  act 1101.this.ApplyRankingMode()
+}
+Bool energyRewardVisible=fun string.equal(var state:String energy_shortage)
+varf UIButton.energy_reward_button.active(var energyRewardVisible)
+act 1101.this.RefreshLevelForeground()
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "796d8084-9787-457e-a300-e6a78e03b6d9",
+    "token": "f090ceb9ae25ebfa72d06357c56b77defceed11c38fe56159b8601af8efa1019",
+    "snapshot": {
+      "head": "f2329e4653a11cdd3e1f41a3c344d5b0d3acfc16",
+      "index": "645824366008007526507e630fc2c201ef824975",
+      "tree": "645824366008007526507e630fc2c201ef824975",
+      "parents": [
+        "f2329e4653a11cdd3e1f41a3c344d5b0d3acfc16"
+      ]
+    },
+    "fingerprint": "d6fbc3108957559db3729ab7c8b46bd3c2fd27e94660bb167d0cbfd2f6240cdc",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9ef6f41f916160e69f365bbc87721e45c615ce3360e28a64edebcb0f5565b752",
+    "subjects": [
+      {
+        "id": "796d8084-9787-457e-a300-e6a78e03b6d9",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "d6fbc3108957559db3729ab7c8b46bd3c2fd27e94660bb167d0cbfd2f6240cdc"
+      },
+      {
+        "id": "e0be7742-fd1d-45bd-9c7f-7bb129150adb",
+        "type": "design",
+        "relation": "implements",
+        "hash": "a848dd853d41d944324870fa1286c30e7bb1d996c89226dd663f7e4f5b28a0f5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"提交和存储两种 schema 分任输入拒绝与机器字段补齐，登记保持整批事务。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"严格对象和 Ajv 在凭据消费前校验外层及原始 verdict，避免机器字段遭静默覆盖。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原子检视 BDD 执行失败和后续合法登记，登记工具的接口同时用序列化器通过实际命令完成多项检视。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"796d8084-9787-457e-a300-e6a78e03b6d9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d6fbc3108957559db3729ab7c8b46bd3c2fd27e94660bb167d0cbfd2f6240cdc\"\n}\n",
+  "recordedAt": "2026-12-10T22:28:18.032Z"
+}

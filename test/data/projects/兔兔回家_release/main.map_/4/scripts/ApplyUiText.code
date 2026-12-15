@@ -1,0 +1,6 @@
+begincodeV2
+name:ApplyUiText
+params:UILabel label,Color dayColor
+lines:
+varf UILabel.label.setColor(var dayColor)
+endcode

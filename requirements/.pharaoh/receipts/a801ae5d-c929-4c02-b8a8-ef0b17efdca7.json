@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a801ae5d-c929-4c02-b8a8-ef0b17efdca7",
+    "token": "26e0834cc3aba06da92d247066bb4a7a3cca387f427f543c4b1fd3c035d37996",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "43788f9437e49676051f16a3feb771b97a7050fe",
+      "tree": "43788f9437e49676051f16a3feb771b97a7050fe",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "b194c6c62ec7f348e92751c77ebfcd94cae6f805bfaef4a5e4b38292cca642c1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c1615c87b9036b4de92ddf7efbad8745e3066688154e7c3a4f7e29e82565cb03",
+    "subjects": [
+      {
+        "id": "a801ae5d-c929-4c02-b8a8-ef0b17efdca7",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "b194c6c62ec7f348e92751c77ebfcd94cae6f805bfaef4a5e4b38292cca642c1"
+      },
+      {
+        "id": "f2645cc2-8aef-4d50-9ecb-837cb0e8e622",
+        "type": "source",
+        "relation": "implements",
+        "hash": "9156d37210432344a761a933e3c39cc8d0910a01bbdefe95f911f7e8c81c49c3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与原文逐项比对。修订区分官方文档作为唯一行为依据、官方解析器或推荐库、例外自研须验证合法非法及边界输入，保留正式入口、根因定位、仓库编码及暂存树约束。对旧独立 workflow、固定 worker 和存储形态说明现行替代，仍保留原生 Git 钩子回归、夹具隔离与用户合并。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从唯一责任与官方语法解释推出复用顺序，从可复现输入推出只修根因，从唯一交付来源推出正式验证。把后续工具的装配归到决策和设计，原文的必需行为可逐项回溯。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"原文官方依据、复用、试错、完成、指令、编码、门禁、指引和密钥纪律各段支撑该解读。文中生产钩子说明的是必须经过的验证路径，未声明任何一次执行已完成。\",\n      \"suggestion\": \"可在第二段末尾标注指向原文完成条件小节，便于跳转。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a801ae5d-c929-4c02-b8a8-ef0b17efdca7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b194c6c62ec7f348e92751c77ebfcd94cae6f805bfaef4a5e4b38292cca642c1\"\n}\n",
+  "recordedAt": "2026-12-06T19:02:49.593Z"
+}

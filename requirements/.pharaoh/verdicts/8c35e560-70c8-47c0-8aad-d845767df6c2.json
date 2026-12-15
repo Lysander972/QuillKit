@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "偏移和轮廓使用当前图形的透明度，父裁剪和原图前后顺序不变。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "独立绘制图层排除文字与子节点，透明纹素的对照能区分按图形和按节点矩形着色。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasImageComposition.drawLayer、composite 和 drawShadow 对应分层合成，四个像素分别验证原色、阴影色和两个透明位置。"
+    }
+  },
+  "schema": 2,
+  "need": "8c35e560-70c8-47c0-8aad-d845767df6c2",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e79b8ef766b1a079ce49cc8b0a0b559007b336e077e3815b6dea7146b5633ad8"
+}

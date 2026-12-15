@@ -1,0 +1,16 @@
+model {
+  extend toolkit.script.language.format {
+    local_ast = container '局部 AST' {
+      #common
+      description '承载局部脚本语句与源码布局；不保存跨工程身份或进程缓存。'
+      metadata {
+        sourcePath 'src/toolkit/script/language/format/local_ast'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/language/format/local_ast/*.ts']
+      }
+    }
+  }
+}

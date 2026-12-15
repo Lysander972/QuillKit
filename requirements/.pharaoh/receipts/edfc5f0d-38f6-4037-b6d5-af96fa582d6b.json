@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "edfc5f0d-38f6-4037-b6d5-af96fa582d6b",
+    "token": "54cf5be1364facb820e85bb55098724b011d2b14c8f8bab6bb3ae8065f0fd39e",
+    "snapshot": {
+      "head": "30ab19d634f84d1e1befd755d98397bb49c37566",
+      "index": "77c45fe545a0f346c7ae2a6cd2e387f9be7eb37e",
+      "tree": "77c45fe545a0f346c7ae2a6cd2e387f9be7eb37e",
+      "parents": [
+        "30ab19d634f84d1e1befd755d98397bb49c37566"
+      ]
+    },
+    "fingerprint": "279f54a0dd6d0b8d89ec93d384d03c9c87de2bfedd69f360cfc2db1ec1539ec9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "5fba923630fbbdba103b094724e642267c921851e980eaad0c2370b85d602687",
+    "subjects": [
+      {
+        "id": "edfc5f0d-38f6-4037-b6d5-af96fa582d6b",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "279f54a0dd6d0b8d89ec93d384d03c9c87de2bfedd69f360cfc2db1ec1539ec9"
+      },
+      {
+        "id": "79dcf66a-1d12-4cb4-84af-4e21bde4f14a",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "6ae80fd835385b31eae97fd48b194528a554766b2bf96e31f503cf16b78d0812"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"model\": \"unknown\",\n  \"summary\": \"验证独立 Git 树环境复用、环境同步及需求检视耗时回归。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"新增行为覆盖锁失配边界、正式 CLI 的待审查询和逐轴低分棘轮，保留现有无环境 worktree 自愈验收。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先检视选定 HEAD，再把损坏锁加入 index，证明当前工作树不能替代提交树且暂存树仍校验自身锁；直接调用同一 CLI 查询减少无业务价值的子进程，同时保留领取与登记的真实进程边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"全量 116 个文件和 1278 项测试通过，环境创建从 62 次降到 1 次；需求来源变化、HEAD/index 锁失配、低分棘轮均有生产入口实测。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"edfc5f0d-38f6-4037-b6d5-af96fa582d6b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"279f54a0dd6d0b8d89ec93d384d03c9c87de2bfedd69f360cfc2db1ec1539ec9\"\n}\n",
+  "recordedAt": "2026-12-13T08:00:53.037Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "38156a53-19d3-4113-8bb3-2bccb891c464",
+    "token": "cd38bf2cfb07a26353a41ce8c30d22592619ac7ed0019a52b238940e1984e512",
+    "snapshot": {
+      "head": "48c087c6855325b5a0eb739f1c22c8fc0c5535bd",
+      "index": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "tree": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "parents": [
+        "48c087c6855325b5a0eb739f1c22c8fc0c5535bd"
+      ]
+    },
+    "fingerprint": "c168438d41e15385b83e8ed8f99824c67031667a6fb12d4d0fcf344ba052bf29",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "66ab071b0c3d46dfdf773a462776c6a0cfbce96e920e46647b26d48cd5ce19b9",
+    "subjects": [
+      {
+        "id": "38156a53-19d3-4113-8bb3-2bccb891c464",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "c168438d41e15385b83e8ed8f99824c67031667a6fb12d4d0fcf344ba052bf29"
+      },
+      {
+        "id": "299b3683-cd34-40d9-bb19-54fd5174a208",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "87c821ed0a89f05cafbb0c7365595bb5e679168f7771a21f9df2494c8ee5dc40"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖正式包解压、Worker 与 Host 运行以及工作流分支、事件和检查输入。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用真实清单验证包，用官方表达式解释器区分事件的基线，能在发布前发现缺失输入。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"修改前手动事件得到空串，修复后所有 19 个工作流用例和两端安装包测试均通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"38156a53-19d3-4113-8bb3-2bccb891c464\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c168438d41e15385b83e8ed8f99824c67031667a6fb12d4d0fcf344ba052bf29\"\n}\n",
+  "recordedAt": "2026-12-15T08:28:45.811Z"
+}

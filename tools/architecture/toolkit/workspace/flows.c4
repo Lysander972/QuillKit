@@ -1,0 +1,237 @@
+model {
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.compute.compute '在同一工作区 Scope 建立和销毁有界 CPU 池'
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.presentation.ts '注入共享的 TS 正反向转换服务'
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.presentation.tsx '注入共享的 TSX 正反向转换服务'
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.presentation.canvas '注入 Canvas 转换服务'
+  toolkit.workspace.host.composition.providers -> toolkit.workspace.delivery.staticResources '按工作区创建固定资源与文字测量会话'
+  toolkit.workspace.delivery.presentation.canvas -> toolkit.workspace.compute.compute '提交 Canvas 格式转换与显式切片投影'
+  toolkit.workspace.delivery.presentation.ts -> toolkit.workspace.compute.compute '提交编辑前后 TS 文本差异计算'
+  toolkit.workspace.delivery.presentation.service -> toolkit.workspace.compute.compute '按资源预算并发转换和绘制，单项完成后交给派生文件发布'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.script.lint '调用纯检查，诊断状态归 Diagnostics'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.canvas.render '复用文字排版和渲染诊断合同，报告字号导致不可见'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.canvas.formats.logic '解码独立与内联 Canvas 文档'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.script.language.format.local_ast '读取脚本中的内联 Canvas 参数'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.script.language.format.second '为每个零件提供只读 SDK 转换依据'
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.script.language.format.vocabulary '读取内置事件参数名'
+  toolkit.script.lint -> toolkit.script.language.format.local_ast '只读 LocalAst'
+  toolkit.script.lint -> toolkit.script.language.format.device_context '完整 Context'
+  toolkit.script.lint -> toolkit.script.language.format.vocabulary '具名参数类型'
+  toolkit.script.lint -> toolkit.script.language.format.second '复用 SDK 签名、类型关系和 TS 标识符规则'
+  toolkit.script.lint -> toolkit.script.analysis.logic '分析结果'
+  toolkit.script.lint -> toolkit.project.logic '确认地图动态调用的载体和零件身份'
+  toolkit.script.lint -> toolkit.canvas.formats.logic '遍历原生节点、类型及字段检查静态 UI 路径和文字'
+  toolkit.script.lint -> specifications.runtime
+  toolkit.script.lint_tests -> toolkit.script.lint '验证方法规则和完整图规则'
+  toolkit.script.lint_tests -> toolkit.script.lint_test_support '真实结构化测试输入'
+  toolkit.script.lint_tests -> toolkit.script.semantic '读取真实 SDK 签名作为规则测试输入'
+  toolkit.script.lint_test_support -> toolkit.script.lint '构造纯检查输入'
+  toolkit.script.lint_test_support -> toolkit.foundation.failures '声明 Lint 测试输入失败类型'
+  toolkit.script.lint_test_support -> toolkit.script.analysis.logic '同次符号和调用分析'
+  toolkit.script.lint_test_support -> toolkit.project.logic '真实逻辑实体'
+  toolkit.script.lint_test_support -> toolkit.script.language.format.device_context '完整零件 Context'
+  toolkit.script.lint_test_support -> toolkit.script.language.format.local_ast '共享 AST'
+  toolkit.script.lint_test_support -> toolkit.script.language.format.first '真实脚本解析'
+  toolkit.script.lint_test_support -> toolkit.script.language.format.second '创建方法 Lint 使用的 SDK 转换依据'
+  toolkit.script.lint_tests -> toolkit.script.language.format.local_ast '消费共享 AST 类型'
+  toolkit.workspace.delivery.presentation.language -> toolkit.workspace.delivery.inspection.diagnostics '用本次查询已校验的快照计算诊断'
+  toolkit.workspace.delivery.presentation.language -> toolkit.script.lint '保留纯检查诊断及来源'
+  toolkit.workspace.delivery.presentation.language -> toolkit.workspace.delivery.presentation.service '按发布路径读取交付的 TS 视图身份、基准和坐标'
+  toolkit.workspace.delivery.presentation.language -> toolkit.script.analysis.logic '读取同次分析的绑定与调用关系'
+  toolkit.workspace.delivery.presentation.language -> toolkit.project.logic '定位工程文档的来源实体'
+  toolkit.workspace.delivery.presentation.language -> specifications.runtime
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.presentation.language '共享装配与唯一受控查询入口'
+  toolkit.workspace.delivery.presentation.language_tests -> toolkit.workspace.delivery.presentation.language '真实装配与四类请求执行'
+  toolkit.workspace.delivery.presentation.language_tests -> toolkit.workspace.state.files '建立真实文件边界'
+  toolkit.workspace.delivery.presentation.language_tests -> fixtures.workspace '独占测试工程生命周期'
+  toolkit.workspace.host.composition.logic -> toolkit.workspace.host.composition.invocations '外部请求登记结果与取消；状态刷新只读取'
+  toolkit.workspace.delivery.presentation.language_tests -> toolkit.project.logic '读取实际文件修订'
+  toolkit.workspace.host.composition.invocations -> specifications.runtime
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.host.composition.invocations '真实服务 验证生命周期、容量、订阅竞争和 Host 取消'
+  toolkit.workspace.host.composition.tests -> canvas.renderer_support '复用官方 CanvasKit 测试初始化，验证资源变动后的 PNG'
+  toolkit.workspace.host.composition.logic.lifecycle -> toolkit.workspace.host.composition.logic.composition '建立与释放同一工作区服务'
+  toolkit.workspace.host.release_inputs -> toolkit.script.semantic '解释并投影发行 SDK'
+  toolkit.workspace.host.release_inputs -> toolkit.workspace.delivery.inspection.preview '加载 CPU 后端与固定字体'
+  toolkit.workspace.host.release_inputs -> toolkit.canvas.render '使用固定字体的渲染契约'
+  toolkit.workspace.host.composition.logic.refresh -> toolkit.workspace.delivery.presentation.language '实体发布后登记待消费快照'
+  toolkit.workspace.host.release_inputs -> specifications.runtime
+  frontend.plugin -> toolkit.workspace.host.release_inputs '加载发行输入'
+  frontend.plugin -> toolkit.workspace.state.files '启动前仅对根设置执行只读预检'
+  frontend.plugin -> toolkit.workspace.delivery.inspection.preview '消费同一次展示交付并释放订阅'
+  pi_plugin.logic -> toolkit.workspace.host.release_inputs '加载 Pi 包内的运行时资源'
+  pi_plugin.logic -> toolkit.workspace.state.files '发现 Skill 和启动会话前共用根设置预检'
+  toolkit.workspace.host.composition.logic.composition -> toolkit.workspace.delivery.presentation.language '共享装配语言查询服务'
+  toolkit.workspace.host.composition.logic.composition -> toolkit.workspace.delivery.presentation.service.writeback '把单独的反向能力注入 Editing'
+  toolkit.workspace.host.composition.logic.lifecycle -> toolkit.workspace.host.composition.logic.refresh '启动工作区 Scope 内的单一监听消费'
+  toolkit.workspace.host.composition.logic.lifecycle -> toolkit.workspace.host.composition.logic.requests '启动预检经同一工作区调用作用域'
+  toolkit.workspace.host.composition.logic.requests -> toolkit.workspace.host.composition.invocations '委托请求登记、取消分类与终态记录'
+  toolkit.workspace.host.composition.logic.refresh -> toolkit.workspace.state.entities.service.refresh '交付精确变化路径，接收源重读及派生分类结果'
+  toolkit.workspace.state.entities.service.refresh -> toolkit.workspace.state.entities.service.state '比较实际重读前后的逻辑实体事实'
+  toolkit.workspace.state.entities.service.transaction -> toolkit.workspace.state.entities.service.state '提交收尾重读实际文件并更新快照或错误结果'
+  toolkit.workspace.state.entities.service.transaction -> toolkit.workspace.state.entities.transactions.candidate_sources '从暂存变更和实际文件取得语义读取基准'
+  toolkit.workspace.host.composition.logic.composition -> toolkit.workspace.host.composition.logic.refresh '注入同一工作区共享实例'
+  toolkit.workspace.host.composition.logic.refresh -> toolkit.workspace.delivery.presentation.service.refresh '按同次源快照与派生路径发布'
+  toolkit.workspace.host.composition.logic.refresh -> toolkit.workspace.delivery.inspection.preview.displays '交付同次重读事实，订阅自行核对实际渲染依赖'
+  toolkit.workspace.delivery.inspection.preview.displays -> toolkit.workspace.delivery.presentation.service #runtime {
+    metadata { runtime '通过宿主注入的只读函数取得已交付的 TSX' }
+  }
+  toolkit.workspace.delivery.inspection.preview.displays -> toolkit.workspace.state.entities.service '获取渲染所需的逻辑快照'
+  canvas.renderer_tests -> toolkit.workspace.state.entities.formats
+  fixtures.workspace -> toolkit.workspace.state.entities.formats
+  frontend.tests -> toolkit.workspace.state.entities.sources
+  toolkit.script.lint_tests -> toolkit.script.language.execution
+  toolkit.workspace.delivery.authoring.change_plan -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.presentation.canvas -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.presentation.ts -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.presentation.tsx -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.inspection.diagnostics -> toolkit.workspace.state.entities.sources
+  toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.state.entities.sources
+  toolkit.workspace.delivery.presentation.language -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.presentation.language -> toolkit.workspace.state.entities.sources
+  toolkit.workspace.delivery.inspection.preview -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.delivery.inspection.preview -> toolkit.workspace.state.entities.sources
+  toolkit.workspace.host.composition.tests -> toolkit.script.language.execution
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.state.entities.sources
+  toolkit.workspace.host.composition.tests -> toolkit.workspace.state.entities.transactions
+  tools.cli -> toolkit.script.language.execution
+  tools.runtime_bdd -> toolkit.script.language.execution
+  tools.script_bdd -> toolkit.script.language.execution
+  tools.script_bdd -> toolkit.workspace.state.entities.formats
+  tools.script_bdd -> toolkit.workspace.state.entities.sources
+}
+views {
+  dynamic view frontend_canvas_display {
+    #onboarding
+    title 'Canvas 预览从打开到关闭'
+    description '扩展面板持有订阅，工作区持有渲染缓存并刷新订阅，Webview 持有动画会话。指纹相同跳过首帧绘制。'
+    frontend.plugin -> toolkit.workspace.host.composition.logic 'openPreview：源实体 ID、视口、可选旧指纹'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.inspection.preview.displays '创建工作区订阅，返回 take / close'
+    toolkit.workspace.delivery.inspection.preview.displays -> toolkit.workspace.delivery.presentation.service '读取具名 TSX 与来源基准'
+    toolkit.workspace.delivery.inspection.preview.displays -> toolkit.workspace.state.entities.service '取得本次渲染所用的逻辑快照'
+    toolkit.workspace.delivery.inspection.preview.displays -> toolkit.canvas.render '指纹变化时用文档、资源与字体绘制首帧'
+    frontend.plugin -> toolkit.workspace.delivery.inspection.preview.displays 'take：取得首帧、节点几何与可选播放数据'
+    frontend.plugin -> frontend.ui '交付同次快照，展示 PNG 与节点树'
+    frontend.ui -> toolkit.canvas.render '有播放数据时创建会话，按页面时钟绘制'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.inspection.preview.displays '源或素材变化时刷新受影响的订阅'
+    frontend.plugin -> toolkit.workspace.delivery.inspection.preview.displays '面板关闭时 close，释放订阅'
+    frontend.ui -> toolkit.canvas.render '替换或关闭页面时释放本地会话'
+  }
+  dynamic view initial_read {
+    #onboarding
+    title '打开工作区并发布第一批视图'
+    description 'Host 创建工作区 Scope。实体快照提供同次读取基准，派生视图按批交付。'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.state.files '建立监听并等待 ready；期间实际变化保持登记'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.state.entities.service '首次完整装配与确定读取基准；后续批次复用同一实体服务按变化目录重读'
+    toolkit.workspace.state.entities.service -> toolkit.script.semantic '按快照装配完整 Context 与转换依据'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.presentation.service '以同次快照建立整个 temp/toolkit 区域的期望声明'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.state.entities.service '两种模式从同一文件代取得视图声明和来源'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.presentation.ts '按声明生成零件视图'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.presentation.tsx '按声明生成 Canvas 视图'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.inspection.preview '按声明生成 Canvas 首帧 PNG'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.state.entities.service 'files 经同一个交付批次执行写入与删除'
+  }
+  dynamic view diagnostics_read {
+    title '02j · 主动诊断'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.inspection.diagnostics 'inspect：明确基准与请求'
+    toolkit.workspace.delivery.inspection.diagnostics -> toolkit.workspace.state.entities.service '主动读取确定快照'
+    toolkit.workspace.delivery.inspection.diagnostics -> toolkit.script.analysis.logic '复用同次实体读取已计算的符号与调用关系'
+    toolkit.workspace.delivery.inspection.diagnostics -> toolkit.script.lint '按绑定执行 ScriptLint，再对同一完整图执行一次 CallGraphLint；交付具名诊断'
+  }
+  dynamic view preview_read {
+    title '02k · 具名视图到进程内 PNG'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.presentation.service '读取具名 TSX 视图'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.inspection.preview '交付结构化 Canvas 与明确渲染输入'
+    toolkit.workspace.delivery.inspection.preview -> toolkit.workspace.state.entities.service '按实际基准读取资源'
+    toolkit.workspace.delivery.inspection.preview -> toolkit.canvas.render '进程内 CPU 渲染并返回 PNG 与诊断'
+  }
+  dynamic view source_refresh {
+    #onboarding
+    title '工程文件变化后刷新视图'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.state.files 'take：取得精确变化路径'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.state.entities.service '批次刷新：单次许可内分类、重读并取得同次完整语义基准，交付派生路径及更新删除标识'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.presentation.service '交付同次源快照、实际派生范围'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.state.entities.service '读取统一声明包含的来源与实际产物'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.presentation.ts '按声明重算零件视图'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.presentation.tsx '按声明重算 Canvas 视图'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.delivery.inspection.preview '按声明重算 Canvas 首帧 PNG'
+    toolkit.workspace.delivery.presentation.service -> toolkit.workspace.state.entities.service '交付整个 temp/toolkit 区域的写入和删除，完成后切换可读批次'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.inspection.preview '按实际影响刷新已打开的展示；memory 仅按展示请求生成视图'
+  }
+  dynamic view commit_refresh {
+    #onboarding
+    title '编辑候选校验、提交与刷新'
+    description '编辑服务持有候选变更。实体事务提交并重读，Host 按实际变化刷新派生视图。'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.authoring.editing '提交候选身份与原读取基准'
+    toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.delivery.inspection.preview '调用 Host 注入的校验能力，取得 Canvas 素材读取基准'
+    toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.state.entities.service 'commit：校验读取基准并提交内部变更'
+    toolkit.workspace.state.entities.service -> toolkit.workspace.state.files '实际 IO；成功或失败均重读磁盘事实'
+    toolkit.workspace.state.entities.service -> toolkit.workspace.delivery.authoring.editing '交付同次实际重读结果及写入或重读错误'
+    toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.host.composition.logic '交付实际变化与错误；重读失败时不生成变化集合'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.presentation.service '重读成功时按实际变化刷新，包括写入失败或请求中断后的收尾'
+  }
+  dynamic view refactor_prepare {
+    title '02l · 快速重构意图到统一候选（设计）'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.authoring.editing 'refactor：目标与原读取基准'
+    toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.state.entities.service '读取目标、关联实体与完整语义基准'
+    toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.delivery.authoring.change_plan '同次快照、分析与 RefactorChangePlanRequest'
+    toolkit.workspace.delivery.authoring.editing -> toolkit.workspace.state.entities.service '物化内部变更，按签发身份从候选及实际依赖准备语义输入，零写入'
+    toolkit.workspace.delivery.authoring.editing -> toolkit.script.analysis.logic '分析候选语义并校验受影响绑定，提交复用 commit'
+  }
+  dynamic view workspace_close {
+    #onboarding
+    title '关闭工作区并释放资源'
+    description 'Host 关闭工作区 Scope，取消进行中的请求，释放订阅和监听。'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.inspection.preview.displays '随工作区 Scope 关闭预览订阅'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.host.composition.invocations '结束调用与取消等待'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.presentation.service '释放派生关联与转换资源'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.state.entities.service '释放文件派生快照'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.state.files '关闭唯一监听与 IO Scope'
+  }
+  view workspace_lifecycle of toolkit {
+    title '02b · 工作区生命周期与所有权'
+    include toolkit.workspace.host.composition.logic.*
+    include toolkit.workspace.state.files
+    include toolkit.workspace.state.entities.service.*
+    include toolkit.workspace.delivery.presentation.service.*
+    include toolkit.workspace.host.composition.invocations
+  }
+  view read_flow of toolkit {
+    title '02c · 读取、语义、转换与诊断'
+    include toolkit.workspace.state.files
+    include toolkit.workspace.state.entities.service
+    include toolkit.script.semantic
+    include toolkit.script.analysis.logic
+    include toolkit.workspace.delivery.presentation.canvas, toolkit.workspace.delivery.presentation.ts, toolkit.workspace.delivery.presentation.tsx
+    include toolkit.workspace.delivery.presentation.service
+    include toolkit.script.lint
+    include toolkit.workspace.delivery.inspection.diagnostics
+    include toolkit.workspace.delivery.presentation.language
+  }
+  view write_flow of toolkit {
+    title '02d · 编辑、候选、提交与刷新'
+    include toolkit.workspace.delivery.authoring.editing
+    include toolkit.workspace.delivery.presentation.ts
+    include toolkit.workspace.delivery.presentation.tsx
+    include toolkit.workspace.delivery.authoring.change_plan
+    include toolkit.script.analysis.logic
+    include toolkit.workspace.state.entities.service.*
+    include toolkit.workspace.state.files
+    include toolkit.workspace.delivery.presentation.service.*
+  }
+  view preview_flow of toolkit {
+    #onboarding
+    title 'Canvas 预览组件与源码入口'
+    description '扩展交付快照，预览服务管理工作区订阅，共享渲染器供首帧和本地播放复用。选择预览服务查看时序。'
+    include frontend.plugin, frontend.ui, toolkit.workspace.host.composition.logic, toolkit.workspace.state.entities.service
+    include toolkit.workspace.delivery.inspection.preview with { navigateTo frontend_canvas_display }
+    include toolkit.canvas.render with { navigateTo canvas_render }
+  }
+}
+
+model {
+  toolkit.workspace.delivery.presentation.language_tests -> toolkit.workspace.host.composition.logic '真实工作区语言服务'
+  toolkit.workspace.delivery.presentation.language -> toolkit.script.language.format.third '读取打印阶段交付的脚本、变量及调用位置'
+  toolkit.workspace.delivery.inspection.preview -> toolkit.workspace.compute.performance '绘制计数和耗时'
+}

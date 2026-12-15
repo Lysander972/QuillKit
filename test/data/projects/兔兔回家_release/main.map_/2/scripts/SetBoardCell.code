@@ -1,0 +1,21 @@
+begincodeV2
+private:1
+name:SetBoardCell
+params:List cells,List labels,List texts,Long index,Color color,String text
+lines:
+Float cellIndex=varf Long.index.toFloat()
+UIRect cell=varf List.cells.readUIRect(var cellIndex)
+UILabel label=varf List.labels.readUILabel(var cellIndex)
+Color tint=act 1101.this.BoardTint(var color)
+varf UIRect.cell.setColor(var tint)
+String previous=varf List.texts.readString(var cellIndex)
+String combined=fun create.string(var previous)
+if{fun string.notEqual(var text:String )
+  String combined=fun create.string(var text)
+  if{fun string.notEqual(var previous:String )
+    String combined=fun string.add1(var previous:String  / :var text)
+  }
+}
+varf List.texts.replace(var cellIndex:var combined)
+varf UILabel.label.text(var combined)
+endcode

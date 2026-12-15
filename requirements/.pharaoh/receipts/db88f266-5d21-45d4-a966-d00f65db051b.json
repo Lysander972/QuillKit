@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "db88f266-5d21-45d4-a966-d00f65db051b",
+    "token": "e4c79bb02bca4029cff815e86e6ae64cb267238e63404270d9cb88455cc90efa",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "tree": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "7806ab1b268120faffd61664ccf2ebd5f92c50209025632ca3134167cf05775f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "65e08ca88faf2d52f1c7b9b0d1192d2922d2302745a8750647367beec3ff3366",
+    "subjects": [
+      {
+        "id": "db88f266-5d21-45d4-a966-d00f65db051b",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "7806ab1b268120faffd61664ccf2ebd5f92c50209025632ca3134167cf05775f"
+      },
+      {
+        "id": "ab8e635d-c873-4d85-8868-b1b0cc3f1f6c",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "b72d400ccc4da88999acea054deed7c8a3f5a3df1aaee7f4c5cc92c16f84e036"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留原生静态和时序图以及同一发布站，限定端口命名的适用对象。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"比较另建图格式、从导入生成首页与复用原生模型的维护成本，区分业务值与服务。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"已有计算模型、语言服务及 TypeScript 声明索引可分别取得关系、路径和节点修饰符。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"db88f266-5d21-45d4-a966-d00f65db051b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7806ab1b268120faffd61664ccf2ebd5f92c50209025632ca3134167cf05775f\"\n}\n",
+  "recordedAt": "2026-12-13T17:11:29.167Z"
+}

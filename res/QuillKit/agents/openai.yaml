@@ -1,0 +1,7 @@
+interface:
+  display_name: 'QuillKit 游戏开发'
+  short_description: '在 CreatAI 游戏工程中编写 BeScript、调整 Canvas 布局并检查改动'
+  default_prompt: '使用 $quillkit 分析当前游戏工程，定位相关脚本与布局，完成修改并验证结果。'
+
+policy:
+  allow_implicit_invocation: true

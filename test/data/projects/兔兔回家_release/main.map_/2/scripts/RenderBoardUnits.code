@@ -1,0 +1,37 @@
+begincodeV2
+private:1
+name:RenderBoardUnits
+params:Dict board,Dict context
+lines:
+Dict layers=varf Dict.board.readDict(String layers:Bool 1)
+Dict unitLayer=varf Dict.layers.readDict(String unit:Bool 1)
+List targets=varf Dict.unitLayer.readList(String items:Bool 1)
+Float count=varf List.targets.count()
+Float cursor=fun create.float(Float 0)
+while{fun float.lt(var cursor:var count)
+  Dict target=varf List.targets.readDict(var cursor)
+  Long targetId=varf Float.cursor.toLong()
+  String targetKey=fun create.string(var targetId)
+  String entityKey=fun string.add(String unit@1:var targetKey)
+  String resourceKey=varf Dict.target.readString(String type:Bool 1)
+  Dict entity=act 1101.this.EnsureSceneEntity(var context:var entityKey:var resourceKey:String animal)
+  varf Dict.entity.insert(String targetId:var targetId)
+  Bool motionActive=varf Dict.entity.readBool(String motionActive:Bool 1)
+  if{fun bool.not(var motionActive)
+    List position=varf Dict.target.readList(String pos:Bool 1)
+    Long x=varf List.position.readLong(Float 0)
+    Long y=varf List.position.readLong(Float 1)
+    Bool done=varf Dict.target.readBool(String done:Bool 1)
+    String detail=fun create.string(String )
+    String resting=fun create.string(String idle)
+    if{fun create.bool(var done)
+      String detail=fun create.string(String ✓)
+      String resting=fun create.string(String home)
+    }
+    act 1101.this.SetSceneState(var entity:var resting:String rest:Bool 0)
+    act 1101.this.PlaceSceneEntity(var context:var entity:var x:var y:var detail)
+  }
+  varf Float.cursor.addEqual(Float 1)
+}
+act 1101.this.SortSceneEntities(var context)
+endcode

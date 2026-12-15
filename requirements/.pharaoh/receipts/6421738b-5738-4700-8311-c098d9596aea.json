@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "6421738b-5738-4700-8311-c098d9596aea",
+    "token": "44928f314856f13a12f8394e3c1104da07f46269e8a15c9ecb6419b3206e528b",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "9b6a5617e3ffc68310003f9bf14148bcc053b5cc9f00639b9188e12a69f02e6d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "860eebf55155fa824346dbc41d854b1e9005da2987a5779c22b7758da8b8f5d7",
+    "subjects": [
+      {
+        "id": "6421738b-5738-4700-8311-c098d9596aea",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "9b6a5617e3ffc68310003f9bf14148bcc053b5cc9f00639b9188e12a69f02e6d"
+      },
+      {
+        "id": "71c0d967-1996-456c-9bee-20bf31eb7bd8",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "298b70a5e8c09519259587a14b4add1daddd1847c931574504cd5e92e81d4d25"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"消费方由发布路径取得声明，编辑仅接收反向转换，保留装配方的生成职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"模块可见性之外，viewConsumers 限制别名和类型导入，区分公开读取与生成能力。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ProjectViewsService.findTs 和 ViewWriteback 投影显示读取及反向合同，EditingService 所在容器只公开 Editing.ts。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"6421738b-5738-4700-8311-c098d9596aea\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9b6a5617e3ffc68310003f9bf14148bcc053b5cc9f00639b9188e12a69f02e6d\"\n}\n",
+  "recordedAt": "2026-12-13T17:25:52.124Z"
+}

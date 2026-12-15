@@ -1,0 +1,278 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #102d39;
+  background: #f6fbfa;
+  font:
+    17px/1.7 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+:focus-visible {
+  outline: 4px solid #e87536;
+  outline-offset: 5px;
+}
+header,
+footer,
+.spread {
+  width: min(1160px, 90%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+header {
+  padding: 24px 0;
+}
+.brand {
+  font:
+    bold 26px Georgia,
+    serif;
+  letter-spacing: -1px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.brand:before {
+  content: '';
+  width: 34px;
+  height: 34px;
+  background: url('./favicon.svg') center/contain no-repeat;
+}
+nav {
+  display: flex;
+  gap: clamp(16px, 3vw, 44px);
+  font-weight: 600;
+  font-size: 15px;
+}
+header a {
+  text-decoration: none;
+}
+header a:hover {
+  text-decoration: underline;
+}
+.workbench {
+  background: #cbf2e5;
+  background-image: radial-gradient(#91cdbb 1px, transparent 1px);
+  background-size: 20px 20px;
+  view-timeline-name: --canvas;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  padding: clamp(54px, 6vw, 96px) 0;
+  gap: 6vw;
+}
+.intro {
+  background: #cbf2e5;
+  box-shadow: 0 0 28px 22px #cbf2e5;
+}
+h1 {
+  font:
+    700 clamp(76px, 10.5vw, 150px)/1 Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  margin: 0 0 30px -0.05em;
+}
+h2,
+h3 {
+  font-size: clamp(25px, 2.3vw, 36px);
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+p {
+  max-width: 30em;
+  margin: 20px 0 32px;
+  text-wrap: pretty;
+}
+.primary,
+.secondary {
+  display: inline-block;
+  font-weight: 700;
+  padding: 13px 0;
+}
+.primary {
+  padding: 13px 24px;
+  border-radius: 8px;
+  background: #103a44;
+  color: white;
+  text-decoration: none;
+  margin-right: 24px;
+}
+.primary:hover {
+  background: #185964;
+}
+.hosts,
+figcaption,
+small {
+  font-size: 14px;
+  margin: 16px 0 0;
+}
+figure {
+  position: relative;
+  width: min(80%, 365px);
+  margin: auto;
+  text-align: center;
+}
+figure:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 38px;
+  background: #ffae60;
+  transform: rotate(8deg);
+  border: 2px solid;
+  border-radius: 24px;
+}
+img {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 18px 32px #103a4426;
+}
+figcaption {
+  margin-top: 32px;
+  font-weight: 600;
+}
+.examples {
+  background: #102d39;
+  color: #f6fbfa;
+}
+.examples a,
+.controls {
+  color: #9feacc;
+}
+.carousel {
+  padding-left: clamp(20px, 4vw, 60px);
+  border-left: 2px solid #54837f;
+}
+.carousel p {
+  min-height: 5.1em;
+}
+h3 {
+  font-size: 24px;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid;
+  border-radius: 50%;
+  height: 48px;
+  width: 48px;
+  font-size: 24px;
+  cursor: pointer;
+}
+button:hover {
+  color: #102d39;
+  background: #9feacc;
+}
+footer {
+  padding: 36px 0;
+  flex-wrap: wrap;
+}
+small {
+  margin: 0;
+}
+@keyframes canvas-lift {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: translateY(-4%) rotate(-3deg);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+    .workbench {
+      height: 114svh;
+    }
+    .motion-stage {
+      position: sticky;
+      top: 0;
+    }
+    .workbench .spread {
+      min-height: 90svh;
+      padding-block: 40px;
+    }
+    .workbench figure {
+      animation: canvas-lift linear both;
+      animation-timeline: --canvas;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .spread {
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+  .intro {
+    max-width: 580px;
+  }
+  .carousel {
+    border: 0;
+    padding: 0;
+  }
+  .carousel p {
+    min-height: 6.8em;
+  }
+  header,
+  footer {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+  .hosts {
+    margin-bottom: 0;
+  }
+  footer {
+    font-size: 15px;
+  }
+}
+@media (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+  header {
+    padding: 18px 0;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .primary {
+    padding-inline: 16px;
+    margin-right: 18px;
+  }
+  h1 {
+    font-size: 21vw;
+  }
+  figure {
+    width: 86%;
+  }
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "4c2f8d91-0e36-4a5b-87c1-2d9b6f4e1a03",
+    "token": "68927f504d27b36df47f767eb46c0bfbeca8e345e496fc033655624d2452b256",
+    "snapshot": {
+      "head": "e90d2ba212d38207610025dc994ef5fbdc6e7c74",
+      "index": "6f22bd9d71632538d40b4ccd6158f19585127c9d",
+      "tree": "6f22bd9d71632538d40b4ccd6158f19585127c9d",
+      "parents": [
+        "e90d2ba212d38207610025dc994ef5fbdc6e7c74"
+      ]
+    },
+    "fingerprint": "9798e9c7fef4f34a9be4e9451ae794678497fdd544feb54deff05710c0a6ea80",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "ff35029280a77eb4a6487910dfc4bc340b915264eb6651c6ff6ce330b287af7e",
+    "subjects": [
+      {
+        "id": "4c2f8d91-0e36-4a5b-87c1-2d9b6f4e1a03",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "9798e9c7fef4f34a9be4e9451ae794678497fdd544feb54deff05710c0a6ea80"
+      },
+      {
+        "id": "1a6e3c89-5f20-4d7b-b842-9c1e5a7d3048",
+        "type": "design",
+        "relation": "implements",
+        "hash": "0d2830f0b7aec9c874c18c6a44f030bebbe6c0fcd349ad29f43f7cea3c7c4fef"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现对应设计的根与工作区 TypeScript 版本、仓库及视图 tsconfig、Node 前端与 Pi 打包以及 Vite、预览、Vitest 和 Storybook 的产物设置，并由 CheckConfiguration.language 统一拒绝漂移。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"实现按配置职责使用同一约束：编译清单共享根精确版本，TypeScript 配置用 ES2022，前端和 Pi 共用 NodeBundles 的 node20 目标，浏览器打包配置按工具约定使用 es2022。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"根清单与前端工作区清单均声明 TypeScript 6.0.3，NodeBundles 的共用 nodeRuntime 配置声明 node20，视图 ProjectViews 声明 ES2022，Vite、预览、Vitest 和 Storybook 声明 es2022。配置回归通过实际检查入口复现工作区版本、根编译目标及产物目标的错误，并分别核对诊断。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4c2f8d91-0e36-4a5b-87c1-2d9b6f4e1a03\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9798e9c7fef4f34a9be4e9451ae794678497fdd544feb54deff05710c0a6ea80\"\n}\n",
+  "recordedAt": "2026-12-07T15:12:14.944Z"
+}

@@ -1,0 +1,9 @@
+begincodeV2
+private:1
+name:ResetPresentation
+lines:
+varf List.presentation_motions.clear()
+Float presentation_clock=fun create.float(Float 0)
+Float presentation_next_start=fun create.float(Float 0)
+Float result_wait_elapsed=fun create.float(Float -1)
+endcode

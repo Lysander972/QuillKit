@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "09f7a994-2096-4997-89fe-39f57cebe8aa",
+    "token": "d342a47b1b42a14ab7977d0eac2aa46e5681a0384810ded3346bd469c9cd6780",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "tree": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "be603df8fcafbad08a7849dc929784cd1cc9414525522210ae2f778e42980615",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8ba75d8902fcba40499d63b20ead00d1767bc62f3e4879414985e9e14006bef4",
+    "subjects": [
+      {
+        "id": "09f7a994-2096-4997-89fe-39f57cebe8aa",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "be603df8fcafbad08a7849dc929784cd1cc9414525522210ae2f778e42980615"
+      },
+      {
+        "id": "ccedea93-186b-48f3-b91f-778c3731cd47",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "f83bebbfca7e51451710968f6dd9cfbd7909bbf53f89933584cf0848bb04e5f8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"文件服务依修订共享稳定节点，实体和候选同代使用，提交时复核基准，符合直接决策的读取与失效边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分只读解码、字节比较和可写副本，切片索引归逻辑快照，文件版本和 SDK 共同约束语义复用。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"投影中 ProjectFileTree.reference 与 read、EntityGeneration.claim 和语义查询分工明确。文件版本 BDD 证明旧基准拒绝写入并交付新字节。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"09f7a994-2096-4997-89fe-39f57cebe8aa\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"be603df8fcafbad08a7849dc929784cd1cc9414525522210ae2f778e42980615\"\n}\n",
+  "recordedAt": "2026-12-13T13:28:42.527Z"
+}

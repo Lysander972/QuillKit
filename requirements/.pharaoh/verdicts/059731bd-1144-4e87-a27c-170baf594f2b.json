@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证正文逐层列出语料、AST、来源、位置、Lint 和 Host 行为，直接覆盖实现条目及现行三层职责。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "实现与验证关系明确：第一层字节往返、第二层语义与基准、第三层打印定位，并将 Host 交付作为边界。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ts_conversion 22 项、legacy_view_artifacts 2 项及 sdk-document 5 项真实测试通过，analysis 24 项通过，且 1193 项快速测试全绿。"
+    }
+  },
+  "summary": "按当前正文、实现投影和真实行为测试完成本条检视。",
+  "agent": "Codex",
+  "model": "gpt-6.2",
+  "schema": 2,
+  "need": "059731bd-1144-4e87-a27c-170baf594f2b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "682cbedf73531c683444be6fa69e19adc3541d6c5c5e384cea8cce500591f9fa"
+}

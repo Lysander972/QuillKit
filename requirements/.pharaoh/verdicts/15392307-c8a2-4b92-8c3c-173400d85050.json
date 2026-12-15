@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "同时落实上游的有效事实完整性与规模验证，使用实际工具调用观察条件字段。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "选择复用官方 SDK、回环 HTTP 和 Cucumber；字节度量只提供规模，以原生文件结果和独立的结构断言提供质量依据。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "定向命令的真实运行可见公共说明、工具 schema 和三种结果的报告，图片字节单独计量。"
+    }
+  },
+  "schema": 2,
+  "need": "15392307-c8a2-4b92-8c3c-173400d85050",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b857a0768e90ac9a123e83dccf6212eb46e856276f37358e0c15bb956ffaf649"
+}

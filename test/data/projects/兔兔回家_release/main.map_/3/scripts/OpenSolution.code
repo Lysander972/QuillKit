@@ -1,0 +1,10 @@
+begincodeV2
+name:OpenSolution
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String none)
+if{fun create.bool(var allowed)
+  act 1101./logical.BeginSolution()
+  Dict snapshot=act 1101./logical.GetSnapshot()
+  act 1101.this.SaveActiveLevel(var snapshot)
+}
+endcode

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>QuillKit</title>
+  <defs>
+    <linearGradient id="ink" x2="0.8" y2="1">
+      <stop stop-color="#193156"/>
+      <stop offset="1" stop-color="#0B1632"/>
+    </linearGradient>
+    <linearGradient id="plume" x1="0" y1="1" x2="0.8" y2="0">
+      <stop stop-color="#19C8C6"/>
+      <stop offset="1" stop-color="#8FFFE3"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#ink)"/>
+  <path fill="#FFF9EB" d="M68 24a44 44 0 0 0-44 66l-5 19 21-6a44 44 0 0 0 64-40L89 75a30 30 0 0 1-47 13l-6 2 2-6a30 30 0 0 1 16-47Z"/>
+  <path fill="url(#plume)" d="M44 84c4-9 9-17 15-24L52 65c1-8 5-17 11-24l1 10 6-17c11-9 24-14 41-15-1 11-4 21-9 30l-19 7 13 1c-6 7-14 12-23 15l-12 1c9-13 19-25 32-36-19 11-34 28-45 45Z"/>
+</svg>

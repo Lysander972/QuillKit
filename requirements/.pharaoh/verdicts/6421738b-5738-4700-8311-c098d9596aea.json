@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "消费方由发布路径取得声明，编辑仅接收反向转换，保留装配方的生成职责。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "模块可见性之外，viewConsumers 限制别名和类型导入，区分公开读取与生成能力。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ProjectViewsService.findTs 和 ViewWriteback 投影显示读取及反向合同，EditingService 所在容器只公开 Editing.ts。"
+    }
+  },
+  "schema": 2,
+  "need": "6421738b-5738-4700-8311-c098d9596aea",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9b6a5617e3ffc68310003f9bf14148bcc053b5cc9f00639b9188e12a69f02e6d"
+}

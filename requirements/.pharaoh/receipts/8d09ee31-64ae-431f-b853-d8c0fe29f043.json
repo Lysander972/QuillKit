@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8d09ee31-64ae-431f-b853-d8c0fe29f043",
+    "token": "4495add81e5944250eeaaeed00b213097ed5ed01055a7d47c0e04008d9666b0f",
+    "snapshot": {
+      "head": "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5",
+      "index": "b8cb158e82e022c2019ac39a0c25076b715e5913",
+      "tree": "b8cb158e82e022c2019ac39a0c25076b715e5913",
+      "parents": [
+        "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5"
+      ]
+    },
+    "fingerprint": "e3ebb691451cb3c76c0aa45e8d40fa47f994734b149e5ff8f5411960e3c79c2d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1a1b096adc23b211c228141cae9f2184f84a0153533730735718c24aef8f2209",
+    "subjects": [
+      {
+        "id": "8d09ee31-64ae-431f-b853-d8c0fe29f043",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "e3ebb691451cb3c76c0aa45e8d40fa47f994734b149e5ff8f5411960e3c79c2d"
+      },
+      {
+        "id": "0a31b614-f17c-40e5-b94a-ab68763d6d4c",
+        "type": "source",
+        "relation": "implements",
+        "hash": "e5bbc2f565a4309147f022058c116d9c789ce6defc36a148c242f839fd0f2a40"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"将上游全目录刷新用于路径全集，将逐项完成用于发布时间，并保留同字节短路、前端目录清理和函数级线程对齐验收。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按独立任务、实际路径依赖和状态顺序推导并行边界，异步 IO 与实际 CPU 工作线程分别处理。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"上游直接提出 CPU 与 IO 独立并发、已有文件短路、派生路径删除和架构线程标注，解读未把这些要求表述成当前实现已完成。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8d09ee31-64ae-431f-b853-d8c0fe29f043\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e3ebb691451cb3c76c0aa45e8d40fa47f994734b149e5ff8f5411960e3c79c2d\"\n}\n",
+  "recordedAt": "2026-12-07T17:51:27.498Z"
+}

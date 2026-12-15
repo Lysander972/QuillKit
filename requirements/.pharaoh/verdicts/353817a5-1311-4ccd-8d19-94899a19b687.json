@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "本条逐字保留当前会话中用户对 LSP 懒生成、整库批次、缓存复用和刷新策略的完整要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原文直接提出期望与待决方案，未将设计选择混入用户授权。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "需求正文即当前会话用户原话，可逐句核对。"
+    }
+  },
+  "summary": "完整登记 LSP 业务设计与 CPU 成本决策要求。",
+  "schema": 2,
+  "need": "353817a5-1311-4ccd-8d19-94899a19b687",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "7f6422a6d02b9a98c798a71692d2188f93afca26be075c8d7c70e0ae0546dbc8"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "沿用架构分析、执行器和分域装配"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "静态归属由清单和依赖图验证，行为由注册步骤执行"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "C4 分列四域与夹具，execute 接收场景和注册函数"
+    }
+  },
+  "schema": 2,
+  "need": "e54cf704-2749-4779-a87e-008b290b6315",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "a922d560b275244d366da9ac892b52cb13ece233703b8987bc7fed2dda2a433b"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "33d25c8f-7588-4680-bbaf-3e9520764f8e",
+    "token": "b19579e94fef9aa7533c1f6727282a74fb083167930d070335e7a5da64fe24ec",
+    "snapshot": {
+      "head": "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27",
+      "index": "8992c4b4748b37bbe825922bec8c469f5f591252",
+      "tree": "8992c4b4748b37bbe825922bec8c469f5f591252",
+      "parents": [
+        "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27"
+      ]
+    },
+    "fingerprint": "af681007d1ef27fb85218694fa746f99096ff91e4ec637dc4de1b2eb79fc4136",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "05e4a8cde963d90c0a2d4e20a3a23d6e425aa8ce2d632e8502ab3b5ea4d64f1c",
+    "subjects": [
+      {
+        "id": "33d25c8f-7588-4680-bbaf-3e9520764f8e",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "af681007d1ef27fb85218694fa746f99096ff91e4ec637dc4de1b2eb79fc4136"
+      },
+      {
+        "id": "9a62c3c5-e8d9-4378-8949-e6264b31bb91",
+        "type": "source",
+        "relation": "implements",
+        "hash": "a32df17e08c0cf975cf008691e2635fa40ae66a83b06c9c6062206e74cf598a8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时落实原文点名的字符串下标、存在性探测及同类排查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按运行时如何选择对象成员推导范围，并解释数值位置及标准符号的保留理由。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原文列出的两类现象分别在静态回归及需求 BDD 示例中以可执行输入表示。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"33d25c8f-7588-4680-bbaf-3e9520764f8e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"af681007d1ef27fb85218694fa746f99096ff91e4ec637dc4de1b2eb79fc4136\"\n}\n",
+  "recordedAt": "2026-12-08T08:21:17.982Z"
+}

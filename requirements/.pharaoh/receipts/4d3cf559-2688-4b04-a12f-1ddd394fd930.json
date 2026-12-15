@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "4d3cf559-2688-4b04-a12f-1ddd394fd930",
+    "token": "2d69e22301245106013fd4512d85b4f0580461699719059d4164a3ab8e78ed72",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "ca3aea29ee03418368a78e7089075c8ec46b3022196231195788c16946c71b5c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "06519d7f3b6e9d07bbfbd43ae9cca651061c6ccb43fd2b69c6ffcd40660d70f5",
+    "subjects": [
+      {
+        "id": "4d3cf559-2688-4b04-a12f-1ddd394fd930",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "ca3aea29ee03418368a78e7089075c8ec46b3022196231195788c16946c71b5c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。两条原话分别废弃 draft，并把 read_player_log 改为提示词引导直接读文件。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把替代工具实现写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4d3cf559-2688-4b04-a12f-1ddd394fd930\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ca3aea29ee03418368a78e7089075c8ec46b3022196231195788c16946c71b5c\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.219Z"
+}

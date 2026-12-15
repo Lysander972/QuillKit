@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "1e32ef95-2532-41f4-b1c8-13bd0751acf4",
+    "token": "60a4969c319d8bec82fbe9e58483eaf291ee6966d1432fe2fbbaa52d68460601",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "c9d418c5c3afcc7d233a343db9dc01beebc3564b274785407c28d06dac5689a8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fc7acb596f008afc6a0d2f9b6b8a1ae51a4412140b4274d2dd3fab8d49609fb5",
+    "subjects": [
+      {
+        "id": "1e32ef95-2532-41f4-b1c8-13bd0751acf4",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "c9d418c5c3afcc7d233a343db9dc01beebc3564b274785407c28d06dac5689a8"
+      },
+      {
+        "id": "4ada3ffc-d995-40ff-a09c-a4bf6fac807f",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "3659f3aea03530630cd23f9b697ef86af959a6e620ee4dda48182629d3554c4a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"决策将只读检查与实际修复共用编码换行、语法排版用官方解析器、仓库文本复用 FileText，与上游在文本与语法维度要求检查修复同结果且对应真实工具一致。正文未写明 CLI 双入口、修复幂等与全部格式可自动修复，属于可定位遗漏。\",\n      \"suggestion\": \"补一句下游设计承接 CLI 装配与幂等验收，并写明 Prettier、LikeC4 与 FileText 分工。\"\n    },\n    \"reasoning\": {\n      \"score\": 3,\n      \"reason\": \"前提与结论可区分，FileText 引用 bescript-format 规范。从上游统一入口与同范围要求到本决策的推导未完整写出，移除独立 BOM 行尾进程仅结论无取舍说明。\",\n      \"suggestion\": \"写明因检查修复须同字节规则才并入 FileText，语法仍交官方格式器。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"复用 FileText 可由规范 doc 核对。架构登记检查范围与移除独立进程在正文无 bindings、场景或实现锚点，决策层不能仅凭下游已验收充当本条目证据。\",\n      \"suggestion\": \"为移除独立进程增加指向下游设计或 FormatCommand 的显式锚点。\"\n    }\n  },\n  \"summary\": \"与上游文本切片一致但 CLI 幂等未写全；FileText 有规范链，移除独立进程缺正文证据。\",\n  \"schema\": 2,\n  \"need\": \"1e32ef95-2532-41f4-b1c8-13bd0751acf4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c9d418c5c3afcc7d233a343db9dc01beebc3564b274785407c28d06dac5689a8\"\n}\n",
+  "recordedAt": "2026-12-07T19:59:55.702Z"
+}

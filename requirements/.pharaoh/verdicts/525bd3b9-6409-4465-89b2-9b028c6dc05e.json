@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "解读完整覆盖上游四项要求：禁裸 Error、Lint 约束、按类型定属性、分字段承载信息；未缩小或扩张范围。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从调用方识别失败与字段边界出发，推导具名异常与按类型读取，并将载体与 Lint 细节合理划归设计。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张限于解读层，未冒充已实现；边界字段归属设计的表述可被设计条目核对，仅可补充指向具体设计条目的导航。",
+      "suggestion": "在解读末句点名将实现/Lint 约束的设计 requirement id 或标题，便于检视证据导航。"
+    }
+  },
+  "summary": "解读忠实覆盖异常结构化原文，推导清楚，证据边界诚实。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "525bd3b9-6409-4465-89b2-9b028c6dc05e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "923b7505fd3609b1271d705062a7a2d1635503bde2da8202b80e1e0169d15108"
+}

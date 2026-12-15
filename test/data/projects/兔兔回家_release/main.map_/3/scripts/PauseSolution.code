@@ -1,0 +1,45 @@
+begincodeV2
+name:PauseSolution
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String level_solution)
+if{fun create.bool(var allowed)
+  String playbackState=varf Dict.solution_playback.readString(String state:Bool 1)
+  Long playbackStep=varf Dict.solution_playback.readLong(String step:Bool 1)
+  Long playbackCount=varf Dict.solution_playback.readLong(String count:Bool 1)
+  if{fun long.gt(var playbackCount:Long 0)
+    Long playbackRevision=varf Dict.solution_playback.readLong(String revision:Bool 1)
+    Long playbackEpoch=varf Dict.solution_playback.readLong(String epoch:Bool 1)
+    Float playbackElapsed=varf Dict.solution_playback.readFloat(String elapsed:Bool 1)
+    Bool wasPlaying=fun string.equal(var playbackState:String playing)
+    if{fun create.bool(var wasPlaying)
+      String playbackState=fun create.string(String paused)
+    }
+    if{fun bool.not(var wasPlaying)
+      String playbackState=fun create.string(String playing)
+    }
+    if{fun long.equal(var playbackStep:var playbackCount)
+      Long playbackStep=fun create.long(Long 0)
+      Float playbackElapsed=fun create.float(Float 0)
+      Long boardEpoch=varf Dict.solution_playback.readLong(String boardEpoch:Bool 1)
+      varf Long.boardEpoch.addEqual(Long 1)
+      varf Dict.solution_playback.insert(String boardEpoch:var boardEpoch)
+    }
+    if{fun bool.not(var wasPlaying)
+      Bool motionActive=varf Dict.solution_playback.readBool(String motionActive:Bool 1)
+      if{fun bool.not(var motionActive)
+        Bool motionActive=fun create.bool(Bool 1)
+        varf Dict.solution_playback.insert(String motionActive:var motionActive)
+        varf Long.playbackEpoch.addEqual(Long 1)
+        Float firstCue=fun create.float(Float 0)
+        varf Dict.solution_playback.insert(String nextCue:var firstCue)
+      }
+    }
+    varf Dict.solution_playback.insert(String elapsed:var playbackElapsed)
+    varf Long.playbackRevision.addEqual(Long 1)
+    varf Dict.solution_playback.insert(String state:var playbackState)
+    varf Dict.solution_playback.insert(String step:var playbackStep)
+    varf Dict.solution_playback.insert(String epoch:var playbackEpoch)
+    varf Dict.solution_playback.insert(String revision:var playbackRevision)
+  }
+}
+endcode

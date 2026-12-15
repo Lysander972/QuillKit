@@ -1,0 +1,16 @@
+begincodeV2
+name:HandleResultAction
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String level_result)
+if{fun create.bool(var allowed)
+  String phase=act 1101./logical.GetLevelPhase()
+  if{fun string.equal(var phase:String won)
+    act 1101.this.StartNextLevel()
+  }
+  Bool lostLife=fun string.equal(var phase:String lost_life)
+  Bool lostTime=fun string.equal(var phase:String lost_time)
+  if{fun bool.or(var lostLife:var lostTime)
+    act 1101.this.RequestRevive()
+  }
+}
+endcode

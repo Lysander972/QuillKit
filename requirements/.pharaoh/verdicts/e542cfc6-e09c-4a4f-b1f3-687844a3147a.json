@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "涵盖 MCP、Pi、LSP 与候选提交"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从读写边界推导匹配丢失、资源损坏和取消验证"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "验证正文列明真实客户端、落盘字节与错误边界，技能第 28 行指向 Player.log"
+    }
+  },
+  "schema": 2,
+  "need": "e542cfc6-e09c-4a4f-b1f3-687844a3147a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "4e4ee78720c113c5f8828062cac2803ee22d74ce2d4b8f8afefd930ef027a39a"
+}

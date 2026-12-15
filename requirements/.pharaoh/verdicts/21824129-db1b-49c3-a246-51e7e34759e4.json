@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证覆盖前端和工程模型的路径正常及错误输入，并覆盖实现登记的 TK042 错误与合法中心入口。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "真实 WorkspacePaths 和 WorkspacePathBoundary 由前端路径测试直接调用，Lint 测试对 TypeScript 输入断言具体规则诊断。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "workspacePaths.test.ts 区分反斜杠、绝对路径、点段和空段，style_rules.test.ts 核对 TK042 的固定名称和派生路径。"
+    }
+  },
+  "schema": 2,
+  "need": "21824129-db1b-49c3-a246-51e7e34759e4",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f5124ab3b97f345f3cc78c71d5a0b94fe29036e039ed2e3393a81c198689ca6a"
+}

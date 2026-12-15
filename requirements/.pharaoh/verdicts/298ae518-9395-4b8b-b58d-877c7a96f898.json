@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "构造器、颜色表和静态事件沿用既有 AST 与工程索引；合入的 MethodMapping 精简已绑定 AST 写回并保留这些语义。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "编辑语法在官方 AST 边界校验，保留原生颜色的键和通道，绑定写回传递既有节点结构。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "脚本与 Host 转换测试通过，旧版产物对照按字节验证静态事件与视图成员；构造规则的行为场景检查旧工厂拒绝和颜色回写。"
+    }
+  },
+  "schema": 2,
+  "need": "298ae518-9395-4b8b-b58d-877c7a96f898",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b977eadef870b80e52602a63fe6ca33a8ccc58c0054d94f6ae24d04def4de922"
+}

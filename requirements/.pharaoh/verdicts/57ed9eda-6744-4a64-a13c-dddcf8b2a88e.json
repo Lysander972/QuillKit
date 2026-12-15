@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "依据工作区统一调度要求，解读明确前驱全部完成、嵌套任务和三个取消阶段，并保留按资源调度与文件代复用。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "父任务占住许可会阻塞子任务，驻留内存扣减会降低并发，由此推出就绪后申请许可、取消及时出队和按实际工作量验收。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "旧队列复现等到占用线程超时，单槽取消、并发线程身份和文件修订复用测试分别验证了等待与浪费。"
+    }
+  },
+  "schema": 2,
+  "need": "57ed9eda-6744-4a64-a13c-dddcf8b2a88e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d51801f71e0347e3ff403307768459d913b214ef6671dbea79434327184e97ad"
+}

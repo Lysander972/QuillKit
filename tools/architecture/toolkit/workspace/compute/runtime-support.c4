@@ -1,0 +1,44 @@
+model {
+  extend toolkit.workspace {
+    compute = container '共享运行能力' {
+      description '向 Host、交付和工程状态提供受限计算和耗时观测。Host 管理 Scope 与退出，调用方提交计算输入并消费结果。'
+      compute = container '工作区 CPU 计算池' {
+        #common
+        description '工作区按前驱就绪关系调度流水线，等待依赖时释放执行资源。p-queue 统一管理 CPU 和分类并发、排队取消。通用 Piscina 线程复用转换算法，绘制线程复用 CanvasKit 实例。'
+        metadata {
+          sourcePath 'src/toolkit/workspace/compute'
+          boundedContext 'workspace'
+          domainLayer 'infrastructure'
+          taskQueue ['workspace', '计算队列和工作线程', '按资源预算并发执行计算和渲染', '任务完成或取消出队，工作区关闭销毁线程池']
+          directLifecycle 'workspace'
+          aggregateLifecycle 'workspace'
+          files ['src/toolkit/workspace/compute/*.ts']
+          entries ['src/toolkit/workspace/compute/ComputeWorker.ts']
+          classes ['src/toolkit/workspace/compute/WorkspaceCompute.ts#WorkspaceCompute', 'src/toolkit/workspace/compute/WorkspaceCompute.ts#Compute', 'src/toolkit/workspace/compute/WorkspaceTasks.ts#WorkspaceTasks']
+          workerFunctions ['canvasConversion', 'canvasFirstFrame', 'tsDiff', 'tsPrint', 'tsRevise']
+        }
+      }
+    }
+  }
+  toolkit.workspace.compute.compute -> toolkit.workspace.compute.performance
+  toolkit.workspace.compute.compute -> specifications.runtime
+  toolkit.workspace.compute.performance -> specifications.runtime
+  toolkit.workspace.compute.compute -> toolkit.foundation.failures '保留线程任务的错误代码和详情'
+  toolkit.workspace.compute.compute -> toolkit.canvas.formats.logic '在线程内转换 Canvas 文件和 TSX'
+  toolkit.workspace.compute.compute -> toolkit.script.language.format.third '在线程内打印 TS 视图并计算文本差异'
+  toolkit.workspace.compute.compute -> toolkit.script.language.format.device_context '读取线程载荷中的零件上下文和绑定'
+  toolkit.workspace.compute.compute -> toolkit.script.language.format.second '在线程内转换零件 TS'
+  toolkit.workspace.compute.compute -> toolkit.canvas.render '在线程内绘制发布所需的 Canvas 首帧'
+}
+
+views {
+  view runtime_support_layer of toolkit.workspace.compute {
+    #onboarding
+    title '共享运行能力 · 计算与观测'
+    description '计算池消费具名任务，返回计算结果。调用和启动计时随所属上下文结束，交付单调耗时和阶段计数。'
+    include toolkit.workspace.host.composition.logic
+    include toolkit.workspace.compute.compute, toolkit.workspace.compute.performance
+    include toolkit.workspace.delivery.presentation.canvas, toolkit.workspace.delivery.presentation.tsx, toolkit.workspace.delivery.presentation.service
+    include toolkit.workspace.state.entities.service
+  }
+}

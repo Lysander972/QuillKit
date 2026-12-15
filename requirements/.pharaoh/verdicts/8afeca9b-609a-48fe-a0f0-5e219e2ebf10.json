@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留资源静态边界、根脚本 Vitest 唯一入口和 VSIX 归档预算，允许静态声明 mise 准备任务。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "BackgroundScripts 对受管任务限定固定词数且拒绝选项，CheckConfiguration 继续核对完整根脚本。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "后台进程规则和工作流测试验证旧约束，真实 VSIX 测试解包并核对独占夹具大小。"
+    }
+  },
+  "schema": 2,
+  "need": "8afeca9b-609a-48fe-a0f0-5e219e2ebf10",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "6aa7c7afa8b2139adf93df6f9e2d981a5600aff68195baefe2a90d09f7df99ac"
+}

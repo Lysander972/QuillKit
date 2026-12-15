@@ -1,0 +1,33 @@
+begincodeV2
+private:1
+name:CreateDynamicTask
+params:Dict task,String instanceId,String scope,Long start,Long end,Bool persist
+return:Dict instance
+lines:
+Dict instance=fun create.dict()
+Dict dynamicTasks=varf Dict.task_states.readDict(String dynamicTasks:Bool 1)
+Dict entry=fun create.dict()
+Dict storedTask=varf Dict.task.clone()
+varf Dict.entry.insert(String task:var storedTask)
+varf Dict.entry.insert(String id:var instanceId)
+varf Dict.entry.insert(String scope:var scope)
+varf Dict.entry.insert(String start:var start)
+varf Dict.entry.insert(String end:var end)
+Dict identity=fun create.dict()
+varf Dict.identity.insert(String id:var instanceId)
+varf Dict.identity.insert(String scope:var scope)
+varf Dict.identity.insert(String start:var start)
+String entryKey=act 1101.this.TaskInstanceKey(var identity:var task_day)
+Bool exists=varf Dict.task_instances.contains(var entryKey)
+if{fun create.bool(var exists)
+  Dict instance=varf Dict.task_instances.readDict(var entryKey:Bool 1)
+}
+if{fun bool.not(var exists)
+  Dict instance=act 1101.this.CreateTaskInstance(var task:var instanceId:var scope:var start:var end)
+  if{fun create.bool(var persist)
+    varf Dict.dynamicTasks.insert(var entryKey:var entry)
+    act 1101.this.SynchronizeTasks(var task_day)
+    fun map.localSave()
+  }
+}
+endcode

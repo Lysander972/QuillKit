@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "94bcc4d5-3612-4096-b244-af3050f8bf8a",
+    "token": "2bb0c6f96fe9e80c44a22d325e219a4c902b6b112bcedccb94e9d580121797ed",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "f80a0eb745163c85ad053acc9edfcde1ab93820e8b729fb5a6b5588b76883e55",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "15a9976c45ffa6a0087d9448b4d5323b2399cd0a6b00b0f84ebf71850e1d7c20",
+    "subjects": [
+      {
+        "id": "94bcc4d5-3612-4096-b244-af3050f8bf8a",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "f80a0eb745163c85ad053acc9edfcde1ab93820e8b729fb5a6b5588b76883e55"
+      },
+      {
+        "id": "b08ed94c-ea1f-4710-a033-42dd0e99159c",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "445300cf62094d42ed66a40e853340914ff1b892cdaa4f1c0c2364ff1f12ae77"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策落实上游完整调用分段与 200ms/一分钟基线，并拒绝第二套追踪后端。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从墙钟局限到 Node 单调钟与 Effect 上下文、保留既有 Pino/调用记录的取舍清楚。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"决策层引用既有会话日志与计算池协议；端到端验收在下游 observability 实现。\",\n      \"suggestion\": \"链接 metrics/分位写入的具体 design 或测试 need。\"\n    }\n  },\n  \"summary\": \"沿 Host 边界复用日志与有界延迟分位。\",\n  \"schema\": 2,\n  \"need\": \"94bcc4d5-3612-4096-b244-af3050f8bf8a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f80a0eb745163c85ad053acc9edfcde1ab93820e8b729fb5a6b5588b76883e55\"\n}\n",
+  "recordedAt": "2026-12-07T22:14:00.307Z"
+}

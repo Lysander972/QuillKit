@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "ToolkitMcp 传空原文创建意图或非空原文匹配，Editing 决定实际源实体创建及写回，落实空原文设计。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "保留单一 Host 与实体操作链，使载体和 Canvas 可各按现存实体状态判定目标。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RuntimeMcpSteps 使用真实客户端检查空工程生成载体、修改零件及拒绝重复创建和失配。"
+    }
+  },
+  "schema": 2,
+  "need": "387da75a-4ed9-4728-9938-69336ef5efd2",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "7ea594e52ae0bd0dfbda9c6e3e960b2a5a74679ce1d2c2c89bda4350a8333e25"
+}

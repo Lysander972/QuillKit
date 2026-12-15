@@ -1,0 +1,38 @@
+begincodeV2
+private:1
+name:EnsureSceneEntity
+params:Dict context,String key,String resourceKey,String kind
+return:Dict entity
+lines:
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+UIRect parent=varf Dict.context.readUIRect(String sceneLayer:Bool 1)
+Bool layered=varf Dict.context.contains(String buildingLayer)
+Bool foodParent=fun string.equal(var kind:String food)
+Bool animalParent=fun string.equal(var kind:String animal)
+if{fun create.bool(var layered)
+  UIRect parent=varf Dict.context.readUIRect(String buildingLayer:Bool 1)
+}
+if{fun bool.and(var layered:var foodParent)
+  UIRect parent=varf Dict.context.readUIRect(String itemLayer:Bool 1)
+}
+if{fun bool.and(var layered:var animalParent)
+  UIRect parent=varf Dict.context.readUIRect(String characterLayer:Bool 1)
+}
+Bool missing=varf Dict.entities.contains(var key)
+Bool missing=fun bool.not(var missing)
+if{fun create.bool(var missing)
+  Bool ground=fun create.bool(Bool 0)
+  Dict entity=act 1101.this.CreateSceneEntity(var resourceKey:var kind:var parent)
+  varf Dict.entity.insert(String ground:var ground)
+  Float column=fun create.float(Float 0)
+  Float row=fun create.float(Float 0)
+  varf Dict.entity.insert(String column:var column)
+  varf Dict.entity.insert(String row:var row)
+  varf Dict.entities.insert(var key:var entity)
+}
+Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+Bool settled=fun create.bool(Bool 0)
+varf Dict.entity.insert(String ground:var settled)
+UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+varf UIRect.parent.addSon(var root)
+endcode

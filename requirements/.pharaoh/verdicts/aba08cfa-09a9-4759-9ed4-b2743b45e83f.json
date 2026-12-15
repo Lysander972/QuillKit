@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "完整解读承接八条原文的生成能力、旧版对齐、授权差异、编译及渲染信息量，本次目录合并与压缩边界均有对应。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从用户 Agent 需要规则信息和支持文件须独立编译推出自包含声明加注释摘录，目录合并标为授权选择，构建期编入文本标为实现选择。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "旧版对照、空工程类型检查、实际产物树和发行 Host 参考全文比较测试通过，文件路径及生命周期要求可在下游设计和源码核对。"
+    }
+  },
+  "agent": "Codex",
+  "schema": 2,
+  "need": "aba08cfa-09a9-4759-9ed4-b2743b45e83f",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f6b5dfff7262c2f1505d1ccc30f5c58eed922a1fa4eed9c9b99aca2322e78f5c"
+}

@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "用户原话保留反对入口分裂、要求统一 node 或 pnpm 与 lint 消灭对抗碎片化的完整诉求，含 mise 取舍说明句。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "多条引述并列即授权，无偷换。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "source 入图可核对，不冒充实现已统一。"
+    }
+  },
+  "summary": "单一命令入口用户原文。",
+  "schema": 2,
+  "need": "1a3ded4c-715c-40e2-bc89-7a43234512e1",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "a58568ea6183497b5f4511255dd6b6b0c5c833431c4fe9211c81b9942a9a6689"
+}

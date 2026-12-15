@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "设计落实资产服务上游：暂存 IO、任务状态合同与关闭顺序。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "暂停删除、丢弃与关闭 Host 的时序与正文场景一致。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "editing.test.ts 与 MCP read_asset_task 路径在正文点名可验收。"
+    }
+  },
+  "summary": "真实暂存与 MCP read_asset_task 交错结清。",
+  "schema": 2,
+  "need": "41f80f9c-2655-42db-820f-eaa595d95212",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "dc3cfb17485c714f616c2950a77f95e8cec21998eb9a77a459ef836cdcbfe49f"
+}

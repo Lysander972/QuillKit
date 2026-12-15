@@ -1,0 +1,27 @@
+begincodeV2
+private:1
+name:FindCellIndex
+params:List items,Long x,Long y
+return:Long index
+lines:
+Long index=fun create.long(Long -1)
+Long cursor=fun create.long(Long 0)
+Float itemCountFloat=varf List.items.count()
+Long itemCount=varf Float.itemCountFloat.toLong()
+Bool looping=fun long.lt(var cursor:var itemCount)
+while{fun create.bool(var looping)
+  Float __n_1=varf Long.cursor.toFloat()
+  Dict item=varf List.items.readDict(var __n_1)
+  List cellPosition1=varf Dict.item.readList(String pos:Bool 1)
+  Long __n_2=varf List.cellPosition1.readLong(Float 0)
+  if{fun long.equal(var __n_2:var x)
+    Long __n_3=varf List.cellPosition1.readLong(Float 1)
+    if{fun long.equal(var __n_3:var y)
+      Long index=fun create.long(var cursor)
+      fun break()
+    }
+  }
+  varf Long.cursor.addEqual(Long 1)
+  Bool looping=fun long.lt(var cursor:var itemCount)
+}
+endcode

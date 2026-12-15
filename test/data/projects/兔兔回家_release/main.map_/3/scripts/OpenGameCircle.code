@@ -1,0 +1,11 @@
+begincodeV2
+name:OpenGameCircle
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var page_state:String home)
+  if{fun string.equal(var operation:String none)
+    fun map.WechatPage()
+  }
+}
+endcode

@@ -1,0 +1,37 @@
+begincodeV2
+name:ReleaseLevelPage
+params:UIButton button
+lines:
+if{fun bool.not(var level_page_pressed)
+  fun break()
+}
+Bool level_page_pressed=fun create.bool(Bool 0)
+Bool allowed=act 1101.this.CanBrowseLevels()
+if{fun bool.not(var allowed)
+  fun break()
+}
+UIRect viewport=varf Canvas.level_select_canvas.readUIRect(String LevelSelect/PageViewport/PageLayout)
+Vector3 releasePos=varf UIButton.button.touchPos(Bool 0)
+Vector3 pressLocal=varf UIRect.viewport.posToLocal(var level_page_press_pos)
+Vector3 releaseLocal=varf UIRect.viewport.posToLocal(var releasePos)
+Vector3 delta=fun vector3.minus(var releaseLocal:var pressLocal)
+Float deltaX=varf Vector3.delta.x()
+Float deltaY=varf Vector3.delta.y()
+Float absX=varf Float.deltaX.abs()
+Float absY=varf Float.deltaY.abs()
+Bool tapX=fun float.lte(var absX:Float 24)
+Bool tapY=fun float.lte(var absY:Float 24)
+Bool level_page_tap=fun bool.and(var tapX:var tapY)
+Vector3 viewportSize=varf UIRect.viewport.getSize()
+Float viewportWidth=varf Vector3.viewportSize.x()
+Float swipeDistance=fun float.multiply(var viewportWidth:Float 0.08)
+Bool horizontal=fun float.gt(var absX:var absY)
+Bool swiped=fun float.gte(var absX:var swipeDistance)
+if{fun bool.and(var horizontal:var swiped)
+  Long direction=fun create.long(Long -1)
+  if{fun float.lt(var deltaX:Float 0)
+    Long direction=fun create.long(Long 1)
+  }
+  act 1101.this.NavigateLevelPage(var direction)
+}
+endcode

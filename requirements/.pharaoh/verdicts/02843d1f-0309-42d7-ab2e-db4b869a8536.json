@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证覆盖上游声明的 SDK/仓库/接口/编译配置同树交付、Canvas TSX 与渲染参考、整树清理恢复和支持文件白名单。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从 Host 实发产物、固定旧版对照、TypeScript 检查到发行扩展，验收路径对应两种交付入口和用户把产物形状写死的要求。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "legacy_view_artifacts.test.ts、views.test.ts、sdk-document.test.ts、canvas_conversion_dependencies.test.ts 与 CanvasEditingSteps 均存在，并断言支持文件行数区间、恢复字节和纯转换不受资源变更影响。"
+    }
+  },
+  "summary": "派生产物与正式 SDK 编译验收直接锁定实现声明的参考树与恢复职责。",
+  "agent": "cursor-agent",
+  "model": "grok",
+  "schema": 2,
+  "need": "02843d1f-0309-42d7-ab2e-db4b869a8536",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "087f403dec82642f66a2b9c3f6dd71be5dcc01a4da10f79addd2b63c109fc487"
+}

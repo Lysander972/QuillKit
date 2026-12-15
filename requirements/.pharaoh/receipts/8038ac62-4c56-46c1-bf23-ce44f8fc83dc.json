@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "8038ac62-4c56-46c1-bf23-ce44f8fc83dc",
+    "token": "6c51d0cb0adadffde0942ae9464b0c994433986569e9d7c9e73a4f158ded6cf5",
+    "snapshot": {
+      "head": "19feea677b76ddb7aa3c42271093937f832c6d44",
+      "index": "341537b5b762972598288ed237a810459f57ac29",
+      "tree": "341537b5b762972598288ed237a810459f57ac29",
+      "parents": [
+        "19feea677b76ddb7aa3c42271093937f832c6d44",
+        "9bb128564ab23f66e926e65c4fdd92cd1fb6f7b6"
+      ]
+    },
+    "fingerprint": "a70845b9d782f9e94246c98aba05f07411fdb315ddb910bda2a82f302fccf5be",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d8d0fa4407a7b2f04d1dd42de0f3a46ec2a7581f2096bf5d73659cefb055a439",
+    "subjects": [
+      {
+        "id": "8038ac62-4c56-46c1-bf23-ce44f8fc83dc",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "a70845b9d782f9e94246c98aba05f07411fdb315ddb910bda2a82f302fccf5be"
+      },
+      {
+        "id": "7f6ff1a2-0b83-40b4-91d0-cbee53359604",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "0648154815ec94ffe46940c0bd235425d3dac9a459b0cca5732df2983da73013"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计将显式 Canvas 出图保存到静态资源，站点构建读取保存 PNG，完整对应上游显式出图与站点构建的职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"将昂贵渲染限定于示例更新，Vite 读取已有静态文件，推导对应公开站点独立构建的依据，插件与工程导出使用既有共享 renderer。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CanvasExample.render 调用 CanvasRenderer.render 并明确 timeSeconds 为零，保存图逐字节对照及错误图片的短诊断均有通过的 BDD。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8038ac62-4c56-46c1-bf23-ce44f8fc83dc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a70845b9d782f9e94246c98aba05f07411fdb315ddb910bda2a82f302fccf5be\"\n}\n",
+  "recordedAt": "2026-12-11T11:16:35.219Z"
+}

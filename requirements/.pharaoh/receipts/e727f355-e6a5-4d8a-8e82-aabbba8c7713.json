@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e727f355-e6a5-4d8a-8e82-aabbba8c7713",
+    "token": "b3a0241f3fad5a126aa3efddf7979f23ae5d96a7f1aed658ca1223fe937cf862",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "9a2dbea1a47601a107453faf41a2088f1ca7df71a170687780fde81f74b7be61",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3ee7c078778c169ccb073cfcb697515001d66c5fe9ce1012650b5d15eae4706c",
+    "subjects": [
+      {
+        "id": "e727f355-e6a5-4d8a-8e82-aabbba8c7713",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "9a2dbea1a47601a107453faf41a2088f1ca7df71a170687780fde81f74b7be61"
+      },
+      {
+        "id": "db44b4b5-97b6-46c7-a357-ae07ff8cb505",
+        "type": "design",
+        "relation": "implements",
+        "hash": "c2d2476cac0e6a45d91f823b41d0cb928eb7569347f36e3bbc9d7ddb31be0c3c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"主要推导可回溯；设计与实现选择已与用户要求区分。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实现点名模块/类且上游含 Gherkin。\"\n    }\n  },\n  \"summary\": \"BeScript 三层转换与 TS 工作区视图实现现状：检视通过，保留编辑性建议见各轴。\",\n  \"schema\": 2,\n  \"need\": \"e727f355-e6a5-4d8a-8e82-aabbba8c7713\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9a2dbea1a47601a107453faf41a2088f1ca7df71a170687780fde81f74b7be61\"\n}\n",
+  "recordedAt": "2026-12-07T23:06:45.965Z"
+}

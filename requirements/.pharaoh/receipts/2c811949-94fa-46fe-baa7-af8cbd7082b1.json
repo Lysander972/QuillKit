@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "2c811949-94fa-46fe-baa7-af8cbd7082b1",
+    "token": "079d2c602140a9548b068950294f8353fac1587eea5411039e50f2f71956bca1",
+    "snapshot": {
+      "head": "dc75dfcc3928d4b53a3e2797457321d637262c46",
+      "index": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "tree": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "parents": [
+        "dc75dfcc3928d4b53a3e2797457321d637262c46",
+        "fd9789fb63a283c09955ce617f68ca2228a32550"
+      ]
+    },
+    "fingerprint": "f8ecbc179ddaf3f5044d48e9e50e00a0367735c0d1fb9ca7e98e52b1fa86ffce",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3654bdef06f10fc1c66118f36d76bea1d1f8cc447184b4228c67dc2b420d0e2e",
+    "subjects": [
+      {
+        "id": "2c811949-94fa-46fe-baa7-af8cbd7082b1",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "f8ecbc179ddaf3f5044d48e9e50e00a0367735c0d1fb9ca7e98e52b1fa86ffce"
+      },
+      {
+        "id": "b30299fa-fd61-420a-b3fe-205bf67f736c",
+        "type": "design",
+        "relation": "implements",
+        "hash": "ce2473a0c8176c2cad15d9cb4276dd601c94a0a20b3f15941f0ed6c700b303ba"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"SdkDocument、CompressionTable 与 SdkTypeDeclarations 消费同一静态数据，实现与两向转换的设计对应。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"声明分组和正反索引由同批方法构建，来源注释只维持源格式；正式 VSIX 使用代码导入。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实 SDK 的 BDD 断言可压缩方法正反一致及超范围无映射，扩展激活回归使用相同的构建入口。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2c811949-94fa-46fe-baa7-af8cbd7082b1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f8ecbc179ddaf3f5044d48e9e50e00a0367735c0d1fb9ca7e98e52b1fa86ffce\"\n}\n",
+  "recordedAt": "2026-12-11T05:08:07.204Z"
+}

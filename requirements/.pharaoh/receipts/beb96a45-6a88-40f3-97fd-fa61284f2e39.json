@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "beb96a45-6a88-40f3-97fd-fa61284f2e39",
+    "token": "2fb2cb88c89d04efc2c80434e755018ab977b9631d16749a2b8f38d4a32c605c",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "8effbe382b4ec40ea570244273aad97ce888afe0aac4b27450a985efc168e186",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "75999851ec1f89e3d6d82e3aa3ad9d80907f82b6fb1e6d8533459c8a81d066d6",
+    "subjects": [
+      {
+        "id": "beb96a45-6a88-40f3-97fd-fa61284f2e39",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "8effbe382b4ec40ea570244273aad97ce888afe0aac4b27450a985efc168e186"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话要求旧版 Mask 用 Unity Mask，并否定已知错误的简化裁切。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把具体 Mask 节点写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"beb96a45-6a88-40f3-97fd-fa61284f2e39\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8effbe382b4ec40ea570244273aad97ce888afe0aac4b27450a985efc168e186\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:58.712Z"
+}

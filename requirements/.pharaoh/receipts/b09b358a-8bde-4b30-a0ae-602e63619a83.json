@@ -1,0 +1,51 @@
+{
+  "ticket": {
+    "id": "b09b358a-8bde-4b30-a0ae-602e63619a83",
+    "token": "aefca48fab80763db0e23d4dcc13eae7bc824043dd720b3fdc659e12310acdf7",
+    "snapshot": {
+      "head": "38955951b287d9dd209c0130e61342569dd057c5",
+      "index": "0cbd72ff51462dad6790894cb3b51146e23eb3d4",
+      "tree": "0cbd72ff51462dad6790894cb3b51146e23eb3d4",
+      "parents": [
+        "38955951b287d9dd209c0130e61342569dd057c5"
+      ]
+    },
+    "fingerprint": "220218b6393d578e6940e3bb5099b771d44fdee00004c6b7b24803f0794512a2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9468e5a1b42a359d1cb3585ff5cc8482a467a4e1de0d780d6593ea84df24a813",
+    "subjects": [
+      {
+        "id": "b09b358a-8bde-4b30-a0ae-602e63619a83",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "220218b6393d578e6940e3bb5099b771d44fdee00004c6b7b24803f0794512a2"
+      },
+      {
+        "id": "4d3cf559-2688-4b04-a12f-1ddd394fd930",
+        "type": "source",
+        "relation": "implements",
+        "hash": "1b6164dffff3ff4b438d9b396599704ccb46ec759571375390ad928a557893e3"
+      },
+      {
+        "id": "4daaa620-4afb-442f-b215-45a63f4bfc32",
+        "type": "source",
+        "relation": "implements",
+        "hash": "be1476d4a3bac9e5d6b88b35582a69685fa8baca55acdf2fb36b0fd4474fabde"
+      },
+      {
+        "id": "9041cc73-ddbc-47e3-87e9-a92687490013",
+        "type": "source",
+        "relation": "implements",
+        "hash": "e963e47d6fc09b855e5af92c6ecf38ffcbc5c3a2987cf93ea4060f3c6a5083e5"
+      },
+      {
+        "id": "ff10540a-e45b-4da2-9b82-fdf5b424b2dc",
+        "type": "source",
+        "relation": "implements",
+        "hash": "27a2e2fad6b7410447b1457d0b1abb8a9c7146b00b97fa752f8b09b128d6767a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"四份直接原文对应共享 Host、两工具退役、编辑候选无 draft、Player.log 原生读取及 Canvas 写回前渲染。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从客户端完成编辑需要的读取与提交能力推导 MCP 补丁与 Pi 原生写入的分工，并以宿主已有工程状态解释状态查询退役。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"发布分工由标准 HTTP 客户端的列表与调用结果及发包后的 Pi 原生工具验证。保留的补丁、候选渲染和 LSP 都由各自正文给出可追溯入口。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b09b358a-8bde-4b30-a0ae-602e63619a83\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"220218b6393d578e6940e3bb5099b771d44fdee00004c6b7b24803f0794512a2\"\n}\n",
+  "recordedAt": "2026-12-11T18:35:42.756Z"
+}

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "7f93e2da-ea20-45f0-91c5-d30392835bd7",
+    "token": "22d8ab21bdaaa26bf9b8517cafe8df8e9fd5468200629260cecb66150864eb10",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "1a96b01c554562d5a9e07b90084e79b11072b50f95db7a4c20a6509633c2fb4b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "918550f260dddb659443622d4eda8e415e9ece12c48a52fff9bf619adaee71fd",
+    "subjects": [
+      {
+        "id": "7f93e2da-ea20-45f0-91c5-d30392835bd7",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "1a96b01c554562d5a9e07b90084e79b11072b50f95db7a4c20a6509633c2fb4b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与直接上游目标、范围及验收一致：sources 迁移正文完整可查，绑定说明准确。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"主张可由正文、Gherkin 或测试声明核对\"\n    }\n  },\n  \"summary\": \"sources 迁移正文完整可查，绑定说明准确。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"7f93e2da-ea20-45f0-91c5-d30392835bd7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1a96b01c554562d5a9e07b90084e79b11072b50f95db7a4c20a6509633c2fb4b\"\n}\n",
+  "recordedAt": "2026-12-07T21:54:06.515Z"
+}

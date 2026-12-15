@@ -1,0 +1,9 @@
+begincodeV2
+private:1
+name:ApplySettingsMode
+lines:
+act 1101./stateless_utils.ApplyUiSurface(var settings_canvas:String ModalLayer/SettingsPanel/Content)
+UILabel settingsHomeLabel=varf Canvas.settings_canvas.readUILabel(String ModalLayer/SettingsPanel/Actions/LevelActions/Home/Label)
+act 1101./stateless_utils.ApplyUiText(var settingsHomeLabel:Color 66,43,27,255,深棕文字)
+varf UILabel.settingsHomeLabel.active(Bool 1)
+endcode

@@ -1,0 +1,45 @@
+{
+  "ticket": {
+    "id": "7ea5f5d9-2d24-4f3e-90fa-17aae0366a9c",
+    "token": "61093f95acb7c8da19ec1b1e82b4789bb1dfac1f8843f8af0e149e9dfbfd600b",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "b97d4ee24ea2e4100d0cc63e24befed6bff10905f51785b7cbd2687060781c30",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "149c3635fdf3762a58628e071550557488757e36ec0f968d6ada29bf335de2f1",
+    "subjects": [
+      {
+        "id": "7ea5f5d9-2d24-4f3e-90fa-17aae0366a9c",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "b97d4ee24ea2e4100d0cc63e24befed6bff10905f51785b7cbd2687060781c30"
+      },
+      {
+        "id": "3914e1f5-53f4-403e-b7c4-422b52a6a2ce",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "3bc331cbc8cb0feddb29820931e9c79e011b26a1d74b89e3a0f28bf30c9bb02b"
+      },
+      {
+        "id": "dfc962c0-87d2-4619-a07b-227a741c8f3d",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "24d9d989fd948cee7fa461d4c2793e56d3d9791685fcb7f8e070ea94135ccde4"
+      },
+      {
+        "id": "ebca3961-c20e-4286-8d60-4e1cb10c468a",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "a8b6bb4dfeb5fdc0243b9ae4ec89fb9abb1872cbfd3b8eb7cd075874ea9e9ea1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与直接上游目标、范围及验收一致：三路上游解读在决策中整合清楚。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文、Gherkin 或测试声明核对\",\n      \"suggestion\": \"列出 legacy 冻结与补丁分支检查入口。\"\n    }\n  },\n  \"summary\": \"三路上游解读在决策中整合清楚。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"7ea5f5d9-2d24-4f3e-90fa-17aae0366a9c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b97d4ee24ea2e4100d0cc63e24befed6bff10905f51785b7cbd2687060781c30\"\n}\n",
+  "recordedAt": "2026-12-07T21:52:31.756Z"
+}

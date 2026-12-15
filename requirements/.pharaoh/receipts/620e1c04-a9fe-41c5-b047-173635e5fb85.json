@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "620e1c04-a9fe-41c5-b047-173635e5fb85",
+    "token": "9d3be5ee190139f3578a0a8a7270778518d36fc24d4c01059f256fe50e7fa1b0",
+    "snapshot": {
+      "head": "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27",
+      "index": "8992c4b4748b37bbe825922bec8c469f5f591252",
+      "tree": "8992c4b4748b37bbe825922bec8c469f5f591252",
+      "parents": [
+        "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27"
+      ]
+    },
+    "fingerprint": "88c8750906d8ba5ac29d855912bc3393477ca2b4edf37375eb3c28a99d04e4a3",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4c5680f739ed32428dc54d9522c8fd5f15377a19a7fdb8e94e7c7a6c2a30c11a",
+    "subjects": [
+      {
+        "id": "620e1c04-a9fe-41c5-b047-173635e5fb85",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "88c8750906d8ba5ac29d855912bc3393477ca2b4edf37375eb3c28a99d04e4a3"
+      },
+      {
+        "id": "4f87da28-7355-45f8-908e-36b6766ad491",
+        "type": "source",
+        "relation": "implements",
+        "hash": "3ff0db7f184aa1dd95859b8ef7f915159bd9983c3f94e99fc9a94a096450d1c5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"将用户点名的 Git 阻断限定于存量低分，保留原有报告及审计语义。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"评分单位为条目加轴，同粒度比较能区分偏差转移与真实改善。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文明确区分已有低分、回退和严格验证，正式 CLI 夹具覆盖这些状态。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"620e1c04-a9fe-41c5-b047-173635e5fb85\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"88c8750906d8ba5ac29d855912bc3393477ca2b4edf37375eb3c28a99d04e4a3\"\n}\n",
+  "recordedAt": "2026-12-08T08:21:17.928Z"
+}

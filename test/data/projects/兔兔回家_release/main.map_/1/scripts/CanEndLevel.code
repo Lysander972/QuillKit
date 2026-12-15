@@ -1,0 +1,12 @@
+begincodeV2
+private:1
+name:CanEndLevel
+return:Bool allowed
+lines:
+String phase=varf Dict.level_state.readString(String phase:Bool 1)
+Bool playing=fun string.equal(var phase:String playing)
+Bool won=fun string.equal(var phase:String won)
+Bool lostLife=fun string.equal(var phase:String lost_life)
+Bool lostTime=fun string.equal(var phase:String lost_time)
+Bool allowed=fun bool.or2(var playing:var won:var lostLife:var lostTime)
+endcode

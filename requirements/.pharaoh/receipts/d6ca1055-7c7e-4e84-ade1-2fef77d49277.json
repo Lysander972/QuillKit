@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "d6ca1055-7c7e-4e84-ade1-2fef77d49277",
+    "token": "67fd7ccd6ef64ff622d756f87fbb057820fc75e44b63d06ef90c1b71e74206ba",
+    "snapshot": {
+      "head": "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9",
+      "index": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "tree": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "parents": [
+        "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9"
+      ]
+    },
+    "fingerprint": "cdf183e780349435cf9b668f58b60c1b67fd5318ff9ed5e39dfdfe90c62fdee3",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "5bbc84d58348d035dd724de79b81cf19a292b1f2de8edcffa6706d38f53a5bab",
+    "subjects": [
+      {
+        "id": "d6ca1055-7c7e-4e84-ade1-2fef77d49277",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "cdf183e780349435cf9b668f58b60c1b67fd5318ff9ed5e39dfdfe90c62fdee3"
+      },
+      {
+        "id": "c1971eb5-7cd5-4826-a124-62e857f78181",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "8e43fc2f3be98959e9dd77f4b2c2ceaba68a9bf1d7003a812b1ac18edecc1532"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验收覆盖点号、普通及嵌套首赋、禁用、条件、返回槽和真正写回，和实现列出的职责相符。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"遍历官方 AST 验证声明和访问，编辑生成视图再校验写回，能分别检出结构退化与来源错误。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"普通返回槽的断言已在修复前复现失败。Host 覆盖拆行拒绝、循环条件编辑和落盘全文。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d6ca1055-7c7e-4e84-ade1-2fef77d49277\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cdf183e780349435cf9b668f58b60c1b67fd5318ff9ed5e39dfdfe90c62fdee3\"\n}\n",
+  "recordedAt": "2026-12-07T05:12:32.283Z"
+}

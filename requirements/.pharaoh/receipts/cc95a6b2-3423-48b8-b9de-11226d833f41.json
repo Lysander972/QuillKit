@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "cc95a6b2-3423-48b8-b9de-11226d833f41",
+    "token": "0e0cface36c40f3de1318a1e251ae7a30d394b5b7ffe5af93edf99a125e439ce",
+    "snapshot": {
+      "head": "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
+      "index": "5412b66da6d51a722fc054c2101ab30b8e21dd5f",
+      "tree": "5412b66da6d51a722fc054c2101ab30b8e21dd5f",
+      "parents": [
+        "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
+        "39c6cffe48a148998701377d4ba170b8b05c88a2"
+      ]
+    },
+    "fingerprint": "ca7cf87b5dfe7f382066c98fd00888da7641ea1169935d8cb629e72ff671d253",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "dd2e45a8c982be22cfa7c6f20dc6e8a06ae6a2a7c379e56f629d868c1b8d7b59",
+    "subjects": [
+      {
+        "id": "cc95a6b2-3423-48b8-b9de-11226d833f41",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "ca7cf87b5dfe7f382066c98fd00888da7641ea1169935d8cb629e72ff671d253"
+      },
+      {
+        "id": "5f36f203-ea6d-479c-a815-54ce9ac26bba",
+        "type": "design",
+        "relation": "implements",
+        "hash": "27ec4bcffc23dbadd52b8de26c30e484045ad6941ff2c39fa63def8f342be326"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"ESLint、配置守卫和预加载实现承接后台进程设计的启动边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"宿主按实际工具安装位置执行，依赖守卫使用实际启动语法和选项，CPU 密集任务继续通过正式调度。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"合并后的 pnpm 锁保留 Vite 和 VSCE 托管补丁，Node 预加载与同步 API 拒绝以及 ESLint 命令路径测试均在根入口执行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"cc95a6b2-3423-48b8-b9de-11226d833f41\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ca7cf87b5dfe7f382066c98fd00888da7641ea1169935d8cb629e72ff671d253\"\n}\n",
+  "recordedAt": "2026-12-10T13:04:00.061Z"
+}

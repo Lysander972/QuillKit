@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "2eb021bc-d043-4cb2-a5aa-c50e92d984bb",
+    "token": "d2d48652b92b6160a9dd3b85e31f77c35caf0b7e261ab7dca8b6a91d5dc56d0d",
+    "snapshot": {
+      "head": "578842f2361f7ee73cc7b12979bef7fcf69653d1",
+      "index": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "tree": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "parents": [
+        "578842f2361f7ee73cc7b12979bef7fcf69653d1"
+      ]
+    },
+    "fingerprint": "f4c98c241a72c7c5024a3f0f24c2f1a7751e52c340a061192aa805af04af6fcf",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f1011617826a16f6c39b4e75f9c6f0f40a4d56e2aeb01d922f4e372556865185",
+    "subjects": [
+      {
+        "id": "2eb021bc-d043-4cb2-a5aa-c50e92d984bb",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "f4c98c241a72c7c5024a3f0f24c2f1a7751e52c340a061192aa805af04af6fcf"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原文保持两段关于变量初态、类型边界和引用身份的要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"上下文仍为现有 MCP 离线测试中的全局变量。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"当前会话中的两段原话可逐字对应。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2eb021bc-d043-4cb2-a5aa-c50e92d984bb\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f4c98c241a72c7c5024a3f0f24c2f1a7751e52c340a061192aa805af04af6fcf\"\n}\n",
+  "recordedAt": "2026-12-08T16:29:29.142Z"
+}

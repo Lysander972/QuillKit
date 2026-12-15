@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "同时落实原文点名的字符串下标、存在性探测及同类排查。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "按运行时如何选择对象成员推导范围，并解释数值位置及标准符号的保留理由。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原文列出的两类现象分别在静态回归及需求 BDD 示例中以可执行输入表示。"
+    }
+  },
+  "schema": 2,
+  "need": "33d25c8f-7588-4680-bbaf-3e9520764f8e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "af681007d1ef27fb85218694fa746f99096ff91e4ec637dc4de1b2eb79fc4136"
+}

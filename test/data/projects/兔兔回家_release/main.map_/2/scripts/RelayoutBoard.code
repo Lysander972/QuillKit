@@ -1,0 +1,38 @@
+begincodeV2
+private:1
+name:RelayoutBoard
+params:Dict context,UIRect boardRoot,UIRect gridRoot,UIRect area
+return:Dict metrics
+lines:
+Float columns=varf Dict.context.readFloat(String columns:Bool 1)
+Float rows=varf Dict.context.readFloat(String rows:Bool 1)
+Vector3 areaSize=varf UIRect.area.getSize()
+Dict metrics=act 1101.this.ConfigureBoardFrame(var context:var boardRoot:var gridRoot:var areaSize:var columns:var rows)
+Float cellWidth=varf Dict.metrics.readFloat(String cellWidth:Bool 1)
+Float cellHeight=varf Dict.metrics.readFloat(String cellHeight:Bool 1)
+Float spacing=varf Dict.metrics.readFloat(String spacing:Bool 1)
+Float radius=varf Dict.metrics.readFloat(String cellRadius:Bool 1)
+Long width=varf Float.columns.toLong()
+Long height=varf Float.rows.toLong()
+Long levelId=varf Dict.context.readLong(String levelId:Bool 1)
+List canvases=varf Dict.context.readList(String canvases:Bool 1)
+List cells=varf Dict.context.readList(String cells:Bool 1)
+List labels=varf Dict.context.readList(String labels:Bool 1)
+List guides=varf Dict.context.readList(String guides:Bool 1)
+List texts=varf Dict.context.readList(String texts:Bool 1)
+List grasslessCells=varf Dict.context.readList(String grasslessCells:Bool 1)
+act 1101.this.ConfigureBoardCells(var gridRoot:var canvases:var cells:var labels:var guides:var texts:var width:var height:var cellWidth:var cellHeight:var radius:var spacing:var levelId:var grasslessCells)
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+List keys=varf Dict.entities.names()
+Float count=varf List.keys.count()
+Float cursor=fun create.float(Float 0)
+while{fun float.lt(var cursor:var count)
+  String key=varf List.keys.readString(var cursor)
+  Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+  Float column=varf Dict.entity.readFloat(String column:Bool 1)
+  Float row=varf Dict.entity.readFloat(String row:Bool 1)
+  act 1101.this.LayoutSceneEntity(var context:var entity:var column:var row)
+  varf Float.cursor.addEqual(Float 1)
+}
+act 1101.this.SortSceneEntities(var context)
+endcode

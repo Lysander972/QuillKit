@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a87870c8-defe-445a-a26a-389fd45d0748",
+    "token": "c48cde123900d0793b0f015b1620ef9203f84a1e1a374ade1aa21d379a4215ad",
+    "snapshot": {
+      "head": "b1bb1a814d4c611faabf4779a6d5ef64d8f9fe79",
+      "index": "5bd8c281c688a92f4394d39bfaa05152729f8d69",
+      "tree": "5bd8c281c688a92f4394d39bfaa05152729f8d69",
+      "parents": [
+        "b1bb1a814d4c611faabf4779a6d5ef64d8f9fe79"
+      ]
+    },
+    "fingerprint": "48178c8e7d291ccecb9fcec76921a8b1304d0684a43af6bb605873d3fbd6c13d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4b7fb6df0673018d631048239a2ad33286b96952f723bb75613ba81e363c40d3",
+    "subjects": [
+      {
+        "id": "a87870c8-defe-445a-a26a-389fd45d0748",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "48178c8e7d291ccecb9fcec76921a8b1304d0684a43af6bb605873d3fbd6c13d"
+      },
+      {
+        "id": "a1642639-a3dc-4829-9f7c-e40359e06716",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "f2b0e340275a9ba39752702556bf5f5353fd7f68add3ba5bbf011e97480f4bec"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证核对实际构建、独立资源引用和参考材料完整性。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"采用 Git 原件比较验证官方文件，采用正式架构检查验证归属。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"现有预览和 VSIX 产物入口得到执行，Pi 官方文件以暂存区和历史版本逐一比对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a87870c8-defe-445a-a26a-389fd45d0748\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"48178c8e7d291ccecb9fcec76921a8b1304d0684a43af6bb605873d3fbd6c13d\"\n}\n",
+  "recordedAt": "2026-12-10T14:33:21.205Z"
+}

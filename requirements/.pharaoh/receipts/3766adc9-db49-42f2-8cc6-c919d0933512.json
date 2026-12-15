@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3766adc9-db49-42f2-8cc6-c919d0933512",
+    "token": "27dd9d4388148d2d3a9ffa26bfbdc41da2fc6634deb1ca95c002bf1ea0aef3a2",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "cfa66fcc4713e1b39c0635568cfa813d98fd8bf40626f1d9e9c853e20faf58fb",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2daed2a1cd6f5961edd020fcd4f333078bb3ad70500fec8ebc3f32a9d979ea9d",
+    "subjects": [
+      {
+        "id": "3766adc9-db49-42f2-8cc6-c919d0933512",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "cfa66fcc4713e1b39c0635568cfa813d98fd8bf40626f1d9e9c853e20faf58fb"
+      },
+      {
+        "id": "c339a5fb-44b8-42b5-9e39-35809a844e69",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "8946bea39b97e993cdff13e93c8015d6f1a45c9c4e127304532252c5d8ecc26a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策落实上游自适应并发与禁止固定档位\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"Node 资源读数加 Vitest 原生池及统一策略入口\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"WorkspaceCompute、LocalCi 等使用 availableParallelism/availableMemory\",\n      \"suggestion\": \"决策正文可点名 commit_check_rules 并发行为用例\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3766adc9-db49-42f2-8cc6-c919d0933512\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cfa66fcc4713e1b39c0635568cfa813d98fd8bf40626f1d9e9c853e20faf58fb\"\n}\n",
+  "recordedAt": "2026-12-07T20:30:38.066Z"
+}

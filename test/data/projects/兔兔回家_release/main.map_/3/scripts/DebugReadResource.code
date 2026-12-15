@@ -1,0 +1,7 @@
+begincodeV2
+name:DebugReadResource
+params:String id
+return:Long amount
+lines:
+Long amount=act 1101.this.GetResource(var id)
+endcode

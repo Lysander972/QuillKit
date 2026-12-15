@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "07142b8e-d877-45cd-bcde-512eb86daf94",
+    "token": "314a99ef4b7483ccf34aa7589ae757bd1fccb2a84d600ae84d9c9739247ef110",
+    "snapshot": {
+      "head": "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b",
+      "index": "ed4dc20d3c898adbf0b58954d0b32fa73dac2e94",
+      "tree": "ed4dc20d3c898adbf0b58954d0b32fa73dac2e94",
+      "parents": [
+        "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b"
+      ]
+    },
+    "fingerprint": "44c424648708648e75cf40e95f0ca1e8e1644486f57bafe08ab5ff3323101f2e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "5e3b59435c54e7304ad5352252ea2f9576c4cacb57385802f29d9b45a3cfbcb1",
+    "subjects": [
+      {
+        "id": "07142b8e-d877-45cd-bcde-512eb86daf94",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "44c424648708648e75cf40e95f0ca1e8e1644486f57bafe08ab5ff3323101f2e"
+      },
+      {
+        "id": "767191b1-5363-4abd-9162-5f4ed2e3c4a1",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "bc9b3439bc1794df2a6e06de5740169043ad89afeeb6e5c57ee9ed526ba59852"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证范围覆盖实现的值、容器与平台行为，包括噪声的显式边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"独立序列化字节、数值期望和失败脚本分别检查格式、精度与诊断。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实 MCP 及 SDK 文档的 8 项定向测试通过，覆盖 files 和 memory 两种模式。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"07142b8e-d877-45cd-bcde-512eb86daf94\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"44c424648708648e75cf40e95f0ca1e8e1644486f57bafe08ab5ff3323101f2e\"\n}\n",
+  "recordedAt": "2026-12-10T17:02:14.121Z"
+}

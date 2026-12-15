@@ -1,0 +1,280 @@
+model {
+  runninghub = system 'RunningHub 原生 ComfyUI' {
+    #external
+    description '执行已验证的原生 API graph。使用 /proxy 或 /proxy-plus 的 upload/image、prompt、history 和 view。公共模型清单仅供核对，账户收藏是独立事实。远端取消以已核实的任务级接口为准。'
+  }
+  comfy_cloud = system '官方 Comfy Cloud' {
+    #external
+    description '通过官方 Comfy API v2 执行工作流。使用 Bearer 凭据、assets 上传及下载、jobs 提交及查询。任务级取消以 job 的实际状态为准。'
+  }
+  asset_storage = system '工程外资产暂存' {
+    #external
+    description '玩家机器上由 Host Scope 独占的临时字节存储。相对工程定位和 GUID 由工程实体定义。'
+  }
+  asset_settings = system 'VS Code 原生工作区配置' {
+    #external
+    description '提供显式 Comfy 提供者、公开端点、工作流选择和可选凭据。凭据从同一来源独立交付，并在选定提供者的调用边界读取。'
+  }
+  extend resources {
+    asset_workflows = container '资产工作流与模板资源' {
+      #build #todo
+      description '随 Toolkit 交付版本化九宫格底图和遮罩，声明含透明留白的源矩形、其中的主体矩形及四侧切片边距。生产工作流按提供者登记 API graph、实际节点、模型、角色映射与验证证据。'
+      metadata {
+        todo '资产交付与验收统一见 https://github.com/Lysander972/Toolkit/issues/171'
+        files ['res/asset_generation/*.json']
+      }
+    }
+  }
+  extend toolkit.assets.delivery.candidate_lifecycle {
+    tasks = container '生成任务与候选选择' {
+      #common
+      description '持有 Host 生命周期内的生成任务、候选及其暂存，装配处理依赖。明确确认固定候选文件与导入意图，通过宿主提供的唯一编辑提交能力取得实体重读结果，资产服务据此核对 GUID 和结清候选。'
+      metadata {
+        sourcePath 'src/toolkit/assets/delivery/candidate_lifecycle/tasks'
+        boundedContext 'assets'
+        domainLayer 'application'
+        taskQueue ['workspace', '生成任务、选定候选和确认状态', '管理任务并发、取消与候选交付', '取消或完成结束调度，丢弃及关闭释放候选']
+        directLifecycle 'workspace'
+        aggregateLifecycle 'workspace'
+        files ['src/toolkit/assets/delivery/candidate_lifecycle/tasks/*.ts']
+      }
+      contracts = container '任务与候选合同' {
+        description 'taskId 查询一次生成执行。candidateId 选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品 PNG、模板版本、源主体、原生切片向量和实测结果。资产合同定义唯一任务状态集合，MCP 从该集合声明协议输出。生成诊断、候选可用性与工程提交回执各自交付。'
+        metadata { interfaces ['src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTaskContracts.ts#AssetTaskStatus', 'src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTaskContracts.ts#ConfirmAssetTask'] }
+      }
+      scheduler = container '生成调度' {
+
+        description '接收具名能力和生成参数。AssetTasks 运行生成作业，Host 关闭时等待其停止和收尾。按可用 CPU 和内存预算限制并发生成任务。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。'
+        metadata { methods ['src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTasks.ts#AssetTasks.submit', 'src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTasks.ts#AssetTasks.status', 'src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTasks.ts#AssetTasks.cancel', 'src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTasks.ts#AssetTasks.discard'] }
+      }
+      confirmation = container '候选确认与保留' {
+
+        description '按候选身份固定已校验的整组字节和工程提交标识。工程回执决定候选可重试或进入释放。丢弃从查询中撤下任务后接续已受理的收尾，关闭先停止受理并等待确认、读取和丢弃，再关闭暂存目录。'
+        metadata { methods ['src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTasks.ts#AssetTasks.confirmImport'] privateMethods ['src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTasks.ts#AssetTasks.confirm'] }
+      }
+      staged_files = container '候选文件组保管' {
+        description '按成员名称登记暂存标识，提供读取流和确认所需的完整字节，失败时释放未交付批次。文件组随任务候选一起登记和移交，暂存服务只执行字节 IO。'
+        metadata { classes ['src/toolkit/assets/delivery/candidate_lifecycle/tasks/StagedAssetFiles.ts#StagedAssetFiles'] }
+      }
+      review = container '选定候选的只读操作' {
+
+        description '按候选身份读取已校验图片，切片预览交付 PNG。阶段 3 的远端视觉评阅独立交付观察意见。预览和评阅结果独立于生成任务终态及工程提交。'
+        metadata { methods ['src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTasks.ts#AssetTasks.renderSlice'] }
+      }
+    }
+  }
+
+  asset_settings -> toolkit.assets.remote.config.logic '同一宿主来源提供公开参数和凭据端口'
+  toolkit.assets.delivery.candidate_lifecycle.candidates -> asset_storage '暂存校验后的产物并在 Host 关闭时释放'
+  toolkit.assets.remote.generation.transport -> runninghub '原生代理上传、prompt、history、view 与公开模型事实'
+  toolkit.assets.remote.generation.transport -> comfy_cloud 'Comfy API v2 的 assets、jobs 与任务级取消'
+  toolkit.assets.remote.generation -> resources.asset_workflows '读取已验证 graph、角色映射及模型证据'
+  toolkit.assets.remote.generation.capabilities -> resources.asset_workflows '读取选定模板的底图、遮罩与几何'
+  toolkit.assets.remote.generation.workflows -> toolkit.assets.remote.generation.capabilities '核对能力角色与候选合同'
+  toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.workflows '选择并绑定已验证的具体工作流'
+  toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.transport '交付原生执行输入并接收远端输出'
+  toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.capabilities '组装并验证候选成员'
+  toolkit.assets.remote.generation.transport -> toolkit.assets.remote.config.logic.assets '使用公开端点及当次凭据'
+  toolkit.assets.remote.generation.workflows -> toolkit.assets.remote.config.logic.assets '读取显式工作流选择'
+  toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.tasks.contracts '登记独立的任务和候选事实'
+  mcp.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks '复用资产任务的状态值，协议仅负责输出编码'
+  toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation -> toolkit.assets.delivery.candidate_lifecycle.tasks.contracts '按候选标识协调消费及关联工程提交'
+  toolkit.assets.delivery.candidate_lifecycle.tasks.review -> toolkit.assets.delivery.candidate_lifecycle.tasks.contracts '选择已校验候选'
+  toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files '登记已校验的完整文件组'
+  toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation -> toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files '读入实际字节并统一退出保管'
+  toolkit.assets.delivery.candidate_lifecycle.tasks.review -> toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files '读取已登记候选成员'
+  toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files -> toolkit.assets.delivery.candidate_lifecycle.candidates.storage '以暂存标识访问字节'
+  toolkit.workspace.host.composition.logic.asset_commands -> toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation '委托确认并提供唯一工程提交能力'
+  toolkit.workspace.host.composition.logic.asset_commands -> toolkit.workspace.delivery.authoring.editing.asset_import '把资产服务交付的导入意图接入共享提交'
+  toolkit.workspace.delivery.authoring.editing.asset_import -> toolkit.workspace.state.entities.service.transaction '复用实体提交、重读及工程恢复'
+  toolkit.workspace.delivery.authoring.editing.asset_import -> toolkit.workspace.delivery.authoring.change_plan '由工程主体基准和候选几何计算独立底图'
+  toolkit.assets.remote.generation -> toolkit.assets.remote.config.logic '注入的公开配置与独立凭据端口'
+  toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.image_processing.processing.inspection '交付选定模板与纹理，核对单张成品 PNG'
+  toolkit.assets.delivery.candidate_lifecycle.tasks -> toolkit.assets.remote.generation '复用生成和评阅的输入与结果合同'
+  toolkit.assets.delivery.candidate_lifecycle.tasks -> toolkit.assets.delivery.image_processing.processing '复用候选测量、工程放置与预览合同'
+  toolkit.workspace.delivery.authoring.editing -> toolkit.assets.delivery.candidate_lifecycle.tasks '使用已确认素材请求的判别值'
+  toolkit.workspace.delivery.authoring.editing -> toolkit.assets.delivery.image_processing.processing '用资产定义和放置计算准备工程写入'
+  toolkit.assets.delivery.candidate_lifecycle.tasks -> toolkit.assets.delivery.candidate_lifecycle.candidates '暂存并释放工作区候选'
+  toolkit.assets.delivery.candidate_lifecycle.tasks -> toolkit.assets.remote.config.logic '复用资产能力定义'
+  toolkit.assets.delivery.candidate_lifecycle.tasks -> toolkit.foundation.failures
+  toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks '持有资产任务并接入工程提交'
+  toolkit.assets.delivery.candidate_lifecycle.tasks -> toolkit.project.logic '按重读事实交付已入库 GUID'
+  frontend.plugin -> toolkit.assets.remote.generation '装配 Comfy Cloud 提供者'
+  toolkit.assets.delivery.image_processing.processing -> toolkit.canvas.render '复用 Canvas CPU 预览'
+  toolkit.assets.delivery.image_processing.processing -> toolkit.canvas.render.entry '消费唯一渲染入口'
+  toolkit.assets.delivery.image_processing.processing -> toolkit.canvas.render.contracts '消费 Canvas 文档与向量合同'
+  toolkit.assets.delivery.image_processing.processing -> toolkit.foundation.text '编码和读取资产定义文件'
+  toolkit.assets.delivery.image_processing.processing -> toolkit.project.logic '消费工程资产成员定义'
+  toolkit.assets.delivery.image_processing.processing -> toolkit.canvas.formats.logic '构造结构化候选预览文档'
+  toolkit.assets.delivery.image_processing.processing -> toolkit.assets.delivery.image_processing.geometry '复用与工程应用一致的纯放置计算'
+  toolkit.assets.delivery.image_processing.processing.slice -> toolkit.assets.delivery.image_processing.geometry '按目标主体宽高使用同一底图放置计算'
+  toolkit.assets.delivery.image_processing.geometry -> toolkit.foundation.failures
+  toolkit.assets.delivery.image_processing.geometry -> specifications.runtime
+
+  toolkit.workspace.host.composition.tests -> toolkit.assets.delivery.image_processing.processing '验证真实内容与切片结果'
+  toolkit.workspace.host.composition.tests -> canvas.renderer_support '复用 CanvasKit Node CPU 后端'
+  toolkit.workspace.host.composition.tests -> toolkit.assets.delivery.candidate_lifecycle.candidates '验证流式暂存和释放'
+  toolkit.workspace.host.composition.tests -> toolkit.assets.remote.generation '验证请求和实际工作流产物'
+  toolkit.workspace.host.composition.tests -> toolkit.assets.delivery.candidate_lifecycle.tasks '验证候选确认到工程重读'
+  toolkit.workspace.host.composition.tests -> toolkit.assets.remote.config.logic '验证公开参数和独立凭据'
+  toolkit.assets.delivery.candidate_lifecycle.tasks -> specifications.runtime
+  toolkit.assets.remote.generation -> specifications.runtime
+  toolkit.assets.delivery.image_processing.processing -> specifications.runtime
+  toolkit.assets.delivery.candidate_lifecycle.candidates -> specifications.runtime
+}
+views {
+  view assets_context {
+    title '07 · 资产管线上下文'
+    include frontend
+    include toolkit
+    include runninghub
+    include comfy_cloud
+    include asset_settings
+    include asset_storage
+  }
+  view assets_pipeline of toolkit {
+    title '07a · 职责与静态依赖'
+    description '箭头从依赖方指向提供方。'
+    include toolkit.workspace.host.composition.logic
+    include mcp.logic
+    include toolkit.assets.remote.config.logic
+    include toolkit.assets.delivery.candidate_lifecycle.tasks
+    include toolkit.assets.remote.generation
+    include toolkit.assets.delivery.image_processing.processing
+    include toolkit.assets.delivery.candidate_lifecycle.candidates
+    include toolkit.assets.delivery.image_processing.geometry
+    include toolkit.workspace.delivery.authoring.editing
+    include toolkit.workspace.state.entities.service
+    include toolkit.canvas.render
+  }
+  view assets_components of toolkit {
+    title '07b · 能力、任务、候选与提交的职责'
+    include toolkit.assets.delivery.candidate_lifecycle.tasks.*
+    include toolkit.assets.remote.generation.*
+    include toolkit.assets.delivery.image_processing.processing.*
+    include toolkit.assets.delivery.candidate_lifecycle.candidates.*
+    include toolkit.workspace.host.composition.logic.asset_commands
+    include toolkit.workspace.delivery.authoring.editing.asset_import
+    include toolkit.workspace.state.entities.service.transaction
+    include toolkit.workspace.delivery.authoring.change_plan
+    include resources.asset_workflows
+    include runninghub
+    include comfy_cloud
+  }
+  dynamic view asset_generation_flow {
+    title '07c · 生成、校验与候选交付'
+    mcp.logic -> toolkit.workspace.host.composition.logic '具名请求、输入角色与本次质量要求'
+    toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '提交给工作区任务'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.candidates.storage '接管请求输入流'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.workspace.host.composition.logic '接受后立即返回 taskId'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.remote.generation.entry '取得执行许可后交付工作区持有的输入'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.workflows '匹配能力、输入角色及模型节点'
+    toolkit.assets.remote.generation.workflows -> toolkit.assets.remote.generation.entry '原生 graph、上传描述、输出映射'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.transport '执行具体 graph'
+    toolkit.assets.remote.generation.transport -> toolkit.assets.remote.generation.entry '由选定提供者返回远端任务标识、执行事实与具名输出字节流'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.capabilities '按能力核对输出角色完整性'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '具名待处理产物、能力参数和远端执行事实'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.image_processing.processing.inspection '提供具名产物读取流、角色与要求'
+    toolkit.assets.delivery.image_processing.processing.inspection -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '实测校验结果'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files '暂存已校验的完整文件组'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files -> toolkit.assets.delivery.candidate_lifecycle.candidates.storage '登记逐成员的实际字节'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.tasks.contracts '全批通过后登记候选标识及成员'
+    toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '按 taskId 查询实际状态或已登记候选'
+    toolkit.workspace.host.composition.logic -> mcp.logic '候选清单及已校验图片内容'
+  }
+  dynamic view asset_confirmation_flow {
+    title '07d · 明确确认与统一工程写入'
+    mcp.logic -> toolkit.workspace.host.composition.logic.asset_commands '候选标识、目标工程相对路径及写入意图'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation '受理确认并提供工作区提交入口'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation -> toolkit.workspace.delivery.authoring.editing.asset_import '固定候选文件与导入意图，经注入的提交入口准备统一 EntityChange'
+    toolkit.workspace.delivery.authoring.editing.asset_import -> toolkit.workspace.state.entities.service.transaction '复核基准、写入和实际重读'
+    toolkit.workspace.state.entities.service.transaction -> toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation '通过提交入口交付提交标识、写入事实及实际重读结果'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.workspace.delivery.presentation.service '用同次成功重读的变化刷新视图'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation -> toolkit.workspace.host.composition.logic.asset_commands '成功后结清候选并交付入库 GUID 与编辑结果'
+    toolkit.workspace.host.composition.logic.asset_commands -> mcp.logic '交付实际 GUID、资源相对路径与阶段结果'
+  }
+  dynamic view asset_cancel_flow {
+    title '07e · 取消与候选释放'
+    toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '显式取消生成，或关闭 Host Scope'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.remote.generation.transport '停止本地执行，返回已核实的远端停止事实'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files '释放未交付产物'
+    toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation '明确丢弃候选'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation -> toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files '等待已受理的收尾后移交释放权'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files -> toolkit.assets.delivery.candidate_lifecycle.candidates.storage '释放批次成员'
+  }
+  dynamic view asset_review_flow {
+    title '07f · 读取同一候选进行切片或评阅'
+    mcp.logic -> toolkit.workspace.host.composition.logic '候选标识、预览主体尺寸或评阅指令'
+    toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks.review '读取已校验的选定候选'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.review -> toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files '打开本次操作独立字节流'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.review -> toolkit.assets.delivery.image_processing.processing.slice '用候选内原生向量、源主体及目标主体尺寸得到 PNG'
+    toolkit.assets.delivery.image_processing.processing.slice -> toolkit.canvas.render.entry '渲染绑定候选图片的 CanvasDocument'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.review -> toolkit.assets.remote.generation.entry '按明确工作流请求独立的视觉评阅'
+    toolkit.workspace.host.composition.logic -> mcp.logic '返回预览 PNG 或评阅意见，供后续明确选择'
+  }
+  dynamic view asset_reconciliation_flow {
+    title '07g · 工程写入后的重读恢复'
+    toolkit.workspace.state.entities.service.transaction -> toolkit.workspace.host.composition.logic.asset_commands '交付写入事实、重读错误和提交标识'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation '保存提交标识及待恢复回执，保留候选'
+    toolkit.workspace.host.composition.logic.refresh -> toolkit.workspace.state.entities.service.refresh '实际文件事件或共享工作区重新读取'
+    toolkit.workspace.state.entities.service.refresh -> toolkit.workspace.state.entities.service.transaction '以重建后的实际文件核对待恢复提交'
+    toolkit.workspace.state.entities.service.transaction -> toolkit.workspace.host.composition.logic.refresh '交付实际变更、资源身份或冲突'
+    toolkit.workspace.host.composition.logic.refresh -> toolkit.workspace.delivery.presentation.service '刷新实际变化，单独交付刷新错误'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation '按提交标识交付核对结论，归还可用性或消费候选'
+    mcp.logic -> toolkit.workspace.host.composition.logic.asset_commands '读取已记录的候选和提交结果'
+  }
+  dynamic view asset_implementation_order {
+    title '07h · 实施与验收顺序'
+    description '编号表示实现验收依赖。每步使用实际输出作为下步输入。'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.image_processing.processing.inspection '1a · 用固定纹理和含不对称角饰及留白的模板验证合成、alpha、外扩及保护区'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.review -> toolkit.assets.delivery.image_processing.processing.slice '1b · 用同一候选验证多尺寸下的四角、边带、中心、接缝以及越出主体的像素'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.workspace.state.entities.service.transaction '1c · 在实际 Canvas 验证主体几何、底图偏移、GUID、切片向量、按钮交互和重复写入拒绝'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.transport '2a · 任一提供者可先交付真实中心纹理。按工作流版本验收实际节点、模型和多次生成样例'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '2b · 用远端纹理复跑生成到 Canvas 引用，验收四并发、取消事实和释放。按已验证能力注册 MCP，复用现有 Node.js 交付'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.remote.generation.capabilities '3 · 用背景、图标及 Spine 文件组验收各自产物、校验和工程引用，接入已验证的视觉评阅'
+  }
+  dynamic view asset_runninghub_execution {
+    title '07i · RunningHub 原生代理执行'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.transport '显式选择 RunningHub 和对应已验证的 API graph'
+    toolkit.assets.remote.generation.transport -> runninghub 'upload/image → prompt → history → view'
+    runninghub -> toolkit.assets.remote.generation.transport 'promptId、执行事实与具名节点输出'
+  }
+  dynamic view asset_comfy_cloud_execution {
+    title '07j · 官方 Comfy Cloud 执行'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.transport '显式选择 Comfy Cloud 和对应已验证的 API graph'
+    toolkit.assets.remote.generation.transport -> comfy_cloud '上传 assets、提交 jobs、按 job ID 查询并下载输出'
+    comfy_cloud -> toolkit.assets.remote.generation.transport 'job ID、实际状态、具名输出与内容链接'
+  }
+  dynamic view asset_nine_slice_flow {
+    title '07k · 九宫格生成到 Canvas 引用'
+    toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler 'UI 贴图请求：模板版本和纹理描述'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.remote.generation.entry '按显式提供者生成'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.capabilities '取得模板、纹理规格与切片定义'
+    toolkit.assets.remote.generation.capabilities -> resources.asset_workflows '读取底图、遮罩、源主体和源矩形'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.remote.generation.transport '执行选定提供者上验证过的纹理工作流'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '模板、切片定义和具名纹理'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.image_processing.processing.inspection '用 CanvasKit 将纹理合成进中心区域'
+    toolkit.assets.delivery.image_processing.processing.inspection -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '单张成品 PNG'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.tasks.staged_files '暂存成品 PNG'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.image_processing.processing.inspection '验证成品像素、alpha 与切片几何'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.tasks.contracts '按候选身份固定成品、切片定义及源主体'
+    toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks.review '预览同一候选在给定主体尺寸的效果'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.review -> toolkit.assets.delivery.image_processing.processing.slice '交付候选 PNG、切片定义及目标主体'
+    toolkit.assets.delivery.image_processing.processing.slice -> toolkit.assets.delivery.image_processing.geometry '按主体与四侧外扩量得到独立底图矩形'
+    toolkit.assets.delivery.image_processing.processing.slice -> toolkit.canvas.render.entry '按主体与扩展底图装配 CanvasDocument，输出 PNG'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.assets.delivery.candidate_lifecycle.tasks.confirmation '明确确认并取得成品、切片定义及源主体'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.workspace.delivery.authoring.editing.asset_import '交付资产和明确 Canvas 写入意图'
+    toolkit.workspace.delivery.authoring.editing.asset_import -> toolkit.workspace.delivery.authoring.change_plan '以实际草图主体为基准求同一底图矩形'
+    toolkit.workspace.delivery.authoring.editing.asset_import -> toolkit.workspace.state.entities.service.transaction '持久化扩展底图与资源引用，保留原主体几何'
+    toolkit.workspace.state.entities.service.transaction -> toolkit.workspace.host.composition.logic.asset_commands '重读并交付实际 GUID 与提交回执'
+  }
+  dynamic view ui_asset_reuse_flow {
+    title '07l · 同风格素材复用与缺项生成'
+    toolkit.workspace.host.composition.logic -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '传入 Canvas 组件需求及风格版本'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.delivery.candidate_lifecycle.tasks.contracts '按风格、类型、语义角色及尺寸匹配实际工程资源'
+    toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler -> toolkit.assets.remote.generation.entry '同批次归并相容角色，只生成缺项'
+    toolkit.assets.remote.generation.entry -> toolkit.assets.delivery.candidate_lifecycle.tasks.scheduler '返回同一风格约束下的九宫格或静态图标'
+    toolkit.workspace.host.composition.logic.asset_commands -> toolkit.workspace.delivery.authoring.editing.asset_import '按目标布局复用现有 GUID 或确认新候选'
+    toolkit.workspace.delivery.authoring.editing.asset_import -> toolkit.workspace.state.entities.service.transaction '将同一资源引用应用到各组件，保留主体布局'
+  }
+}

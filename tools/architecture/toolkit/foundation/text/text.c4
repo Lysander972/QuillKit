@@ -1,0 +1,16 @@
+model {
+  extend toolkit.foundation {
+    text = container '统一文本文件策略' {
+      #common
+      description '纯函数统一严格 UTF-8、BOM、文件内换行和文件末尾。工程实体、视图、仓库格式命令和补丁匹配依场景使用同一规则；二进制格式不进入文本文件策略。'
+      metadata {
+        sourcePath 'src/toolkit/foundation/text'
+        boundedContext 'foundation'
+        domainLayer 'shared'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/foundation/text/*.ts']
+      }
+    }
+  }
+}

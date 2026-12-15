@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a7f51ceb-94c1-4bdc-95a7-dd17c4981b96",
+    "token": "91808ca491c095f7a691d335192bc1ed9d05994941e7230fd5d1dabc96bf6c30",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "82a18b4ccdee7d6881e30b948d3186189851a92ee578f718511167564a13f8d2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "87298632df511ac77a67ac6195b945767af60ea1b404c28c81e05f6f4d8a3ee6",
+    "subjects": [
+      {
+        "id": "a7f51ceb-94c1-4bdc-95a7-dd17c4981b96",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "82a18b4ccdee7d6881e30b948d3186189851a92ee578f718511167564a13f8d2"
+      },
+      {
+        "id": "4a91e312-51f2-4f50-a375-7dc4c51e1d7d",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "bbef09cab18e87749c7df36485681655956e56988a65083792d63d0d5be72e99"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"验收从输入到可观察断言的链条清楚，与上游实现语义对齐。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"原子检视与 Git 生命周期继承行为验证：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"a7f51ceb-94c1-4bdc-95a7-dd17c4981b96\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"82a18b4ccdee7d6881e30b948d3186189851a92ee578f718511167564a13f8d2\"\n}\n",
+  "recordedAt": "2026-12-07T22:30:57.400Z"
+}

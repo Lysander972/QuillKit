@@ -1,0 +1,28 @@
+begincodeV2
+name:FinishSignMakeup
+params:Bool watched
+lines:
+if{varf Dict.pending_makeup.contains(String date)
+  String targetDay=varf Dict.pending_makeup.readString(String date:Bool 1)
+  Bool cancelled=varf Dict.pending_makeup.readBool(String cancelled:Bool 1)
+  varf Dict.pending_makeup.clear()
+  Datetime nowTime=act 1101.this.UpdateTaskDay()
+  Bool validRequest=fun bool.not(var cancelled)
+  if{fun bool.and(var watched:var validRequest)
+    String instanceKey=act 1101.this.TaskInstanceKey(var sign_completion:var targetDay)
+    Long timestamp=varf Datetime.nowTime.unixTime()
+    Dict context=fun create.dict()
+    varf Dict.context.insert(String time:var timestamp)
+    varf Dict.context.insert(String day:var task_day)
+    varf Dict.context.insert(String scopeDay:var targetDay)
+    List queue=fun create.list()
+    act 1101.this.CompleteTask(var instanceKey:var context:var queue)
+    act 1101.this.DrainEvents(var queue)
+    fun map.localSave()
+  }
+  String operation=act 1101.this.GetOperation()
+  if{fun string.equal(var operation:String sign_in)
+    act 1101.this.RefreshSignIn()
+  }
+}
+endcode

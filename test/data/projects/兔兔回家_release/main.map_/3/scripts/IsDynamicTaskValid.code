@@ -1,0 +1,103 @@
+begincodeV2
+private:1
+name:IsDynamicTaskValid
+params:Dict definition,Dict schema
+return:Bool valid
+lines:
+List rules=varf Dict.schema.readList(String dynamicTask:Bool 1)
+Bool valid=act 1101.this.IsSaveShapeValid(var definition:var rules)
+if{fun create.bool(var valid)
+  Dict params=varf Dict.definition.readDict(String params:Bool 1)
+  List paramRules=varf Dict.schema.readList(String dynamicTaskParams:Bool 1)
+  Bool valid=act 1101.this.IsSaveShapeValid(var params:var paramRules)
+  if{fun create.bool(var valid)
+    String prototype=varf Dict.definition.readString(String prototype:Bool 1)
+    Bool countRule=fun string.equal(var prototype:String count)
+    Bool distinctRule=fun string.equal(var prototype:String distinct)
+    Bool streakRule=fun string.equal(var prototype:String consecutive_days)
+    Bool dependenciesRule=fun string.equal(var prototype:String all_tasks)
+    Bool valid=fun bool.or2(var countRule:var distinctRule:var streakRule:var dependenciesRule)
+    if{fun create.bool(var distinctRule)
+      List distinctRules=varf Dict.schema.readList(String taskDistinct:Bool 1)
+      Bool distinctValid=act 1101.this.IsSaveShapeValid(var params:var distinctRules)
+      Bool valid=fun bool.and(var valid:var distinctValid)
+      if{fun create.bool(var distinctValid)
+        String distinctType=varf Dict.params.readString(String distinctType:Bool 1)
+        Bool numeric=fun string.equal(var distinctType:String long)
+        Bool textual=fun string.equal(var distinctType:String string)
+        Bool __n_1=fun bool.or(var numeric:var textual)
+        Bool valid=fun bool.and(var valid:var __n_1)
+      }
+    }
+    if{fun create.bool(var dependenciesRule)
+      List dependencyRules=varf Dict.schema.readList(String taskDependencies:Bool 1)
+      Bool dependenciesValid=act 1101.this.IsSaveShapeValid(var params:var dependencyRules)
+      Bool valid=fun bool.and(var valid:var dependenciesValid)
+      if{fun create.bool(var dependenciesValid)
+        List dependencies=varf Dict.params.readList(String dependencies:Bool 1)
+        List sample=fun create.list()
+        String sampleText=fun create.string(String )
+        varf List.sample.add(var sampleText)
+        String textType=varf List.sample.types(Float 0)
+        Float dependencyCount=varf List.dependencies.count()
+        Float dependencyIndex=fun create.float(Float 0)
+        while{fun float.lt(var dependencyIndex:var dependencyCount)
+          String dependencyType=varf List.dependencies.types(var dependencyIndex)
+          Bool dependencyValid=fun string.equal(var dependencyType:var textType)
+          Bool valid=fun bool.and(var valid:var dependencyValid)
+          varf Float.dependencyIndex.addEqual(Float 1)
+        }
+      }
+    }
+    List conditions=varf Dict.params.readList(String conditions:Bool 1)
+    List conditionRules=varf Dict.schema.readList(String taskCondition:Bool 1)
+    List samples=fun create.list()
+    Dict sampleDict=fun create.dict()
+    varf List.samples.add(var sampleDict)
+    String dictType=varf List.samples.types(Float 0)
+    Float conditionCount=varf List.conditions.count()
+    Float conditionIndex=fun create.float(Float 0)
+    while{fun float.lt(var conditionIndex:var conditionCount)
+      String conditionType=varf List.conditions.types(var conditionIndex)
+      Bool conditionValid=fun string.equal(var conditionType:var dictType)
+      if{fun create.bool(var conditionValid)
+        Dict condition=varf List.conditions.readDict(var conditionIndex)
+        Bool conditionValid=act 1101.this.IsSaveShapeValid(var condition:var conditionRules)
+        if{fun create.bool(var conditionValid)
+          String fieldType=varf Dict.condition.readString(String type:Bool 1)
+          Dict typeSamples=fun create.dict()
+          Long longSample=fun create.long(Long 0)
+          String stringSample=fun create.string(String )
+          varf Dict.typeSamples.insert(String long:var longSample)
+          varf Dict.typeSamples.insert(String string:var stringSample)
+          Bool isLong=fun string.equal(var fieldType:String long)
+          Bool isString=fun string.equal(var fieldType:String string)
+          Bool conditionValid=fun bool.or(var isLong:var isString)
+          if{fun create.bool(var conditionValid)
+            Bool other=varf Dict.condition.contains(String otherField)
+            Bool value=varf Dict.condition.contains(String value)
+            Bool hasOperand=fun bool.or(var other:var value)
+            Bool both=fun bool.and(var other:var value)
+            Bool __n_2=fun bool.not(var both)
+            Bool conditionValid=fun bool.and(var hasOperand:var __n_2)
+            if{fun create.bool(var other)
+              String otherType=varf Dict.condition.types(String otherField)
+              String expectedString=varf Dict.typeSamples.types(String string)
+              Bool __n_3=fun string.equal(var otherType:var expectedString)
+              Bool conditionValid=fun bool.and(var conditionValid:var __n_3)
+            }
+            if{fun create.bool(var value)
+              String valueType=varf Dict.condition.types(String value)
+              String expectedValue=varf Dict.typeSamples.types(var fieldType)
+              Bool __n_4=fun string.equal(var valueType:var expectedValue)
+              Bool conditionValid=fun bool.and(var conditionValid:var __n_4)
+            }
+          }
+        }
+      }
+      Bool valid=fun bool.and(var valid:var conditionValid)
+      varf Float.conditionIndex.addEqual(Float 1)
+    }
+  }
+}
+endcode

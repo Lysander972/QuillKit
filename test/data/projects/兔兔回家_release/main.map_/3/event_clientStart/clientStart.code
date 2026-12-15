@@ -1,0 +1,7 @@
+begincodeV2
+name:clientStart
+lines:
+fun time.SetTargetFrameRate(Long 30)
+fun debug.maxRunTime(Float 100000)
+act 1101.this.InitLobby()
+endcode

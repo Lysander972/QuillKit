@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3a38579f-0613-4eb8-8c35-cd9163979765",
+    "token": "e40085c9ff1c8211281425b3ab63e3fc25bfaeb20bdbf3b51720cb157ec79399",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "d6bf900b3dfa05b53cafcd74588d721b11c014019606337c8d47d5ee816a9270",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3c4b61c56f7a591ed1419ec92e39d9b12728b3e6ab72e52fddeccf0499003a18",
+    "subjects": [
+      {
+        "id": "3a38579f-0613-4eb8-8c35-cd9163979765",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "d6bf900b3dfa05b53cafcd74588d721b11c014019606337c8d47d5ee816a9270"
+      },
+      {
+        "id": "5b645996-1f39-49f9-b50f-a65413d33fcc",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "8ca5c9919ea9ae065aa67b9d3622f8058ccbb12e9c3ef829a9175dd4295ea5d0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证条目覆盖上游 AssetTasks 工作流、校验与编辑写入\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按 graph/HTTP/管线/编辑/Canvas 转换分层验收\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"asset_generation、asset_pipeline、editing、canvas_view_conversion 测试文件均存在\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3a38579f-0613-4eb8-8c35-cd9163979765\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d6bf900b3dfa05b53cafcd74588d721b11c014019606337c8d47d5ee816a9270\"\n}\n",
+  "recordedAt": "2026-12-07T20:31:29.228Z"
+}

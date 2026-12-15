@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f2e919e4-7a1b-4bb3-9e1b-f89208552462",
+    "token": "ae06c95886257d50219c2b1a30fc46d6f8be7163f100fd3847481869d761b597",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "1245cdea08da8414700fd2f58dd5edacba74e315",
+      "tree": "1245cdea08da8414700fd2f58dd5edacba74e315",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "073a08a2347955e5533275895b94585787ecfc5c8e75b663fa8873afe82fc2ef",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4f5881ecf9e0f37f239e940e3f054dbbd2de119d5411c9e44032e15732705c0a",
+    "subjects": [
+      {
+        "id": "f2e919e4-7a1b-4bb3-9e1b-f89208552462",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "073a08a2347955e5533275895b94585787ecfc5c8e75b663fa8873afe82fc2ef"
+      },
+      {
+        "id": "47783dd7-909d-4ae8-b59b-9e4adf44a6ce",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "d7d34deec64de9705a478eda40064d4213d13af085062d3cfcb3519213fd69aa"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"整批语句来源、顺序编辑与 AST 再绑定符合直接上游原文本模块边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"编辑区间按原始顺序分段；设计描述了语句前、内、后的影响及跨边界解绑。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"第三层的 TsStatementRanges.move 和 TsViewText.placements 锚点已迁移；真实场景覆盖平移、部分覆盖、解绑和坐标回退。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f2e919e4-7a1b-4bb3-9e1b-f89208552462\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"073a08a2347955e5533275895b94585787ecfc5c8e75b663fa8873afe82fc2ef\"\n}\n",
+  "recordedAt": "2026-12-11T09:32:04.049Z"
+}

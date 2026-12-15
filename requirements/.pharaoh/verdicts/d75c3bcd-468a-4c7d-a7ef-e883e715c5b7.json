@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "两项原始图片要求保留游戏导入尺寸、像素 alpha 和网格边距规则，图片 GUID 是切片来源。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "源纹理坐标和目标顶点分开计算，比例及历史像素读取集中一个实现，对应实际图片行为。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ImageSlice 与 CanvasImageComposition 按此计算，比例优先 BDD 和两版完整像素回归可直接复查。"
+    }
+  },
+  "schema": 2,
+  "need": "d75c3bcd-468a-4c7d-a7ef-e883e715c5b7",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "88ffd6172823d0fae973cf2ba0a0c72e6955af90e32105ccea2918b014283694"
+}

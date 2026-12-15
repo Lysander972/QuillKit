@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7a64e49a-2782-434f-9e0a-26da17c66b4e",
+    "token": "8bd0723f94493963b18d1bdd5207a907d235910f2008faba3d41ed722d2485e1",
+    "snapshot": {
+      "head": "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
+      "index": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "tree": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "parents": [
+        "ac579cc178e4818c46c88bd3cf8840f5d50829c9"
+      ]
+    },
+    "fingerprint": "000d77c284da9292048bb6b9d956a6ca83e3acc0bc9020f773c847880066a87a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6b694557d6486bd3b86c39bb8bde6d1dd7636b1c7faa16a2497d12eb52cd320e",
+    "subjects": [
+      {
+        "id": "7a64e49a-2782-434f-9e0a-26da17c66b4e",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "000d77c284da9292048bb6b9d956a6ca83e3acc0bc9020f773c847880066a87a"
+      },
+      {
+        "id": "3766adc9-db49-42f2-8cc6-c919d0933512",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "cfa66fcc4713e1b39c0635568cfa813d98fd8bf40626f1d9e9c853e20faf58fb"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计落实 Node 采样加 Vitest 原生隔离和文件并行。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"协调余量、任务槽位和用户上限均影响同一计算入口。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"TestConcurrency 的 BDD 覆盖普通和覆盖率预算、CPU/内存边界和非法上限。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7a64e49a-2782-434f-9e0a-26da17c66b4e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"000d77c284da9292048bb6b9d956a6ca83e3acc0bc9020f773c847880066a87a\"\n}\n",
+  "recordedAt": "2026-12-10T13:38:48.700Z"
+}

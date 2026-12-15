@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e648215c-c062-4ecc-9328-a81d580b7bab",
+    "token": "da5ef1a74536f2a109883d32ad262e252152acccfc166edcb9664a66462bb053",
+    "snapshot": {
+      "head": "35b6bb952f5f18b36e8548785701b31c4b783210",
+      "index": "bebaa08515d9c7fe7a93c20d46c3f70c0968ed78",
+      "tree": "bebaa08515d9c7fe7a93c20d46c3f70c0968ed78",
+      "parents": [
+        "35b6bb952f5f18b36e8548785701b31c4b783210"
+      ]
+    },
+    "fingerprint": "2ba2ada63e02128dab58a4bc98fc3b31c0be5d124d4879a9d3d5967e7b73e76d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2a487f4c985b9b5f4faf35774dbf11da86f9f58bcbf40d278f079e75ec2b38d3",
+    "subjects": [
+      {
+        "id": "e648215c-c062-4ecc-9328-a81d580b7bab",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "2ba2ada63e02128dab58a4bc98fc3b31c0be5d124d4879a9d3d5967e7b73e76d"
+      },
+      {
+        "id": "09e3a43c-faf2-4bb7-813b-cb6e8e23276d",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "38db74908078b27a16902ca11a601e7857ca8839a1b41284336096fb27803824"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"普通 Git 对象随同一源码树提供固定字体，可覆盖测试、预览和发行入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"比对继续使用 LFS 的额外对象交付和系统字体的外部依赖，以 9,560,068 字节的现有资源选择普通 Git。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实际归档提取的字体与原对象逐字节一致，说明无需运行第二套资源获取流程。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e648215c-c062-4ecc-9328-a81d580b7bab\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2ba2ada63e02128dab58a4bc98fc3b31c0be5d124d4879a9d3d5967e7b73e76d\"\n}\n",
+  "recordedAt": "2026-12-09T14:43:11.222Z"
+}

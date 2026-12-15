@@ -1,0 +1,73 @@
+diff --git a/lib/coreBundle.js b/lib/coreBundle.js
+--- a/lib/coreBundle.js
++++ b/lib/coreBundle.js
+@@ -8605,8 +8605,9 @@
+     // On non-windows platforms, `detached: true` makes child process a leader of a new
+     // process group, making it possible to kill child process tree with `.kill(-pid)` command.
+     // @see https://nodejs.org/api/child_process.html#child_process_options_detached
+     detached: process.platform !== "win32",
++    windowsHide: true,
+     env: options2.env,
+     cwd: options2.cwd,
+     shell: options2.shell,
+     stdio
+@@ -8687,9 +8688,13 @@
+     if (spawnedProcess.pid && !spawnedProcess.killed && !processClosed) {
+       options2.log(`[pid=${spawnedProcess.pid}] <will force kill>`);
+       try {
+         if (process.platform === "win32") {
+-          const taskkillProcess = childProcess.spawnSync(`taskkill /pid ${spawnedProcess.pid} /T /F`, { shell: true });
++          const taskkillProcess = childProcess.spawnSync(
++            `${process.env.SystemRoot}\\System32\\taskkill.exe`,
++            ["/pid", String(spawnedProcess.pid), "/T", "/F"],
++            { windowsHide: true }
++          );
+           const [stdout2, stderr2] = [taskkillProcess.stdout.toString(), taskkillProcess.stderr.toString()];
+           if (stdout2)
+             options2.log(`[pid=${spawnedProcess.pid}] taskkill stdout: ${stdout2}`);
+           if (stderr2)
+@@ -9353,9 +9358,9 @@
+ });
+ 
+ // packages/utils/spawnAsync.ts
+ function spawnAsync(cmd, args, options2 = {}) {
+-  const process2 = (0, import_child_process.spawn)(cmd, args, Object.assign({ windowsHide: true }, options2));
++  const process2 = (0, import_child_process.spawn)(cmd, args, { ...options2, windowsHide: true, detached: false });
+   return new Promise((resolve) => {
+     let stdout = "";
+     let stderr = "";
+     if (process2.stdout)
+@@ -27636,9 +27641,9 @@
+   ].join(" "));
+   const { command, args, elevatedPermissions } = await transformCommandsForRoot(commands2);
+   if (elevatedPermissions)
+     console.log("Switching to root user to install dependencies...");
+-  const child = childProcess2.spawn(command, args, { stdio: "inherit" });
++  const child = childProcess2.spawn(command, args, { stdio: "inherit", windowsHide: true });
+   await new Promise((resolve, reject) => {
+     child.on("exit", (code) => code === 0 ? resolve() : reject(new Error(`Installation process exited with code: ${code}`)));
+     child.on("error", reject);
+   });
+@@ -27952,9 +27957,9 @@
+   }
+   logPolitely(`${title} downloaded to ${browserDirectory}`);
+ }
+ function downloadBrowserWithProgressBarOutOfProcess(title, browserDirectory, url2, zipPath, executablePath, socketTimeout) {
+-  const cp = childProcess3.fork(libPath("entry", "oopBrowserDownload.js"));
++  const cp = childProcess3.fork(libPath("entry", "oopBrowserDownload.js"), [], { windowsHide: true });
+   const promise = new ManualPromise();
+   const progress2 = getDownloadProgress();
+   cp.on("message", (message) => {
+     if (message?.method === "log")
+@@ -66300,9 +66305,10 @@
+       constructor(env) {
+         this._closePromise = new ManualPromise();
+         this._driverProcess = childProcess4.fork(import_path52.default.join(packageRoot, "cli.js"), ["run-driver"], {
+           stdio: "pipe",
+-          detached: true,
++          detached: process.platform !== "win32",
++          windowsHide: true,
+           env: {
+             ...process.env,
+             ...env
+           }

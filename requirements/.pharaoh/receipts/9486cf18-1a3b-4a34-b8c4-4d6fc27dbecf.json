@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9486cf18-1a3b-4a34-b8c4-4d6fc27dbecf",
+    "token": "d965d36305c5e56770cc2d3ba80dd4d077e0453b6df74a3b87e09ca7e63bbc91",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "77d59c0025eaaf8d021792e45b462e8893980122533a79f73a7a3633a13e2ff1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8b07026d2f7d121ae60226da36eacab838aedbf42fb2436beb9fc8eaac0e62ab",
+    "subjects": [
+      {
+        "id": "9486cf18-1a3b-4a34-b8c4-4d6fc27dbecf",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "77d59c0025eaaf8d021792e45b462e8893980122533a79f73a7a3633a13e2ff1"
+      },
+      {
+        "id": "ae322264-b3ed-4ab2-b0dc-fe0359a7b6aa",
+        "type": "design",
+        "relation": "implements",
+        "hash": "2937f8cd4e43741c238fc1b8b056f64582551f2ee470815abb6499dca7db0658"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"正式 PNG、单色图和分享图均有归属，三处扩展路径都按安装根解析。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"复用前端资源目录和开发清单，GitHub 分享图使用独立排版。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"包内产品图指向 res/frontend/icons/quillkit.png，容器与视图的单色资源均已从实际归档读取并比对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9486cf18-1a3b-4a34-b8c4-4d6fc27dbecf\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"77d59c0025eaaf8d021792e45b462e8893980122533a79f73a7a3633a13e2ff1\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.808Z"
+}

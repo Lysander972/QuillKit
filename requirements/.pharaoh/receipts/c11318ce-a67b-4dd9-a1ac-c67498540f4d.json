@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "c11318ce-a67b-4dd9-a1ac-c67498540f4d",
+    "token": "1e4466e780e42853cf5ec5035692b36de9fe02b15259c23f06eef67c51e6247a",
+    "snapshot": {
+      "head": "91dd697aed8cd77b6c38e9c4983e750730f677cb",
+      "index": "5c83bf832588b2bbbda09738a1c45f9576843afd",
+      "tree": "5c83bf832588b2bbbda09738a1c45f9576843afd",
+      "parents": [
+        "91dd697aed8cd77b6c38e9c4983e750730f677cb"
+      ]
+    },
+    "fingerprint": "d8858ab1823f65e68c4c9e864ea934b6ede82cc133bee6c32b9edbf02dd1d81b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "348cfc443072623be8759e2047bef9de4194bc01e2a4413b85e591f27bcfc442",
+    "subjects": [
+      {
+        "id": "c11318ce-a67b-4dd9-a1ac-c67498540f4d",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "d8858ab1823f65e68c4c9e864ea934b6ede82cc133bee6c32b9edbf02dd1d81b"
+      },
+      {
+        "id": "f8b4069b-aa92-466b-aa49-eab89257d2d4",
+        "type": "design",
+        "relation": "implements",
+        "hash": "a301aa110d8f5d567684ea90dba529b5e37fbcf07e3e7b44f638230f2f7a1605"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现逐项对应声明存在、pure 互斥、直接与聚合覆盖及源码状态原语核对。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"子级聚合集合按声明的父子关系推进，静态扫描核对本模块自身，保持架构事实到源码事实方向。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"生命周期 BDD 实测未纳入子级 workspace 的诊断；ArchitectureLifecycleValidation 的两个正式门禁由 CheckArchitectureFiles 调用。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c11318ce-a67b-4dd9-a1ac-c67498540f4d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d8858ab1823f65e68c4c9e864ea934b6ede82cc133bee6c32b9edbf02dd1d81b\"\n}\n",
+  "recordedAt": "2026-12-07T07:42:52.627Z"
+}

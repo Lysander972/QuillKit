@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "44d1af12-ad4d-4afa-abc5-ebfaca56984b",
+    "token": "5d1b20a552165640902cdc1af66ceb7a33d664fc5c44a92fe834122f185ad965",
+    "snapshot": {
+      "head": "48c087c6855325b5a0eb739f1c22c8fc0c5535bd",
+      "index": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "tree": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "parents": [
+        "48c087c6855325b5a0eb739f1c22c8fc0c5535bd"
+      ]
+    },
+    "fingerprint": "4aed13c47b4b1afb469e76020da3e541d08854a602d299c39f30e384cdbcfe02",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "acb7a5b0026c7b3088b71509c9c729aeab929a0feda3678bec89fadc945ebf66",
+    "subjects": [
+      {
+        "id": "44d1af12-ad4d-4afa-abc5-ebfaca56984b",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "4aed13c47b4b1afb469e76020da3e541d08854a602d299c39f30e384cdbcfe02"
+      },
+      {
+        "id": "ae90a604-eab5-496d-89a3-832d8650d17b",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "e464680ca82dcae3f9bd3c6459ab3d76ac9b7141547b86da0aa0a0464a4b87a4"
+      },
+      {
+        "id": "f3997fb5-9934-49fd-b985-c3e122933a7a",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "e80cf73c83ef53b4b720a8d4f5ebf9a5d02b9182edc4dbbc263a53e156680248"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"工作区卡与 Agent 安装各管自己的文件，Pi 由 npm 来源提供，符合配置状态和单独发行两项解读。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"由同一计划执行检测和变更，保持现有工程指引及用户配置；本地包安装与项目卡的使用范围分明。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"OneClickSetup 提供 inspect 和 applyCard。正式 VSIX 验证 Pi 卡写入 npm 来源，包内指南说明项目安装范围。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"44d1af12-ad4d-4afa-abc5-ebfaca56984b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4aed13c47b4b1afb469e76020da3e541d08854a602d299c39f30e384cdbcfe02\"\n}\n",
+  "recordedAt": "2026-12-15T08:28:45.817Z"
+}

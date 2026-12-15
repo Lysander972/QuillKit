@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe",
+    "token": "2dc03c7fb9e8a261108de0e8cf89b46f4b0d86e2b38712329f3f1cd0119477a0",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "46168fdd660465650a4a328941952a55e4b8e9ea82b3a0698f25177af52a44c9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "626c3e2b16e2a32dc54cfd09239688c86d4b660ac6bb055ab444621fb1c68e99",
+    "subjects": [
+      {
+        "id": "54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "46168fdd660465650a4a328941952a55e4b8e9ea82b3a0698f25177af52a44c9"
+      },
+      {
+        "id": "8ba7f573-430d-4310-bb50-772376f8735c",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "9231cfd6fdaed2d3610d7c4220eb7d2283ffca07c2f94934320eb0efc6e94a23"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"边界、方向、预算及合法依赖下的越权分别检查，实际解析目标决定合法性。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"不同层级归并后再计数，避免同目标重复导入或内部拆分改变对外预算。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckArchitecture.run 和 componentViolations 使用实际图，编辑容器公示公开文件与候选所有者，门禁及编辑回归分别覆盖越权。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"46168fdd660465650a4a328941952a55e4b8e9ea82b3a0698f25177af52a44c9\"\n}\n",
+  "recordedAt": "2026-12-13T17:25:52.136Z"
+}

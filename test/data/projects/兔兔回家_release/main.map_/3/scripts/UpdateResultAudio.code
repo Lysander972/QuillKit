@@ -1,0 +1,24 @@
+begincodeV2
+private:1
+name:UpdateResultAudio
+params:String phase,Bool advancing
+lines:
+if{fun string.equal(var phase:String playing)
+  Bool audio_result_played=fun create.bool(Bool 0)
+}
+Bool ready=fun float.gte(var result_wait_elapsed:Float 2)
+if{fun bool.and(var ready:var advancing)
+  if{fun bool.not(var audio_result_played)
+    Bool won=fun string.equal(var phase:String won)
+    Bool lostLife=fun string.equal(var phase:String lost_life)
+    Bool lostTime=fun string.equal(var phase:String lost_time)
+    if{fun create.bool(var won)
+      act 1101.this.PlaySoundAudio(String 胜利音效.ogg:String result)
+    }
+    if{fun bool.or(var lostLife:var lostTime)
+      act 1101.this.PlaySoundAudio(String 失败音效.ogg:String result)
+    }
+    Bool audio_result_played=fun bool.or1(var won:var lostLife:var lostTime)
+  }
+}
+endcode

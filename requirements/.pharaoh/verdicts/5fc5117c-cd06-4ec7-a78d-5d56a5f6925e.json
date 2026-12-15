@@ -1,0 +1,26 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "移除 Wasm 编译并保留静态 OOP 要求：与直接上游目标、范围及验收一致（本轴 5 分）。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 4 分）。",
+      "suggestion": "把“自举静态检查”拆成可检视的设计/验证条目。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张可由正文/场景/测试声明核对（本轴 4 分）。",
+      "suggestion": "指向 toolchain 静态所有权检查实现或场景。"
+    }
+  },
+  "summary": "摘录 wasm 移除与静态 OOP/所有权要求。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "5fc5117c-cd06-4ec7-a78d-5d56a5f6925e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "22acaa70d9d19d210df30423cf638ecb0824b7986b33b956c78c669b24419f8f"
+}

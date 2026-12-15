@@ -1,0 +1,22 @@
+begincodeV2
+private:1
+name:StartNextLevel
+lines:
+Bool allowed=act 1101.this.IsLevelAvailable()
+Dict snapshot=act 1101./logical.GetSnapshot()
+String phase=varf Dict.snapshot.readString(String phase:Bool 1)
+Long currentLevel=varf Dict.snapshot.readLong(String levelId:Bool 1)
+if{fun create.bool(var allowed)
+  if{fun string.equal(var phase:String won)
+    Bool hasNext=act 1101.this.HasNextLevel(var currentLevel)
+    if{fun create.bool(var hasNext)
+      Float indexFloat=varf List.level_ids.find(var currentLevel)
+      Long index=varf Float.indexFloat.toLong()
+      Long nextIndex=fun long.add(var index:Long 1)
+      Float nextIndexFloat=varf Long.nextIndex.toFloat()
+      Long nextLevel=varf List.level_ids.readLong(var nextIndexFloat)
+      act 1101.this.StartLevel(var nextLevel)
+    }
+  }
+}
+endcode

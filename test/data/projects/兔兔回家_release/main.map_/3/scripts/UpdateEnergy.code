@@ -1,0 +1,23 @@
+begincodeV2
+private:1
+name:UpdateEnergy
+lines:
+Long energy=act 1101.this.RecoverEnergy()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String energy_shortage)
+  if{fun long.gt(var energy:Long 0)
+    act 1101.this.FinishOperation()
+  }
+}
+Bool recovering=fun long.lt(var energy:Long 5)
+Long remaining=fun create.long(Long 0)
+if{fun create.bool(var recovering)
+  Datetime now=fun time.datetime()
+  Long nowSeconds=varf Datetime.now.unixTime()
+  Long energyTime=varf Dict.save_data.readLong(String energyTime:Bool 1)
+  Long nextRecovery=fun long.add(var energyTime:Long 180)
+  Long remaining=fun long.minus(var nextRecovery:var nowSeconds)
+  Long remaining=fun long.max(var remaining:Long 0)
+}
+act 1101.this.RenderEnergy(var energy:var recovering:var remaining)
+endcode

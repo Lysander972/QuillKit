@@ -1,0 +1,11 @@
+views {
+  view foundation_modules {
+    #onboarding
+    title '基础能力 · 文本、语法和错误'
+    description '基础模块接收调用方提供的值，返回结构化异常、归一化文本、Hjson 发布数据或 TypeScript 语法结果。脚本、Canvas 与工程模型消费这些契约。'
+    include toolkit.foundation.failures, toolkit.foundation.text, toolkit.foundation.hjson, toolkit.foundation.typescript
+    include toolkit.project.logic with { navigateTo project_modules }
+    include toolkit.script.language.format.third with { navigateTo bescript_third_layer }
+    include toolkit.canvas.formats.logic with { navigateTo canvas_modules }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "9f26bac4-15d5-4817-a0b3-ff76b29fdb45",
+    "token": "6c496df855bbfeb4730c95461d332d4480b0653392c2623f13d6a9b7aae417f8",
+    "snapshot": {
+      "head": "d528e823a3f57680626ca82335631de36b57ecc7",
+      "index": "b113bb067a81e59dac7d12f77a72064e798d15e2",
+      "tree": "b113bb067a81e59dac7d12f77a72064e798d15e2",
+      "parents": [
+        "d528e823a3f57680626ca82335631de36b57ecc7"
+      ]
+    },
+    "fingerprint": "ed419cf06d8dadcecfbe24a0de49fa65943fbd44af7d5de3ab3392580820876e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6a21f9e51f458bc75416a0869053ef294756953ef8eb9611f48ddf98f4596ab1",
+    "subjects": [
+      {
+        "id": "9f26bac4-15d5-4817-a0b3-ff76b29fdb45",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "ed419cf06d8dadcecfbe24a0de49fa65943fbd44af7d5de3ab3392580820876e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原话完整保留旧版忽略条目和 Git 属性固定换行两项要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"记录的是配置卡职责和 Git 文件效果，保留实现规则由设计决定。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"与当次消息中工作区设置的第 1 项可直接核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9f26bac4-15d5-4817-a0b3-ff76b29fdb45\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ed419cf06d8dadcecfbe24a0de49fa65943fbd44af7d5de3ab3392580820876e\"\n}\n",
+  "recordedAt": "2026-12-09T20:16:39.282Z"
+}

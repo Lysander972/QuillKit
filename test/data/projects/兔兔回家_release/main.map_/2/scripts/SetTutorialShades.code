@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:SetTutorialShades
+params:Bool visible
+lines:
+Float count=varf List.tutorial_shades.count()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  UIRect shade=varf List.tutorial_shades.readUIRect(var index)
+  varf UIRect.shade.active(var visible)
+  varf Float.index.addEqual(Float 1)
+}
+endcode

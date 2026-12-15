@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b54d8dba-c22b-49ac-8a75-5d2cd57f6ea1",
+    "token": "e098087fdfb015f5345570db56cc3a89d552068719a3a80b605e171672811509",
+    "snapshot": {
+      "head": "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b",
+      "index": "ed4dc20d3c898adbf0b58954d0b32fa73dac2e94",
+      "tree": "ed4dc20d3c898adbf0b58954d0b32fa73dac2e94",
+      "parents": [
+        "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b"
+      ]
+    },
+    "fingerprint": "1aaaea00209d166a49554babbe826d97175d201dc64e790addc4070143cc64c6",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e957d43f44b7f6f1c1d980062acd4d39548f44de85f29ab72035ce02204e4e07",
+    "subjects": [
+      {
+        "id": "b54d8dba-c22b-49ac-8a75-5d2cd57f6ea1",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "1aaaea00209d166a49554babbe826d97175d201dc64e790addc4070143cc64c6"
+      },
+      {
+        "id": "770bb0e4-3fad-4abf-a6e8-0cd016aba08f",
+        "type": "source",
+        "relation": "implements",
+        "hash": "cbfe8e9a1514dd5677c3b820cec1fced367ea4b1e684cec41f6ec9dc9585dec2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"沿用类型、容器和全局函数范围，单列用户允许排除的 PerlinNoise。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"底层存储与复制分开，Base64 追溯 Registry 编码，噪声例外来自补充要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"解读给出 SDK 声明、容器往返和不支持诊断三类可观察判据。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b54d8dba-c22b-49ac-8a75-5d2cd57f6ea1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1aaaea00209d166a49554babbe826d97175d201dc64e790addc4070143cc64c6\"\n}\n",
+  "recordedAt": "2026-12-10T17:02:14.105Z"
+}

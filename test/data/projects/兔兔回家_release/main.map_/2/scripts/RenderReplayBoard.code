@@ -1,0 +1,14 @@
+begincodeV2
+private:1
+name:RenderReplayBoard
+params:Dict board
+lines:
+List canvases=varf Dict.replay_board.readList(String canvases:Bool 1)
+List cells=varf Dict.replay_board.readList(String cells:Bool 1)
+List labels=varf Dict.replay_board.readList(String labels:Bool 1)
+List guides=varf Dict.replay_board.readList(String guides:Bool 1)
+List texts=varf Dict.replay_board.readList(String texts:Bool 1)
+act 1101.this.ResetBoardCells(var canvases:var cells:var labels:var guides:var texts)
+act 1101.this.RenderBoardLayers(var board:var replay_board)
+act 1101.this.RenderBoardUnits(var board:var replay_board)
+endcode

@@ -1,0 +1,17 @@
+model {
+  extend toolkit.workspace.delivery.presentation {
+    ts = container '零件与 TS 视图双向转换' {
+      #common
+      description '内部零件实体与 TS 视图双向转换，消费完整 Context 和显式语义依据，以同次整树打印交付正文与内存位置。视图层统一驱动派生文件更新与删除'
+      metadata {
+        sourcePath 'src/toolkit/workspace/delivery/presentation/conversion/ts'
+        presentationAdapters ['src/toolkit/workspace/delivery/presentation/conversion/ts/TsViewConversion.ts#TsViewConversionAdapter']
+        boundedContext 'views'
+        domainLayer 'presentation'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/delivery/presentation/conversion/ts/*.ts']
+      }
+    }
+  }
+}

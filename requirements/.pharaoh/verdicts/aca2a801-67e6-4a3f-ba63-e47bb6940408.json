@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 3,
+      "reason": "与上游并存但正文较短，可能未逐条覆盖上游全部验收语。",
+      "suggestion": "对照上游全文补全遗漏的 MUST/场景。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。",
+      "suggestion": "可补一句未选方案及拒绝理由。"
+    },
+    "evidence": {
+      "score": 3,
+      "reason": "主张有部分依据，仍缺可定位的验收或实现锚点。",
+      "suggestion": "链接 verification 或实现类/测试。"
+    }
+  },
+  "summary": "可执行行为进入开发原则并防止覆盖倒退：发现必需项偏差，须按各轴建议纠偏后复审。",
+  "schema": 2,
+  "need": "aca2a801-67e6-4a3f-ba63-e47bb6940408",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "1dd95a353edd1cbac35ddb43777f0b52c80c30d3ef652c64391050f4e3d46c00"
+}

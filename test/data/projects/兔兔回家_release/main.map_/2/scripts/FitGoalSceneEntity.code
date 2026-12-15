@@ -1,0 +1,15 @@
+begincodeV2
+private:1
+name:FitGoalSceneEntity
+params:Dict entity,UIRect slot
+lines:
+UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+Vector3 slotSize=varf UIRect.slot.getSize()
+Float slotWidth=varf Vector3.slotSize.x()
+Float slotHeight=varf Vector3.slotSize.y()
+Float slotSide=fun float.min(var slotWidth:var slotHeight)
+Vector3 rootSize=varf UIRect.root.getSize()
+Float designSide=varf Vector3.rootSize.x()
+Float scale=fun float.division(var slotSide:var designSide)
+varf UIRect.root.scale(var scale)
+endcode

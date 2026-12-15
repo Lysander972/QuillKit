@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "来源保留用户修复自身因素刷屏的明确要求，并列出实体、Canvas 和发布基准变化的错误类型。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "日志用作问题输入，解读与错误分类另由下游给出，来源没有添加额外审批或范围。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "用户提供的实际错误与摘录对应，派生区解读、设计和发布竞争场景沿同一关系落实。"
+    }
+  },
+  "schema": 2,
+  "need": "bad7dd46-8ecd-4518-bce2-1a558f93bc38",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5cbc6460df4b324bee98d3057b459c979a95b084916f2f080c7e5a39a4c0e5aa"
+}

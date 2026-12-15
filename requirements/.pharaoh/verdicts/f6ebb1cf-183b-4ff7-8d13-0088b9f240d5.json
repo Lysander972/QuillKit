@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "解读直接覆盖源码文本反例和两套工具的程序化要求，诊断目标落在测试断言。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "源码文本与对外行为可以独立变化，沿实际值来源识别子串断言，并补上断言恒真这一可机械判断的退化。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原文反例与结论相符，定位到断言表达式也可由规则样例直接核对。"
+    }
+  },
+  "schema": 2,
+  "need": "f6ebb1cf-183b-4ff7-8d13-0088b9f240d5",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "527e4bcae6f615de6410fcf31aebf0b62c72a53952b161559c39bf6ad3f5751d"
+}

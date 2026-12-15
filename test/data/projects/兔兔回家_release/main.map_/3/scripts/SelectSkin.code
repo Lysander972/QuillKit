@@ -1,0 +1,11 @@
+begincodeV2
+name:SelectSkin
+params:Long index
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String skin)
+  Long skin_selected=fun create.long(var index)
+  act 1101.this.RefreshSkin()
+}
+endcode

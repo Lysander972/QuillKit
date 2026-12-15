@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证覆盖默认回归、专项项目、Chromium 准备、覆盖率顺序与依赖。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "由官方工作流解析器评估触发条件，实际隔离 Git 夹具验证覆盖率比较。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "工作流回归在 Host 性能误选浏览器准备时复现失败，修正后通过。覆盖率 BDD 对持平和下降分别断言实际诊断。"
+    }
+  },
+  "schema": 2,
+  "need": "d4aa4bc7-d40f-4498-bf6b-a7d1d225c856",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "0163cead9bac7609e44abee87da3645307c6fba64ded74ee82c996719a1a416f"
+}

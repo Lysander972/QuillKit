@@ -1,0 +1,31 @@
+begincodeV2
+private:1
+name:ApplyScenePlayback
+params:Dict context,Bool running
+lines:
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+List keys=varf Dict.entities.names()
+Float count=varf List.keys.count()
+Float cursor=fun create.float(Float 0)
+Float timeScale=fun create.float(Float 0)
+if{fun create.bool(var running)
+  Float timeScale=fun create.float(Float 1)
+}
+while{fun float.lt(var cursor:var count)
+  String key=varf List.keys.readString(var cursor)
+  Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+  Dict resource=varf Dict.entity.readDict(String resource:Bool 1)
+  Bool exists=varf Dict.resource.readBool(String exists:Bool 1)
+  if{fun create.bool(var exists)
+    UISpine spine=varf Dict.entity.readUISpine(String spine:Bool 1)
+    String state=varf Dict.entity.readString(String state:Bool 1)
+    Float stateScale=fun create.float(var timeScale)
+    // 归巢后的房屋停在常驻动画第一帧，前景恢复也不能重新推进。
+    if{fun string.equal(var state:String occupied)
+      Float stateScale=fun create.float(Float 0)
+    }
+    varf UISpine.spine.SetTimeScale(var stateScale)
+  }
+  varf Float.cursor.addEqual(Float 1)
+}
+endcode

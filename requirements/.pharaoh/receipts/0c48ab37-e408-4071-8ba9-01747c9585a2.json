@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "0c48ab37-e408-4071-8ba9-01747c9585a2",
+    "token": "87c22d04d2bcf63c4ef2a097e619fb63f131b800cb6698a3525dabd5bcc1663c",
+    "snapshot": {
+      "head": "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2",
+      "index": "9ecf99db415372a8409af8fdae69ab6d396f77f7",
+      "tree": "9ecf99db415372a8409af8fdae69ab6d396f77f7",
+      "parents": [
+        "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2"
+      ]
+    },
+    "fingerprint": "8739d0f34ba32d96f419068fbaeffb9b83e325f7a7625c6d9b903aee5bebd95b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7e8d8a9584fab149f111a6a3822be25fbff8b406043dd40aef7e1369d7fe5bd0",
+    "subjects": [
+      {
+        "id": "0c48ab37-e408-4071-8ba9-01747c9585a2",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "8739d0f34ba32d96f419068fbaeffb9b83e325f7a7625c6d9b903aee5bebd95b"
+      },
+      {
+        "id": "36cf3b68-e4f6-4b54-806a-495b2c0c85ac",
+        "type": "source",
+        "relation": "implements",
+        "hash": "3d0d4295b18afd46a112c0948e6c26dd46f9554d133013c59133168484f7c5da"
+      },
+      {
+        "id": "d924e564-d326-430c-bdfa-b9f54234750d",
+        "type": "source",
+        "relation": "implements",
+        "hash": "0063f478fbb867aa0bd6279329f004246e349b8cdac14b9ffb5f2a069b37651f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"summary\": \"解读将写队列、最新视图匹配、非阻断诊断、反馈折叠和同口径性能目标合为 MCP 写合同。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐项承接两条上游原文，涵盖全局排队、命中成功、实际冲突、诊断不阻断、目标优先反馈和新旧性能基线。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分用户给出的旧版实测参考与新版 100 ms 优化目标，并以实际依赖说明队列内并发和同工程热调用比较。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"真实 MCP 队列、冲突、反馈、重构及文件行为测试均已通过，正常和大文件性能样本也有完整 Host 调用记录。\",\n      \"suggestion\": \"继续在同一工程配置下积累更多约 100 KB 以上文件的分阶段延迟样本。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0c48ab37-e408-4071-8ba9-01747c9585a2\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8739d0f34ba32d96f419068fbaeffb9b83e325f7a7625c6d9b903aee5bebd95b\"\n}\n",
+  "recordedAt": "2026-12-09T16:18:31.686Z"
+}

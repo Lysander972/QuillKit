@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "设计延用官方格式器、共享文本策略和同一修复及检查范围。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先修文本格式再执行官方语法格式化，最后用只读验证覆盖实际输出。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "format_rules 实测幂等、语法损坏拒绝和修正后恢复，并验证非法 UTF-8 字节保留。"
+    }
+  },
+  "schema": 2,
+  "need": "5b8cfc64-5bd7-4f0a-b986-5bef0380438a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "c511337c7155d387613003219944f830af3bc7095bcbd5592e7ab1abf3229ebc"
+}

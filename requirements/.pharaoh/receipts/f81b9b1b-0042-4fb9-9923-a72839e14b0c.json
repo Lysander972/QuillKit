@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f81b9b1b-0042-4fb9-9923-a72839e14b0c",
+    "token": "38731de8edd1191d749448f457430dddcb1fd0d6cf225e6dafbcc671c0b99d6a",
+    "snapshot": {
+      "head": "5eb02b4b7da8d2465084253cf0cece8831349891",
+      "index": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "tree": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "parents": [
+        "5eb02b4b7da8d2465084253cf0cece8831349891"
+      ]
+    },
+    "fingerprint": "76ceca6a1ce0c7202e07d0bc58cda360b8b806d85a97e0833390066ed8a2023f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f04be7d184a6bbff0de4b5049c375fdb2178d243f9b2d7936af4cec4b553f366",
+    "subjects": [
+      {
+        "id": "f81b9b1b-0042-4fb9-9923-a72839e14b0c",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "76ceca6a1ce0c7202e07d0bc58cda360b8b806d85a97e0833390066ed8a2023f"
+      },
+      {
+        "id": "9aa17f6d-ade5-485c-8b86-0ef4f65c0046",
+        "type": "design",
+        "relation": "implements",
+        "hash": "ad42d71c9b7731689c4c1a297655de11f594c951554df50e064f45d6d160c7b1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"注册范围、补丁预检与语言服务对应设计\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"共享实体提交与渲染基准保证同次写入和图片一致\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"新技能入口直接指明读取 Player.log，协议实现列明 GET 405、取消和诊断交付\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f81b9b1b-0042-4fb9-9923-a72839e14b0c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"76ceca6a1ce0c7202e07d0bc58cda360b8b806d85a97e0833390066ed8a2023f\"\n}\n",
+  "recordedAt": "2026-12-15T10:53:41.653Z"
+}

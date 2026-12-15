@@ -1,0 +1,18 @@
+begincodeV2
+name:SelectSignDay
+params:String period,Long day
+lines:
+Bool allowed=act 1101.this.CanUseSignPanel()
+if{fun create.bool(var allowed)
+  =act 1101.this.UpdateTaskDay()
+  Bool currentDate=act 1101.this.IsCurrentSignDate(var period:var day)
+  if{fun create.bool(var currentDate)
+    act 1101.this.PlayButtonAudio()
+    Bool sameDate=fun long.equal(var day:var sign_selected)
+    Bool wasWeek=fun bool.not(var sign_month)
+    Bool sign_month=fun bool.and(var sameDate:var wasWeek)
+    Long sign_selected=fun create.long(var day)
+  }
+  act 1101.this.RefreshSignIn()
+}
+endcode

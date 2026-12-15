@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "a321bf58-b111-4d10-a72c-ba67ca8e5845",
+    "token": "2543a9d5f7986cb9ff94a296a3590f58a182a2a40db252a1c340c02039129641",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "7717f20783600803e513fa8ba1f57625c1b2f8c5",
+      "tree": "7717f20783600803e513fa8ba1f57625c1b2f8c5",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "da82d987b1341f94e00ba6ec0964d407ac28534e85f9bfd07b6e504b84c0593c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9f672c20250540659c3c9db50c4d0c89058b6f7ac4b6f6d4ca9082224008dd33",
+    "subjects": [
+      {
+        "id": "a321bf58-b111-4d10-a72c-ba67ca8e5845",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "da82d987b1341f94e00ba6ec0964d407ac28534e85f9bfd07b6e504b84c0593c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留了文件目标与 mock 状态两条隔离约束，原始语料只读，真实文件验收在专属工作区。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原文的并发目的落实为共享路径和测试替身的边界，工具选型留给设计。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文明确了禁止写目标和独占场景的可观察行为。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a321bf58-b111-4d10-a72c-ba67ca8e5845\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"da82d987b1341f94e00ba6ec0964d407ac28534e85f9bfd07b6e504b84c0593c\"\n}\n",
+  "recordedAt": "2026-12-13T13:16:53.095Z"
+}

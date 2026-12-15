@@ -1,0 +1,20 @@
+begincodeV2
+private:1
+name:TaskInstanceKey
+params:Dict definition,String day
+return:String key
+lines:
+String id=varf Dict.definition.readString(String id:Bool 1)
+String scope=varf Dict.definition.readString(String scope:Bool 1)
+String key=fun create.string(String )
+if{fun string.equal(var scope:String daily)
+  String key=fun string.Format2(String %1@1%2:var day:var id)
+}
+if{fun string.equal(var scope:String lifetime)
+  String key=fun string.Format1(String lifetime@1%1:var id)
+}
+if{fun string.equal(var scope:String temporary)
+  Long temporaryStart=varf Dict.definition.readLong(String start:Bool 1)
+  String key=fun string.Format2(String temporary@1%1@1%2:var id:var temporaryStart)
+}
+endcode

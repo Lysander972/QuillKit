@@ -1,0 +1,24 @@
+begincodeV2
+name:ShareLevel
+lines:
+Bool foreground=act 1101.this.CanLevelInput(String none)
+Bool resultInput=act 1101.this.CanLevelInput(String level_result)
+Bool foreground=fun bool.or(var foreground:var resultInput)
+if{fun create.bool(var foreground)
+  Dict snapshot=act 1101./logical.GetSnapshot()
+  String phase=varf Dict.snapshot.readString(String phase:Bool 1)
+  Long levelId=varf Dict.snapshot.readLong(String levelId:Bool 1)
+  String message=fun create.string(String )
+  Bool canPlay=varf Dict.snapshot.readBool(String canPlay:Bool 1)
+  if{fun create.bool(var canPlay)
+    String message=fun string.Format1(String 我在第 %1 关遇到难题，快来帮兔兔回家！:var levelId)
+  }
+  if{fun string.equal(var phase:String won)
+    Long moveCount=varf Dict.snapshot.readLong(String moveCount:Bool 1)
+    String message=fun string.Format2(String 我用 %1 步通过了第 %2 关，快来帮兔兔回家！:var moveCount:var levelId)
+  }
+  if{fun string.notEqual(var message:String )
+    async =fun map.WechatShareAsync(String 兔兔回家:var message:String )
+  }
+}
+endcode

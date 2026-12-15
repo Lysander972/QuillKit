@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "43848503-f99b-4b54-a8e2-11b983061f56",
+    "token": "85fc4bcec9e211089fb3be1baeb5f6ea2ded7e69ec4c35855b6909a8eb2d2902",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "478cb370e2c7d6a6a4fd1ac259ba551672a6553bef0e1e6e2bdf993fd8ac3b69",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e757c0b812b92e9ccd6ee3135ca507d46a3dc569f0292fce11f61ca1c8deaa01",
+    "subjects": [
+      {
+        "id": "43848503-f99b-4b54-a8e2-11b983061f56",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "478cb370e2c7d6a6a4fd1ac259ba551672a6553bef0e1e6e2bdf993fd8ac3b69"
+      },
+      {
+        "id": "0ddb2594-ab4c-4a95-994a-78e6634bd811",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "c8acb73ab6989a3d08388055205fdbdc6703b046a3824688bcb5159351ede002"
+      },
+      {
+        "id": "ca02ba7e-1f9a-42fd-b3de-c5ae705739ee",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "3720bd4bce8d2e43a944caa9d5f603bd3dba5c3cd45c5694080796f1dc6674fe"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"工作区内单一记录服务、有界快照与具名成功、失败和取消事件对应两个上游的职责划分。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以同步状态变更确定事件顺序，业务摘要选择字段，页面补丁片段和日志保留范围分别受限。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"InvocationRecordsService 实现 InvocationRecordsPort，持有 BehaviorSubject 和异步释放方法，Host.execute 接收可取消请求与投影，终态回归已通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"43848503-f99b-4b54-a8e2-11b983061f56\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"478cb370e2c7d6a6a4fd1ac259ba551672a6553bef0e1e6e2bdf993fd8ac3b69\"\n}\n",
+  "recordedAt": "2026-12-13T18:07:14.520Z"
+}

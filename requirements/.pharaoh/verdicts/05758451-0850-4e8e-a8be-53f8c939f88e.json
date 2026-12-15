@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现条目承接全局初值、作用域读写与逐项断言，保留原 Float 请求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "复用视图变量投影判定类型，请求内创建 GameTestGlobals 并单独解析期望。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "基础类型场景通过真实 MCP 验证 64 位边界、错类型用例定位及 UI 引用转移。"
+    }
+  },
+  "schema": 2,
+  "need": "05758451-0850-4e8e-a8be-53f8c939f88e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "808d89914d80444926df0182e36505ff71ec0eb70972997d2fa9303164f4ad3f"
+}

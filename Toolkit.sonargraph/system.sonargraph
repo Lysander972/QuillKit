@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<ns2:softwareSystem xmlns:ns2="http://www.hello2morrow.com/sonargraph/core" id="428bfd3bb1688852b5a147a6af2c0a18" version="27.7.1.211">
+	<description></description>
+	<module name="Toolkit" id="72cf48298a9c4c55aa27a6493b2bd730" language="Typescript">
+		<description></description>
+		<rootPath name="./src"></rootPath>
+	</module>
+	<systemExtension xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/csharp" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdTypescriptSystemConfiguration" typescriptConfigFilePath="./tsconfig.json" language="Typescript"></systemExtension>
+</ns2:softwareSystem>

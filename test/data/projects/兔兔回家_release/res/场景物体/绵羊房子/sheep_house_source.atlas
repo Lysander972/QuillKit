@@ -1,0 +1,131 @@
+
+sheep_house_source.png
+size: 589,327
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arch
+  rotate: true
+  xy: 282, 138
+  size: 118, 137
+  orig: 118, 137
+  offset: 0, 0
+  index: -1
+dust
+  rotate: false
+  xy: 248, 261
+  size: 49, 49
+  orig: 49, 49
+  offset: 0, 0
+  index: -1
+ear_l
+  rotate: false
+  xy: 93, 261
+  size: 87, 55
+  orig: 87, 55
+  offset: 0, 0
+  index: -1
+ear_l2
+  rotate: false
+  xy: 1, 261
+  size: 90, 65
+  orig: 90, 65
+  offset: 0, 0
+  index: -1
+ear_r
+  rotate: true
+  xy: 421, 138
+  size: 91, 68
+  orig: 91, 68
+  offset: 0, 0
+  index: -1
+ear_r2
+  rotate: false
+  xy: 491, 138
+  size: 97, 77
+  orig: 97, 77
+  offset: 0, 0
+  index: -1
+glow
+  rotate: false
+  xy: 429, 1
+  size: 123, 123
+  orig: 123, 123
+  offset: 0, 0
+  index: -1
+heart
+  rotate: false
+  xy: 299, 261
+  size: 36, 36
+  orig: 36, 36
+  offset: 0, 0
+  index: -1
+leaf
+  rotate: true
+  xy: 394, 261
+  size: 15, 15
+  orig: 15, 15
+  offset: 0, 0
+  index: -1
+plate
+  rotate: false
+  xy: 1, 138
+  size: 279, 121
+  orig: 279, 121
+  offset: 0, 0
+  index: -1
+plate2
+  rotate: false
+  xy: 134, 1
+  size: 293, 128
+  orig: 293, 128
+  offset: 0, 0
+  index: -1
+spark
+  rotate: false
+  xy: 371, 261
+  size: 21, 21
+  orig: 21, 21
+  offset: 0, 0
+  index: -1
+star
+  rotate: true
+  xy: 337, 261
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+tuft_l
+  rotate: true
+  xy: 182, 261
+  size: 54, 64
+  orig: 54, 64
+  offset: 0, 0
+  index: -1
+tuft_r
+  rotate: false
+  xy: 1, 1
+  size: 131, 135
+  orig: 131, 135
+  offset: 0, 0
+  index: -1
+
+sheep_house_source2.png
+size: 453,254
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+wool
+  rotate: true
+  xy: 236, 1
+  size: 241, 216
+  orig: 241, 216
+  offset: 0, 0
+  index: -1
+wool2
+  rotate: true
+  xy: 1, 1
+  size: 252, 233
+  orig: 252, 233
+  offset: 0, 0
+  index: -1

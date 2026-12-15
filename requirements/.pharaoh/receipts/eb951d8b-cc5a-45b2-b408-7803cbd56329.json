@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "eb951d8b-cc5a-45b2-b408-7803cbd56329",
+    "token": "cb29fc5042f603ec7c4751e4cef1c0eca5e8a8dacba9857d5e412b805d26e6a7",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "0a2e81bf5f06db15e1e051a61425acf22f042e442d15fd0ff12d6bdf7c77c816",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "80364b8f536bcfd550a0a53c23fc59fb189eaee84efb5562b94d6465dd936236",
+    "subjects": [
+      {
+        "id": "eb951d8b-cc5a-45b2-b408-7803cbd56329",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "0a2e81bf5f06db15e1e051a61425acf22f042e442d15fd0ff12d6bdf7c77c816"
+      },
+      {
+        "id": "558bb596-61cc-4cb1-abf7-29b944784020",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "aa1418434688e871f3101590221e41f1ed5e84141cb90a0bfa713f245203e90c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原生输出承载分级日志，独立面板负责结构化记录，符合上游展示分工。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用同一标识关联开始与终态，面板按需订阅并释放，避免复制日志生命周期。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"FrontendLog 映射级别，CallLogPanel 持有面板与订阅。VSIX 测试分别核对 QuillKit 与 QuillKit 调用记录。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"eb951d8b-cc5a-45b2-b408-7803cbd56329\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0a2e81bf5f06db15e1e051a61425acf22f042e442d15fd0ff12d6bdf7c77c816\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.849Z"
+}

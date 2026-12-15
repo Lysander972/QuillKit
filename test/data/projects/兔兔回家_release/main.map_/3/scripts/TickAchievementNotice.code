@@ -1,0 +1,29 @@
+begincodeV2
+private:1
+name:TickAchievementNotice
+lines:
+UIRect notice=varf Canvas.achievement_notice_canvas.readUIRect(String NoticeRoot/Notice)
+if{fun float.lte(var achievement_notice_time:Float 0)
+  Float count=varf List.achievement_notice_queue.count()
+  if{fun float.gt(var count:Float 0)
+    String title=varf List.achievement_notice_queue.readString(Float 0)
+    varf List.achievement_notice_queue.remove(Float 0)
+    UILabel label=varf UIRect.notice.getSonUILabel(String Text)
+    varf UILabel.label.text(var title)
+    Float achievement_notice_time=fun create.float(Float 3)
+    varf UIRect.notice.active(Bool 1)
+  }
+}
+if{fun float.gt(var achievement_notice_time:Float 0)
+  Float delta=fun time.deltaTime()
+  Float achievement_notice_time=fun float.minus(var achievement_notice_time:var delta)
+  Float elapsed=fun float.minus(Float 3:var achievement_notice_time)
+  Float lift=fun float.multiply(var elapsed:Float 16)
+  Float height=fun float.add(Float -240:var lift)
+  Vector3 position=fun creatVariable.Vector3(Float 0:var height:Float 0)
+  varf UIRect.notice.setCanvasPos(var position)
+  if{fun float.lte(var achievement_notice_time:Float 0)
+    varf UIRect.notice.active(Bool 0)
+  }
+}
+endcode

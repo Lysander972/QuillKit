@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "字符路径选择与上游「删 Wasm 单 TS 路径」同属 toolchain，但上游正文侧重内核形态，本决策侧重写回来源；关键不矛盾。",
+      "suggestion": "在 relates 或解读中一句锚定写回场景与 Wasm 删除的并列关系。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "最短编辑路径歧义、jsdiff 8.0.4 基准与只比最终文本会漏检的推导完整。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "开发与发布共用移植实现、jsdiff 对照与许可证随附在正文可验收。"
+    }
+  },
+  "summary": "锁定 jsdiff 字符路径，移植 Myers 选择保行为。",
+  "schema": 2,
+  "need": "3ca0765a-d3bc-42d7-ba1c-c59d6a3d717b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d0b674fd46a078ad33c13e49cd71a02840962dd014e31e5933ef346ac65d9400"
+}

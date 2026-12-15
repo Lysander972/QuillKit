@@ -1,0 +1,20 @@
+begincodeV2
+private:1
+name:UpdateTimer
+params:Long timeRemaining
+lines:
+Float minuteFloat=fun long.division(var timeRemaining:Long 60)
+Long minutes=varf Float.minuteFloat.toLong()
+Long seconds=fun long.mod(var timeRemaining:Long 60)
+String minuteText=fun create.string(var minutes)
+String secondText=fun create.string(var seconds)
+if{fun long.lt(var minutes:Long 10)
+  String minuteText=fun string.add(String 0:var minuteText)
+}
+if{fun long.lt(var seconds:Long 10)
+  String secondText=fun string.add(String 0:var secondText)
+}
+String timerText=fun string.Format2(String %1@1%2:var minuteText:var secondText)
+varf UILabel.timer_label.text(var timerText)
+Long last_time=fun create.long(var timeRemaining)
+endcode

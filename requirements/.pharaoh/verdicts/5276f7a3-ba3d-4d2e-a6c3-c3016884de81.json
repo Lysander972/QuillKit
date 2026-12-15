@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证覆盖产品位图、容器和视图图标，也包含首页与分享图检查。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "分开验证原始文件可解码、安装路径可读及图形辨识度，可发现路径正确但内容错误。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "VSIX 集成测试沿安装路径比对三处字节。分享图预览可见 QuillKit 和技术定位，图形保持 Q 形轮廓。"
+    }
+  },
+  "schema": 2,
+  "need": "5276f7a3-ba3d-4d2e-a6c3-c3016884de81",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "044525396bffd3096593742705dcb8e2b67ba9b184039965a2babda34b108075"
+}

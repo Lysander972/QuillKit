@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b0a0faec-f94f-4b26-b44e-eccd6147e25e",
+    "token": "05f6667a7fafab37fae43b01f796b1b536804c12ccd98f256bbebb1c36de1f22",
+    "snapshot": {
+      "head": "9404842180ff1454f871c3da957cb9b1f550ef5b",
+      "index": "777de915b329f343903ff840a1b45f441745cf46",
+      "tree": "777de915b329f343903ff840a1b45f441745cf46",
+      "parents": [
+        "9404842180ff1454f871c3da957cb9b1f550ef5b"
+      ]
+    },
+    "fingerprint": "163e8c0e199785321b36524f32e831de68a00cc2e4ce916974af045536be259a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4f6e2223bcdefcdc51af2926cee25d7fb2f15c8e7be9f3a458d63b3afa73e4fe",
+    "subjects": [
+      {
+        "id": "b0a0faec-f94f-4b26-b44e-eccd6147e25e",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "163e8c0e199785321b36524f32e831de68a00cc2e4ce916974af045536be259a"
+      },
+      {
+        "id": "1cb3ca23-18be-4f1a-a3f7-8e730e5aa1fa",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "358a53281fcc58084a88de2df74a62c12ee39a438814ef3a0b5f8ae9978dfae2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策继续收敛到既有功能目录和单一执行能力，产品步骤由测试进程持有，符合解读确定的治理工具与产品验证职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"选型直接盘点既有 LikeC4、dependency-cruiser 和 Cucumber，进程边界复用根启动能力，stdin 复用已解析块避免再次扫描。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsCli 和 RequirementsDebt 调用 RequirementsBddProcess，Runner 校验块后注册各领域步骤，ExecutableRequirements.execute 接收明确注册函数，与正文决策一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b0a0faec-f94f-4b26-b44e-eccd6147e25e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"163e8c0e199785321b36524f32e831de68a00cc2e4ce916974af045536be259a\"\n}\n",
+  "recordedAt": "2026-12-10T10:28:46.937Z"
+}

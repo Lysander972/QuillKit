@@ -1,0 +1,6 @@
+begincodeV2
+name:ReleaseSurface
+params:UIRect surface
+lines:
+act 1101./stateless_utils.ReleaseSurface(var surface)
+endcode

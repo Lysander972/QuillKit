@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "1932752a-e01d-4306-9cd8-4baca1d64509",
+    "token": "317156f5d3546dafa358c846bacfab5b463491fe3957df90432facee8f8eb9c0",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "8b6ce2649516d8be67bbf80a3b615b08dd7de0f1eee361c8b7d8bfebdd5b860f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "328bb3e0ff30e77dd66e9ab2fcdc1ce81e1190bb41af22082ef43aa154f8ca97",
+    "subjects": [
+      {
+        "id": "1932752a-e01d-4306-9cd8-4baca1d64509",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "8b6ce2649516d8be67bbf80a3b615b08dd7de0f1eee361c8b7d8bfebdd5b860f"
+      },
+      {
+        "id": "2cadfd37-2aaa-4565-80b6-d23bb3522f62",
+        "type": "design",
+        "relation": "implements",
+        "hash": "188431585511d15b42f62190d4fbd2ef4cf1818afbcf2ded9371a592e3ea5bba"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"装配、队列、执行入口和关闭均归工作区，候选与发布共享绘制能力。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"分开发送方法表与修订可复用表索引且每次消费当前输入。独立路径结果与共享绘制任务分开管理。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"Compute、ComputeWorker、WorkspaceTasks 和 DeliveryProviders 分别对应预算、执行、前驱和接线，转换与预览的持有方明确。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1932752a-e01d-4306-9cd8-4baca1d64509\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8b6ce2649516d8be67bbf80a3b615b08dd7de0f1eee361c8b7d8bfebdd5b860f\"\n}\n",
+  "recordedAt": "2026-12-13T17:19:47.164Z"
+}

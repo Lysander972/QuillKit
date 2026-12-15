@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "c8a8bf6c-48c9-4dcf-a988-f97b4f5302bb",
+    "token": "19e85ab4f0751d72f4a257443c5d5e56c3c3b831c9b0444c1f35c3f96acf56a9",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "c00789105359b83aa1620dc6a461dcc8c59dfb6c04272a5b82c28acbdf51748e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7cb0dbbaccd84ed92f69c2d5f481f31523d14cbe1bf53fdd3113a221cab0e77e",
+    "subjects": [
+      {
+        "id": "c8a8bf6c-48c9-4dcf-a988-f97b4f5302bb",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "c00789105359b83aa1620dc6a461dcc8c59dfb6c04272a5b82c28acbdf51748e"
+      },
+      {
+        "id": "c99edf20-4aae-483f-9459-41c5789aac0a",
+        "type": "design",
+        "relation": "implements",
+        "hash": "dca163912a27617695897caa75fe625d3153726293dcabf10a788cdc4d4facac"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"工作区构造、派生视图、监听和抽象端口按单一 Scope 组织，沿用同一业务服务。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"正反转换共享实例，模式差异收敛到落盘端口，首次交付后由监听继续消费。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ProjectViewsService 与 EditingService 使用同一组转换实例的不同能力，WorkspaceUpdates.start 负责接入刷新。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c8a8bf6c-48c9-4dcf-a988-f97b4f5302bb\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c00789105359b83aa1620dc6a461dcc8c59dfb6c04272a5b82c28acbdf51748e\"\n}\n",
+  "recordedAt": "2026-12-13T17:19:47.204Z"
+}

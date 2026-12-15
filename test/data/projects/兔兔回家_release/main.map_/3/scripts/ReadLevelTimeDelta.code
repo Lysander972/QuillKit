@@ -1,0 +1,17 @@
+begincodeV2
+private:1
+name:ReadLevelTimeDelta
+params:Bool frameStartRunning,Long frameStartEpoch,Float frameDelta
+return:Float delta
+lines:
+Float delta=fun create.float(Float 0)
+Dict execution=act 1101.this.ReadLevelExecution()
+Bool running=varf Dict.execution.readBool(String logicRunning:Bool 1)
+Dict frame=act 1101./logical.ReadLevelFrame()
+Long epoch=varf Dict.frame.readLong(String levelEpoch:Bool 1)
+Bool sameEpoch=fun long.equal(var frameStartEpoch:var epoch)
+if{fun bool.and2(var timer_running:var frameStartRunning:var running:var sameEpoch)
+  Float delta=fun create.float(var frameDelta)
+}
+Bool timer_running=fun create.bool(var running)
+endcode

@@ -1,0 +1,20 @@
+begincodeV2
+private:1
+name:BeginOperation
+params:String state
+lines:
+Dict operationDefinition=varf Dict.operation_definitions.readDict(var state:Bool 1)
+Dict operation=varf Dict.operationDefinition.clone()
+Float count=varf List.operation_stack.count()
+if{fun float.lte(var count:Float 0)
+  if{fun string.equal(var page_state:String level)
+    String phase=act 1101./logical.GetLevelPhase()
+    if{fun string.notEqual(var phase:String won)
+      Dict snapshot=act 1101./logical.GetSnapshot()
+      act 1101.this.SaveActiveLevel(var snapshot)
+    }
+  }
+}
+varf List.operation_stack.add(var operation)
+act 1101.this.RefreshOperation()
+endcode

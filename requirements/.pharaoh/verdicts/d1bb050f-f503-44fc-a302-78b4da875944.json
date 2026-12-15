@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留原 Issue 的交付与取消收尾，并增加标准连接的 GET 协商。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "根据 SDK 的独立 GET 文案定位失败路径，保留已有工具 POST 事件流用于协议终态。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "锁定 SDK 的 406 检查和官方客户端 405 后继续初始化及调用的回归均可核对。"
+    }
+  },
+  "schema": 2,
+  "need": "d1bb050f-f503-44fc-a302-78b4da875944",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "647314ad772a6b1c08359dcc0bc0c9aa2865d4c712fde2994269e48601a1a71e"
+}

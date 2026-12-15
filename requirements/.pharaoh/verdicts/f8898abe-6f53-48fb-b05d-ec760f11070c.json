@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现说明给出从 open 到 ProjectRoot.validate 和 ProjectSettingsParser 的实际链路，符合设计顺序。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "扩展只负责启停与状态，文件系统检查和严格解码由真实根识别入口承担，字段语义复用工程解析器。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "open 先关闭旧会话，未识别时进入等待并返回，校验成功后才读资源配置。ProjectRoot 的 stat、UTF-8 和解析行为与实现正文一致。"
+    }
+  },
+  "schema": 2,
+  "need": "f8898abe-6f53-48fb-b05d-ec760f11070c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "41453ed4b6d0e06b2ba4cc2e8b2b4bf3362f295edcffe4a036e748629a15dcf2"
+}

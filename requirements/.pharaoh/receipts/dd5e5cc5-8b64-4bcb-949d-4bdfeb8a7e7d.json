@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "dd5e5cc5-8b64-4bcb-949d-4bdfeb8a7e7d",
+    "token": "c21bddf7f006d6a785f67e19177c4a67d04f6b3dc57a520388e0f22a08c6e842",
+    "snapshot": {
+      "head": "d6dd0a6b645bcc4265adacebc77d41d139c409c9",
+      "index": "488eb8a71ca11e85a383e36feec1e0b483265885",
+      "tree": "488eb8a71ca11e85a383e36feec1e0b483265885",
+      "parents": [
+        "d6dd0a6b645bcc4265adacebc77d41d139c409c9"
+      ]
+    },
+    "fingerprint": "91c890685d898f48d938b4cd8abcc802f0a0634dcdab94fc2b4f548bb37c4d3b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "991e525993c58e89e25244df6ded0b8e924aea57827c056131ef2220a44f4119",
+    "subjects": [
+      {
+        "id": "dd5e5cc5-8b64-4bcb-949d-4bdfeb8a7e7d",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "91c890685d898f48d938b4cd8abcc802f0a0634dcdab94fc2b4f548bb37c4d3b"
+      },
+      {
+        "id": "622b3189-99a8-41b9-9eaa-eebfaa3e49da",
+        "type": "source",
+        "relation": "implements",
+        "hash": "a125bcf60aa809e755179443d64f56cef6b367465a6fbcccc0a113dd042a0204"
+      },
+      {
+        "id": "79de030f-b84c-4af9-aeeb-0f0d7834b82a",
+        "type": "source",
+        "relation": "implements",
+        "hash": "f8136fa905fa93597534c5ba52fee94b92ce04f3656d60ba3606054123901018"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"两条直接来源要求领域分层、具名服务、统一空值与作用域声明，解读覆盖这些约束及生成器禁令。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分直接状态和聚合生命周期，按控制权分配应用、基础设施、组合根与只读展示职责。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"明确列出六个生命周期标识、实际状态及使用关系核对、Option 和 NestJS 注入约束，可对照 LikeC4 与源码检查。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"dd5e5cc5-8b64-4bcb-949d-4bdfeb8a7e7d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"91c890685d898f48d938b4cd8abcc802f0a0634dcdab94fc2b4f548bb37c4d3b\"\n}\n",
+  "recordedAt": "2026-12-13T08:46:06.379Z"
+}

@@ -1,0 +1,27 @@
+begincodeV2
+private:1
+name:CompleteTask
+params:String instanceKey,Dict event,List queue
+lines:
+String completeKey=fun string.Format1(String complete@1%1:var instanceKey)
+Bool completed=varf Dict.task_states.contains(var completeKey)
+if{fun bool.not(var completed)
+  Bool done=fun create.bool(Bool 1)
+  varf Dict.task_states.insert(var completeKey:var done)
+  Dict completedFacts=fun create.dict()
+  varf Dict.completedFacts.insert(String instance:var instanceKey)
+  Dict completedEvent=fun create.dict()
+  String eventType=fun create.string(String task_complete)
+  Long eventTime=varf Dict.event.readLong(String time:Bool 1)
+  String day=varf Dict.event.readString(String day:Bool 1)
+  String scopeDay=varf Dict.event.readString(String scopeDay:Bool 1)
+  varf Dict.completedEvent.insert(String type:var eventType)
+  varf Dict.completedEvent.insert(String data:var completedFacts)
+  varf Dict.completedEvent.insert(String time:var eventTime)
+  varf Dict.completedEvent.insert(String day:var day)
+  varf Dict.completedEvent.insert(String scopeDay:var scopeDay)
+  String factKey=fun string.Format1(String fact@1%1:var instanceKey)
+  varf Dict.task_states.insert(var factKey:var completedEvent)
+  varf List.queue.add(var completedEvent)
+}
+endcode

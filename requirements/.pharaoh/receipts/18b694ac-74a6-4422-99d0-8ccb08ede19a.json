@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "18b694ac-74a6-4422-99d0-8ccb08ede19a",
+    "token": "38179bcc58ebafc12e17b17b41b690409b770729a4a63d557f4cf0d46f822711",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "d8d76546f03f2b5bd92bc9f04c4be1b099438b1173bf4ae6c9f8609de0da36ac",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b6b7f7025e7ffaa7d61f13d1cf05c91d331ebd3f8635c6e53051f0ec98b055eb",
+    "subjects": [
+      {
+        "id": "18b694ac-74a6-4422-99d0-8ccb08ede19a",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "d8d76546f03f2b5bd92bc9f04c4be1b099438b1173bf4ae6c9f8609de0da36ac"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"本条为无直接上游的用户 source。正文按 organization.rst 保留持续有效原话：canvas_render 不得依赖库内其他组件（仅自包含或外部库），并给出用户工作区存根备选；要求行为测试保证目标工作区对 canvas_render 及除用户视图外支持文件无稳定语法错误，且在 lint 无 Error 时 TS/TSX 仅允许生命周期类诊断；要求 Agent 除类型外还必须获得渲染内部原理信息量，并以注释形式嵌入新视图作为可行表达；未删减否定、例外与验收条件。\",\n      \"suggestion\": \"标题已概括主题；若需导航可在解读条目中显式列出 implements 与本 source 各段的对应表，source 摘录本身已自足。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"原文因果链可逐项回溯：仓内依赖会导致游戏工作区稳定报错，故要求自包含或仅外部引用；信息量不足会使 Agent 面对渲染黑盒，故要求保留类似旧版引擎展示的渲染原理；Lint 无 Error 前提下限定额外诊断为未声明变量等生命周期问题，与全量支持文件编译验收并列；末句以注释加入新视图仅为征询方案，未与前置硬性要求混为一谈。\",\n      \"suggestion\": \"可在下游 interpretation 中把注释方案与必须交付的原理说明区分为设计选择与用户硬性验收，避免读者把问句当作已定决策。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"领取的 audit documents 全文与 requirements/domains/file-entities/workspace-artifacts.rst 第 76-94 行 source 块逐字一致；source 元数据标明当前会话用户消息；依赖禁令、测试验收、Lint 边界、原理信息量与注释征询均可据摘录直接复查，未把下游实现状态冒充为本条交付。\",\n      \"suggestion\": \"下游行为测试与 ToolkitSupportReferences 交付属于 implements 链路的证据，应在 interpretation 或设计检视中登记，不宜在本 source 条目中声称已完成。\"\n    }\n  },\n  \"summary\": \"用户 source 完整保留 canvas_render 依赖边界、编译与 Lint 行为验收及 Agent 渲染原理信息量要求；三轴均可据摘录核对。\",\n  \"schema\": 2,\n  \"need\": \"18b694ac-74a6-4422-99d0-8ccb08ede19a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d8d76546f03f2b5bd92bc9f04c4be1b099438b1173bf4ae6c9f8609de0da36ac\"\n}\n",
+  "recordedAt": "2026-12-07T19:57:48.106Z"
+}

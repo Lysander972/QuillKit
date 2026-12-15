@@ -1,0 +1,34 @@
+begincodeV2
+name:DebugClearAll
+lines:
+Bool page_transition_swapped=fun create.bool(Bool 1)
+Float page_transition_time=fun create.float(Float 1)
+act 1101.this.TickPageTransition()
+String phase=act 1101./logical.GetLevelPhase()
+if{fun string.notEqual(var phase:String inactive)
+  =act 1101./logical.EndLevel()
+  act 1101./display.CloseLevel()
+}
+if{varf Dict.pending_makeup.contains(String date)
+  //全量重置取消这次补签，保留请求直到广告回调返回，避免旧回调结算新请求。
+  Bool cancelled=fun create.bool(Bool 1)
+  varf Dict.pending_makeup.insert(String cancelled:var cancelled)
+}
+varf Dict.save_data.clear()
+Dict tutorial_view=fun create.dict()
+act 1101.this.InitSaveSchema()
+act 1101.this.RetireSoundAudio(Bool 0:Bool 0:Bool 0)
+act 1101.this.RefreshMusicAudio()
+act 1101.this.InitLevelProgress()
+String task_day=fun create.string(String )
+act 1101.this.InitTasks()
+Long appliedSkin=varf Dict.save_data.readLong(String skinId:Bool 1)
+Long skin_selected=fun create.long(var appliedSkin)
+Long level_page=fun create.long(Long 0)
+act 1101.this.ResetPresentation()
+act 1101.this.SetPage(String home)
+act 1101.this.ClearOperations()
+act 1101.this.ApplyLobbyUiMode()
+act 1101.this.UpdateEnergy()
+fun map.localSave()
+endcode

@@ -1,0 +1,59 @@
+begincodeV2
+name:StartLevel
+params:Long levelId
+lines:
+String operation=act 1101.this.GetOperation()
+String phase=act 1101./logical.GetLevelPhase()
+Bool canStart=fun string.equal(var phase:String inactive)
+if{fun string.equal(var phase:String won)
+  Dict snapshot=act 1101./logical.GetSnapshot()
+  Bool canStart=fun string.equal(var phase:String won)
+  Long currentLevel=varf Dict.snapshot.readLong(String levelId:Bool 1)
+  Float currentIndexFloat=varf List.level_ids.find(var currentLevel)
+  Long currentIndex=varf Float.currentIndexFloat.toLong()
+  Long nextIndex=fun long.add(var currentIndex:Long 1)
+  Float requestedIndexFloat=varf List.level_ids.find(var levelId)
+  Long requestedIndex=varf Float.requestedIndexFloat.toLong()
+  if{fun long.notEqual(var requestedIndex:var nextIndex)
+    Bool canStart=fun create.bool(Bool 0)
+  }
+}
+Bool selecting=fun string.equal(var page_state:String level_select)
+Bool noModal=fun string.equal(var operation:String none)
+Bool selectingLevel=fun bool.and(var selecting:var noModal)
+Bool resultWindow=act 1101.this.CanLevelInput(String level_result)
+Bool inputAllowed=fun bool.or(var selectingLevel:var resultWindow)
+Bool canStart=fun bool.and(var canStart:var inputAllowed)
+if{fun create.bool(var canStart)
+  Bool unlocked=act 1101.this.IsLevelUnlocked(var levelId)
+  if{fun bool.not(var unlocked)
+    Long pending_level=fun create.long(var levelId)
+    act 1101.this.UnlockLevel()
+  }
+  if{fun create.bool(var unlocked)
+    Long energy=act 1101.this.RecoverEnergy()
+    if{fun long.lte(var energy:Long 0)
+      act 1101.this.BeginOperation(String energy_shortage)
+    }
+    if{fun long.gt(var energy:Long 0)
+      Bool started=act 1101./logical.StartLevel(var levelId)
+      if{fun create.bool(var started)
+        act 1101.this.ApplyRememberedGuide()
+        act 1101.this.SpendEnergy(var energy)
+        Dict startedSnapshot=act 1101./logical.GetSnapshot()
+        act 1101.this.OpenTutorial(var levelId:Bool 1)
+        act 1101.this.SaveActiveLevel(var startedSnapshot)
+        act 1101.this.UpdateEnergy()
+        if{fun create.bool(var selecting)
+          act 1101.this.ClearOperations()
+          act 1101.this.BeginPageTransition(String select_level)
+        }
+        if{fun bool.not(var selecting)
+          act 1101.this.SetPage(String level)
+          act 1101.this.ClearOperations()
+        }
+      }
+    }
+  }
+}
+endcode

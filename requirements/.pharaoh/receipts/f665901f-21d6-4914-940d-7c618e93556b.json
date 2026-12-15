@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f665901f-21d6-4914-940d-7c618e93556b",
+    "token": "08eaa2d52b77af17c2286943e670c4e5986d74a0dc29f95c1c9081d7808f3e10",
+    "snapshot": {
+      "head": "123223ae6dbb164dde766c5c50fc19bd3aae89f1",
+      "index": "d4becddbdf122504206d6237da35e8d36952dfd7",
+      "tree": "d4becddbdf122504206d6237da35e8d36952dfd7",
+      "parents": [
+        "123223ae6dbb164dde766c5c50fc19bd3aae89f1"
+      ]
+    },
+    "fingerprint": "80596324dba24e7b35948d1321646254ea6415eabe790db9a22bc690c9543dd7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "43ddd5cf528045cf557ee9820d8d18b0949e85a78404744717fad9fe813e7fca",
+    "subjects": [
+      {
+        "id": "f665901f-21d6-4914-940d-7c618e93556b",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "80596324dba24e7b35948d1321646254ea6415eabe790db9a22bc690c9543dd7"
+      },
+      {
+        "id": "1add8b35-a882-4c7b-adfd-130e6c4c5486",
+        "type": "design",
+        "relation": "implements",
+        "hash": "bb7d0ce759ec83d2874c0b276122b7b45ef2bf03bb2648a5253137d99a0b864e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现保留源快照、整区声明、files/memory、索引和编译配置职责，新增渲染参考与统一目录完整承接上游设计。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从 CanvasRendererReference 生成正文，ProjectViews 声明交付，EntityViewFiles 整树对照清理和恢复，控制权与依赖流向清楚。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"源码实际接入两种参考声明，相关 Host 测试和正式 VSIX 集成通过，覆盖目录迁移、每文件行数、Host/磁盘一致和外部修改恢复。\"\n    }\n  },\n  \"agent\": \"Codex\",\n  \"schema\": 2,\n  \"need\": \"f665901f-21d6-4914-940d-7c618e93556b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"80596324dba24e7b35948d1321646254ea6415eabe790db9a22bc690c9543dd7\"\n}\n",
+  "recordedAt": "2026-12-11T12:53:46.403Z"
+}

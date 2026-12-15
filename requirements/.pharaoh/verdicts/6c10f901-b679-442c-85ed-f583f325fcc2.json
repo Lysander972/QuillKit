@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "单条和多条补丁共用候选事务，脚本与编译诊断独立投影和分页。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "源代发布后形成增量编译结果，读取请求只消费该批次，避免生成第二套编译输入。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "PatchMatcher、DiagnosticsService 与 TsCompilerDiagnostics 的职责和 TS6053 位置用例可以交叉核对。"
+    }
+  },
+  "schema": 2,
+  "need": "6c10f901-b679-442c-85ed-f583f325fcc2",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "74b6bdc55640a7f1689840d85d96fafc4b6b9c15efece2b30b7afc83789319f8"
+}

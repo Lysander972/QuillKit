@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 3,
+      "reason": "决策将只读检查与实际修复共用编码换行、语法排版用官方解析器、仓库文本复用 FileText，与上游在文本与语法维度要求检查修复同结果且对应真实工具一致。正文未写明 CLI 双入口、修复幂等与全部格式可自动修复，属于可定位遗漏。",
+      "suggestion": "补一句下游设计承接 CLI 装配与幂等验收，并写明 Prettier、LikeC4 与 FileText 分工。"
+    },
+    "reasoning": {
+      "score": 3,
+      "reason": "前提与结论可区分，FileText 引用 bescript-format 规范。从上游统一入口与同范围要求到本决策的推导未完整写出，移除独立 BOM 行尾进程仅结论无取舍说明。",
+      "suggestion": "写明因检查修复须同字节规则才并入 FileText，语法仍交官方格式器。"
+    },
+    "evidence": {
+      "score": 2,
+      "reason": "复用 FileText 可由规范 doc 核对。架构登记检查范围与移除独立进程在正文无 bindings、场景或实现锚点，决策层不能仅凭下游已验收充当本条目证据。",
+      "suggestion": "为移除独立进程增加指向下游设计或 FormatCommand 的显式锚点。"
+    }
+  },
+  "summary": "与上游文本切片一致但 CLI 幂等未写全；FileText 有规范链，移除独立进程缺正文证据。",
+  "schema": 2,
+  "need": "1e32ef95-2532-41f4-b1c8-13bd0751acf4",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "c9d418c5c3afcc7d233a343db9dc01beebc3564b274785407c28d06dac5689a8"
+}

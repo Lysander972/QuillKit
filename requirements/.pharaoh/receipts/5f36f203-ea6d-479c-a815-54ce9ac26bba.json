@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "5f36f203-ea6d-479c-a815-54ce9ac26bba",
+    "token": "043a2621e2533ed8a2d4bceb71800d3007cf15b0411c14961f5fe8acdc452fac",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "4b076b08db68e0b6adb86c8050475889be128fe6",
+      "tree": "4b076b08db68e0b6adb86c8050475889be128fe6",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "6c5207b0e5881ffad4129d187d02e699d5ec64398137730f6ac513589f0144c9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "50bb6bf91f45ebf47e65bda6980ace00285ed8d6bfe980426909eb7726760f83",
+    "subjects": [
+      {
+        "id": "5f36f203-ea6d-479c-a815-54ce9ac26bba",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "6c5207b0e5881ffad4129d187d02e699d5ec64398137730f6ac513589f0144c9"
+      },
+      {
+        "id": "9c510d05-2a54-41d5-a32d-29617c39d8e0",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "7c5248466ff84ebc97b44700b02662bffced3a6484201d098446118427f9fef5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"源码启动能力与根脚本及预加载约束共同覆盖隐藏执行和解释器拒绝，沿用既有后台入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"BackgroundProcess 解析引用、常量和启动选项，BackgroundScripts 用 Yarn AST 检查脚本的实际命令与转发，区分运行期和配置期职责。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"后台门禁四个场景验证遗漏隐藏参数被拒绝、明确隐藏通过、预加载配置漂移和封装解释器被识别。正式入口运行本次测试。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5f36f203-ea6d-479c-a815-54ce9ac26bba\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6c5207b0e5881ffad4129d187d02e699d5ec64398137730f6ac513589f0144c9\"\n}\n",
+  "recordedAt": "2026-12-13T13:55:58.278Z"
+}

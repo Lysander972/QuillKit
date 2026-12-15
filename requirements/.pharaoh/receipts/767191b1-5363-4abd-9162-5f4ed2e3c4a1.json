@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "767191b1-5363-4abd-9162-5f4ed2e3c4a1",
+    "token": "0d1187a92aa742f4b5551c096a2755c61cfaf28a7456b17b9cb937fe872a2a1b",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "tree": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "bc9b3439bc1794df2a6e06de5740169043ad89afeeb6e5c57ee9ed526ba59852",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7374979ef01692653d94eafc3d5e0336ba5e9e63e7b67f894f626258e95c49a7",
+    "subjects": [
+      {
+        "id": "767191b1-5363-4abd-9162-5f4ed2e3c4a1",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "bc9b3439bc1794df2a6e06de5740169043ad89afeeb6e5c57ee9ed526ba59852"
+      },
+      {
+        "id": "6338728d-0bca-4b96-9cc0-9f9af5069aad",
+        "type": "design",
+        "relation": "implements",
+        "hash": "aff9617654ab20e2f0f281985820b9f6a0a52e9d6f3df4a22123eb6b82703d21"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"类型和 SDK 执行分别由声明层及离线执行的属主模块承担，符合正式值语义设计。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"保留 PlatformType 存储与继承、具体实例和全局调用、单次平台状态；Curve 复制和容器编码继续复用值模型。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式 SDK 值类型场景在 files 和 memory 模式都验证状态、精度、复制和序列化。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"767191b1-5363-4abd-9162-5f4ed2e3c4a1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"bc9b3439bc1794df2a6e06de5740169043ad89afeeb6e5c57ee9ed526ba59852\"\n}\n",
+  "recordedAt": "2026-12-11T09:43:26.492Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "614a57be-00d1-48c4-9d92-f558d6453381",
+    "token": "ad449eb27c0e63ad7f98b19eae0cc84639901c0b21a10aafa26a27549760c1de",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "7541e0e2ace1a6faaa1a1dbcef500ece3e24c03a6d6397df963af6ca5cd85124",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1df424054296223952245f71247d3b31dfb3abcfd9f5df4c05c2de30bcff1961",
+    "subjects": [
+      {
+        "id": "614a57be-00d1-48c4-9d92-f558d6453381",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "7541e0e2ace1a6faaa1a1dbcef500ece3e24c03a6d6397df963af6ca5cd85124"
+      },
+      {
+        "id": "20792817-1631-4dfe-b367-6b629594df48",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "b3af677d6b883203c7c30d040cf051539e2b3c982299c14e064dc225b77e09b5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"通过需求关系和 Git 核对各层依据：与直接上游目标、范围及验收一致（本轴 5 分）。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 5 分）。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文/场景/测试声明核对（本轴 4 分）。\",\n      \"suggestion\": \"指向 review/decision workflow 技能与 verify 入口。\"\n    }\n  },\n  \"summary\": \"决策拒绝阶段状态机，对齐 traceability 工作流。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"614a57be-00d1-48c4-9d92-f558d6453381\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7541e0e2ace1a6faaa1a1dbcef500ece3e24c03a6d6397df963af6ca5cd85124\"\n}\n",
+  "recordedAt": "2026-12-07T21:09:55.627Z"
+}

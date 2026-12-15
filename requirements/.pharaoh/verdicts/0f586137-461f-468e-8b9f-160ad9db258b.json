@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "解读保留了工具移除与新建后继续编辑两项目标，并覆盖地图、机械、零件、方法和变量。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "ID、类型和属性依赖载体结构，方法和变量依赖生成的零件 TS；这是根据两种既有视图的职责划定的设计边界。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CarrierTs 声明载体与零件，DeviceTsConverter 分别读取 BeScript 成员和全局变量对象，能够核对两种视图的实际作用范围。"
+    }
+  },
+  "schema": 2,
+  "need": "0f586137-461f-468e-8b9f-160ad9db258b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "85799eaa87aec4e63c35a6b5c7a91a43cb2407882c725fa69495743d680538df"
+}

@@ -1,0 +1,87 @@
+begincodeV2
+private:1
+name:SynchronizeTasks
+params:String day
+lines:
+Datetime now=fun time.datetime()
+Long timestamp=varf Datetime.now.unixTime()
+List queue=fun create.list()
+Dict context=fun create.dict()
+varf Dict.context.insert(String time:var timestamp)
+varf Dict.context.insert(String day:var task_day)
+varf Dict.context.insert(String scopeDay:var day)
+Float count=varf List.task_definitions.count()
+Float index=fun create.float(Float 0)
+Bool looping=fun float.lt(var index:var count)
+while{fun create.bool(var looping)
+  Dict definition=varf List.task_definitions.readDict(var index)
+  Dict params=varf Dict.definition.readDict(String params:Bool 1)
+  String rule=varf Dict.definition.readString(String prototype:Bool 1)
+  String scope=varf Dict.definition.readString(String scope:Bool 1)
+  Long start=varf Dict.definition.readLong(String start:Bool 1)
+  Long end=varf Dict.definition.readLong(String end:Bool 1)
+  Bool active=fun create.bool(Bool 1)
+  if{fun string.equal(var scope:String temporary)
+    Bool started=fun long.gte(var timestamp:var start)
+    Bool beforeEnd=fun long.lt(var timestamp:var end)
+    Bool active=fun bool.and(var started:var beforeEnd)
+  }
+  Bool isDependencies=fun string.equal(var rule:String all_tasks)
+  Bool isStatistic=fun bool.not(var isDependencies)
+  if{fun bool.and(var active:var isStatistic)
+    String statisticKey=act 1101.this.TaskProgressKey(var definition:var day)
+    if{varf Dict.task_states.contains(var statisticKey)
+      Long statistic=varf Dict.task_states.readLong(var statisticKey:Bool 1)
+      Long statisticTarget=varf Dict.params.readLong(String target:Bool 1)
+      if{fun long.gte(var statistic:var statisticTarget)
+        String statisticInstance=act 1101.this.TaskInstanceKey(var definition:var day)
+        act 1101.this.CompleteTask(var statisticInstance:var context:var queue)
+      }
+    }
+  }
+  if{fun bool.and(var active:var isDependencies)
+    String progressKey=act 1101.this.TaskProgressKey(var definition:var day)
+    String instanceKey=act 1101.this.TaskInstanceKey(var definition:var day)
+    Long target=varf Dict.params.readLong(String target:Bool 1)
+    Long progress=fun create.long(Long 0)
+    if{varf Dict.task_states.contains(var progressKey)
+      Long progress=varf Dict.task_states.readLong(var progressKey:Bool 1)
+    }
+    List dependencies=varf Dict.params.readList(String dependencies:Bool 1)
+    Float dependencyCount=varf List.dependencies.count()
+    Float cursor=fun create.float(Float 0)
+    Bool dependencyLoop=fun float.lt(var cursor:var dependencyCount)
+    while{fun create.bool(var dependencyLoop)
+      String dependencyId=varf List.dependencies.readString(var cursor)
+      Dict dependency=fun create.dict()
+      varf Dict.dependency.insert(String id:var dependencyId)
+      varf Dict.dependency.insert(String scope:var scope)
+      varf Dict.dependency.insert(String start:var start)
+      String dependencyKey=act 1101.this.TaskInstanceKey(var dependency:var day)
+      String factKey=fun string.Format1(String fact@1%1:var dependencyKey)
+      if{varf Dict.task_states.contains(var factKey)
+        Dict fact=varf Dict.task_states.readDict(var factKey:Bool 1)
+        Long factTime=varf Dict.fact.readLong(String time:Bool 1)
+        Bool validTime=fun create.bool(Bool 1)
+        if{fun string.equal(var scope:String temporary)
+          Bool factStarted=fun long.gte(var factTime:var start)
+          Bool factBeforeEnd=fun long.lt(var factTime:var end)
+          Bool validTime=fun bool.and(var factStarted:var factBeforeEnd)
+        }
+        Bool matches=act 1101.this.MatchesTaskEvent(var definition:var fact)
+        if{fun bool.and(var validTime:var matches)
+          Long progress=act 1101.this.ApplyDependencyEvent(var definition:var fact:var progressKey)
+        }
+      }
+      varf Float.cursor.addEqual(Float 1)
+      Bool dependencyLoop=fun float.lt(var cursor:var dependencyCount)
+    }
+    if{fun long.gte(var progress:var target)
+      act 1101.this.CompleteTask(var instanceKey:var context:var queue)
+    }
+  }
+  varf Float.index.addEqual(Float 1)
+  Bool looping=fun float.lt(var index:var count)
+}
+act 1101.this.DrainEvents(var queue)
+endcode

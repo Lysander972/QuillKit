@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2ff75098-3344-4767-af27-5909e6d10692",
+    "token": "cf60dd13cebbeabccb4197ce8a0c01f9737f1171346f7c51986c20884b37f1b0",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "3fa4f108f93c789d51d91af39966b0150e4e3c20e105e5ef2c4f826a146fc541",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9cca494128d8e04a57c53ccbebed5405aff69e0319497edeb0d168c2d5efe724",
+    "subjects": [
+      {
+        "id": "2ff75098-3344-4767-af27-5909e6d10692",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "3fa4f108f93c789d51d91af39966b0150e4e3c20e105e5ef2c4f826a146fc541"
+      },
+      {
+        "id": "4bdd185b-9c80-4cf0-824e-b3f2bb1b876d",
+        "type": "source",
+        "relation": "implements",
+        "hash": "98acbee5b10b507cd8cdfefa03db30e3c5a21e92464afd754173bdd3a7acd00d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求只看 setting.json、结构完整否则短路，并描述其他项目卡死。解读落到根文件识别失败即结束服务、禁止目录遍历。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从短路要求推出根文件、内容校验和启动顺序，未把解析器选型写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"只看 setting.json 与结构完整可直接对照上游。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2ff75098-3344-4767-af27-5909e6d10692\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3fa4f108f93c789d51d91af39966b0150e4e3c20e105e5ef2c4f826a146fc541\"\n}\n",
+  "recordedAt": "2026-12-06T17:21:25.957Z"
+}

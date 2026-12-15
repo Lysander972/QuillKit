@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游要求复用 CheckTask 语法树、CheckConfiguration 的 Vitest 配置、独立最小类型项目、原生线程上限和前序阶段调度重任务。设计将整仓类型图交给根 ESLint，类型规则用例用单文件加标准库夹具，覆盖率作为单独 Vitest 重任务并保留增量 tsc。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从语法规则与类型图分离、静态检查与覆盖率分步、浏览器会话复用和 VSIX 解包核对，推导出覆盖率只能由登记入口启动。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "RepositoryTypeScript、LintFixtureProject、ResourceBoundary 与 package.json test:coverage 可核对。Gherkin 中的 Vitest 片段与根脚本完整命令不完全同形。",
+      "suggestion": "把场景中的 test:coverage 命令写成与 package.json 相同的完整命令。"
+    }
+  },
+  "summary": "类型图与覆盖率调度一致，场景命令宜对齐根脚本。",
+  "schema": 2,
+  "need": "0337c33f-c14b-4237-a4f7-baaa75fec796",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "ebaf7ce7c3e2276981c0165793a1b9f5d6fb609a745a45634c4d24c8b00b68d9"
+}

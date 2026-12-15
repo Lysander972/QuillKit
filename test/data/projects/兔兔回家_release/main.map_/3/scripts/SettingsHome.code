@@ -1,0 +1,10 @@
+begincodeV2
+name:SettingsHome
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String settings)
+  act 1101.this.ClearOperations()
+  act 1101.this.LeaveLevel()
+}
+endcode

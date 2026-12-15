@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "981366f5-6239-472e-b204-bdbd1f13be9d",
+    "token": "acab5d46fd6a0430fa3879779684b31dadc9a1685cb5c3c33e74dc6445c0c883",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "ce573bfe4419afd67934ca800a56e824a8d3c1b9",
+      "tree": "ce573bfe4419afd67934ca800a56e824a8d3c1b9",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "f5f666b1992f7d265ffa817cb5a0d7901f842ad5ee4a2d9de7571b24134e101b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "eba5d62fb6a81426692be4e16a21929902da57d5d71b8bd71d4520d6006f4504",
+    "subjects": [
+      {
+        "id": "981366f5-6239-472e-b204-bdbd1f13be9d",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "f5f666b1992f7d265ffa817cb5a0d7901f842ad5ee4a2d9de7571b24134e101b"
+      },
+      {
+        "id": "3d37eca4-235b-4e78-9fb3-3f35501d22ae",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "61d149b91b8ee30d56936e3aa881f867d052b981019383b549fd2d2a8752111b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"方案用现行真实依赖并实现确定性候选扫描和综合排序，维持其直接上游明确的边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"决定复用现行静态解析，选择锁定的有向 Louvain 生成不同粒度，并以 TurboMQ、Jain 指数和双向耦合补足单一图指标。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"锁文件固定 Graphology 和 Louvain。真实仓库重复求解的 JSON 完全一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"981366f5-6239-472e-b204-bdbd1f13be9d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f5f666b1992f7d265ffa817cb5a0d7901f842ad5ee4a2d9de7571b24134e101b\"\n}\n",
+  "recordedAt": "2026-12-11T08:53:43.461Z"
+}

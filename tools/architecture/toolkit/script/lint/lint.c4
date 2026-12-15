@@ -1,0 +1,28 @@
+model {
+  extend toolkit.script {
+    lint = container '脚本静态检查纯计算' {
+      #common
+      description '消费同次结构化输入；ScriptLint 按方法绑定检查 LocalAst 与完整 Context，CallGraphLint 每次对完整分析执行一次跨方法检查，共用具名诊断合同。规则不读取工程、不重新解析或构建调用图、不持有诊断状态。'
+      metadata {
+        testStrategy 'high'
+        floorOpen 'true'
+        sourcePath 'src/toolkit/script/lint'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/lint/*.ts']
+      }
+    }
+    lint_tests = container '脚本静态检查合同测试' {
+      #test
+      description '以真实解析、完整零件 Context 和调用分析验证规则结果、来源定位、多绑定作用域与静态递归闭环，核对动态及歧义候选不产生递归诊断。'
+      metadata { sourcePath 'test/modules/toolkit-lint' directLifecycle 'pure' aggregateLifecycle 'pure' files ['test/modules/toolkit-lint/*.test.ts'] }
+    }
+    lint_test_support = container '纯检查结构化测试输入' {
+      #common
+      description '复用正式解析器和分析器构造共享源码及多零件绑定；只持有测试所需的显式工程模型。'
+      metadata { sourcePath 'test/modules/toolkit-lint-fixtures' directLifecycle 'pure' aggregateLifecycle 'pure' files ['test/modules/toolkit-lint-fixtures/*.ts'] }
+    }
+  }
+}

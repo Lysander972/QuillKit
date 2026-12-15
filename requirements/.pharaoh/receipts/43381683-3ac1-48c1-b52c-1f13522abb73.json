@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "43381683-3ac1-48c1-b52c-1f13522abb73",
+    "token": "cc428df1dddcf753750f3e476f2a6d3f6ec36fef25e8f3a178806200245404c1",
+    "snapshot": {
+      "head": "d639c1882291097530a48410393f71425e3e59b3",
+      "index": "50dc85e0ffed2d594c6c8c9bd8a23a660b9268fa",
+      "tree": "50dc85e0ffed2d594c6c8c9bd8a23a660b9268fa",
+      "parents": [
+        "d639c1882291097530a48410393f71425e3e59b3"
+      ]
+    },
+    "fingerprint": "db6a166ed72b62680d2607d08ff44575726ce44ad5475bda75f9efecea274222",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3a029f6ed90326e419055ad6e52702bdeca366699ea40b89755a6dc7af3b36c9",
+    "subjects": [
+      {
+        "id": "43381683-3ac1-48c1-b52c-1f13522abb73",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "db6a166ed72b62680d2607d08ff44575726ce44ad5475bda75f9efecea274222"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"摘录逐字保留官方规范要求、参考格式和待纠正的原有格式。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"两个示例连同用户对照说明入图，读者能直接识别采用官方实现和纠正自定义前缀的要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"当前消息给出实际日志行、期望格式与选型限制，三项均可在摘录中定位。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"43381683-3ac1-48c1-b52c-1f13522abb73\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"db6a166ed72b62680d2607d08ff44575726ce44ad5475bda75f9efecea274222\"\n}\n",
+  "recordedAt": "2026-12-10T05:10:24.953Z"
+}

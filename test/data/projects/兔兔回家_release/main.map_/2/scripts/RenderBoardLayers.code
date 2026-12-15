@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:RenderBoardLayers
+params:Dict runtimeLevel,Dict context
+lines:
+act 1101.this.RenderSceneLayer(var context:var runtimeLevel:String terrain)
+act 1101.this.RenderSceneLayer(var context:var runtimeLevel:String obstacle)
+act 1101.this.RenderSceneLayer(var context:var runtimeLevel:String gadget)
+act 1101.this.RenderSceneLayer(var context:var runtimeLevel:String goal)
+act 1101.this.RenderSceneLayer(var context:var runtimeLevel:String marker)
+endcode

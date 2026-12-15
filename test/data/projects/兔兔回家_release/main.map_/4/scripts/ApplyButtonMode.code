@@ -1,0 +1,9 @@
+begincodeV2
+name:ApplyButtonMode
+params:Canvas canvas,String root
+lines:
+act 1101.this.ApplyUiSurface(var canvas:var root)
+String path=fun string.Format1(String %1/Surface:var root)
+UIRect surface=varf Canvas.canvas.readUIRect(var path)
+act 1101.this.ReleaseSurface(var surface)
+endcode

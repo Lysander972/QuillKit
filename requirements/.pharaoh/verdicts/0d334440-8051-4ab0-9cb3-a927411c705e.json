@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "下游检视、批次共享全文、逐字摘录、对象级锚定与审计收敛/保留原话两条解读完全对齐，未扩大多跳或全量绑定义务。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "候选对比（文件汇集 vs 结构化对象）、token 成本与一次性令牌推导完整，要求与设计选择区分明确。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "决策陈述与 review audit/record CLI 及技能正文一致；行为由 requirements review 测试证明。",
+      "suggestion": "点名 pharaoh verdict/receipt 校验测试 need。"
+    }
+  },
+  "summary": "检视范围决策与审计原则解读一致。",
+  "schema": 2,
+  "need": "0d334440-8051-4ab0-9cb3-a927411c705e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "7effb85003f99acf36b2b7a50c9adf7d2366add6f0c88ec7545758b700afc11c"
+}

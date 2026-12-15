@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "431b6175-ad76-4577-8437-482f9e5685d5",
+    "token": "48de76a2b7fedcda65b553c554749d057c365188d96e40d399f215410135d745",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "53c05ac89d6dbcd0555490584589b94ed85acf3b902b43ba38ab2160bbd8bd88",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fe80d943f25575116fe1fd029bf3540f8079d7f2018d6a585aba4719fe9bf2b6",
+    "subjects": [
+      {
+        "id": "431b6175-ad76-4577-8437-482f9e5685d5",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "53c05ac89d6dbcd0555490584589b94ed85acf3b902b43ba38ab2160bbd8bd88"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话要求验证独立 Canvas、新版 Curve 及其他新定义类型在视图中的读写。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把测试框架写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"431b6175-ad76-4577-8437-482f9e5685d5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"53c05ac89d6dbcd0555490584589b94ed85acf3b902b43ba38ab2160bbd8bd88\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.213Z"
+}

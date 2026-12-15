@@ -1,0 +1,9 @@
+begincodeV2
+name:CancelRestart
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String restart_confirm)
+  act 1101.this.FinishOperation()
+}
+endcode

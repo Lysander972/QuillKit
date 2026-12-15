@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现描述候选前取写许可、按依赖分组写入及下一批之前等待，与上游队列设计逐项一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "EntityChange 正文装载与全量 revision 复核、ProjectFiles 缓存版本复核分别解释减少读工作量的前提。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "现有 MCP 测试通过真实 Host/Client 检查修改结果、写入量及排队，正文列出的阶段统计与实现测量位置可对应。"
+    }
+  },
+  "schema": 2,
+  "need": "1b1754d8-2931-4ee1-9427-ed2e1ac112b0",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "bdf2f9db23a0e0e7da0c5d341e375fa4d2fbaf0baf491dde282ce965c09e5a13"
+}

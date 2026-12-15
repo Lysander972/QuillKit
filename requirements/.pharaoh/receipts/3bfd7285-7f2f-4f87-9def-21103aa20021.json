@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "3bfd7285-7f2f-4f87-9def-21103aa20021",
+    "token": "fd70110f14b2281872bc674e7a9178ff47c34d9b080334938116db6331bc3f15",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "792d89f6a36f39dd14342f7e6f8410eca5d9cfb9d9a11c476739f66565b8656d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b936f75f0f7b45017249f39a0c8cf9a7a43ccc113538cbd082bf9dc06cead843",
+    "subjects": [
+      {
+        "id": "3bfd7285-7f2f-4f87-9def-21103aa20021",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "792d89f6a36f39dd14342f7e6f8410eca5d9cfb9d9a11c476739f66565b8656d"
+      },
+      {
+        "id": "3ea13640-e5f8-4132-901f-6844e74f5aa5",
+        "type": "source",
+        "relation": "implements",
+        "hash": "30d57723efd03aefeb10756f7cb69d2aae3f0d2f42b22c7800f3a0c9fc17bb0c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策完整承接用户原话：IOC 禁手搓 new、无状态禁 new，并保留值对象与 AST 节点构造例外。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从 Scope 唯一所有权到 LikeC4 模块生命周期的取舍在正文可回溯。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"architecture_files_rules 与 LikeC4 生命周期元数据、ESLint/架构门禁可验证约束。\"\n    }\n  },\n  \"summary\": \"受管服务仅工厂构造，无状态禁止 new。\",\n  \"schema\": 2,\n  \"need\": \"3bfd7285-7f2f-4f87-9def-21103aa20021\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"792d89f6a36f39dd14342f7e6f8410eca5d9cfb9d9a11c476739f66565b8656d\"\n}\n",
+  "recordedAt": "2026-12-07T20:42:05.896Z"
+}

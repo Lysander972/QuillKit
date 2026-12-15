@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证正文逐项对应实现的源码诊断、配置漂移、受管依赖启动和 Windows 运行时边界，验收覆盖正常执行和失败结果。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "ESLint 运行实际规则，pnpm 使用真实生命周期；独立 Node 通过默认与具名导入覆盖同步和异步接口，原生参数重载用真实 Node 执行结果验收。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "定向测试 12 项全部通过，pnpm 嵌套返回 stderr 与退出码 7，cmd 请求返回 1，shell 与绝对 cmd 路径在启动前抛出指定错误；Stryker 实际清理 worker，静态规则有正反例。"
+    }
+  },
+  "schema": 2,
+  "need": "5fd5d6af-5e6b-4803-9aa1-638889a57606",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "041884cd4e940b157a7d5f8cbed992b90d81420b75d80198d90365403447f65a"
+}

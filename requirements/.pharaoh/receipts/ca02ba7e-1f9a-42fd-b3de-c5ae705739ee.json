@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ca02ba7e-1f9a-42fd-b3de-c5ae705739ee",
+    "token": "87846b9229fba5e9a9206cd6ef77ccec9c2acf3e3215de901e87815ddd2705ca",
+    "snapshot": {
+      "head": "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2",
+      "index": "0c003f53360e58668aaa933ca12053649cfb3d8d",
+      "tree": "0c003f53360e58668aaa933ca12053649cfb3d8d",
+      "parents": [
+        "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2"
+      ]
+    },
+    "fingerprint": "eacf532c9ecd3bea5c9c931db9396e3d1131b38b24df5f515d0b0be05f666d5d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "031c36a79172030c79f476d0eb95dd5d43c96d8900da0a68774d8c62864e4176",
+    "subjects": [
+      {
+        "id": "ca02ba7e-1f9a-42fd-b3de-c5ae705739ee",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "eacf532c9ecd3bea5c9c931db9396e3d1131b38b24df5f515d0b0be05f666d5d"
+      },
+      {
+        "id": "3a56da01-d0fa-42ee-aa5b-f252e2f4664c",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "23d3a5ad772091f5be818601a27ad6205d184f84f8863b9ebf7da9a23b9c2a51"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"迁移解读规定唯一 Host Scope、文件事实归实体、视图由 Host 交付，决定逐一指定 WorkspaceUpdates、ProjectEntities、Views 和 Preview 的职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以状态归属分配职责使工作区写请求和监听保持同次交付顺序，复用服务也保留独立计算与资产所有权。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文连接 0a3fd25a 的实际 MCP 调用和磁盘结果，Host 生命期验证通过真实监听、取消和关闭确认工作区边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ca02ba7e-1f9a-42fd-b3de-c5ae705739ee\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"eacf532c9ecd3bea5c9c931db9396e3d1131b38b24df5f515d0b0be05f666d5d\"\n}\n",
+  "recordedAt": "2026-12-09T18:43:19.053Z"
+}

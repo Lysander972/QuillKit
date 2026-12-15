@@ -1,0 +1,12 @@
+diff --git a/dist/node/chunks/config.js b/dist/node/chunks/config.js
+--- a/dist/node/chunks/config.js
++++ b/dist/node/chunks/config.js
+@@ -2227,7 +2227,7 @@ function optimizeSafeRealPathSync() {
+ 			return;
+ 		}
+ 	}
+-	exec("net use", (error$1, stdout) => {
++	execFile("net.exe", ["use"], { windowsHide: true, detached: false }, (error$1, stdout) => {
+ 		if (error$1) return;
+ 		const lines = stdout.split("\n");
+ 		for (const line of lines) {

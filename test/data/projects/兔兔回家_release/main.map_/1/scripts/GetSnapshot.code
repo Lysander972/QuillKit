@@ -1,0 +1,28 @@
+begincodeV2
+name:GetSnapshot
+return:Dict snapshot
+lines:
+Dict snapshot=varf Dict.level_state.clone()
+List savedHistory=varf List.history.clone()
+varf Dict.snapshot.insert(String history:var savedHistory)
+Long snapshotRevision=fun create.long(var revision)
+varf Dict.snapshot.insert(String revision:var snapshotRevision)
+String phase=varf Dict.snapshot.readString(String phase:Bool 1)
+Bool canPlay=fun string.equal(var phase:String playing)
+Bool canRestart=act 1101.this.CanEndLevel()
+Bool canLeave=fun create.bool(var canRestart)
+Bool canUndo=act 1101.this.CanUndoMove()
+Bool canRevive=act 1101.this.CanReviveLevel()
+varf Dict.snapshot.insert(String canPlay:var canPlay)
+Bool canPredict=fun create.bool(Bool 0)
+Long target=varf Dict.level_state.readLong(String selectedTarget:Bool 1)
+Bool hasTarget=fun long.gte(var target:Long 0)
+if{fun bool.and(var canPlay:var hasTarget)
+  Bool canPredict=varf Dict.level_state.readBool(String guideEnabled:Bool 1)
+}
+varf Dict.snapshot.insert(String canPredict:var canPredict)
+varf Dict.snapshot.insert(String canRevive:var canRevive)
+varf Dict.snapshot.insert(String canRestart:var canRestart)
+varf Dict.snapshot.insert(String canLeave:var canLeave)
+varf Dict.snapshot.insert(String canUndo:var canUndo)
+endcode

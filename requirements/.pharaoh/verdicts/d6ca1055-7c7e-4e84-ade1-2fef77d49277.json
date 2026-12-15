@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验收覆盖点号、普通及嵌套首赋、禁用、条件、返回槽和真正写回，和实现列出的职责相符。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "遍历官方 AST 验证声明和访问，编辑生成视图再校验写回，能分别检出结构退化与来源错误。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "普通返回槽的断言已在修复前复现失败。Host 覆盖拆行拒绝、循环条件编辑和落盘全文。"
+    }
+  },
+  "schema": 2,
+  "need": "d6ca1055-7c7e-4e84-ade1-2fef77d49277",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "cdf183e780349435cf9b668f58b60c1b67fd5318ff9ed5e39dfdfe90c62fdee3"
+}

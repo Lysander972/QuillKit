@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游要求唯一 PatchMatcher 的分阶段匹配和测试区精确模式。设计按阶段匹配，测试区 exact，replaceAll 只走换行投影，模块属 mcp.logic。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从只读编辑集合和 UTF-16 偏移推出失败即终止整组；模糊多命中与零命中同样拒绝猜测。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "PatchRanges.match 的 exact 与 replaceAll 可核对。patch-matching.test.ts 断言 offsets [2,6]、Unicode 多候选空偏移、CRLF 顺序替换。ToolkitMcp 测试路径传入 exact true。"
+    }
+  },
+  "summary": "补丁匹配设计与失败边界测试一致。",
+  "schema": 2,
+  "need": "04e5ecd4-cc76-43a5-b4a8-8344b5c15d66",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5e79be2143a9b91793b531adf75a55ae7ebd5546e57ecbc3c4a299d11889f7f3"
+}

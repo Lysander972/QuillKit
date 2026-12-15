@@ -1,0 +1,35 @@
+model {
+  extend toolkit.assets.remote {
+    config = container '配置来源抽象与实现' {
+      description '定义只读配置来源合同；默认值由前端原生配置声明。'
+      logic = container '只读配置来源' {
+        #common
+        description '提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。'
+        metadata {
+          sourcePath 'src/toolkit/assets/remote/config'
+          boundedContext 'assets'
+          domainLayer 'infrastructure'
+          directLifecycle 'pure'
+          aggregateLifecycle 'pure'
+          files ['src/toolkit/assets/remote/config/*.ts']
+        }
+      }
+      tests = container '配置来源测试' {
+        #test
+        description '验证配置读取与原生前端来源；不复制默认值来源。'
+        metadata {
+          sourcePath 'test/modules/toolkit-config'
+          directLifecycle 'pure'
+          aggregateLifecycle 'pure'
+          files ['test/modules/toolkit-config/*.ts']
+        }
+      }
+    }
+  }
+  extend toolkit.assets.remote.config.logic {
+    assets = container '公开参数与调用边界凭据' {
+      description '显式选定 Comfy 提供者、公开端点及生产工作流。凭据端口仅向对应执行边界交付当次凭据。组合根以 Option 表达未启用。日志和任务结果只接收公开事实。'
+      metadata { interfaces ['src/toolkit/assets/remote/config/AssetGenerationConfig.ts#AssetGenerationConfig'] signatures ['src/toolkit/assets/remote/config/AssetCredentials.ts#AssetCredentials.read'] }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+model {
+  extend toolkit.script {
+    semantic = container '语义装配' {
+      #common
+      description '由实体层单侧调用的无状态纯装配：SdkDocument 从版本化 JSON 装配平台语义，并以同一组签名生成带说明的 TypeScript 声明。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。部署资源读取归宿主组合根，工程读取和依赖基准归实体层。'
+      metadata {
+        sourcePath 'src/toolkit/script/semantic'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/semantic/*.ts']
+      }
+    }
+  }
+}

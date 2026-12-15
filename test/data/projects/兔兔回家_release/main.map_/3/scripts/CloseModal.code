@@ -1,0 +1,11 @@
+begincodeV2
+name:CloseModal
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+Bool signInput=act 1101.this.CanUseSignPanel()
+Bool __n_2=fun string.equal(var operation:String activity)
+if{fun bool.or(var signInput:var __n_2)
+  act 1101.this.FinishOperation()
+}
+endcode

@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "ccad0e64-fbc8-47db-9c1e-5fe0cfd1271f",
+    "token": "3dd17a901d48b7bde227b6b995d1762530cd01101ccb80783137abc8cc553246",
+    "snapshot": {
+      "head": "19feea677b76ddb7aa3c42271093937f832c6d44",
+      "index": "341537b5b762972598288ed237a810459f57ac29",
+      "tree": "341537b5b762972598288ed237a810459f57ac29",
+      "parents": [
+        "19feea677b76ddb7aa3c42271093937f832c6d44",
+        "9bb128564ab23f66e926e65c4fdd92cd1fb6f7b6"
+      ]
+    },
+    "fingerprint": "8d14e44c05a7b4c01145f5d53772ba18134b81d2052cb867c87987816dc6e164",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "ec60127e1ce978213404d5e95f5bd90538620688de378ef8a9ff0a830d982c70",
+    "subjects": [
+      {
+        "id": "ccad0e64-fbc8-47db-9c1e-5fe0cfd1271f",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "8d14e44c05a7b4c01145f5d53772ba18134b81d2052cb867c87987816dc6e164"
+      },
+      {
+        "id": "a247735a-08bc-450b-af21-34e992b667e4",
+        "type": "design",
+        "relation": "implements",
+        "hash": "70001d33a21b44adaada8c3cda372aa6d0bcd714b4a03cb87d71c1d01577dce2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现承接上游的包形状、源码可达性、跨容器公开边界、环与依赖预算，各职责落于正式检查入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"dependency-cruiser 负责真实导入和原生可达规则，包清单由工作区快照读取，Graphlib 负责源码容器与组件归并后的环，依赖职责清楚。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckArchitectureFiles 对 src 顶层目录核对 package.json，ArchitectureBehaviorSteps 通过真实别名导入和脱离入口环组检查可达性与公开文件边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ccad0e64-fbc8-47db-9c1e-5fe0cfd1271f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8d14e44c05a7b4c01145f5d53772ba18134b81d2052cb867c87987816dc6e164\"\n}\n",
+  "recordedAt": "2026-12-11T11:16:35.239Z"
+}

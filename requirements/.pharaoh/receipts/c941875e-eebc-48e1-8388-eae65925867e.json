@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "c941875e-eebc-48e1-8388-eae65925867e",
+    "token": "ecc62a8b7a818b3bc60da531b814c0156534a74d90ab07d5132384a6b203a029",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "4b076b08db68e0b6adb86c8050475889be128fe6",
+      "tree": "4b076b08db68e0b6adb86c8050475889be128fe6",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "3a1defddde8eb31403fbb12702275512b3087ec35eba6ad904694fd369944fbd",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "be746d44ba625df7617bdcf66eb6f18c3ba1f7decf6808bf87424f220b047350",
+    "subjects": [
+      {
+        "id": "c941875e-eebc-48e1-8388-eae65925867e",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "3a1defddde8eb31403fbb12702275512b3087ec35eba6ad904694fd369944fbd"
+      },
+      {
+        "id": "7c500cde-0528-4bf7-8b7f-149abf17d235",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "4174a67a356f8dc651edbfae928ffc666bd8f6d6e93552c3dcdc663ef4fa65bc"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"CI 只传输工具原生缓存，输入失效判断由工具负责，符合上游对转换缓存和产物归档的分工。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"测试和覆盖率仍要执行，mise 按实际输入输出和锁做构建复用，归档容量有界，系统及架构参与隔离。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"已核对 CI 的 tsc、eslint、vitest 与 mise 路径和根任务锁，正式场景验证完整产物跳过、缺失恢复及输入变更局部重建。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c941875e-eebc-48e1-8388-eae65925867e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3a1defddde8eb31403fbb12702275512b3087ec35eba6ad904694fd369944fbd\"\n}\n",
+  "recordedAt": "2026-12-13T13:55:58.282Z"
+}

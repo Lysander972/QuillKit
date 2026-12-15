@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "314adc9b-72b7-4407-8ab7-1f22f1d8df67",
+    "token": "f2ae6efd443384df952095982f26df7ad5ab3d8b7ac715f7174599192128cb0c",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "16c66a41adfa95a7dbf66713b317c734a31fc751c0ef54c29e2800e413ecaba2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9ab25cfb841c66e372816d91b00fc1878c327870cc95ee64ad4f5fee1f275f7a",
+    "subjects": [
+      {
+        "id": "314adc9b-72b7-4407-8ab7-1f22f1d8df67",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "16c66a41adfa95a7dbf66713b317c734a31fc751c0ef54c29e2800e413ecaba2"
+      },
+      {
+        "id": "c284befd-d6b5-4a92-ae6a-1269a45ccea6",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "218d8a3e9c570ae83454620c3c06e596a11c62dcbfdffa0d8bf8a9bc81c58be4"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证正文逐项对应上游 RuntimePerformance 的阶段聚合、Worker 耗时与侧栏投递；implements 关系范围一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"四条测试文件与上游采集边界一一对应，工作线程顺序与取消场景在 verification 正文有独立说明。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"host-invocations、workspace_compute、invocations、sidebar 测试均在仓内存在，断言 performance 字段、三种终态与有界历史及侧栏阶段刷新。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"314adc9b-72b7-4407-8ab7-1f22f1d8df67\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"16c66a41adfa95a7dbf66713b317c734a31fc751c0ef54c29e2800e413ecaba2\"\n}\n",
+  "recordedAt": "2026-12-07T20:26:31.592Z"
+}

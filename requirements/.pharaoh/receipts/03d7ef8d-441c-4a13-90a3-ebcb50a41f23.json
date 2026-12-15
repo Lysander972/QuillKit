@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "03d7ef8d-441c-4a13-90a3-ebcb50a41f23",
+    "token": "c76e1ec0bd29aaafef2758a8223a893f4be7cc6655ccba121d0e534e45f0fd28",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "e505e7fb63944af1b1f9ba1b9fa0886ea7a69418",
+      "tree": "e505e7fb63944af1b1f9ba1b9fa0886ea7a69418",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "343e82a0bbef2d0e2b99b8dc3cb59ca79b533358589d4ca2848a01bdd7757861",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a3ac7216b1d44e4cf706d8c36f1362b5803a1e2d644b30b6101bd3b783b865cc",
+    "subjects": [
+      {
+        "id": "03d7ef8d-441c-4a13-90a3-ebcb50a41f23",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "343e82a0bbef2d0e2b99b8dc3cb59ca79b533358589d4ca2848a01bdd7757861"
+      },
+      {
+        "id": "89cc9b90-19ab-4559-9a02-07c21d86d80b",
+        "type": "design",
+        "relation": "implements",
+        "hash": "4614b2712256f5b31c2eb22cb83a1d22f9ed1dedb2fd782f37de71b576f76df2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"CheckDuplication 使用声明的词法默认阈值、归一化选项、Git 受检基线、局部豁免和独立词表检查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"扫描入口用同一投影路径建立基线并扫描当前源码。测试场景调用同一个 run 入口，以真实 Git 空历史触发零基线路径。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"绑定的 CheckDuplication.run、DuplicateKnowledge.scan 和 DuplicationTest 对应主行为。定向测试全部通过，BDD 两次真实扫描分别得到零复制和一对精确复制。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"03d7ef8d-441c-4a13-90a3-ebcb50a41f23\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"343e82a0bbef2d0e2b99b8dc3cb59ca79b533358589d4ca2848a01bdd7757861\"\n}\n",
+  "recordedAt": "2026-12-06T20:48:08.792Z"
+}

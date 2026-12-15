@@ -1,0 +1,24 @@
+begincodeV2
+private:1
+name:PushSolutionReplay
+lines:
+Float appliedFloat=varf List.solution_replay_boards.count()
+Float appliedFloat=fun float.minus(var appliedFloat:Float 1)
+Dict currentBoard=varf List.solution_replay_boards.readDict(var appliedFloat)
+Dict working=varf Dict.currentBoard.clone()
+Dict action=varf List.solution_replay_actions.readDict(var appliedFloat)
+Long targetId=varf Dict.action.readLong(String targetId:Bool 1)
+Long direction=varf Dict.action.readLong(String direction:Bool 1)
+Dict layers=varf Dict.working.readDict(String layers:Bool 1)
+Dict unitsLayer=varf Dict.layers.readDict(String unit:Bool 1)
+List units=varf Dict.unitsLayer.readList(String items:Bool 1)
+Float targetIndex=varf Long.targetId.toFloat()
+Bool recordScene=fun create.bool(Bool 1)
+Dict outcome=act 1101.this.ResolveMove(var working:var targetId:var direction:var recordScene)
+Dict target=varf List.units.readDict(var targetIndex)
+String targetType=varf Dict.target.readString(String type:Bool 1)
+String kind=fun create.string(String success)
+Dict event=act 1101.this.MoveEvent(var outcome:var targetId:var targetType:var kind:var target)
+varf List.solution_replay_boards.add(var working)
+varf List.solution_replay_events.add(var event)
+endcode

@@ -1,0 +1,12 @@
+begincodeV2
+private:1
+name:PrepareLevelBoard
+params:Long levelId
+return:Dict board
+lines:
+Dict board=fun create.dict()
+String sourceText=fun readExcel2_String(var levelId:String 原文:String 关卡数据)
+varf Dict.board.fromJson(var sourceText)
+act 1101.this.ConfigureGrassLayout(var board)
+act 1101.this.InitializeBoardRuntime(var board)
+endcode

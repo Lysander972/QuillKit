@@ -1,0 +1,21 @@
+[
+ ApplyUiText
+ ApplyPrimaryButtonState
+ ApplyUiSurface
+ PressSurface
+ ReleaseSurface
+ ApplyButtonMode
+ ApplyButtonsMode
+ InitWindow
+ UpdateWindow
+ InitBackdrop
+ UpdateBackdrop
+ MotionEffectTime
+ BuildMotionProfile
+ SampleMotionRamp
+ MotionTravelTime
+ MotionTravelDistance
+ BuildMotionTimeline
+ SampleMotionTimeline
+ FitCoverBackground
+]

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游要求保留语言、视图和分析四份原文并给出唯一解读。设计逐项落实相同 Git blob、单一 toctree 与归属导航，并把业务行为留在能力域。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "Git 原生字节验证保全来源，Sphinx-Needs 与 LikeC4 分别承担导航关系和架构职责；迁移不需要重复绑定业务对象。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "迁移提交 7e44c83a 的 Hjson、BeScript、Canvas 及分析四份原文均为 R100。Git 场景验证迁移前后可读取带缩进及末尾空行的准确原文，严格构图读取迁移后来源。"
+    }
+  },
+  "schema": 2,
+  "need": "d1d9a2e4-b398-4502-9b06-f8324961776a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "312f5216ad66637522216257a921a82fac14dce6c117aee190eac1e01b562106"
+}

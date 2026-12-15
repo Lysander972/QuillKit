@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9fd2f69f-6adb-493a-b05b-21a8e268cd5a",
+    "token": "282a7f6b05f79c42933ba99ac82c752924b0704cd244193397b58a172a99f140",
+    "snapshot": {
+      "head": "48c087c6855325b5a0eb739f1c22c8fc0c5535bd",
+      "index": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "tree": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "parents": [
+        "48c087c6855325b5a0eb739f1c22c8fc0c5535bd"
+      ]
+    },
+    "fingerprint": "2b04a32fe80c57d00b7bbaecc7bfcaaa8770cb478d06f1851fba77af6adc42e6",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "cc81f9b3e3092a141573da4f6f2682f4fd801a94a39737510275708537756090",
+    "subjects": [
+      {
+        "id": "9fd2f69f-6adb-493a-b05b-21a8e268cd5a",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "2b04a32fe80c57d00b7bbaecc7bfcaaa8770cb478d06f1851fba77af6adc42e6"
+      },
+      {
+        "id": "791b94a8-acbd-4647-a8d2-1941270cf974",
+        "type": "source",
+        "relation": "implements",
+        "hash": "933ac335a507be117a1b644797c40776a3fbab9b37cf45e5d058f664278b6c98"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"平台与产品命名分开，IDE 打开游戏工程，按仓库根构建并针对三个宿主安装，覆盖原文。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"由用户使用路径区分安装地点和工程识别地点，将可直接使用的任务提示放在首页。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"README 与使用指南采用相同的工程定位说明，首页分开公共构建、三种安装和任务示例。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9fd2f69f-6adb-493a-b05b-21a8e268cd5a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2b04a32fe80c57d00b7bbaecc7bfcaaa8770cb478d06f1851fba77af6adc42e6\"\n}\n",
+  "recordedAt": "2026-12-15T08:28:45.835Z"
+}

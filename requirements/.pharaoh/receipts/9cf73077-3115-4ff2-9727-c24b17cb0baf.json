@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9cf73077-3115-4ff2-9727-c24b17cb0baf",
+    "token": "5e48a6dc4dcc691858236357f4e6652248c7ce3e31c89ad9fcecc53dbbf4a4ee",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "78530cf555725260784d6eeaff247785ad4dfcfdfc07ae54e63159514b5c7cb9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "02828fb6a712be121bc8dc44cb2442a22909deb885fad34d2aedaee7a8a6fa56",
+    "subjects": [
+      {
+        "id": "9cf73077-3115-4ff2-9727-c24b17cb0baf",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "78530cf555725260784d6eeaff247785ad4dfcfdfc07ae54e63159514b5c7cb9"
+      },
+      {
+        "id": "76f1bd1c-b8c0-4e16-a9cf-019c665c5233",
+        "type": "design",
+        "relation": "implements",
+        "hash": "3e65215cb8aaf160e58fa782e2dbc4d77b5c6585ae86a9dc832346520eebeeda"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原生监听、到期合并、错误重新订阅与工作区释放对应同一作用域的设计。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"路径批次通过 refreshSerial 交给实体版本比较，未变树保留原代，实际派生差异重用本代产物。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ProjectWatcher.close 对应的异步释放清除计时器并关闭句柄，WorkspaceUpdates.watch 捕获错误后继续消费，实体、更新及 Host 回归通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9cf73077-3115-4ff2-9727-c24b17cb0baf\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"78530cf555725260784d6eeaff247785ad4dfcfdfc07ae54e63159514b5c7cb9\"\n}\n",
+  "recordedAt": "2026-12-13T17:56:32.736Z"
+}

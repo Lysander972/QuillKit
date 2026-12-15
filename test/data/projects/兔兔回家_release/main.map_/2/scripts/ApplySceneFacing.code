@@ -1,0 +1,21 @@
+begincodeV2
+private:1
+name:ApplySceneFacing
+params:Dict entity,Bool mirror
+lines:
+Dict resource=varf Dict.entity.readDict(String resource:Bool 1)
+Bool exists=varf Dict.resource.readBool(String exists:Bool 1)
+if{fun create.bool(var exists)
+  UISpine spine=varf Dict.entity.readUISpine(String spine:Bool 1)
+  varf UISpine.spine.SetMirror(var mirror:Bool 0)
+  Vector3 basePosition=varf Dict.entity.readVector3(String spinePosition:Bool 1)
+  Float offsetX=varf Vector3.basePosition.x()
+  Float offsetY=varf Vector3.basePosition.y()
+  Float offsetZ=varf Vector3.basePosition.z()
+  if{fun create.bool(var mirror)
+    Float offsetX=fun float.multiply(var offsetX:Float -1)
+  }
+  Vector3 spinePosition=fun creatVariable.Vector3(var offsetX:var offsetY:var offsetZ)
+  varf UISpine.spine.setCanvasPos(var spinePosition)
+}
+endcode

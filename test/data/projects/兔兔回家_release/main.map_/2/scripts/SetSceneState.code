@@ -1,0 +1,137 @@
+begincodeV2
+private:1
+name:SetSceneState
+params:Dict entity,String requestedState,String requestedTransition,Bool requestedMirror
+lines:
+String state=fun create.string(var requestedState)
+String transition=fun create.string(var requestedTransition)
+String current=varf Dict.entity.readString(String state:Bool 1)
+String resting=varf Dict.entity.readString(String restingState:Bool 1)
+Bool transient=varf Dict.entity.readBool(String transient:Bool 1)
+String lifetime=varf Dict.entity.readString(String lifetime:Bool 1)
+Bool motionActive=varf Dict.entity.readBool(String motionActive:Bool 1)
+Bool retiring=fun string.equal(var lifetime:String retiring)
+Bool play=fun create.bool(Bool 0)
+Bool restart=fun create.bool(Bool 0)
+Bool movingTransition=fun string.equal(var transition:String motion)
+if{fun string.equal(var transition:String rest)
+  String resting=fun create.string(var state)
+  varf Dict.entity.insert(String restingState:var resting)
+  Bool busy=fun bool.or1(var transient:var motionActive:var retiring)
+  Bool play=fun bool.not(var busy)
+}
+if{fun bool.not(var retiring)
+  if{fun string.equal(var transition:String action)
+    if{fun bool.not(var motionActive)
+      Bool play=fun create.bool(Bool 1)
+      Bool restart=fun create.bool(Bool 1)
+    }
+  }
+  if{fun string.equal(var transition:String scheduledAction)
+    Bool play=fun create.bool(Bool 1)
+    Bool restart=fun create.bool(Bool 1)
+  }
+  if{fun create.bool(var movingTransition)
+    Bool restart=fun bool.not(var motionActive)
+    Bool motionActive=fun create.bool(Bool 1)
+    varf Dict.entity.insert(String motionActive:var motionActive)
+    Bool play=fun create.bool(Bool 1)
+  }
+  if{fun string.equal(var transition:String retire)
+    String lifetime=fun create.string(String retiring)
+    varf Dict.entity.insert(String lifetime:var lifetime)
+    Bool play=fun create.bool(Bool 1)
+    Bool restart=fun create.bool(Bool 1)
+  }
+}
+Bool settling=fun string.equal(var transition:String settle)
+if{fun bool.and(var settling:var motionActive)
+  Bool motionActive=fun create.bool(Bool 0)
+  varf Dict.entity.insert(String motionActive:var motionActive)
+  String transition=fun create.string(String finish)
+}
+Bool finishing=fun string.equal(var transition:String finish)
+Bool stationary=fun bool.not(var motionActive)
+if{fun bool.and(var finishing:var stationary)
+  Float elapsed=varf Dict.entity.readFloat(String elapsed:Bool 1)
+  Float duration=varf Dict.entity.readFloat(String duration:Bool 1)
+  Bool ended=fun float.gte(var elapsed:var duration)
+  Bool stable=fun bool.not(var transient)
+  if{fun bool.or(var ended:var stable)
+    Bool transient=fun create.bool(Bool 0)
+    varf Dict.entity.insert(String transient:var transient)
+    if{fun create.bool(var retiring)
+      String lifetime=fun create.string(String finished)
+      varf Dict.entity.insert(String lifetime:var lifetime)
+    }
+    if{fun string.equal(var lifetime:String alive)
+      String state=fun create.string(var resting)
+      Bool play=fun create.bool(Bool 1)
+    }
+  }
+}
+Bool idle=fun string.equal(var state:String idle)
+Bool moveX=fun string.equal(var state:String moveX)
+Bool moveY=fun string.equal(var state:String moveY)
+Bool moving=fun bool.or(var moveX:var moveY)
+Bool changed=fun string.notEqual(var current:var state)
+Bool changed=fun bool.or(var changed:var restart)
+Bool switchClip=fun create.bool(Bool 0)
+if{fun bool.and(var play:var changed)
+  varf Dict.entity.insert(String state:var state)
+  Float elapsed=fun create.float(Float 0)
+  Float duration=fun create.float(Float 0.18)
+  Bool loop=fun bool.or(var idle:var moving)
+  Bool occupied=fun string.equal(var state:String occupied)
+  Bool stable=fun bool.or(var loop:var occupied)
+  Bool transient=fun bool.not(var stable)
+  varf Dict.entity.insert(String transient:var transient)
+  if{fun string.equal(var state:String success)
+    String resting=fun create.string(String home)
+    varf Dict.entity.insert(String restingState:var resting)
+  }
+  Dict resource=varf Dict.entity.readDict(String resource:Bool 1)
+  Bool exists=varf Dict.resource.readBool(String exists:Bool 1)
+  if{fun create.bool(var exists)
+    Long sceneId=varf Dict.resource.readLong(String id:Bool 1)
+    String clip=fun readExcel2_String(var sceneId:var state:String 场景资源)
+    UISpine spine=varf Dict.entity.readUISpine(String spine:Bool 1)
+    Bool switchClip=fun create.bool(Bool 1)
+    if{fun create.bool(var moving)
+      Bool currentX=fun string.equal(var current:String moveX)
+      Bool currentY=fun string.equal(var current:String moveY)
+      if{fun bool.or(var currentX:var currentY)
+        String currentClip=fun readExcel2_String(var sceneId:var current:String 场景资源)
+        Bool switchClip=fun string.notEqual(var currentClip:var clip)
+      }
+    }
+    if{fun create.bool(var switchClip)
+      varf UISpine.spine.PlayAnim(var clip:var loop)
+    }
+    Float duration=varf UISpine.spine.AnimDuration()
+  }
+  varf Dict.entity.insert(String elapsed:var elapsed)
+  varf Dict.entity.insert(String duration:var duration)
+}
+Bool updateFacing=fun bool.or(var changed:var movingTransition)
+if{fun bool.and(var play:var updateFacing)
+  Bool currentMirror=varf Dict.entity.readBool(String mirror:Bool 1)
+  Bool mirror=fun create.bool(Bool 0)
+  //移动和停步用路径朝向，待机沿用当前朝向，其余动作使用正面。
+  Bool stopping=fun string.equal(var state:String stop)
+  Bool directional=fun bool.or(var moving:var stopping)
+  if{fun bool.and(var movingTransition:var directional)
+    Bool mirror=fun create.bool(var requestedMirror)
+  }
+  if{fun create.bool(var idle)
+    Bool mirror=fun create.bool(var currentMirror)
+  }
+  Bool facingChanged=fun bool.xor(var mirror:var currentMirror)
+  if{fun create.bool(var facingChanged)
+    varf Dict.entity.insert(String mirror:var mirror)
+  }
+  if{fun bool.or(var switchClip:var facingChanged)
+    act 1101.this.ApplySceneFacing(var entity:var mirror)
+  }
+}
+endcode

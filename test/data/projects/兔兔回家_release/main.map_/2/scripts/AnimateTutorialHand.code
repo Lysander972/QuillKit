@@ -1,0 +1,27 @@
+begincodeV2
+private:1
+name:AnimateTutorialHand
+params:Dict tutorial,Float delta
+lines:
+Long fromCellId=varf Dict.tutorial.readLong(String handFrom:Bool 1)
+Long toCellId=varf Dict.tutorial.readLong(String handTo:Bool 1)
+Float fromCell=varf Long.fromCellId.toFloat()
+Float toCell=varf Long.toCellId.toFloat()
+List cells=varf Dict.live_board.readList(String cells:Bool 1)
+UIRect start=varf List.cells.readUIRect(var fromCell)
+UIRect end=varf List.cells.readUIRect(var toCell)
+Vector3 from=varf UIRect.start.getCanvasPos()
+Vector3 to=varf UIRect.end.getCanvasPos()
+if{fun float.Approximately(var tutorial_hand_time:Float 0)
+  varf UISpine.tutorial_hand.PlayAnim(String ddz_pwdj_ani:Bool 1)
+}
+varf Float.tutorial_hand_time.addEqual(var delta)
+Float duration=varf UISpine.tutorial_hand.AnimDuration()
+Float elapsed=fun float.mod(var tutorial_hand_time:var duration)
+Float motionTime=fun float.minus(var elapsed:Float 0.3)
+Float rate=fun float.division(var motionTime:Float 0.48)
+Float rate=fun float.clamp(var rate:Float 0:Float 1)
+Float progress=fun float.SmoothStep(Float 0:Float 1:var rate)
+Vector3 position=fun vector3.lerp(var from:var to:var progress)
+varf UISpine.tutorial_hand.setCanvasPos(var position)
+endcode

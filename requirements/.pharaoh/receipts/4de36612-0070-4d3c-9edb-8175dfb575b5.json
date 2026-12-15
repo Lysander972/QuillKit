@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "4de36612-0070-4d3c-9edb-8175dfb575b5",
+    "token": "e9a70dee80fc1b9b3fc45f2a6f76ba320cadd351cb1424a4e39e230cb2e08905",
+    "snapshot": {
+      "head": "dc75dfcc3928d4b53a3e2797457321d637262c46",
+      "index": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "tree": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "parents": [
+        "dc75dfcc3928d4b53a3e2797457321d637262c46",
+        "fd9789fb63a283c09955ce617f68ca2228a32550"
+      ]
+    },
+    "fingerprint": "1ce16a8efe95e4ed91f33e48bfb9b7b23a7a638cc6f6b284fa93aa0d6874402e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f36b0dda01ce45a84029baec248aba8fc127a0cd88d19026ba41a90f268fd369",
+    "subjects": [
+      {
+        "id": "4de36612-0070-4d3c-9edb-8175dfb575b5",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "1ce16a8efe95e4ed91f33e48bfb9b7b23a7a638cc6f6b284fa93aa0d6874402e"
+      },
+      {
+        "id": "d11bb092-f62f-43f0-abc2-13bca5391b7f",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "b41150bf39ecd6e1a4c64bfa4ba1a566b5e371bd0a7e617abe92ab4d52c12b96"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"具名异常、实际冲突、编辑匹配和公开 MCP 的验证各自覆盖上游实现的具体边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"版本化读取用外部文件改动触发，补丁偏移以 UTF-16 实际位置断言，公共通道通过真实协议观察。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原生异常 BDD 同时检查允许和拒绝样本，冲突场景保留磁盘字节及分类，回环 MCP 校验失败结果。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4de36612-0070-4d3c-9edb-8175dfb575b5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1ce16a8efe95e4ed91f33e48bfb9b7b23a7a638cc6f6b284fa93aa0d6874402e\"\n}\n",
+  "recordedAt": "2026-12-11T05:08:07.220Z"
+}

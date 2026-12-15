@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "5483c8aa-c2a3-461d-a991-168246217d67",
+    "token": "a0dabf79958f670234474799bcf6f794316293daacaadabc88be6065da87da2f",
+    "snapshot": {
+      "head": "5e7ce5f24700b3769ab0ce59ddfb25a644e016ba",
+      "index": "a472c30d6970b4b3d17649d44fc50b6f8a732469",
+      "tree": "a472c30d6970b4b3d17649d44fc50b6f8a732469",
+      "parents": [
+        "5e7ce5f24700b3769ab0ce59ddfb25a644e016ba"
+      ]
+    },
+    "fingerprint": "6f40458f5bbe7dde823bdc882f87edae1446f7cb3e5b8fdba73993662e688f54",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f9db58fcba0e89c3b04c0f6e34d7b7d77ff9fd54cbfb63bc9350c75e45ec0f51",
+    "subjects": [
+      {
+        "id": "5483c8aa-c2a3-461d-a991-168246217d67",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "6f40458f5bbe7dde823bdc882f87edae1446f7cb3e5b8fdba73993662e688f54"
+      },
+      {
+        "id": "a4fcfc8b-a7ec-45fa-9944-17b22614194f",
+        "type": "design",
+        "relation": "implements",
+        "hash": "29e59cc72c3720708e96098a4b08b2c6f2d229d6e00372ed2d5eadd8866d9024"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实际配置入口执行 TOML 字段和名称检查，文档构建成功后调用同一检查器处理正文。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"名称映射维护条目身份，生成文档结构用于隔离代码及元数据，合并保留已有直接关系。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckConfiguration 与 RequirementsCli 的实际调用以及需求构建输出可定位字段、引用和关系检查。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5483c8aa-c2a3-461d-a991-168246217d67\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6f40458f5bbe7dde823bdc882f87edae1446f7cb3e5b8fdba73993662e688f54\"\n}\n",
+  "recordedAt": "2026-12-11T17:29:08.229Z"
+}

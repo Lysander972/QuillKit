@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "候选只携带读取基准与诊断，工作区的编辑实例拥有实际变更和 Canvas 校验，符合上游准备与提交边界。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "签发者持有候选身份，将外部准备能力和实体事务分离。当前工作区串行提交后再消费重读结果。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "验收用真实 Canvas 检查复制候选被拒绝时源字节不变，签发候选提交后解码得到新的画布名称。"
+    }
+  },
+  "schema": 2,
+  "need": "e65acdef-9082-4cab-aeaf-fa1ba8f8914d",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "22ed29d198d83004eb822b779650ee76216e598d09657c6cc99af1fe1335e187"
+}

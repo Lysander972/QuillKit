@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:HasNextLevel
+params:Long levelId
+return:Bool hasNext
+lines:
+Float indexFloat=varf List.level_ids.find(var levelId)
+Long index=varf Float.indexFloat.toLong()
+Long nextIndex=fun long.add(var index:Long 1)
+Float countFloat=varf List.level_ids.count()
+Long count=varf Float.countFloat.toLong()
+Bool hasNext=fun long.lt(var nextIndex:var count)
+endcode

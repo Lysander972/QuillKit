@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0ae3d4a0-a59a-4f52-9421-69a74fda7a82",
+    "token": "ee0af4287e96531b60918085e27bf8fcad4572cf59b82b7c8e2c849c48f6256d",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "869fe31a8d4b13a9099e618b00010f0a0a3c14e5e8db75f2cf6075621e31afdf",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "0a816e21482194e8cf4e13c4d5d008e06e15bef72797c7fa05d21be9859b0d3c",
+    "subjects": [
+      {
+        "id": "0ae3d4a0-a59a-4f52-9421-69a74fda7a82",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "869fe31a8d4b13a9099e618b00010f0a0a3c14e5e8db75f2cf6075621e31afdf"
+      },
+      {
+        "id": "532d3317-14b2-466b-a510-43fb9f11275d",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "eb6df64d095491ff444f28aec6f5e4e59d646153579d230b8a51012fc44f2ee0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同级 MCP、Pi 和 Host 包与上游解除目录环的选型一致，保留合法单向嵌套。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把目录包含和 pnpm 解析的依赖合并为图，能定位单靠源码导入无法表达的环。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"workspacePackages、workspaceCycles 对应成员及环检查，场景区分同级链接与子包回指。预览依赖 quillkit 解析到同级 frontend。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0ae3d4a0-a59a-4f52-9421-69a74fda7a82\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"869fe31a8d4b13a9099e618b00010f0a0a3c14e5e8db75f2cf6075621e31afdf\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.759Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "声明覆盖、文件、状态初始化与跳过汇总均承接上游实现。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "通过 HTTP MCP 直接观察返回状态、文件字节和跳过位置。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "双视图模式实际校验 Bool、Bytes、Color、严格调用链和跨帧跳过计数。"
+    }
+  },
+  "schema": 2,
+  "need": "edda3251-c348-461f-94ea-2284dd060bdc",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5344d2fc8b9ad32a5bf257f250df6bd557ae2ec0c10c6ad08693fe215b60472f"
+}

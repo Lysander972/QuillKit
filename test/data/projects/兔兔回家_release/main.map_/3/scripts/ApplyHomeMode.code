@@ -1,0 +1,8 @@
+begincodeV2
+private:1
+name:ApplyHomeMode
+lines:
+act 1101./stateless_utils.ApplyUiSurface(var lobby_canvas:String Lobby)
+act 1101./stateless_utils.ApplyUiSurface(var lobby_canvas:String Lobby/LobbyTop/Energy)
+act 1101./stateless_utils.ApplyUiText(var energy_label:Color 84,59,40,255,正文棕)
+endcode

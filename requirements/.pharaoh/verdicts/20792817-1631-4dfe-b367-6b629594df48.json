@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "解读完整对应 source 冻结链条：原文→解读→决策→设计→实现对齐。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先核上游再修本层的顺序与 source 两段一致。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "流程性解读，实践靠检视工作流本身。",
+      "suggestion": "点名 organization.rst 条目。"
+    }
+  },
+  "summary": "逐层核对解读。",
+  "schema": 2,
+  "need": "20792817-1631-4dfe-b367-6b629594df48",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b3af677d6b883203c7c30d040cf051539e2b3c982299c14e064dc225b77e09b5"
+}

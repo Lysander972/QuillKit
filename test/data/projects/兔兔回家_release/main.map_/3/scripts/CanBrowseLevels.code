@@ -1,0 +1,12 @@
+begincodeV2
+private:1
+name:CanBrowseLevels
+return:Bool allowed
+lines:
+String operation=act 1101.this.GetOperation()
+Bool selecting=fun string.equal(var page_state:String level_select)
+Bool noModal=fun string.equal(var operation:String none)
+Bool settled=fun bool.not(var level_transition)
+Bool pageSettled=fun string.equal(var page_transition_kind:String none)
+Bool allowed=fun bool.and2(var selecting:var noModal:var settled:var pageSettled)
+endcode

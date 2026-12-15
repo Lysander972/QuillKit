@@ -1,0 +1,28 @@
+begincodeV2
+private:1
+name:UpdateTaskDay
+return:Datetime now
+lines:
+Datetime now=fun time.datetime()
+Float year=varf Datetime.now.year()
+Float month=varf Datetime.now.month()
+Float day=varf Datetime.now.day()
+String dateKey=fun string.Format3(String %1-%2-%3:var year:var month:var day)
+if{fun string.notEqual(var dateKey:var task_day)
+  String task_day=fun create.string(var dateKey)
+  Datetime task_date=varf Datetime.now.copy()
+  Long sign_selected=varf Float.day.toLong()
+  Long currentTimestamp=varf Datetime.now.unixTime()
+  act 1101.this.RegisterActiveActivities(var currentTimestamp)
+  String loginKey=fun string.Format1(String login@1%1:var dateKey)
+  Bool __n_1=varf Dict.task_states.contains(var loginKey)
+  if{fun bool.not(var __n_1)
+    Bool loggedIn=fun create.bool(Bool 1)
+    varf Dict.task_states.insert(var loginKey:var loggedIn)
+    Dict loginFacts=fun create.dict()
+    act 1101.this.DispatchEvent(String login:var loginFacts:var task_day)
+  }
+  act 1101.this.SynchronizeTasks(var task_day)
+  fun map.localSave()
+}
+endcode

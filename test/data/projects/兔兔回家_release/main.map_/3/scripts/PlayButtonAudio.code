@@ -1,0 +1,5 @@
+begincodeV2
+name:PlayButtonAudio
+lines:
+act 1101.this.PlaySoundAudio(String 按钮按键系统音.ogg:String ui)
+endcode

@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "source 逐字承载 hjson-format 迁移合同要点，与 spec 路径声明一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "PR5 迁移定位清楚，正文即规范来源。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "正文内嵌需求条款可核对；实现验证在域内下游。",
+      "suggestion": "域内解读 need 交叉引用。"
+    }
+  },
+  "summary": "hjson-format 原文迁移入图。",
+  "schema": 2,
+  "need": "1359c645-6001-4f72-80a0-da8b41d43527",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "7b0334780b6a1d720ec5112a9180fb70bc555d0201a9535d80615fac510390a7"
+}

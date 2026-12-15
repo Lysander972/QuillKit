@@ -1,0 +1,40 @@
+begincodeV2
+private:1
+name:IsSaveShapeValid
+params:Dict target,List rules
+return:Bool valid
+lines:
+Bool valid=fun create.bool(Bool 1)
+Dict samples=fun create.dict()
+Bool sampleBool=fun create.bool(Bool 0)
+Long sampleLong=fun create.long(Long 0)
+Float sampleFloat=fun create.float(Float 0)
+String sampleString=fun create.string(String )
+Dict sampleDict=fun create.dict()
+List sampleList=fun create.list()
+varf Dict.samples.insert(String bool:var sampleBool)
+varf Dict.samples.insert(String long:var sampleLong)
+varf Dict.samples.insert(String float:var sampleFloat)
+varf Dict.samples.insert(String string:var sampleString)
+varf Dict.samples.insert(String dict:var sampleDict)
+varf Dict.samples.insert(String list:var sampleList)
+Float count=varf List.rules.count()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  Dict rule=varf List.rules.readDict(var index)
+  String key=varf Dict.rule.readString(String key:Bool 1)
+  String kind=varf Dict.rule.readString(String type:Bool 1)
+  Bool exists=varf Dict.target.contains(var key)
+  if{fun bool.not(var exists)
+    Bool valid=fun create.bool(Bool 0)
+  }
+  if{fun create.bool(var exists)
+    String actual=varf Dict.target.types(var key)
+    String expected=varf Dict.samples.types(var kind)
+    if{fun string.notEqual(var actual:var expected)
+      Bool valid=fun create.bool(Bool 0)
+    }
+  }
+  varf Float.index.addEqual(Float 1)
+}
+endcode

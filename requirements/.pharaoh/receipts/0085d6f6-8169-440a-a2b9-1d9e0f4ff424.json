@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0085d6f6-8169-440a-a2b9-1d9e0f4ff424",
+    "token": "9df8869a8376875b2ab49f1b89e38c41e84f5994c1dcf119dce9cd846e0609e0",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "2cb1b4fce73879369d96dcd718e9f287297da5ca786a76962d9f53641bd653f5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a9735910a2e945cda80413757ed076e1f10fa3bd486611ff84b982f384f09966",
+    "subjects": [
+      {
+        "id": "0085d6f6-8169-440a-a2b9-1d9e0f4ff424",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "2cb1b4fce73879369d96dcd718e9f287297da5ca786a76962d9f53641bd653f5"
+      },
+      {
+        "id": "3c109086-b03c-4d7c-986b-de7d60eb5e0a",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "3a9b19dd3052db11f6975d4a112bd4bca6319b64949e3873d0d84f09add8cb42"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"对应语言查询和编辑的禁止依赖，也验证装配与消费者合法路径。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"别名、命名空间和类型导入各从不同语法触达同一禁用模块。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实 ESLint 规则的正反输入与独立 Canvas 修改后的源及视图核对共同覆盖边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0085d6f6-8169-440a-a2b9-1d9e0f4ff424\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2cb1b4fce73879369d96dcd718e9f287297da5ca786a76962d9f53641bd653f5\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.635Z"
+}

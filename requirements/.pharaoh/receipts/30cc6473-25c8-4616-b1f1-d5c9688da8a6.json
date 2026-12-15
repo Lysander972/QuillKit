@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "30cc6473-25c8-4616-b1f1-d5c9688da8a6",
+    "token": "16e9f3b6b58ab5d611c43707abf7c26a54651e0ea662f0e03d79847668403b56",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "0598476b8451d489e0e2edfa2ac5b2c1c53e6bf5",
+      "tree": "0598476b8451d489e0e2edfa2ac5b2c1c53e6bf5",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "d5fd189a0df0c25e8b26a46400c9953cdb97cf16115d8a590cb6c306d8b7b84a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c503be70535874479c7b1d495220c2cd890e83dfdafe8fa2c75684c70b047e3a",
+    "subjects": [
+      {
+        "id": "30cc6473-25c8-4616-b1f1-d5c9688da8a6",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "d5fd189a0df0c25e8b26a46400c9953cdb97cf16115d8a590cb6c306d8b7b84a"
+      },
+      {
+        "id": "419f1b0c-b520-4c40-8bc2-c99c9cd93447",
+        "type": "design",
+        "relation": "implements",
+        "hash": "194f0be3d1085dfb60532e29e5e186b0abf4d3f4b12ddb646e23fa27a63418fc"
+      },
+      {
+        "id": "e66bfc82-729f-4b25-9af7-491d26ba4e87",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "20488f529430b145296a2406b062217fb7e7eca6169a8551a0fa63e0dd1d5a3f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"在同一次执行内扩展上游的类型与身份模型，保留同一种全局输入输出。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"颜色、UTC 日期、带成员类型容器和 UI 身份使用各自语义；同类型同身份共享 UI 状态。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"现行 MCP 的 files/memory 两用例均验证颜色、日期、容器和 UI 状态。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"30cc6473-25c8-4616-b1f1-d5c9688da8a6\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d5fd189a0df0c25e8b26a46400c9953cdb97cf16115d8a590cb6c306d8b7b84a\"\n}\n",
+  "recordedAt": "2026-12-11T09:45:43.035Z"
+}

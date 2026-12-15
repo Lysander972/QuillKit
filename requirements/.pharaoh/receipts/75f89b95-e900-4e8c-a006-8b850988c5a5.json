@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "75f89b95-e900-4e8c-a006-8b850988c5a5",
+    "token": "cc4e7090a4ab7f43198073d5cbe9c7f15c160a099a0f50b21160a135b0508493",
+    "snapshot": {
+      "head": "58e504feaba47b0c0cc8b6f1462df56bc167d3eb",
+      "index": "c1f14a39c3bcb3dfe77b90e82c2c99cbf53067ff",
+      "tree": "c1f14a39c3bcb3dfe77b90e82c2c99cbf53067ff",
+      "parents": [
+        "58e504feaba47b0c0cc8b6f1462df56bc167d3eb"
+      ]
+    },
+    "fingerprint": "40076a44cd3dee3a672eca575e75b2a45b500a4ada24ab98e89ac49a2e587918",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1b33154ad91f77487d60f91e8c3d4bae4652795d5ea3cbc62b76404cdc881989",
+    "subjects": [
+      {
+        "id": "75f89b95-e900-4e8c-a006-8b850988c5a5",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "40076a44cd3dee3a672eca575e75b2a45b500a4ada24ab98e89ac49a2e587918"
+      },
+      {
+        "id": "fee37ef4-b73a-4c17-96d8-a885d80bbd2f",
+        "type": "design",
+        "relation": "implements",
+        "hash": "a8cba95933a0a9763076b562e6ca10a49ef43bac4295a47522ebfbe937612b11"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现保留工作区首卡、三个原生配置目标和 Pi npm 配置，状态由同份计划按实际文件判定。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"SetupTargets 声明顺序，OneClickSetup 拥有写入计划，SidebarProvider 只传输真实状态，边界清楚。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"setup.test 按真实文件验证 pending、ready、blocked 并保留已固定版本。VSIX 运行测试实际点击后核对写入内容。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"75f89b95-e900-4e8c-a006-8b850988c5a5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"40076a44cd3dee3a672eca575e75b2a45b500a4ada24ab98e89ac49a2e587918\"\n}\n",
+  "recordedAt": "2026-12-11T06:29:37.665Z"
+}

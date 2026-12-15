@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "0a31b614-f17c-40e5-b94a-ab68763d6d4c",
+    "token": "065ad2fc264dcec23d9ac0e41609a9ebd99ec4cbb525f234bf4812c8c436b17c",
+    "snapshot": {
+      "head": "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5",
+      "index": "b8cb158e82e022c2019ac39a0c25076b715e5913",
+      "tree": "b8cb158e82e022c2019ac39a0c25076b715e5913",
+      "parents": [
+        "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5"
+      ]
+    },
+    "fingerprint": "e5bbc2f565a4309147f022058c116d9c789ce6defc36a148c242f839fd0f2a40",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8d8c5126202f4dc6c38b3e2bcc5ece195a865ddf8f29c615396a78a1a0299d29",
+    "subjects": [
+      {
+        "id": "0a31b614-f17c-40e5-b94a-ab68763d6d4c",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "e5bbc2f565a4309147f022058c116d9c789ce6defc36a148c242f839fd0f2a40"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"本条摘录与当前会话原文逐段一致，保留吞吐目标、视图就绪立即写入、资源上限、整目录清理、字节短路和函数线程断言。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原文没有代入实现选型或追加授权，三次用户指令依原语境合并并保留验收清单。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"本次领取的原话正文可直接对照当前会话中三条消息，主体及验收条目均可逐项定位。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0a31b614-f17c-40e5-b94a-ab68763d6d4c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e5bbc2f565a4309147f022058c116d9c789ce6defc36a148c242f839fd0f2a40\"\n}\n",
+  "recordedAt": "2026-12-07T17:51:27.488Z"
+}

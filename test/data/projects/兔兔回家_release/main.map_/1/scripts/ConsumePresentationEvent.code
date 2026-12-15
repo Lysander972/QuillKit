@@ -1,0 +1,11 @@
+begincodeV2
+name:ConsumePresentationEvent
+return:Dict event
+lines:
+Dict event=fun create.dict()
+Float queueCount=varf List.presentation_queue.count()
+if{fun float.gt(var queueCount:Float 0)
+  Dict event=varf List.presentation_queue.readDict(Float 0)
+  varf List.presentation_queue.remove(Float 0)
+}
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2e2affed-5ead-4c52-a151-62ab6e695ca2",
+    "token": "73aa0f7d1365119df27f27dcfe34405dcc89a93584e65b3f7ec1005fd4cdcca4",
+    "snapshot": {
+      "head": "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d",
+      "index": "7143499c7ed1bb58a938f24d97e054aee4f9922d",
+      "tree": "7143499c7ed1bb58a938f24d97e054aee4f9922d",
+      "parents": [
+        "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d"
+      ]
+    },
+    "fingerprint": "44e2f773154a0c66d032ee4e83d215dab5049a453db815ff11f6960c1ca21053",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7bf622f305fbbd30791c84375db94e0e6074ae6ed9fb5a9f1c878343531e7e61",
+    "subjects": [
+      {
+        "id": "2e2affed-5ead-4c52-a151-62ab6e695ca2",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "44e2f773154a0c66d032ee4e83d215dab5049a453db815ff11f6960c1ca21053"
+      },
+      {
+        "id": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
+        "type": "design",
+        "relation": "implements",
+        "hash": "7e2f1a6b0c224a53f8dd2cc6cc016eeffb80d92124f028b7731956733cfd2d7b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现选中锁定扫描和同一个根 ESLint 测试配置，对应两个诊断及正式执行入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"SOURCE 和 MATCH 拆分后可作用于不同匹配器，普通解析调用的结果由 taint_assume_safe_functions 保留。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"扫描命令使用短路返回错误，原生规则测试命中赋值传递，正常集合断言在 SonarJS 样例继续通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2e2affed-5ead-4c52-a151-62ab6e695ca2\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"44e2f773154a0c66d032ee4e83d215dab5049a453db815ff11f6960c1ca21053\"\n}\n",
+  "recordedAt": "2026-12-09T12:50:47.875Z"
+}

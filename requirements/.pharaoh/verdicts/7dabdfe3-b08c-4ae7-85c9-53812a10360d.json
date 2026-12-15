@@ -1,0 +1,26 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "与直接上游目标、范围及验收一致：原话保留 IOC 级别与 lint 加固诉求。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "推导与结论可回溯，设计选择与用户要求区分明确",
+      "suggestion": "归纳可检视的浪费失败用例类型。"
+    },
+    "evidence": {
+      "score": 3,
+      "reason": "缺少可复核的验证或下游导航锚点",
+      "suggestion": "链接缓存 scope lint 设计/实现条目。"
+    }
+  },
+  "summary": "原话保留 IOC 级别与 lint 加固诉求。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "7dabdfe3-b08c-4ae7-85c9-53812a10360d",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8459e11a4b97cd33805cf931b58d1f26cebda75a696b899b1176481a62fa10b6"
+}

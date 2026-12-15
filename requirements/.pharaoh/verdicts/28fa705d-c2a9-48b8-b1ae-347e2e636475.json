@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "各验证项仍对应真实展示、派生读取、受控调用和工程提交。发行节点声明现在由当前派生树交付，验证继续使用成品入口。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "用多订阅和不同视口区分资源生命周期，结合纹理变化、原生文件和派生视图验证控制权与数据来源。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原有同源订阅测试断言关闭和源删除；本次正式 VSIX、Pi 和旧版派生对照测试通过，检查真实包和工作区字节。"
+    }
+  },
+  "schema": 2,
+  "need": "28fa705d-c2a9-48b8-b1ae-347e2e636475",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "54d655e694a0ffda7a315f2071057825cc5a3e4b72180f7db159c4b4e8c93ad6"
+}

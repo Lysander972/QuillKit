@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "来源无直接上游。单点及批量允许 replace_all，与 read_lint 同时交付 BeScript Lint 和 TypeScript 编译诊断并列。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "两条分开编号。补丁未点名 MCP 单点与批量工具名。",
+      "suggestion": "在第 1 条写明 patch 与 multiedit 两个 MCP 入口。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ToolkitMcp 两入口共用 replace_all；read_lint 含独立 tsc 区段。host-invocations.test.ts 验证 replace_all，RuntimeMcpSteps 解析 tsc。"
+    }
+  },
+  "summary": "来源两项并列完整。",
+  "schema": 2,
+  "need": "03aa4f17-2fe1-4bd8-88be-26b3da0168e3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "2aadb43d90c2c49f3508b1fd07cd0572e8a96742a8831bdab40db17a01cd587d"
+}

@@ -1,0 +1,144 @@
+begincodeV2
+private:1
+name:IsSavedRuntimeValid
+params:Dict runtime,Dict schema
+return:Bool valid
+lines:
+List runtimeRules=varf Dict.schema.readList(String runtime:Bool 1)
+Bool valid=act 1101.this.IsSaveShapeValid(var runtime:var runtimeRules)
+if{fun create.bool(var valid)
+  Dict grid=varf Dict.runtime.readDict(String grid:Bool 1)
+  List gridRules=varf Dict.schema.readList(String grid:Bool 1)
+  Bool valid=act 1101.this.IsSaveShapeValid(var grid:var gridRules)
+  Dict meta=varf Dict.runtime.readDict(String meta:Bool 1)
+  List metaRules=varf Dict.schema.readList(String meta:Bool 1)
+  Bool metaValid=act 1101.this.IsSaveShapeValid(var meta:var metaRules)
+  Bool valid=fun bool.and(var valid:var metaValid)
+  Dict layers=varf Dict.runtime.readDict(String layers:Bool 1)
+  List layerNames=varf Dict.schema.readList(String layers:Bool 1)
+  Bool layersValid=act 1101.this.IsSaveShapeValid(var layers:var layerNames)
+  Bool valid=fun bool.and(var valid:var layersValid)
+  if{fun create.bool(var layersValid)
+    List layerRules=varf Dict.schema.readList(String layer:Bool 1)
+    List itemRules=varf Dict.schema.readList(String item:Bool 1)
+    List samples=fun create.list()
+    Dict sampleDict=fun create.dict()
+    Long sampleLong=fun create.long(Long 0)
+    varf List.samples.add(var sampleDict)
+    varf List.samples.add(var sampleLong)
+    String dictType=varf List.samples.types(Float 0)
+    String longType=varf List.samples.types(Float 1)
+    Float layerCount=varf List.layerNames.count()
+    Float layerIndex=fun create.float(Float 0)
+    while{fun float.lt(var layerIndex:var layerCount)
+      Dict layerRule=varf List.layerNames.readDict(var layerIndex)
+      String layerName=varf Dict.layerRule.readString(String key:Bool 1)
+      Dict layer=varf Dict.layers.readDict(var layerName:Bool 1)
+      Bool layerValid=act 1101.this.IsSaveShapeValid(var layer:var layerRules)
+      Bool valid=fun bool.and(var valid:var layerValid)
+      if{fun create.bool(var layerValid)
+        List items=varf Dict.layer.readList(String items:Bool 1)
+        Float itemCount=varf List.items.count()
+        Float itemIndex=fun create.float(Float 0)
+        while{fun float.lt(var itemIndex:var itemCount)
+          String itemType=varf List.items.types(var itemIndex)
+          if{fun string.notEqual(var itemType:var dictType)
+            Bool valid=fun create.bool(Bool 0)
+          }
+          if{fun string.equal(var itemType:var dictType)
+            Dict item=varf List.items.readDict(var itemIndex)
+            Bool itemValid=act 1101.this.IsSaveShapeValid(var item:var itemRules)
+            Bool valid=fun bool.and(var valid:var itemValid)
+            if{fun create.bool(var itemValid)
+              List pos=varf Dict.item.readList(String pos:Bool 1)
+              Float posCount=varf List.pos.count()
+              if{fun float.notEqual(var posCount:Float 2)
+                Bool valid=fun create.bool(Bool 0)
+              }
+              if{fun float.Approximately(var posCount:Float 2)
+                String xType=varf List.pos.types(Float 0)
+                String yType=varf List.pos.types(Float 1)
+                Bool xValid=fun string.equal(var xType:var longType)
+                Bool yValid=fun string.equal(var yType:var longType)
+                Bool valid=fun bool.and1(var valid:var xValid:var yValid)
+              }
+            }
+            String detailKey=fun create.string(String )
+            if{fun string.equal(var layerName:String unit)
+              String detailKey=fun create.string(String unitItem)
+            }
+            if{fun string.equal(var layerName:String marker)
+              String detailKey=fun create.string(String markerItem)
+            }
+            if{fun string.equal(var layerName:String goal)
+              String detailKey=fun create.string(String goalItem)
+            }
+            if{fun string.equal(var layerName:String terrain)
+              String detailKey=fun create.string(String terrainItem)
+            }
+            if{fun string.equal(var layerName:String gadget)
+              String detailKey=fun create.string(String gadgetItem)
+            }
+            if{fun string.notEqual(var detailKey:String )
+              List detailRules=varf Dict.schema.readList(var detailKey:Bool 1)
+              Bool detailValid=act 1101.this.IsSaveShapeValid(var item:var detailRules)
+              Bool valid=fun bool.and(var valid:var detailValid)
+            }
+            if{fun string.equal(var layerName:String marker)
+              if{varf Dict.item.contains(String order)
+                List orderRules=varf Dict.schema.readList(String markerOrder:Bool 1)
+                Bool orderValid=act 1101.this.IsSaveShapeValid(var item:var orderRules)
+                Bool valid=fun bool.and(var valid:var orderValid)
+              }
+              if{varf Dict.item.contains(String pass_through)
+                List passRules=varf Dict.schema.readList(String markerPassThrough:Bool 1)
+                Bool passValid=act 1101.this.IsSaveShapeValid(var item:var passRules)
+                Bool valid=fun bool.and(var valid:var passValid)
+              }
+            }
+            Bool hasType=varf Dict.item.contains(String type)
+            if{fun create.bool(var hasType)
+              Dict typeSample=fun create.dict()
+              String textSample=fun create.string(String )
+              varf Dict.typeSample.insert(String type:var textSample)
+              String expectedType=varf Dict.typeSample.types(String type)
+              String actualType=varf Dict.item.types(String type)
+              Bool typeValid=fun string.equal(var actualType:var expectedType)
+              Bool valid=fun bool.and(var valid:var typeValid)
+              if{fun create.bool(var typeValid)
+                String itemKind=varf Dict.item.readString(String type:Bool 1)
+                if{fun string.equal(var itemKind:String counted)
+                  List countedRules=varf Dict.schema.readList(String countedItem:Bool 1)
+                  Bool countedValid=act 1101.this.IsSaveShapeValid(var item:var countedRules)
+                  Bool valid=fun bool.and(var valid:var countedValid)
+                }
+                if{fun string.equal(var itemKind:String portal)
+                  List portalRules=varf Dict.schema.readList(String portalItem:Bool 1)
+                  Bool portalValid=act 1101.this.IsSaveShapeValid(var item:var portalRules)
+                  Bool valid=fun bool.and(var valid:var portalValid)
+                  if{fun create.bool(var portalValid)
+                    List destination=varf Dict.item.readList(String dest:Bool 1)
+                    Float destinationCount=varf List.destination.count()
+                    if{fun float.notEqual(var destinationCount:Float 2)
+                      Bool valid=fun create.bool(Bool 0)
+                    }
+                    if{fun float.Approximately(var destinationCount:Float 2)
+                      String destinationX=varf List.destination.types(Float 0)
+                      String destinationY=varf List.destination.types(Float 1)
+                      Bool destinationXValid=fun string.equal(var destinationX:var longType)
+                      Bool destinationYValid=fun string.equal(var destinationY:var longType)
+                      Bool valid=fun bool.and1(var valid:var destinationXValid:var destinationYValid)
+                    }
+                  }
+                }
+              }
+            }
+          }
+          varf Float.itemIndex.addEqual(Float 1)
+        }
+      }
+      varf Float.layerIndex.addEqual(Float 1)
+    }
+  }
+}
+endcode

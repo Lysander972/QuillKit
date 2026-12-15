@@ -1,0 +1,16 @@
+begincodeV2
+private:1
+name:ApplyThemeImage
+params:UIRawImage destination,String key
+return:Bool hasImage
+lines:
+Dict assets=varf Dict.theme.readDict(String assets:Bool 1)
+UIRawImage source=varf Dict.assets.readUIRawImage(var key:Bool 1)
+Bool hasImage=varf Dict.theme.readBool(String assetsReady:Bool 1)
+varf UIRawImage.destination.active(var hasImage)
+if{fun create.bool(var hasImage)
+  varf UIRawImage.destination.setTextureFrom(var source)
+  Color imageTint=act 1101.this.BoardTint(Color 255,255,255,255,贴图原色)
+  varf UIRawImage.destination.setColor(var imageTint)
+}
+endcode

@@ -1,0 +1,24 @@
+model {
+  extend toolkit.script {
+    analysis = container '纯符号表与调用图' {
+      description '基于实体快照、第一层 LocalAst 和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层 Context 或转换依据'
+      logic = container '纯分析计算' {
+        #common
+        description '消费实体快照、第一层 LocalAst 及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的 SDK 文档准备，不读取文件、不持有状态'
+        metadata {
+          sourcePath 'src/toolkit/script/analysis'
+          boundedContext 'script'
+          domainLayer 'domain'
+          directLifecycle 'pure'
+          aggregateLifecycle 'pure'
+          files ['src/toolkit/script/analysis/*.ts']
+        }
+      }
+      tests = container '分析行为测试' {
+        #test
+        description '验证实体来源、零件方法作用域、调用解析和未解析诊断'
+        metadata { sourcePath 'test/modules/toolkit-analysis' directLifecycle 'pure' aggregateLifecycle 'pure' files ['test/modules/toolkit-analysis/*.ts'] }
+      }
+    }
+  }
+}

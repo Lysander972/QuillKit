@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7b748b0b-fe50-4e66-91b1-ce1465dbc0f7",
+    "token": "970134f56d9326412fb2b486fc1b927df9603dfe89b05e25b9c654761d146541",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "9fb44d6cacb5610cf82f52e181e5a9e92d559665c89b19bedfb515200eef5376",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8003880584c56c2f73f5b930fdac911c223083944c0a21ca5f6b77036e4ce3f5",
+    "subjects": [
+      {
+        "id": "7b748b0b-fe50-4e66-91b1-ce1465dbc0f7",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "9fb44d6cacb5610cf82f52e181e5a9e92d559665c89b19bedfb515200eef5376"
+      },
+      {
+        "id": "fdbc52b7-b578-406b-a033-d3e970e6d11b",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "8103c3367276af6d3aac1f70ec5b4de67ae778846d876618133f9d625540d6db"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留文档原文，换行在解析阶段解释，统一字体和相对行距交给 CPU 文字布局。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"换行先于段落构造，按字号计算的间距同时影响两行位置。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RichTextParser.parse 登记为静态方法，CpuCanvasNodes.text 与绘制入口投影连贯，场景按左右区分别验收 21 行和 19 行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7b748b0b-fe50-4e66-91b1-ce1465dbc0f7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9fb44d6cacb5610cf82f52e181e5a9e92d559665c89b19bedfb515200eef5376\"\n}\n",
+  "recordedAt": "2026-12-13T17:35:28.470Z"
+}

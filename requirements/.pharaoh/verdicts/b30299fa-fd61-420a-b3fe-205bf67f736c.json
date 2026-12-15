@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "签名字面量、单次构建双射及 Host 装配分别承接三个上游决策。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原始签名、压缩双向索引与声明投影的关系和禁止重复查询的取舍均已说明。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "投影包含 SdkDocument、CompressionTable、转换查询、Host 装配和 SDK 测试，场景覆盖正反映射。"
+    }
+  },
+  "schema": 2,
+  "need": "b30299fa-fd61-420a-b3fe-205bf67f736c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "a26930d0e2bfbbb8a1a625e0805f133da3679fccc2b155648888a0f9209707ae"
+}

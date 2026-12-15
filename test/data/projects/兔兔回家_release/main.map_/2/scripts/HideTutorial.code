@@ -1,0 +1,10 @@
+begincodeV2
+private:1
+name:HideTutorial
+lines:
+act 1101.this.SetTutorialShades(Bool 0)
+varf UIRect.tutorial_board.active(Bool 0)
+varf UIRect.tutorial_dialogue.active(Bool 0)
+varf UIRect.tutorial_bubble.active(Bool 0)
+Long tutorial_rendered=fun create.long(Long -1)
+endcode

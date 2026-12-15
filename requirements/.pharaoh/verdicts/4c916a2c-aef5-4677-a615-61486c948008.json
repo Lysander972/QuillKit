@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "source 逐条列出弃用与待补实现，无改写。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "条目之间独立，语义明确。"
+    },
+    "evidence": {
+      "score": 3,
+      "reason": "source 无实现证据；vscode 域下游承接。",
+      "suggestion": "frontend 设计绑定日志面板与实体树移除验收。"
+    }
+  },
+  "summary": "弃用实体树与日志规范原话。",
+  "schema": 2,
+  "need": "4c916a2c-aef5-4677-a615-61486c948008",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "61944209a19640d2e59ef9b1c458a9b9bb616203fa9e7a7255de8d153229bffa"
+}

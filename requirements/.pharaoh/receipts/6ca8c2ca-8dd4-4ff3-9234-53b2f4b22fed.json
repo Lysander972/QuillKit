@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "6ca8c2ca-8dd4-4ff3-9234-53b2f4b22fed",
+    "token": "12eff96f639d88da193695597de371e3f5de0dad0fa477a1f5c7f35c4e1ae6b5",
+    "snapshot": {
+      "head": "48c087c6855325b5a0eb739f1c22c8fc0c5535bd",
+      "index": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "tree": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "parents": [
+        "48c087c6855325b5a0eb739f1c22c8fc0c5535bd"
+      ]
+    },
+    "fingerprint": "e4fa0bf6d5b37f5fc39513730716fbc713f1d92710714a22d2b0c7dd365623ba",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "23d378819e5ef67b995de589c468fc2a068deb71b3c80be3b9fabccf7cbfdbe2",
+    "subjects": [
+      {
+        "id": "6ca8c2ca-8dd4-4ff3-9234-53b2f4b22fed",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "e4fa0bf6d5b37f5fc39513730716fbc713f1d92710714a22d2b0c7dd365623ba"
+      },
+      {
+        "id": "097cbdba-ef6f-4678-b62e-491f226a9405",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "9320b8799bc1bd7ad3eb2e502d37b6641be21bf5302be170167175d034782b68"
+      },
+      {
+        "id": "2869dbdc-8659-426e-b8eb-78d4f86c7209",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "ed0d6c98a545de10e8a84c5257d17402481b4cda02e08197c24733b611f82792"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"前端共享 Host、LSP 和预览快照，配置按宿主选择 QuillKit 的同一服务和技能，符合两项决策。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以工作区生命周期控制订阅，按各目标的配置格式写入。源码构建的 IDE 插件和 Pi 扩展分别沿用现有交付入口。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CanvasPreviewProvider、LanguageClient 和 SetupTargets 投影对应三个职责。扩展集成验证了预览与配置，指南通过 IDE 打开工程引导使用。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"6ca8c2ca-8dd4-4ff3-9234-53b2f4b22fed\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e4fa0bf6d5b37f5fc39513730716fbc713f1d92710714a22d2b0c7dd365623ba\"\n}\n",
+  "recordedAt": "2026-12-15T08:28:45.823Z"
+}

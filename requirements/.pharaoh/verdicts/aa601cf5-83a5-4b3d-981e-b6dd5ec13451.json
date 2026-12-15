@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原话指定保留 JSDoc 壳和一行 sourcePath，与旧有的成员命名约束并存。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "示例路径表达每个脚本自己的工程相对路径，属于显示注释。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "本次源条目保留示例路径和对注释壳的要求，Host 产物可复核其结果。"
+    }
+  },
+  "schema": 2,
+  "need": "aa601cf5-83a5-4b3d-981e-b6dd5ec13451",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e972028e9d2ea7230cd0f0b599083fd4191a6f32b8194099b1d8724856835f19"
+}

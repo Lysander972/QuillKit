@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "Vite 同次构建站点交给发布作业，只有 main 推送且工具检查与正式审计通过才发布，静态资产入口独立。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从自包含静态站点的选择推导发布依赖与同次产物流向，CPU 生成与 Storybook 继续由独立入口承接。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "场景用 Actions 原生表达式解释器执行实际工作流发布条件，验证 main 推送、PR、其他分支、失败及取消，工作流测试同时核对实际命令和产物依赖。"
+    }
+  },
+  "schema": 2,
+  "need": "f439ba5d-c42b-4346-a21b-7691cda77944",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "22e4c911e3250129fcabd4ff1153051d8b15718db363e8db1d61d87c380af9c1"
+}

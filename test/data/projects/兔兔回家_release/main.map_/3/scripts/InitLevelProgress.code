@@ -1,0 +1,45 @@
+begincodeV2
+private:1
+name:InitLevelProgress
+lines:
+List level_ids=fun map.excelGetIDList2(String 关卡数据)
+varf List.level_ids.sort(Bool 1)
+Dict progress=varf Dict.save_data.readDict(String levelProgress:Bool 1)
+List levelRules=varf Dict.save_schema.readList(String level:Bool 1)
+Dict typeSample=fun create.dict()
+Dict sampleRecord=fun create.dict()
+varf Dict.typeSample.insert(String record:var sampleRecord)
+String recordType=varf Dict.typeSample.types(String record)
+Float countFloat=varf List.level_ids.count()
+Long count=varf Float.countFloat.toLong()
+Long cursor=fun create.long(Long 0)
+Long completedCount=fun create.long(Long 0)
+Bool consecutive=fun create.bool(Bool 1)
+while{fun long.lt(var cursor:var count)
+  Float index=varf Long.cursor.toFloat()
+  Long levelId=varf List.level_ids.readLong(var index)
+  String key=fun create.string(var levelId)
+  Bool exists=varf Dict.progress.contains(var key)
+  if{fun create.bool(var exists)
+    String actualType=varf Dict.progress.types(var key)
+    if{fun string.notEqual(var actualType:var recordType)
+      varf Dict.progress.remove(var key)
+      Bool exists=fun create.bool(Bool 0)
+    }
+  }
+  if{fun bool.not(var exists)
+    Dict newRecord=fun create.dict()
+    varf Dict.progress.insert(var key:var newRecord)
+  }
+  Dict record=varf Dict.progress.readDict(var key:Bool 1)
+  Bool firstLevel=fun long.equal(var cursor:Long 0)
+  act 1101.this.RepairSaveFields(var record:var levelRules:var firstLevel)
+  Bool completed=varf Dict.record.readBool(String completed:Bool 1)
+  Bool consecutive=fun bool.and(var consecutive:var completed)
+  if{fun create.bool(var consecutive)
+    varf Long.completedCount.addEqual(Long 1)
+  }
+  varf Long.cursor.addEqual(Long 1)
+}
+varf Dict.save_data.insert(String completedCount:var completedCount)
+endcode

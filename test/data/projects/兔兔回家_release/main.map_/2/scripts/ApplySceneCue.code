@@ -1,0 +1,38 @@
+begincodeV2
+private:1
+name:ApplySceneCue
+params:Dict context,Dict cue
+lines:
+String kind=varf Dict.cue.readString(String kind:Bool 1)
+Dict payload=varf Dict.cue.readDict(String payload:Bool 1)
+Bool damage=fun string.equal(var kind:String damage)
+Bool restored=fun string.equal(var kind:String lifeRestored)
+if{fun bool.or(var damage:var restored)
+  Long lifeAfter=varf Dict.payload.readLong(String lifeAfter:Bool 1)
+  varf Dict.context.insert(String life:var lifeAfter)
+  if{fun create.bool(var damage)
+    Float lostHeartIndex=varf Long.lifeAfter.toFloat()
+    Float heartStart=fun create.float(Float 0)
+    varf List.heart_elapsed.replace(var lostHeartIndex:var heartStart)
+  }
+  act 1101.this.TickLives(var lifeAfter:Float 0:Bool 1)
+}
+if{fun string.equal(var kind:String board)
+  act 1101.this.ApplyBoardEffect(var context:var payload)
+}
+if{fun string.equal(var kind:String unitAction)
+  Long targetId=varf Dict.payload.readLong(String targetId:Bool 1)
+  String key=fun string.Format1(String unit@1%1:var targetId)
+  Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+  Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+  String unitAction=varf Dict.payload.readString(String action:Bool 1)
+  act 1101.this.SetSceneState(var entity:var unitAction:String scheduledAction:Bool 0)
+}
+if{fun string.equal(var kind:String interaction)
+  String layer=varf Dict.payload.readString(String layer:Bool 1)
+  String action=varf Dict.payload.readString(String action:Bool 1)
+  Long x=varf Dict.payload.readLong(String x:Bool 1)
+  Long y=varf Dict.payload.readLong(String y:Bool 1)
+  act 1101.this.ReactSceneObject(var context:var layer:var x:var y:var action)
+}
+endcode

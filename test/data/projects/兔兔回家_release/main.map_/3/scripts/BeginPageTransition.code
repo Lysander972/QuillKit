@@ -1,0 +1,12 @@
+begincodeV2
+private:1
+name:BeginPageTransition
+params:String kind
+lines:
+String page_transition_kind=fun create.string(var kind)
+Float page_transition_time=fun create.float(Float 0)
+Bool page_transition_swapped=fun create.bool(Bool 0)
+varf UIButton.page_transition_cover.setColor(Color 255,248,229,0)
+varf UIButton.page_transition_cover.active(Bool 1)
+varf UIButton.page_transition_cover.moveToTop()
+endcode

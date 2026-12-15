@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "38543822-4671-4272-9988-9b320195b0f3",
+    "token": "c95f616d4f87545755f572baa2b22577ce685c012637cc65112cb173fa1d7fc6",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "ce573bfe4419afd67934ca800a56e824a8d3c1b9",
+      "tree": "ce573bfe4419afd67934ca800a56e824a8d3c1b9",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "b1807a117c2389df36ce050c663cf88702ea19ac08171d07a861a19e4c0d26a7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "904d8e1af1b107b310492361f4aa2d1ace0e6043ce75118b294b402c286f20dd",
+    "subjects": [
+      {
+        "id": "38543822-4671-4272-9988-9b320195b0f3",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "b1807a117c2389df36ce050c663cf88702ea19ac08171d07a861a19e4c0d26a7"
+      },
+      {
+        "id": "f88bdf0f-8bfe-4df5-bf2d-a6272e1b64eb",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "925b40dea3d466cfe85dcc756277dccf5cfeba5c1765d641ecc3586c9ea0d7f9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证沿同一正式检查入口检查真实归属与真实导入，可观察到分差引发的拒绝和内聚划分的通过。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"两次检查复用完全相同的四个 TypeScript 文件和两条导入，只改变 LikeC4 层级。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RST BDD 场景执行通过。扁平结构为 66.16 分，最佳两组划分为 100.00 分，实测前者退出 1、后者退出 0。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"38543822-4671-4272-9988-9b320195b0f3\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b1807a117c2389df36ce050c663cf88702ea19ac08171d07a861a19e4c0d26a7\"\n}\n",
+  "recordedAt": "2026-12-11T08:53:43.480Z"
+}

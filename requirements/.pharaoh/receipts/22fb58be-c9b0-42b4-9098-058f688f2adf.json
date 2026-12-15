@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "22fb58be-c9b0-42b4-9098-058f688f2adf",
+    "token": "d4a55e3f275e590170b0fcff036c3d2adaf020b99e375b3c55b70e6b2ecaf4fc",
+    "snapshot": {
+      "head": "73cb11603401e6360f28637954a0f568e720e5bf",
+      "index": "a2e8e8a87cec75158792618840e44600a473fa49",
+      "tree": "a2e8e8a87cec75158792618840e44600a473fa49",
+      "parents": [
+        "73cb11603401e6360f28637954a0f568e720e5bf"
+      ]
+    },
+    "fingerprint": "50f2969db685876eae042f87a1be69fa405bc9831bb9a0eed7198c3cc1d3927c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "21adb66e107f8f57dfedd5c2aff920ebcffbe58fab2907740e4122e54901fb47",
+    "subjects": [
+      {
+        "id": "22fb58be-c9b0-42b4-9098-058f688f2adf",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "50f2969db685876eae042f87a1be69fa405bc9831bb9a0eed7198c3cc1d3927c"
+      },
+      {
+        "id": "13b58435-fd3b-4f7d-bc43-d5e7f037e30e",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "d1121800289cb891f11d47b2c7d04a1aeff8fc2f4f7a5108b7607f02f13a3a63"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计明确精确匹配、多处命中、顺序编辑、列表执行与指引，覆盖上游决策。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以原样源码与工作区队列表达匹配和整组写入边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实 MCP 场景和回归测试检查两种模式、格式、多处替换和空列表。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"22fb58be-c9b0-42b4-9098-058f688f2adf\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"50f2969db685876eae042f87a1be69fa405bc9831bb9a0eed7198c3cc1d3927c\"\n}\n",
+  "recordedAt": "2026-12-11T15:57:57.968Z"
+}

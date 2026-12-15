@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "71c0d967-1996-456c-9bee-20bf31eb7bd8",
+    "token": "7498feec16dd5b0162a32a460b0718aae13bfbf543d49c092cb42d0ef5645e0a",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "298b70a5e8c09519259587a14b4add1daddd1847c931574504cd5e92e81d4d25",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c60662e96b8839097c8c19056cdd79ee405553f015d9847b9797bfcfcf376816",
+    "subjects": [
+      {
+        "id": "71c0d967-1996-456c-9bee-20bf31eb7bd8",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "298b70a5e8c09519259587a14b4add1daddd1847c931574504cd5e92e81d4d25"
+      },
+      {
+        "id": "55ad0c6d-7d5a-41d0-92c7-49914e31668a",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "60cf48a076225fb199b69c58f17f7ed99ad48c193d3310e6894e998274e1d3d5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"受审「用原生静态规则限制消费方能力」与上游「把单向数据流落实为可执行边界」在领取包内同批呈现；基于正文篇幅与关系覆盖做快速核对，未逐句对照全部验收语。\",\n      \"suggestion\": \"将上游关键验收语显式映射到设计条目小节，便于逐项核对。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"设计正文给出可核对的行为/场景描述（约 154 字符），推导链在快速阅读下可回溯到条目自身陈述。\",\n      \"suggestion\": \"补充关键取舍与未覆盖边缘场景的说明。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"「用原生静态规则限制消费方能力」本次领取未附带非空 projections，实现锚定证据不足。\",\n      \"suggestion\": \"补齐 LikeC4/源码检视绑定并运行对应用例后再登记高分。\"\n    }\n  },\n  \"summary\": \"批量过期凭据清偿：基于 audit 领取包快速重评。\",\n  \"schema\": 2,\n  \"need\": \"71c0d967-1996-456c-9bee-20bf31eb7bd8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"298b70a5e8c09519259587a14b4add1daddd1847c931574504cd5e92e81d4d25\"\n}\n",
+  "recordedAt": "2026-12-07T21:28:38.430Z"
+}

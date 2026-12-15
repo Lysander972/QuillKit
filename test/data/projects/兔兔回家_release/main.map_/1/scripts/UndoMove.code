@@ -1,0 +1,61 @@
+begincodeV2
+name:UndoMove
+params:Bool hasUndoItem
+return:Dict result
+lines:
+Dict result=fun create.dict()
+Bool canUndo=act 1101.this.CanUndoMove()
+String noUndo=fun create.string(String no_undo)
+varf Dict.result.insert(String code:var noUndo)
+if{fun create.bool(var canUndo)
+  Float historyCount=varf List.history.count()
+  Long undoCount=varf Dict.level_state.readLong(String undoCount:Bool 1)
+  Bool noFreeUndo=fun long.lte(var undoCount:Long 0)
+  Bool useItem=fun bool.and(var noFreeUndo:var hasUndoItem)
+  Bool needsAd=fun bool.not(var hasUndoItem)
+  Bool needsAd=fun bool.and(var noFreeUndo:var needsAd)
+  if{fun create.bool(var needsAd)
+    String adPhase=fun create.string(String undo_ad)
+    varf Dict.level_state.insert(String phase:var adPhase)
+    varf Long.revision.addEqual(Long 1)
+    varf Dict.result.insert(String code:var adPhase)
+  }
+  Bool freeUndo=fun long.gt(var undoCount:Long 0)
+  if{fun bool.or(var freeUndo:var useItem)
+    Float historyIndex=fun float.minus(var historyCount:Float 1)
+    Dict previous=varf List.history.readDict(var historyIndex)
+    varf List.history.remove(var historyIndex)
+    Dict previousRuntime=varf Dict.previous.readDict(String runtimeData:Bool 1)
+    Long previousMoves=varf Dict.previous.readLong(String moveCount:Bool 1)
+    varf Dict.level_state.insert(String runtimeData:var previousRuntime)
+    act 1101.this.MaintainSelection()
+    varf Dict.level_state.insert(String moveCount:var previousMoves)
+    Long unproductiveMoves=fun create.long(Long 0)
+    varf Dict.level_state.insert(String unproductiveMoves:var unproductiveMoves)
+    Bool reversalCandidate=fun create.bool(Bool 0)
+    varf Dict.level_state.insert(String reversalCandidate:var reversalCandidate)
+    varf List.presentation_queue.clear()
+    Dict undoEvent=fun create.dict()
+    String undoKind=fun create.string(String undo)
+    varf Dict.undoEvent.insert(String kind:var undoKind)
+    Dict undoBoard=varf Dict.previousRuntime.clone()
+    varf Dict.undoEvent.insert(String board:var undoBoard)
+    Long undoLife=varf Dict.level_state.readLong(String life:Bool 1)
+    varf Dict.undoEvent.insert(String lifeAfter:var undoLife)
+    varf List.presentation_queue.add(var undoEvent)
+    if{fun create.bool(var freeUndo)
+      Long undoCount=fun long.minus(var undoCount:Long 1)
+      varf Dict.level_state.insert(String undoCount:var undoCount)
+    }
+    Long undoUsed=varf Dict.level_state.readLong(String undoUsed:Bool 1)
+    varf Long.undoUsed.addEqual(Long 1)
+    varf Dict.level_state.insert(String undoUsed:var undoUsed)
+    varf Long.revision.addEqual(Long 1)
+    String __n_1=fun create.string(String undo)
+    if{fun create.bool(var useItem)
+      String __n_1=fun create.string(String undo_item)
+    }
+    varf Dict.result.insert(String code:var __n_1)
+  }
+}
+endcode

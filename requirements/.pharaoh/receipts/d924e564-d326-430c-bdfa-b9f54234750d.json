@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "d924e564-d326-430c-bdfa-b9f54234750d",
+    "token": "cb3c554377a0bf5fc7be594d115e8a4c428886b4fd23e5794c4f12fa6aab53ab",
+    "snapshot": {
+      "head": "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2",
+      "index": "9ecf99db415372a8409af8fdae69ab6d396f77f7",
+      "tree": "9ecf99db415372a8409af8fdae69ab6d396f77f7",
+      "parents": [
+        "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2"
+      ]
+    },
+    "fingerprint": "0063f478fbb867aa0bd6279329f004246e349b8cdac14b9ffb5f2a069b37651f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "03c58a03711ac9f0cfa701878c1cab0a841639766dd40ee71d86d584900d50e8",
+    "subjects": [
+      {
+        "id": "d924e564-d326-430c-bdfa-b9f54234750d",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "0063f478fbb867aa0bd6279329f004246e349b8cdac14b9ffb5f2a069b37651f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"summary\": \"补充原文保留了旧版基线及新版匹配、Lint 和反馈要求。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整摘录旧版性能和排队要求，以及新版目标视图优先、其他结果折叠和诊断播报要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"需求直接来自用户本轮补充，来源和要求范围明确。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文与当前会话用户原文逐段相符。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d924e564-d326-430c-bdfa-b9f54234750d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0063f478fbb867aa0bd6279329f004246e349b8cdac14b9ffb5f2a069b37651f\"\n}\n",
+  "recordedAt": "2026-12-09T16:18:31.678Z"
+}

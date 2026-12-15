@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "展示登记生命周期与变更调度分工清晰，工作区先交付同批次视图，展示按自己的实际依赖刷新。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "按文件版本和目录内容判断重绘，在正文存在时保留暂时失去身份的注册，正文消失时关掉其 Scope。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "WorkspaceDisplays.reconcile 比较登记基准并传递同次逻辑快照，finalizer 删除登记并关闭队列；工作区测试覆盖同源展示独立刷新和源删除。"
+    }
+  },
+  "schema": 2,
+  "need": "f53d611e-7476-455b-a404-dbca2d319846",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "bfdf2063fedd7729bdcadb13db67b1d3164636c7a1e5d0a446b10dbf983ca376"
+}

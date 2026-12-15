@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "无直接上游。原话规定公开内容白名单：公开接口、格式、可观察行为、公开资料及 Toolkit 自身实现。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "未把文件清单写成原文。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "code-block 原话可核对。"
+    }
+  },
+  "schema": 2,
+  "need": "170132a3-9ff5-448e-b336-c3940cc8a1b3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "53da4571de9080546ddc5318f05df9d4490b42b0045828d6bb1925f6abd59fa9"
+}

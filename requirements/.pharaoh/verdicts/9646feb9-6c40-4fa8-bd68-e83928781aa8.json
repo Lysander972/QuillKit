@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "与上游 Any 参数槽解读一致，并明确不放宽属主/赋值检查。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从 SDK 签名投影与继承放宽风险的推导合理。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "决策正文自洽；具体规则落点在 lint/类型检查实现。",
+      "suggestion": "点名 bescript 参数槽校验模块或 ESLint 规则 need。"
+    }
+  },
+  "summary": "宽参数槽仅作用于实参变量校验。",
+  "schema": 2,
+  "need": "9646feb9-6c40-4fa8-bd68-e83928781aa8",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "68946b06aeee261c60223f8c614985c6af855e0a70bf047522f95cb4ed54860e"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "73e1e850-a0c6-41cc-91ae-f3bf6ed12ebf",
+    "token": "a277d6a6b2ed3f32b577e44f2bd5e2bae8779ad8c233d261278a15e35784ad50",
+    "snapshot": {
+      "head": "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d",
+      "index": "67cb5fafc768305cbae67d29b78b6c180cbfaae0",
+      "tree": "67cb5fafc768305cbae67d29b78b6c180cbfaae0",
+      "parents": [
+        "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d"
+      ]
+    },
+    "fingerprint": "468e7150c4c4e75b1dfeded108cc86d2aae5cb6195f5b7dd31222088990724a5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c6cc1aaa0d54ace6ea9329beb156f7052da5bac89ebd530edad498bc81723a0a",
+    "subjects": [
+      {
+        "id": "73e1e850-a0c6-41cc-91ae-f3bf6ed12ebf",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "468e7150c4c4e75b1dfeded108cc86d2aae5cb6195f5b7dd31222088990724a5"
+      },
+      {
+        "id": "f4b60a01-94a5-4cfa-8854-fda766a4c1bf",
+        "type": "design",
+        "relation": "implements",
+        "hash": "0c7c43100187c1b1ef61a057f2b382ce68ce15667550d2d22c1f8d6e24e6b8a0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"正文负责上游设计中的视图反向转换、纯计划、候选核验、实体提交及派生刷新，和独立实体事务所有权相接。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原读取基准在编辑准备、纯计划与实体提交间传递，路径改名与绑定改名的不同作用域保留在既有意图中。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ChangePlanTests 与 EditingTest 分别核对计划产生的实体操作、版本冲突及真实 Canvas 写入。共享脚本测试核对同一次写入对多个绑定的诊断影响。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"73e1e850-a0c6-41cc-91ae-f3bf6ed12ebf\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"468e7150c4c4e75b1dfeded108cc86d2aae5cb6195f5b7dd31222088990724a5\"\n}\n",
+  "recordedAt": "2026-12-09T18:16:27.208Z"
+}

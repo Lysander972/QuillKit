@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "modules": {
+    "toolkit.canvas.render": {
+      "coverage": null,
+      "mutation": null
+    },
+    "tools.cli": {
+      "coverage": {
+        "lines": 80.89,
+        "statements": 79.36,
+        "functions": 84.01,
+        "branches": 66.62
+      },
+      "mutation": 76.3855421686747
+    },
+    "tools.architecture": {
+      "coverage": {
+        "lines": 92.86,
+        "statements": 91.84,
+        "functions": 91.01,
+        "branches": 85.09
+      },
+      "mutation": 79.72283005105763
+    },
+    "tools.anchoring": {
+      "coverage": {
+        "lines": 92.59,
+        "statements": 92.28,
+        "functions": 92.98,
+        "branches": 89.04
+      },
+      "mutation": 81.6196542311192
+    },
+    "tools.coding": {
+      "coverage": {
+        "lines": 96.25,
+        "statements": 94.09,
+        "functions": 91.5,
+        "branches": 90.37
+      },
+      "mutation": 0
+    },
+    "tools.testing": {
+      "coverage": {
+        "lines": 97.51,
+        "statements": 97,
+        "functions": 50,
+        "branches": 81.48
+      },
+      "mutation": 98.16849816849816
+    },
+    "toolkit.files": {
+      "coverage": {
+        "lines": 91.03,
+        "statements": 90.74,
+        "functions": 86.81,
+        "branches": 91.11
+      },
+      "mutation": 0
+    },
+    "toolkit.entities": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.script.semantic": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.view_service": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.diagnostics": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.editing": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.preview": {
+      "coverage": null,
+      "mutation": null
+    },
+    "canvas.renderer_support": {
+      "coverage": {
+        "lines": 88.88,
+        "statements": 90.32,
+        "functions": 75,
+        "branches": 85.71
+      },
+      "mutation": 100
+    },
+    "canvas.renderer_tests": {
+      "coverage": null,
+      "mutation": null
+    },
+    "frontend.host_client": {
+      "coverage": null,
+      "mutation": null
+    },
+    "frontend.language": {
+      "coverage": null,
+      "mutation": null
+    },
+    "frontend.ui": {
+      "coverage": {
+        "lines": 46.01,
+        "statements": 44.26,
+        "functions": 66.66,
+        "branches": 62.63
+      },
+      "mutation": 60.86956521739131
+    },
+    "frontend.plugin": {
+      "coverage": {
+        "lines": 18.59,
+        "statements": 17.79,
+        "functions": 24.11,
+        "branches": 11.33
+      },
+      "mutation": 3.225806451612903
+    },
+    "preview.site": {
+      "coverage": {
+        "lines": 66.66,
+        "statements": 61.11,
+        "functions": 52.17,
+        "branches": 33.33
+      },
+      "mutation": 23.52941176470588
+    },
+    "preview.scenes": {
+      "coverage": {
+        "lines": 72.22,
+        "statements": 72.22,
+        "functions": 100,
+        "branches": 40
+      },
+      "mutation": 68
+    },
+    "preview.assets": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.assets.delivery.candidate_lifecycle.tasks": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.assets.remote.generation": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.assets.delivery.image_processing.processing": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.assets.delivery.candidate_lifecycle.candidates": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.assets.remote.config.logic": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.change_plan": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.script.lint": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.language": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.invocations": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.host.logic": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.project.logic": {
+      "coverage": {
+        "lines": 92.42,
+        "statements": 92.38,
+        "functions": 93.25,
+        "branches": 86.54
+      },
+      "mutation": 16.121495327102803
+    },
+    "toolkit.script.language.format.test_support": {
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 60,
+        "branches": 100
+      },
+      "mutation": 0
+    },
+    "fixtures.workspace": {
+      "coverage": {
+        "lines": 89.92,
+        "statements": 88.96,
+        "functions": 88.23,
+        "branches": 65.3
+      },
+      "mutation": 50
+    },
+    "toolkit.conversion.canvas": {
+      "coverage": {
+        "lines": 95.06,
+        "statements": 95.29,
+        "functions": 91.66,
+        "branches": 100
+      },
+      "mutation": 0
+    },
+    "toolkit.conversion.ts": {
+      "coverage": {
+        "lines": 93.33,
+        "statements": 93.54,
+        "functions": 88.23,
+        "branches": 100
+      },
+      "mutation": 0
+    },
+    "toolkit.conversion.tsx": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.script.analysis.logic": {
+      "coverage": {
+        "lines": 98.57,
+        "statements": 97.81,
+        "functions": 92.53,
+        "branches": 97.71
+      },
+      "mutation": 0
+    },
+    "mcp.logic": {
+      "coverage": null,
+      "mutation": null
+    },
+    "pi_plugin.logic": {
+      "coverage": null,
+      "mutation": null
+    },
+    "pi_plugin.tests": {
+      "coverage": null,
+      "mutation": null
+    },
+    "toolkit.canvas.formats.logic": {
+      "coverage": {
+        "lines": 91.92,
+        "statements": 88.34,
+        "functions": 92.74,
+        "branches": 79.58
+      },
+      "mutation": 74.8270356572645
+    },
+    "toolkit.script.language.format.vocabulary": {
+      "coverage": {
+        "lines": 90.19,
+        "statements": 90.56,
+        "functions": 80,
+        "branches": 86.84
+      },
+      "mutation": 0
+    },
+    "toolkit.script.language.format.code_file": {
+      "coverage": {
+        "lines": 89.26,
+        "statements": 89.67,
+        "functions": 100,
+        "branches": 81.17
+      },
+      "mutation": 0
+    },
+    "toolkit.script.language.format.local_ast": {
+      "coverage": {
+        "lines": 90.14,
+        "statements": 90,
+        "functions": 82.35,
+        "branches": 89.51
+      },
+      "mutation": 0
+    },
+    "toolkit.script.language.format.device_context": {
+      "coverage": {
+        "lines": 95.61,
+        "statements": 94.16,
+        "functions": 81.81,
+        "branches": 89.47
+      },
+      "mutation": 0
+    },
+    "toolkit.script.language.format.first": {
+      "coverage": {
+        "lines": 97.88,
+        "statements": 97.4,
+        "functions": 92.64,
+        "branches": 92.82
+      },
+      "mutation": 0
+    },
+    "toolkit.script.language.format.second": {
+      "coverage": {
+        "lines": 90.98,
+        "statements": 87.89,
+        "functions": 91.73,
+        "branches": 85.03
+      },
+      "mutation": 0
+    },
+    "toolkit.script.language.format.third": {
+      "coverage": {
+        "lines": 92.92,
+        "statements": 90.9,
+        "functions": 83.33,
+        "branches": 78.57
+      },
+      "mutation": 0
+    }
+  }
+}

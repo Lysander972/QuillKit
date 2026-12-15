@@ -1,0 +1,36 @@
+begincodeV2
+private:1
+name:RefreshLevelForeground
+lines:
+String visible_lobby_window=fun create.string(String none)
+String visible_level_window=fun create.string(String none)
+Float index=fun create.float(Float 0)
+Float count=varf List.operation_stack.count()
+while{fun float.lt(var index:var count)
+  Dict operation=varf List.operation_stack.readDict(var index)
+  String window=varf Dict.operation.readString(String window:Bool 1)
+  if{fun string.notEqual(var window:String none)
+    String visible_lobby_window=fun create.string(var window)
+  }
+  varf Float.index.addEqual(Float 1)
+}
+Bool inLevel=fun string.equal(var page_state:String level)
+Bool settled=fun string.equal(var page_transition_kind:String none)
+if{fun bool.and(var inLevel:var settled)
+  String phase=act 1101./logical.GetLevelPhase()
+  String visible_level_window=act 1101.this.ResolveLevelWindow(var phase)
+  Bool result=act 1101.this.IsResultPhase(var phase)
+  if{fun create.bool(var result)
+    if{fun float.lt(var result_wait_elapsed:Float 2)
+      String visible_level_window=fun create.string(String level_result_wait)
+    }
+  }
+  Bool inputAllowed=act 1101.this.CanLevelInput(String none)
+  Bool tutorialInput=act 1101.this.CanLevelInput(String tutorial)
+  Bool inputAllowed=fun bool.or(var inputAllowed:var tutorialInput)
+  Dict execution=act 1101.this.ReadLevelExecution()
+  Bool running=varf Dict.execution.readBool(String presentationRunning:Bool 1)
+  Bool replayRunning=varf Dict.execution.readBool(String replayRunning:Bool 1)
+  act 1101./display.SetLevelForeground(Bool 1:var visible_level_window:var inputAllowed:var running:var replayRunning:String none:Float 0)
+}
+endcode

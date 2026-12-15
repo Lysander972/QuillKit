@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证 Pi 会话实现的提示词、read/edit/write、回环非视图工具、设置预检和关闭职责。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "使用真实 SDK 会话和独立目录区分原始工程输入、派生视图以及 HTTP 端点寿命。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Pi 测试读写实际已安装扩展和真实回环服务，同时沿用 PiConfigSource 的动态端口与非法输入测试。"
+    }
+  },
+  "schema": 2,
+  "need": "de76946b-c21b-440f-978a-1dcd13375177",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "3fdf331e60b0bf35ba5dd1f634bb69e1daacebb62bfb04e95c3db1bbd5457995"
+}

@@ -1,0 +1,67 @@
+model {
+  extend toolkit.script {
+    language = container '脚本语言' {
+      description '组织原生脚本格式转换与调用期内的隔离执行。'
+      format = container '脚本格式与三层转换' {
+        description '第一层解析文本为局部 AST，第二层消费显式零件上下文，第三层由官方 TypeScript 解析和打印。转换只使用调用方交付的数据。'
+        tests = container 'BEScript 格式测试' {
+          #test
+          description '验证脚本纯转换、布局与语义保真；不维护 Host 状态。'
+          metadata {
+            sourcePath 'test/modules/toolkit-script'
+            directLifecycle 'pure'
+            aggregateLifecycle 'pure'
+            files ['test/modules/toolkit-script/*.test.ts']
+          }
+        }
+        test_support = container 'TS 视图测试输入' {
+          #common
+          description '构造显式零件 Context 与平台依据供转换测试使用；无 IO、缓存或运行时状态。'
+          metadata {
+            sourcePath 'test/modules/toolkit-script-fixtures'
+            directLifecycle 'pure'
+            aggregateLifecycle 'pure'
+            files ['test/modules/toolkit-script-fixtures/*.ts']
+          }
+        }
+      }
+    }
+  }
+}
+
+views {
+  view script_modules {
+    #onboarding
+    title '脚本 · 格式、语义和执行'
+    description '语义装配读取工程模型和 SDK。脚本转换消费显式上下文，调用分析和 Lint 消费同次语义结果，离线执行使用实际生成的 TS 视图。'
+    include toolkit.sdk_registry with { navigateTo sdk_registry_modules }
+    include toolkit.project.logic with { navigateTo project_modules }
+    include toolkit.script.semantic, toolkit.script.analysis.logic, toolkit.script.lint
+    include toolkit.script.language.format with { navigateTo bescript_pipeline }
+    include toolkit.script.language.execution with { navigateTo script_execution_modules }
+    include toolkit.workspace.delivery.presentation.ts, toolkit.workspace.delivery.inspection.diagnostics
+  }
+
+  view bescript_pipeline of toolkit.script.language.format {
+    #onboarding
+    title '脚本 · 三层转换'
+    description '原生文本形成局部 AST。第二层以零件上下文和平台签名映射语义，第三层用官方 TypeScript AST 解析与打印并返回位置。工作区保存版本与写回基准。'
+    include toolkit.script.language.format.code_file, toolkit.script.language.format.vocabulary
+    include toolkit.script.language.format.local_ast, toolkit.script.language.format.device_context
+    include toolkit.script.language.format.first with { navigateTo bescript_first_layer }
+    include toolkit.script.language.format.second with { navigateTo bescript_second_layer }
+    include toolkit.script.language.format.third with { navigateTo bescript_third_layer }
+    include toolkit.workspace.delivery.presentation.ts
+    autoLayout LeftRight
+    style toolkit.script.language.format.code_file, toolkit.script.language.format.vocabulary, toolkit.script.language.format.device_context, toolkit.script.language.format.local_ast { color muted }
+    style toolkit.workspace.delivery.presentation.ts { color secondary }
+  }
+
+  view script_execution_modules {
+    #onboarding
+    title '脚本 · 工作区离线测试'
+    description 'Host 读取工程保留区的用例，并用同次交付的脚本视图执行 SDK 模拟。用例状态归本次执行。'
+    include toolkit.workspace.host.composition.logic.game_tests, toolkit.script.language.execution
+    include toolkit.workspace.state.entities.service, toolkit.workspace.delivery.presentation.service
+  }
+}

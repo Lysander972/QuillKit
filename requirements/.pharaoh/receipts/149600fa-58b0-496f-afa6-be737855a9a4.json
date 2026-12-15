@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "149600fa-58b0-496f-afa6-be737855a9a4",
+    "token": "60c336ef720c99c85993a2d15b93ef416a5759261ef111dc54a5d3a0b769f874",
+    "snapshot": {
+      "head": "73cb11603401e6360f28637954a0f568e720e5bf",
+      "index": "71a1d31b52ebf5859a99ae38f15997f20eb69b2b",
+      "tree": "71a1d31b52ebf5859a99ae38f15997f20eb69b2b",
+      "parents": [
+        "73cb11603401e6360f28637954a0f568e720e5bf"
+      ]
+    },
+    "fingerprint": "2b31440d99a32465cfd5a7fb669d617e354822c4e1d46d8416d9f24b460ec2ae",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2595c7e9d34ee6977003d57131426d2df82b0baa3b5699f86f7240b74bdd0dcc",
+    "subjects": [
+      {
+        "id": "149600fa-58b0-496f-afa6-be737855a9a4",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "2b31440d99a32465cfd5a7fb669d617e354822c4e1d46d8416d9f24b460ec2ae"
+      },
+      {
+        "id": "bcb79306-d1f7-4caf-92a6-55178317e53d",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "7f46b466f4636334ba5fbb3175500f8fcb1fa57f910dd0106294fcb13e7faca2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证覆盖上游的文件读取写入、精确匹配及列表选择。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"真实 HTTP MCP 在两种视图模式运行，验证外部入口与源码结果。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"runtime_mcp_mock 测试检查缺失、创建、CRLF BOM、多项编辑、全量替换与列表执行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"149600fa-58b0-496f-afa6-be737855a9a4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2b31440d99a32465cfd5a7fb669d617e354822c4e1d46d8416d9f24b460ec2ae\"\n}\n",
+  "recordedAt": "2026-12-11T15:56:18.639Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "5405b650-1e0b-4041-8bd6-3a3fe6e885a9",
+    "token": "ae8f3c8383e9dd6464ab7b3881c67723e66661ece7fffbaadc4d137cd2c908fd",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "d0918a5533c89aee878ca208365b73492c3552ab3df78ccfd611219ba120e161",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2aac2ce8c75069cbd6613366b9d5b0f5acad4f3161f8d00bcd0351220cfdcb1d",
+    "subjects": [
+      {
+        "id": "5405b650-1e0b-4041-8bd6-3a3fe6e885a9",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "d0918a5533c89aee878ca208365b73492c3552ab3df78ccfd611219ba120e161"
+      },
+      {
+        "id": "9870f0fa-1e39-4e75-a46e-69d290d87ad9",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "3f800ff07d29e658eccbab2519c4fdbd571ce898ae6155b493432849c55614f0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"侧栏先显示，启动分阶段发布，日志与调用面板分开，符合上游原生入口分工。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"阶段来自宿主报告，视图总量已知才计进度，失败后复用启动链重试。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ExtensionLifecycle 持有会话与日志，SidebarProvider 接收阶段、计数与可用状态。正式扩展测试核对 QuillKit 输出通道及调用页。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5405b650-1e0b-4041-8bd6-3a3fe6e885a9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d0918a5533c89aee878ca208365b73492c3552ab3df78ccfd611219ba120e161\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.786Z"
+}

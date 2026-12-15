@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "Design matches upstream decision 317992f7: reuse structural rules and per-operator @fallback for TK056."
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "Trace from missing business rationale to declaration-level @fallback tags and Gherkin is coherent."
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "StructuralRules TK056, style_rules tests, and ArchitectureBehaviorSteps match the design scenario."
+    }
+  },
+  "summary": "Aligned with upstream and verified implementation.",
+  "agent": "cursor-agent",
+  "model": "grok",
+  "schema": 2,
+  "need": "003b228c-f81e-4378-af64-13f67e4c03c0",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "1bcbe531f9f8c221655ab22a80efa09ee42e395b4d03fb0dd4ebf891d1141c7d"
+}

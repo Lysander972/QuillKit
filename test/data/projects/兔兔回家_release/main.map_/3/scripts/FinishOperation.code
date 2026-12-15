@@ -1,0 +1,9 @@
+begincodeV2
+private:1
+name:FinishOperation
+lines:
+Float count=varf List.operation_stack.count()
+Float index=fun float.minus(var count:Float 1)
+varf List.operation_stack.remove(var index)
+act 1101.this.RefreshOperation()
+endcode

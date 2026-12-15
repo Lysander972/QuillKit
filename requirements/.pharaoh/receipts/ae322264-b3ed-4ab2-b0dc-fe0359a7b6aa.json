@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ae322264-b3ed-4ab2-b0dc-fe0359a7b6aa",
+    "token": "969c0aa87c933415aac093bca83036a1968e3b3765f92682041fa079a0732388",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "00082bdab8ff62be88da9051b8b59c6d3016c9839e6ac601f7e8e05b740dcfaa",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "991885eacf8b593e72e7d6b6a498b5576c0b0ef268e112c00dc129c001782218",
+    "subjects": [
+      {
+        "id": "ae322264-b3ed-4ab2-b0dc-fe0359a7b6aa",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "00082bdab8ff62be88da9051b8b59c6d3016c9839e6ac601f7e8e05b740dcfaa"
+      },
+      {
+        "id": "a3d29e30-1e80-46b4-80f8-0145b89c98bd",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "d1f39f4c6db42415b3d85130e45ecf2faa6037a935623f2d10ce7cc708cf8ae2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"首页、扩展和分享图使用同一正式标识，活动栏和视图共用单色版。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"开发根与安装根分别定位资源，图形含义由目视核对，文件可读性由解码验证。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"frontend.packaging 对应清单，resources.frontend 对应图片。ExtensionPackage.build 负责装配，分享图显示新名称和定位。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ae322264-b3ed-4ab2-b0dc-fe0359a7b6aa\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"00082bdab8ff62be88da9051b8b59c6d3016c9839e6ac601f7e8e05b740dcfaa\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.824Z"
+}

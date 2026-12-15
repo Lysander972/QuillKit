@@ -1,0 +1,38 @@
+begincodeV2
+private:1
+name:IsSavedSnapshotValid
+params:Dict snapshot,Dict schema
+return:Bool valid
+lines:
+List rules=varf Dict.schema.readList(String snapshot:Bool 1)
+Bool valid=act 1101.this.IsSaveShapeValid(var snapshot:var rules)
+if{fun create.bool(var valid)
+  Dict runtime=varf Dict.snapshot.readDict(String runtimeData:Bool 1)
+  Bool valid=act 1101.this.IsSavedRuntimeValid(var runtime:var schema)
+  List history=varf Dict.snapshot.readList(String history:Bool 1)
+  List historyRules=varf Dict.schema.readList(String historyEntry:Bool 1)
+  List samples=fun create.list()
+  Dict sampleDict=fun create.dict()
+  varf List.samples.add(var sampleDict)
+  String dictType=varf List.samples.types(Float 0)
+  Float count=varf List.history.count()
+  Float index=fun create.float(Float 0)
+  while{fun float.lt(var index:var count)
+    String entryType=varf List.history.types(var index)
+    if{fun string.notEqual(var entryType:var dictType)
+      Bool valid=fun create.bool(Bool 0)
+    }
+    if{fun string.equal(var entryType:var dictType)
+      Dict entry=varf List.history.readDict(var index)
+      Bool entryValid=act 1101.this.IsSaveShapeValid(var entry:var historyRules)
+      Bool valid=fun bool.and(var valid:var entryValid)
+      if{fun create.bool(var entryValid)
+        Dict oldRuntime=varf Dict.entry.readDict(String runtimeData:Bool 1)
+        Bool runtimeValid=act 1101.this.IsSavedRuntimeValid(var oldRuntime:var schema)
+        Bool valid=fun bool.and(var valid:var runtimeValid)
+      }
+    }
+    varf Float.index.addEqual(Float 1)
+  }
+}
+endcode

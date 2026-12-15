@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e88e6dcd-50e7-4c94-8488-caae3d5bb814",
+    "token": "ab2f198bc1804c8513ce9b1a4aef5b4e985349083040c959d41b5ba9e67c3a4c",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "2bccf79748f0650636da207df44e83b4c5a7bbe283d7e17b4e096ccd0bca35aa",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4cf0f6c3312f6e3a0815d878aea84034e81b586150c938cd2d806a56c63d8eed",
+    "subjects": [
+      {
+        "id": "e88e6dcd-50e7-4c94-8488-caae3d5bb814",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "2bccf79748f0650636da207df44e83b4c5a7bbe283d7e17b4e096ccd0bca35aa"
+      },
+      {
+        "id": "343576f8-8bf5-4313-8238-207afd4c57ee",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "707794d022f72acf0f29be55ee7ccf151db5b127dbf844f87025f5b2a911a292"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。\",\n      \"suggestion\": \"可补一句未选方案及拒绝理由。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"从工作区清单和 TypeScript AST 推导 import 边界：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"e88e6dcd-50e7-4c94-8488-caae3d5bb814\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2bccf79748f0650636da207df44e83b4c5a7bbe283d7e17b4e096ccd0bca35aa\"\n}\n",
+  "recordedAt": "2026-12-07T23:07:20.400Z"
+}

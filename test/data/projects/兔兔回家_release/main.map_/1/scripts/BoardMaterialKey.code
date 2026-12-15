@@ -1,0 +1,58 @@
+begincodeV2
+private:1
+name:BoardMaterialKey
+params:Dict board
+return:String key
+lines:
+Dict layers=varf Dict.board.readDict(String layers:Bool 1)
+String markerPrefix=fun create.string(String |M)
+List parts=fun create.list1(var markerPrefix)
+Dict markerLayer=varf Dict.layers.readDict(String marker:Bool 1)
+List markers=varf Dict.markerLayer.readList(String items:Bool 1)
+Float markerCount=varf List.markers.count()
+Float markerIndex=fun create.float(Float 0)
+while{fun float.lt(var markerIndex:var markerCount)
+  Dict marker=varf List.markers.readDict(var markerIndex)
+  Bool consumed=varf Dict.marker.readBool(String consumed:Bool 1)
+  String markerKey=fun string.Format1(String ;%1:var consumed)
+  varf List.parts.add(var markerKey)
+  varf Float.markerIndex.addEqual(Float 1)
+}
+String __n_3=fun create.string(String |G)
+varf List.parts.add(var __n_3)
+Dict goalLayer=varf Dict.layers.readDict(String goal:Bool 1)
+List goals=varf Dict.goalLayer.readList(String items:Bool 1)
+Float goalCount=varf List.goals.count()
+Float goalIndex=fun create.float(Float 0)
+while{fun float.lt(var goalIndex:var goalCount)
+  Dict goal=varf List.goals.readDict(var goalIndex)
+  Long filledBy=varf Dict.goal.readLong(String filledBy:Bool 1)
+  String goalKey=fun string.Format1(String ;%1:var filledBy)
+  varf List.parts.add(var goalKey)
+  varf Float.goalIndex.addEqual(Float 1)
+}
+String __n_4=fun create.string(String |O)
+varf List.parts.add(var __n_4)
+Dict obstacleLayer=varf Dict.layers.readDict(String obstacle:Bool 1)
+List obstacles=varf Dict.obstacleLayer.readList(String items:Bool 1)
+Float obstacleCount=varf List.obstacles.count()
+Float obstacleIndex=fun create.float(Float 0)
+while{fun float.lt(var obstacleIndex:var obstacleCount)
+  Dict obstacle=varf List.obstacles.readDict(var obstacleIndex)
+  if{varf Dict.obstacle.contains(String type)
+    String obstacleType=varf Dict.obstacle.readString(String type:Bool 1)
+    if{fun string.equal(var obstacleType:String counted)
+      Long remainingHits=varf Dict.obstacle.readLong(String remain:Bool 1)
+      if{fun long.gt(var remainingHits:Long 0)
+        List obstaclePosition=varf Dict.obstacle.readList(String pos:Bool 1)
+        Long obstacleX=varf List.obstaclePosition.readLong(Float 0)
+        Long obstacleY=varf List.obstaclePosition.readLong(Float 1)
+        String obstacleKey=fun string.Format3(String ;%1,%2,%3:var obstacleX:var obstacleY:var remainingHits)
+        varf List.parts.add(var obstacleKey)
+      }
+    }
+  }
+  varf Float.obstacleIndex.addEqual(Float 1)
+}
+String key=fun string.join(var parts:String )
+endcode

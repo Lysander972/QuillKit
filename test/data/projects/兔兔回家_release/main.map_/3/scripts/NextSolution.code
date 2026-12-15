@@ -1,0 +1,7 @@
+begincodeV2
+name:NextSolution
+lines:
+Long playbackStep=varf Dict.solution_playback.readLong(String step:Bool 1)
+Long targetStep=fun long.add(var playbackStep:Long 1)
+act 1101.this.SeekSolution(var targetStep)
+endcode

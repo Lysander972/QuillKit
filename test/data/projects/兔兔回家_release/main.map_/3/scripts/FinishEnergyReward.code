@@ -1,0 +1,15 @@
+begincodeV2
+name:FinishEnergyReward
+params:Bool watched
+lines:
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String energy_ad)
+  if{fun create.bool(var watched)
+    Long energy=act 1101.this.RecoverEnergy()
+    =act 1101.this.GrantCappedEnergy(var energy:Long 2)
+    fun map.localSave()
+  }
+  act 1101.this.FinishOperation()
+  act 1101.this.UpdateEnergy()
+}
+endcode

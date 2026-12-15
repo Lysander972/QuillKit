@@ -1,0 +1,54 @@
+begincodeV2
+name:GetDisplaySnapshot
+return:Dict snapshot
+lines:
+Dict snapshot=act 1101.this.GetSnapshot()
+List grasslessCells=varf List.grassless_cells.clone()
+varf Dict.snapshot.insert(String grasslessCells:var grasslessCells)
+Dict runtime=varf Dict.snapshot.readDict(String runtimeData:Bool 1)
+Dict layers=varf Dict.runtime.readDict(String layers:Bool 1)
+Dict unitsLayer=varf Dict.layers.readDict(String unit:Bool 1)
+List units=varf Dict.unitsLayer.readList(String items:Bool 1)
+Float countFloat=varf List.units.count()
+Long count=varf Float.countFloat.toLong()
+Long cursor=fun create.long(Long 0)
+Bool looping=fun long.lt(var cursor:var count)
+while{fun create.bool(var looping)
+  Float index=varf Long.cursor.toFloat()
+  Dict unit=varf List.units.readDict(var index)
+  String targetType=varf Dict.unit.readString(String type:Bool 1)
+  String foodType=act 1101.this.FoodTypeForTarget(var targetType)
+  varf Dict.unit.insert(String foodType:var foodType)
+  varf Long.cursor.addEqual(Long 1)
+  Bool looping=fun long.lt(var cursor:var count)
+}
+List predictions=fun create.list()
+Bool canPredict=varf Dict.snapshot.readBool(String canPredict:Bool 1)
+if{fun create.bool(var canPredict)
+  Long direction=fun create.long(Long 0)
+  Bool predicting=fun long.lt(var direction:Long 4)
+  while{fun create.bool(var predicting)
+    Dict outcome=act 1101.this.PredictMove(var direction)
+    varf List.predictions.add(var outcome)
+    varf Long.direction.addEqual(Long 1)
+    Bool predicting=fun long.lt(var direction:Long 4)
+  }
+}
+varf Dict.snapshot.insert(String predictions:var predictions)
+String phase=varf Dict.snapshot.readString(String phase:Bool 1)
+Bool confirming=fun string.equal(var phase:String solution_confirm)
+Bool showing=fun string.equal(var phase:String solution_show)
+if{fun bool.or(var confirming:var showing)
+  Long levelId=varf Dict.snapshot.readLong(String levelId:Bool 1)
+  String source=fun readExcel2_String(var levelId:String 原文:String 关卡解法)
+  Dict fixed=fun create.dict()
+  varf Dict.fixed.fromJson(var source)
+  List actions=varf Dict.fixed.readList(String steps:Bool 1)
+  Float actionCountFloat=varf List.actions.count()
+  Long solutionCount=varf Float.actionCountFloat.toLong()
+  varf Dict.snapshot.insert(String solutionCount:var solutionCount)
+  if{fun create.bool(var showing)
+    varf Dict.snapshot.insert(String solutionSteps:var actions)
+  }
+}
+endcode

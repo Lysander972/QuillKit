@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "170132a3-9ff5-448e-b336-c3940cc8a1b3",
+    "token": "803d80a761c604e7701e891ea017ceca98769a31516442d60ce2b5eccb62f4b4",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "53da4571de9080546ddc5318f05df9d4490b42b0045828d6bb1925f6abd59fa9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "15dd2a0a19d517b84ad95409786feee232c0dd3b261a30f4592d4f30123535db",
+    "subjects": [
+      {
+        "id": "170132a3-9ff5-448e-b336-c3940cc8a1b3",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "53da4571de9080546ddc5318f05df9d4490b42b0045828d6bb1925f6abd59fa9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话规定公开内容白名单：公开接口、格式、可观察行为、公开资料及 Toolkit 自身实现。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把文件清单写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"code-block 原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"170132a3-9ff5-448e-b336-c3940cc8a1b3\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"53da4571de9080546ddc5318f05df9d4490b42b0045828d6bb1925f6abd59fa9\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:58.719Z"
+}

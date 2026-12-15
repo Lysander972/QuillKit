@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "同时覆盖统一线程调度及逐项立即发布两个上游，计算和 IO 独立受限，提交按实际依赖结清。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "已有 Piscina 负责线程和执行中止，graphlib 负责拓扑校验，原队列缺单项取消，以 p-queue 接管可取消排队，保留通用与绘制资源分类。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "锁文件与实际队列的 AbortSignal 行为可核，单槽回归在占用未释放时已得到取消结果，真实首帧验证线程复用。"
+    }
+  },
+  "schema": 2,
+  "need": "5d30c8f8-51af-4bd4-8dc8-88267fb083c9",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "35c28fe090178f7ad9bec17f5c39399e022ea17c58f2bd7a9eb637cd54bb690a"
+}

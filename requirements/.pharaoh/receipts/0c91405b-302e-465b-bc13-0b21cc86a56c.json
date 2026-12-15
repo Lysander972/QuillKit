@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0c91405b-302e-465b-bc13-0b21cc86a56c",
+    "token": "8808e7742181d668eb48c18b0c5ea59cffca4711905f878c2c4185c902192a5f",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "7717f20783600803e513fa8ba1f57625c1b2f8c5",
+      "tree": "7717f20783600803e513fa8ba1f57625c1b2f8c5",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "db0ff0e41129b06491ba0b0f2cf505390b5eb9cddbb311b69a7a58cd199565c0",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "26f8cb19a3758f8df0e2d9bd804906fd299e02d30a63a5c4fbb5ca86f352cc87",
+    "subjects": [
+      {
+        "id": "0c91405b-302e-465b-bc13-0b21cc86a56c",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "db0ff0e41129b06491ba0b0f2cf505390b5eb9cddbb311b69a7a58cd199565c0"
+      },
+      {
+        "id": "a321bf58-b111-4d10-a72c-ba67ca8e5845",
+        "type": "source",
+        "relation": "implements",
+        "hash": "da82d987b1341f94e00ba6ec0964d407ac28534e85f9bfd07b6e504b84c0593c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"解释涵盖共享真实文件、文件模块和服务原型的跨用例状态。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从共享磁盘和 JavaScript 对象分别推导隔离策略，真实监听与原子替换仍使用独占真实目录。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"同一 lint 场景分别验证共享磁盘目标、共享 mock 和独占工作区。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0c91405b-302e-465b-bc13-0b21cc86a56c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"db0ff0e41129b06491ba0b0f2cf505390b5eb9cddbb311b69a7a58cd199565c0\"\n}\n",
+  "recordedAt": "2026-12-13T13:16:53.106Z"
+}

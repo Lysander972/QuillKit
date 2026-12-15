@@ -1,0 +1,81 @@
+model {
+  extend toolkit.workspace.state.entities.service {
+    script_sources = container '脚本来源批量读取' {
+      description '消费调用方提供的同一逻辑快照，通过实体取得选定的内联脚本和仓库来源，复用同代解析结果及文件节点引用。'
+      metadata { methods ['src/toolkit/workspace/state/entities/ProjectEntities.ts#ProjectEntities.scripts'] }
+    }
+    refresh = container '显式重读与基准交付' {
+      description '接受 Host 传入的路径批次，在与提交共享的串行许可内比对源修订并发布同次快照及差异。失败直接交付。'
+      metadata { methods ['src/toolkit/workspace/state/entities/ProjectEntities.ts#ProjectEntities.refresh', 'src/toolkit/workspace/state/entities/ProjectEntities.ts#ProjectEntities.publishedSemanticSnapshot'] }
+    }
+    state = container '文件派生实体快照' {
+      description '工程文件是唯一权威；MST 持有文件派生快照和不可变逻辑快照，提供快照替换、读取及 GUID 身份查询。重读、语义装配、完整基准读取与派生文件发布由实体服务编排，不进入状态容器。'
+      metadata { classes ['src/toolkit/workspace/state/entities/EntityState.ts#EntityState'] }
+    }
+    transaction = container '提交与实际重读' {
+      description '内部持有 EntityChange 和磁盘提交。当前代领取写副本，按声明树差异生成依赖图，原生写边界检查目标修订，已启动的操作结束后统一重读。重读失败直接交付错误。'
+      metadata { methods ['src/toolkit/workspace/state/entities/ProjectEntities.ts#ProjectEntities.commit'] }
+    }
+  }
+  extend toolkit.workspace {
+    state = container '工程状态' {
+      description '从 CreatAI 工程文件建立工作区实体快照与读取基准，持有唯一写入事务和提交后重读。文件与实体各自保持原有源码目录。'
+      entities = container '工程实体' {
+        description '组织工作区实体的事实、格式和事务。'
+        service = container '第二层：工程实体' {
+          #common
+          description '从唯一文件树装配只读实体及索引。每个文件代签发候选并共享语义结果，实体提交后按受影响目录发布新树。派生文件只消费发布结果。'
+          metadata {
+            sourcePath 'src/toolkit/workspace/state/entities'
+            boundedContext 'workspace'
+            domainLayer 'application'
+            index ['workspace-file-generation', '实体属性、图片 GUID 和表格索引', '引用同代只读实体与文件节点，地图与颜色表允许完整分析复制', '换代撤下索引并释放同代引用']
+            resultCache ['workspace-file-generation', '语义输入、按零件解析的 Context 和分析结果', '为视图、Lint 和 LSP 共享同一次语义组装', '随文件代释放，旧请求只能读取原代']
+            draft ['workspace-file-generation', '候选声明树与签发代', '隔离实体写副本并拒绝跨代提交', '丢弃或提交结束后释放，换代撤销资格']
+            taskQueue ['workspace', '提交与刷新许可', '串行发布同代文件和实体', '完成或取消释放许可，关闭停止受理']
+            directLifecycle ['workspace', 'workspace-file-generation']
+            aggregateLifecycle ['workspace', 'workspace-file-generation']
+            files ['src/toolkit/workspace/state/entities/*.ts']
+          }
+        }
+      }
+    }
+  }
+  toolkit.workspace.state.files -> creat_ai_project '监听、读取与写入工程相对路径'
+  toolkit.workspace.state.files -> toolkit.foundation.failures
+  toolkit.workspace.state.entities.service -> toolkit.foundation.failures
+  toolkit.workspace.state.entities.service -> toolkit.workspace.compute.performance
+  toolkit.workspace.state.files -> toolkit.project.logic '文件边界使用统一相对路径校验与文件事实合同'
+  toolkit.workspace.state.files -> toolkit.foundation.text '写盘前验证已知文本格式'
+  toolkit.workspace.state.files -> specifications.workspace_files
+  toolkit.workspace.state.files -> specifications.entities
+  toolkit.workspace.state.entities.service -> toolkit.workspace.state.files '实体层唯一业务 IO；读取与提交分别授权到文件'
+  toolkit.workspace.state.entities.service -> toolkit.foundation.text '定稿 TS 参考并校验文件输出'
+  toolkit.workspace.state.entities.service -> toolkit.project.logic
+  toolkit.workspace.state.entities.service -> toolkit.script.semantic '使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档'
+  toolkit.workspace.state.entities.service -> toolkit.canvas.formats.logic '原版和派生实体只携带既有 Canvas 模型；操作复用原生二进制校验'
+  toolkit.workspace.state.entities.service -> specifications.entities
+  toolkit.workspace.state.entities.sources -> specifications.entities
+  toolkit.workspace.state.entities.formats -> specifications.entities
+  toolkit.workspace.state.entities.transactions -> specifications.entities
+  toolkit.workspace.state.entities.service -> specifications.runtime
+  toolkit.workspace.state.entities.service -> specifications.canvas
+  toolkit.workspace.state.entities.service -> specifications.bescript
+  toolkit.workspace.state.entities.service -> toolkit.workspace.state.entities.formats
+  toolkit.workspace.state.entities.service -> toolkit.workspace.state.entities.sources
+  toolkit.workspace.state.entities.service -> toolkit.workspace.state.entities.transactions
+  toolkit.workspace.state.entities.transactions -> toolkit.canvas.render '图片切片写入复用资源格式分类'
+}
+
+views {
+  view state_layer of toolkit.workspace.state {
+    #onboarding
+    title '工程状态 · 源文件、基准与事务'
+    description '文件层观察版本和原始字节。实体层建立快照、提供完整读取基准并负责事务，提交后以实际重读结果更新快照。'
+    include toolkit.workspace.state.files with { navigateTo workspace_close }
+    include toolkit.workspace.state.entities.service with { navigateTo initial_read }
+    include toolkit.workspace.state.entities.sources, toolkit.workspace.state.entities.formats, toolkit.workspace.state.entities.transactions
+    include creat_ai_project
+    include toolkit.workspace.delivery.authoring.editing with { navigateTo commit_refresh }
+  }
+}

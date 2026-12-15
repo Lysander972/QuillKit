@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "用户指定移除 workspace_status、read_view，要求原生文件工具与 MCP/Pi 分别发布子集；四项逐点保留范围和真实入口验收。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原文只记录需要保持的外部行为。标准客户端使用已交付文件、Pi 使用原生虚拟文件的表述保留了深度集成的实际读取条件。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RuntimeMcpSteps 验证旧名无法枚举或调用，Pi 发行包断言回环与会话工具名单，随后使用原生 read 和 edit 验证内容及写回。"
+    }
+  },
+  "schema": 2,
+  "need": "4daaa620-4afb-442f-b215-45a63f4bfc32",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "be1476d4a3bac9e5d6b88b35582a69685fa8baca55acdf2fb36b0fd4474fabde"
+}

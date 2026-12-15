@@ -1,0 +1,34 @@
+begincodeV2
+name:RestoreLevel
+params:Dict snapshot
+lines:
+Long levelId=varf Dict.snapshot.readLong(String levelId:Bool 1)
+String sourceText=fun readExcel2_String(var levelId:String 原文:String 关卡数据)
+Dict definition=fun create.dict()
+varf Dict.definition.fromJson(var sourceText)
+act 1101.this.ConfigureGrassLayout(var definition)
+Dict level_state=varf Dict.snapshot.clone()
+List savedHistory=varf Dict.snapshot.readList(String history:Bool 1)
+List history=varf List.savedHistory.clone()
+varf Dict.level_state.remove(String history)
+varf List.presentation_queue.clear()
+act 1101.this.ResetSolutionReplay()
+String phase=varf Dict.level_state.readString(String phase:Bool 1)
+if{fun string.equal(var phase:String reviving_time)
+  String phase=fun create.string(String lost_time)
+}
+if{fun string.equal(var phase:String reviving_life)
+  String phase=fun create.string(String lost_life)
+}
+Bool playing=fun string.equal(var phase:String playing)
+Bool lostTime=fun string.equal(var phase:String lost_time)
+Bool lostLife=fun string.equal(var phase:String lost_life)
+Bool stable=fun bool.or1(var playing:var lostTime:var lostLife)
+if{fun bool.not(var stable)
+  String phase=fun create.string(String playing)
+}
+varf Dict.level_state.insert(String phase:var phase)
+act 1101.this.MaintainSelection()
+varf Long.revision.addEqual(Long 1)
+varf Long.level_epoch.addEqual(Long 1)
+endcode

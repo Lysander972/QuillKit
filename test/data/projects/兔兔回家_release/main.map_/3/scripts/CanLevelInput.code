@@ -1,0 +1,46 @@
+begincodeV2
+private:1
+name:CanLevelInput
+params:String window
+return:Bool allowed
+lines:
+String operation=act 1101.this.GetOperation()
+String operation=act 1101.this.GetOperation()
+Bool inLevel=fun string.equal(var page_state:String level)
+Bool noOperation=fun string.equal(var operation:String none)
+String phase=act 1101./logical.GetLevelPhase()
+Bool contextAllowed=fun create.bool(Bool 0)
+Bool playing=fun string.equal(var phase:String playing)
+Bool tutorialActive=varf Dict.tutorial_view.contains(String action)
+if{fun string.equal(var window:String none)
+  Bool freePlay=fun bool.not(var tutorialActive)
+  Bool contextAllowed=fun bool.and(var playing:var freePlay)
+}
+if{fun string.equal(var window:String tutorial)
+  Bool contextAllowed=fun bool.and(var playing:var tutorialActive)
+  if{fun create.bool(var contextAllowed)
+    String action=varf Dict.tutorial_view.readString(String action:Bool 1)
+    if{fun string.equal(var action:String swipe)
+      Dict levelFrame=act 1101./logical.ReadLevelFrame()
+      Float queued=varf Dict.levelFrame.readFloat(String presentationCount:Bool 1)
+      Float scheduled=varf List.presentation_motions.count()
+      Float pending=fun float.add(var queued:var scheduled)
+      Bool contextAllowed=fun float.lte(var pending:Float 0)
+    }
+  }
+}
+if{fun string.equal(var window:String level_result)
+  Bool result=act 1101.this.IsResultPhase(var phase)
+  Bool ready=fun float.gte(var result_wait_elapsed:Float 2)
+  Bool contextAllowed=fun bool.and(var result:var ready)
+}
+if{fun string.equal(var window:String level_solution_confirm)
+  Bool contextAllowed=fun string.equal(var phase:String solution_confirm)
+}
+if{fun string.equal(var window:String level_solution)
+  Bool contextAllowed=fun string.equal(var phase:String solution_show)
+}
+Bool settled=fun string.equal(var page_transition_kind:String none)
+Bool debugClosed=fun bool.not(var debug_paused)
+Bool allowed=fun bool.and3(var inLevel:var noOperation:var contextAllowed:var settled:var debugClosed)
+endcode

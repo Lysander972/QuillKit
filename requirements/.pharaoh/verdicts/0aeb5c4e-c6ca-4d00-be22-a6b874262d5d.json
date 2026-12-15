@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "同时保留合并对象、点号标识符和返回槽特例，未把条件或禁用扩作裸声明例外。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从 Canvas 和容器调用推导用接收方声明类型，从冗余拆行推导首次赋值直接初始化。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "规定遍历生成视图的访问与初始化结构，并检查编辑后的原生调用，覆盖原文要求的回归断言。"
+    }
+  },
+  "schema": 2,
+  "need": "0aeb5c4e-c6ca-4d00-be22-a6b874262d5d",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "39d428b213678d8126e627cb0baaa230b318264accd63803fa765857a8ecf987"
+}

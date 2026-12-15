@@ -1,0 +1,14 @@
+begincodeV2
+name:FitCoverBackground
+params:UIRect root,Float aspect
+lines:
+Vector3 rootSize=varf UIRect.root.getSize()
+Float width=varf Vector3.rootSize.x()
+Float height=varf Vector3.rootSize.y()
+Float coverWidth=fun float.multiply(var height:var aspect)
+Float coverWidth=fun float.max(var width:var coverWidth)
+Float coverHeight=fun float.division(var coverWidth:var aspect)
+Vector3 coverSize=fun creatVariable.Vector3(var coverWidth:var coverHeight:Float 1)
+UIRect surface=varf UIRect.root.getSonUIRect(String Surface)
+varf UIRect.surface.size(var coverSize)
+endcode

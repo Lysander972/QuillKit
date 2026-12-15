@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "464b914f-6690-4b76-86ff-82913e76606e",
+    "token": "85f6d9da8d334f06f3cc92abf9b0204cca0053adb3d41fc4f2b1c773b2baba2a",
+    "snapshot": {
+      "head": "abab3cd7cf68dc95a030a27f8d6bf1e81fa6d0d3",
+      "index": "fa95b796940aaf1968f95b21b1cf5d8771ce97b3",
+      "tree": "fa95b796940aaf1968f95b21b1cf5d8771ce97b3",
+      "parents": [
+        "abab3cd7cf68dc95a030a27f8d6bf1e81fa6d0d3"
+      ]
+    },
+    "fingerprint": "dec132c9e7d158497ecac85ecb7bb6048040b5c94f5992c21739939e6cc41685",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "459bf93d6229bcbac9844a6c1449d0f28449b386a62cc0de84ab225b8c7581cc",
+    "subjects": [
+      {
+        "id": "464b914f-6690-4b76-86ff-82913e76606e",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "dec132c9e7d158497ecac85ecb7bb6048040b5c94f5992c21739939e6cc41685"
+      },
+      {
+        "id": "0ed567d3-6e1b-450d-8f13-d682aa1583f3",
+        "type": "design",
+        "relation": "implements",
+        "hash": "de6d20faa188893433e9a770b7a11c3d702aa8de8dbd256f46fb5897edae7df4"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"枚举实现条目约束设计校验阶段和节点投影，复用原生字段的声明并保留输入文档，和本次加明的字体输入规则分别作用于文档与资源。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以持久化整数的枚举域作为校验边界，布局、特性和文字对齐消费同一成员，避免校验认可而绘制未知的值。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CanvasDocumentValidator 的枚举检查在 CpuCanvasLayout 前执行，CPU 阶段边界以真实渲染入口覆盖合法枚举及越界输入。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"464b914f-6690-4b76-86ff-82913e76606e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dec132c9e7d158497ecac85ecb7bb6048040b5c94f5992c21739939e6cc41685\"\n}\n",
+  "recordedAt": "2026-12-07T13:31:15.600Z"
+}

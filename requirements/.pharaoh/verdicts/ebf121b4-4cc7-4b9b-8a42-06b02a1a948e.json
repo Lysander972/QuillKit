@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "沿用 CanvasKit 图片合成，导入限长、切片优先级和材质特性有明确适用条件。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "源和目标边距分开求解，原图与遮罩共用采样级别，偏移从同一图层计算。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ImageSlice.normalize、CpuRenderSession.imageSampling 和 CanvasImageComposition.drawSlices 对应切片与合成，三个场景核对亚像素与两种切片来源。"
+    }
+  },
+  "schema": 2,
+  "need": "ebf121b4-4cc7-4b9b-8a42-06b02a1a948e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "05870527b416a169cd5d59825775e3f688d0481576488d852f58df8bd63dd6fe"
+}

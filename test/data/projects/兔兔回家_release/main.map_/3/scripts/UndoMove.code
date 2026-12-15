@@ -1,0 +1,26 @@
+begincodeV2
+name:UndoMove
+lines:
+String code=fun create.string(String no_undo)
+Bool allowed=act 1101.this.CanLevelInput(String none)
+if{fun create.bool(var allowed)
+  Long undoItems=act 1101.this.GetResource(String undo)
+  Bool hasUndoItem=fun long.gt(var undoItems:Long 0)
+  Dict result=act 1101./logical.UndoMove(var hasUndoItem)
+  String code=varf Dict.result.readString(String code:Bool 1)
+  if{fun string.equal(var code:String undo_item)
+    Long undoItems=fun long.minus(var undoItems:Long 1)
+    act 1101.this.SetResource(String undo:var undoItems)
+  }
+  Bool undone=fun string.equal(var code:String undo)
+  Bool itemUndone=fun string.equal(var code:String undo_item)
+  if{fun bool.or(var undone:var itemUndone)
+    Dict snapshot=act 1101./logical.GetSnapshot()
+    act 1101.this.SaveActiveLevel(var snapshot)
+  }
+}
+if{fun string.equal(var code:String undo_ad)
+  act 1101.this.BeginOperation(String undo_ad)
+  fun map.showRewardAD(String OnUndoReward:String level_undo)
+}
+endcode

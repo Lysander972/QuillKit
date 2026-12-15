@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现落实上游 Gherkin：SourceAlpha 偏移着色、异步完成后应用、非图片走形状阴影。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "滤镜定义生命周期与特效关闭清除的推导与设计一致。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "上游含像素级 Gherkin；实现点名 CanvasRenderNode 渲染器路径。"
+    }
+  },
+  "summary": "旧版画布 SourceAlpha 滤镜挂载。",
+  "schema": 2,
+  "need": "4c3e1ef5-0a5c-4bd6-8a3c-6f944dbcce5b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "0355e0d132b916b02ac855ddadba7a84962a30bb61ebc9971863668abc4b9daf"
+}

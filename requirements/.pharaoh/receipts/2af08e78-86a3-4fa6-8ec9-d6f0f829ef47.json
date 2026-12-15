@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2af08e78-86a3-4fa6-8ec9-d6f0f829ef47",
+    "token": "58f23093e647794888828f0dab237987d53397cd6647da3817aece4e5f63398b",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "26be61870482a3a41252eace5c5665c5d95b7d76",
+      "tree": "26be61870482a3a41252eace5c5665c5d95b7d76",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "df764c67b6ed11970fe74b1b56c592708f9485f96471c6b40cf4ad3faf0367c5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "756049609668ae38bf6a0e546593ec0edbd80cee4444b3f7905fbc522c7ab1aa",
+    "subjects": [
+      {
+        "id": "2af08e78-86a3-4fa6-8ec9-d6f0f829ef47",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "df764c67b6ed11970fe74b1b56c592708f9485f96471c6b40cf4ad3faf0367c5"
+      },
+      {
+        "id": "c5df261b-a5c7-4823-a672-d204b81da6b9",
+        "type": "source",
+        "relation": "implements",
+        "hash": "c10e48b329ec60eb7f196228d82c6830337996c0bf8b09910ab8a739fab8665a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"用户原话中的分层、组件边数限制、扇入扇出与业务内聚均进入验收。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把静态导入旁路与真实事务的控制权分开核对，扇入、扇出与内部依赖用于比较层级。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"已明确公开入口通过、内部文件失败以及退出 1 的可观察诊断，并由 Gherkin 覆盖。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2af08e78-86a3-4fa6-8ec9-d6f0f829ef47\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"df764c67b6ed11970fe74b1b56c592708f9485f96471c6b40cf4ad3faf0367c5\"\n}\n",
+  "recordedAt": "2026-12-11T09:20:19.633Z"
+}

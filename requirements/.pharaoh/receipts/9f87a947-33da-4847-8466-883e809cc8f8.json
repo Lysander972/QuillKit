@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9f87a947-33da-4847-8466-883e809cc8f8",
+    "token": "758cdc716baaf35f534db791b6843ea9b4f366a4245e424c0d12714dada415c7",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "908e4086531217c07f048c9617ea1568c7bbe81749ff4a7b5e11a4cf69ba8208",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "54c5984fb8db792fd0931c878b1b57e24bd2b28bb9aa572b564fc854a874b813",
+    "subjects": [
+      {
+        "id": "9f87a947-33da-4847-8466-883e809cc8f8",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "908e4086531217c07f048c9617ea1568c7bbe81749ff4a7b5e11a4cf69ba8208"
+      },
+      {
+        "id": "50567d0f-ed9c-4c1b-9712-b55c26e084b5",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "45716f337e740c427537103a96bc8537c60c907ffa09eb1e58ae62398a95242d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。\",\n      \"suggestion\": \"可补一句未选方案及拒绝理由。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"以显式实体与语法输入进行纯领域分析：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"9f87a947-33da-4847-8466-883e809cc8f8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"908e4086531217c07f048c9617ea1568c7bbe81749ff4a7b5e11a4cf69ba8208\"\n}\n",
+  "recordedAt": "2026-12-07T22:24:26.202Z"
+}

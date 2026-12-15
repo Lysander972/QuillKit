@@ -1,0 +1,34 @@
+begincodeV2
+private:1
+name:ReadSignTasks
+return:List rows
+lines:
+List rows=fun create.list()
+Float count=varf List.sign_tasks.count()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  Dict task=varf List.sign_tasks.readDict(var index)
+  String title=varf Dict.task.readString(String title:Bool 1)
+  Dict params=varf Dict.task.readDict(String params:Bool 1)
+  Long target=varf Dict.params.readLong(String target:Bool 1)
+  String key=act 1101.this.TaskProgressKey(var task:var task_day)
+  Long progress=fun create.long(Long 0)
+  if{varf Dict.task_states.contains(var key)
+    Long progress=varf Dict.task_states.readLong(var key:Bool 1)
+  }
+  Bool complete=act 1101.this.IsSignTaskComplete(var task)
+  Long shownProgress=fun long.min(var progress:var target)
+  String action=varf Dict.task.readString(String action:Bool 1)
+  Bool canGo=fun string.equal(var action:String level)
+  Bool incomplete=fun bool.not(var complete)
+  Bool canGo=fun bool.and(var canGo:var incomplete)
+  Dict entry=fun create.dict()
+  varf Dict.entry.insert(String title:var title)
+  varf Dict.entry.insert(String progress:var shownProgress)
+  varf Dict.entry.insert(String target:var target)
+  varf Dict.entry.insert(String complete:var complete)
+  varf Dict.entry.insert(String canGo:var canGo)
+  varf List.rows.add(var entry)
+  varf Float.index.addEqual(Float 1)
+}
+endcode

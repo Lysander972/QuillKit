@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原文关于本地模拟的范围、主动监控、超限终止、双档和共用重对象均在解读中有对应陈述。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "将模拟档位负责的预算与唯一实例负责的所有权分开，既允许有预算的并发又落实禁止重复构造的要求。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "按原文区分远端工作流和本地监视，Program 是重对象所有权的明确实例，解读没有声称压力档已通过。"
+    }
+  },
+  "schema": 2,
+  "need": "81dfee65-8ca7-46c1-8e83-68712877c262",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "6d27abae8c751f88ee81a8bbf05afd38647672823b20e281bf8cfee8683817ff"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "空原文创建和已有对象修改分别复用结构及零件事务，覆盖原独立重命名退役。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "按目标是否占用和空原文区分创建，拒绝覆盖和过期补丁，避免另建实体写入者。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ToolkitMcp.patch、Host.patchView 与 EditingService.changeView 的投影以及两条模型边连续，场景核对真实源与目录状态。"
+    }
+  },
+  "schema": 2,
+  "need": "7dcbbc4b-567b-423c-8994-d749ad57b3e7",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9cfe5120badd135540e39b956c7eae50d3775ade3eaff5e081e122331024c6db"
+}

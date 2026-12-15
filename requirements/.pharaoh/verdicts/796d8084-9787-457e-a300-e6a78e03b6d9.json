@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "提交和存储两种 schema 分任输入拒绝与机器字段补齐，登记保持整批事务。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "严格对象和 Ajv 在凭据消费前校验外层及原始 verdict，避免机器字段遭静默覆盖。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原子检视 BDD 执行失败和后续合法登记，登记工具的接口同时用序列化器通过实际命令完成多项检视。"
+    }
+  },
+  "schema": 2,
+  "need": "796d8084-9787-457e-a300-e6a78e03b6d9",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d6fbc3108957559db3729ab7c8b46bd3c2fd27e94660bb167d0cbfd2f6240cdc"
+}

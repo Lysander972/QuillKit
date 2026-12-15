@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "602d4bb4-355d-471d-a68b-08cfe0bcdcb1",
+    "token": "f74641ac2cd8b015247004c5545ab1338c37ba347c508bf1a6e79a230d886369",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "259aae51f6a7a4e3d0749a596ec712451b080b94e2623de5ccc99f3206b60a48",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fd64a9c67cac0e3c6b243df084f4574c445a291c20bfe61412fe0b283ed96764",
+    "subjects": [
+      {
+        "id": "602d4bb4-355d-471d-a68b-08cfe0bcdcb1",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "259aae51f6a7a4e3d0749a596ec712451b080b94e2623de5ccc99f3206b60a48"
+      },
+      {
+        "id": "6cbfd531-0e99-4390-8df3-2d3674450980",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "4938ba10d70bbecbc0aebdfadf0f8d38fa2a2aa2bc816e6e90565bb85631af7d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"通过库的原生入口消除额外启动层：与直接上游目标、范围及验收一致（本轴 5 分）。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 5 分）。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文/场景/测试声明核对（本轴 4 分）。\",\n      \"suggestion\": \"列根 scripts 中已切换的入口与补丁位置。\"\n    }\n  },\n  \"summary\": \"tsx/esbuild/vitest 入口取舍与 windowsHide 目标一致。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"602d4bb4-355d-471d-a68b-08cfe0bcdcb1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"259aae51f6a7a4e3d0749a596ec712451b080b94e2623de5ccc99f3206b60a48\"\n}\n",
+  "recordedAt": "2026-12-07T21:08:39.276Z"
+}

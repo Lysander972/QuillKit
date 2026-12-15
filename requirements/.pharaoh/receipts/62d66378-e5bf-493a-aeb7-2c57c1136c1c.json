@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "62d66378-e5bf-493a-aeb7-2c57c1136c1c",
+    "token": "719d140419c75bf7cf6421c92e47e8a8d475aa881144c8e3e8a74135692d00de",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "618dbb017e053f9915b64dc0b36eea74300240e29db757586c772b1e29ef8ffe",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "91a3558880fcce7a01b01a2c2a55c6e7760b4b9e0735308f429c1b23ce3c8c85",
+    "subjects": [
+      {
+        "id": "62d66378-e5bf-493a-aeb7-2c57c1136c1c",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "618dbb017e053f9915b64dc0b36eea74300240e29db757586c772b1e29ef8ffe"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"需求追踪原话摘录：与直接上游目标、范围及验收一致（本轴 5 分）。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 5 分）。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文/场景/测试声明核对（本轴 4 分）。\",\n      \"suggestion\": \"在 organization.rst 交叉引用本 source。\"\n    }\n  },\n  \"summary\": \"保留压缩沉淀原则，反对断章取义与垃圾原话。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"62d66378-e5bf-493a-aeb7-2c57c1136c1c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"618dbb017e053f9915b64dc0b36eea74300240e29db757586c772b1e29ef8ffe\"\n}\n",
+  "recordedAt": "2026-12-07T21:11:18.020Z"
+}

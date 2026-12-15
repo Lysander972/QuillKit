@@ -1,0 +1,20 @@
+
+twig.png
+size: 296,592
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+stem_low
+  rotate: false
+  xy: 1, 1
+  size: 294, 294
+  orig: 294, 294
+  offset: 0, 0
+  index: -1
+stem_low2
+  rotate: false
+  xy: 1, 297
+  size: 294, 294
+  orig: 294, 294
+  offset: 0, 0
+  index: -1

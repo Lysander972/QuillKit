@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "上游要求站点不依赖插件内容，只依赖渲染并保存的一张图。解读分开出图与构建；Host/Storybook 分建是额外边界。",
+      "suggestion": "Host 与 Storybook 分建标成设计选择，或移到 decision。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "出图一次、站点只读保存图可回溯。",
+      "suggestion": "把内部预览边界标成选择。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "一张保存图可核对。",
+      "suggestion": "分建边界另给决策依据。"
+    }
+  },
+  "schema": 2,
+  "need": "2aeb33e0-b28d-4fd1-b3df-b8a3d5ffa79b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b28ed94c4dd5ea498f8d9349433296fd000268de9ade263e4aa4d527a5aa0f0c"
+}

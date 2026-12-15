@@ -1,0 +1,21 @@
+begincodeV2
+private:1
+name:LoadSolutionReplayStep
+params:Long step
+lines:
+Long replayedStep=varf Dict.solution_playback.readLong(String replayedStep:Bool 1)
+if{fun long.notEqual(var replayedStep:var step)
+  Dict replay=act 1101./logical.ReadSolutionReplay(var step)
+  Dict replayBoard=varf Dict.replay.readDict(String board:Bool 1)
+  varf Dict.solution_playback.insert(String currentBoard:var replayBoard)
+  Bool hasEvent=varf Dict.replay.contains(String event)
+  if{fun create.bool(var hasEvent)
+    Dict replayEvent=varf Dict.replay.readDict(String event:Bool 1)
+    varf Dict.solution_playback.insert(String currentEvent:var replayEvent)
+    Dict replayTimeline=act 1101./stateless_utils.BuildMotionTimeline(var replayEvent)
+    varf Dict.solution_playback.insert(String currentTimeline:var replayTimeline)
+  }
+  Long loadedStep=fun create.long(var step)
+  varf Dict.solution_playback.insert(String replayedStep:var loadedStep)
+}
+endcode

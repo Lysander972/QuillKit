@@ -1,0 +1,25 @@
+begincodeV2
+name:ApplyPrimaryButtonState
+params:Canvas canvas,String root,Bool available,Bool selected
+lines:
+String availablePath=fun string.Format1(String %1/Surface/Available:var root)
+String unavailablePath=fun string.Format1(String %1/Surface/Unavailable:var root)
+String selectedPath=fun string.Format1(String %1/Surface/Selected:var root)
+String labelPath=fun string.Format1(String %1/Label:var root)
+UIRect availableSurface=varf Canvas.canvas.readUIRect(var availablePath)
+UIRect unavailableSurface=varf Canvas.canvas.readUIRect(var unavailablePath)
+UIRect selectedSurface=varf Canvas.canvas.readUIRect(var selectedPath)
+UILabel label=varf Canvas.canvas.readUILabel(var labelPath)
+Bool unavailableState=fun bool.not(var available)
+Bool notSelected=fun bool.not(var selected)
+Bool unavailableState=fun bool.and(var unavailableState:var notSelected)
+Bool normal=fun bool.and(var available:var notSelected)
+varf UIRect.availableSurface.active(var normal)
+varf UIRect.unavailableSurface.active(var unavailableState)
+varf UIRect.selectedSurface.active(var selected)
+Color textColor=fun create.color(Color 255,245,218,255,关卡按钮浅字)
+if{fun create.bool(var unavailableState)
+  Color textColor=fun create.color(Color 91,101,88,255,按钮禁用文字)
+}
+varf UILabel.label.setColor(var textColor)
+endcode

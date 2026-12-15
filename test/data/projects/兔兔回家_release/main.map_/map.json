@@ -1,0 +1,8 @@
+version:1
+setting:
+{
+ layerTextureTilling:5
+ boolPhysics:false
+ groundType:4
+ skyIndex:-1
+}

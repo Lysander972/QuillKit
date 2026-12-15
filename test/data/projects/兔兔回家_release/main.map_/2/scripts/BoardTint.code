@@ -1,0 +1,8 @@
+begincodeV2
+private:1
+name:BoardTint
+params:Color base
+return:Color tint
+lines:
+Color tint=fun create.color(var base)
+endcode

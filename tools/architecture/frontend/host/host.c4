@@ -1,0 +1,16 @@
+model {
+  extend frontend {
+    host = container 'Node 前端宿主能力' {
+      #common
+      description '执行工作区路径边界、配置解析与原子写入、一键配置和 MCP 工具目录装配。只由 VS Code 宿主与语言接入调用，不进入 Webview 浏览器依赖图。'
+      metadata {
+        sourcePath 'src/frontend/host'
+        boundedContext 'frontend'
+        domainLayer 'infrastructure'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/frontend/host/*.ts']
+      }
+    }
+  }
+}

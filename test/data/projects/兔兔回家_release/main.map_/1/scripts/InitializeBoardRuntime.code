@@ -1,0 +1,51 @@
+begincodeV2
+private:1
+name:InitializeBoardRuntime
+params:Dict board
+lines:
+Dict layers=varf Dict.board.readDict(String layers:Bool 1)
+Dict targetsLayer=varf Dict.layers.readDict(String unit:Bool 1)
+List targets=varf Dict.targetsLayer.readList(String items:Bool 1)
+Long targetsCursor=fun create.long(Long 0)
+Float targetsCountFloat=varf List.targets.count()
+Long targetsCount=varf Float.targetsCountFloat.toLong()
+Bool targetsLoop=fun long.lt(var targetsCursor:var targetsCount)
+while{fun create.bool(var targetsLoop)
+  Float targetsIndex=varf Long.targetsCursor.toFloat()
+  Dict targetsItem=varf List.targets.readDict(var targetsIndex)
+  Long absorbCount=fun create.long(Long 0)
+  Bool targetDone=fun create.bool(Bool 0)
+  varf Dict.targetsItem.insert(String absorbCount:var absorbCount)
+  varf Dict.targetsItem.insert(String done:var targetDone)
+  varf Long.targetsCursor.addEqual(Long 1)
+  Bool targetsLoop=fun long.lt(var targetsCursor:var targetsCount)
+}
+Dict markersLayer=varf Dict.layers.readDict(String marker:Bool 1)
+List markers=varf Dict.markersLayer.readList(String items:Bool 1)
+Long markersCursor=fun create.long(Long 0)
+Float markersCountFloat=varf List.markers.count()
+Long markersCount=varf Float.markersCountFloat.toLong()
+Bool markersLoop=fun long.lt(var markersCursor:var markersCount)
+while{fun create.bool(var markersLoop)
+  Float markersIndex=varf Long.markersCursor.toFloat()
+  Dict markersItem=varf List.markers.readDict(var markersIndex)
+  Bool consumed=fun create.bool(Bool 0)
+  varf Dict.markersItem.insert(String consumed:var consumed)
+  varf Long.markersCursor.addEqual(Long 1)
+  Bool markersLoop=fun long.lt(var markersCursor:var markersCount)
+}
+Dict goalsLayer=varf Dict.layers.readDict(String goal:Bool 1)
+List goals=varf Dict.goalsLayer.readList(String items:Bool 1)
+Long goalsCursor=fun create.long(Long 0)
+Float goalsCountFloat=varf List.goals.count()
+Long goalsCount=varf Float.goalsCountFloat.toLong()
+Bool goalsLoop=fun long.lt(var goalsCursor:var goalsCount)
+while{fun create.bool(var goalsLoop)
+  Float goalsIndex=varf Long.goalsCursor.toFloat()
+  Dict goalsItem=varf List.goals.readDict(var goalsIndex)
+  Long filledBy=fun create.long(Long -1)
+  varf Dict.goalsItem.insert(String filledBy:var filledBy)
+  varf Long.goalsCursor.addEqual(Long 1)
+  Bool goalsLoop=fun long.lt(var goalsCursor:var goalsCount)
+}
+endcode

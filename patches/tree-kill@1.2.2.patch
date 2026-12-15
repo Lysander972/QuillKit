@@ -1,0 +1,24 @@
+diff --git a/index.js b/index.js
+--- a/index.js
++++ b/index.js
+@@ -1,8 +1,9 @@
+ 'use strict';
+ 
+ var childProcess = require('child_process');
++var path = require('path');
+ var spawn = childProcess.spawn;
+-var exec = childProcess.exec;
++var execFile = childProcess.execFile;
+ 
+ module.exports = function (pid, signal, callback) {
+     if (typeof signal === 'function' && callback === undefined) {
+@@ -25,7 +26,8 @@ module.exports = function (pid, signal, callback) {
+ 
+     switch (process.platform) {
+     case 'win32':
+-        exec('taskkill /pid ' + pid + ' /T /F', callback);
++        execFile(path.join(process.env.SystemRoot, 'System32', 'taskkill.exe'),
++            ['/pid', String(pid), '/T', '/F'], { windowsHide: true }, callback);
+         break;
+     case 'darwin':
+         buildProcessTree(pid, tree, pidsToProcess, function (parentPid) {

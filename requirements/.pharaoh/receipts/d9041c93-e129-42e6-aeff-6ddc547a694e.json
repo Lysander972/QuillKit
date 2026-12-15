@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "d9041c93-e129-42e6-aeff-6ddc547a694e",
+    "token": "88df4aecb08dace48063647fe16d413a6b2a5ffe8750b7fa031e3279312f33ac",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "cb1617300a6f897437bb2eaaf99e0d327348fba9",
+      "tree": "cb1617300a6f897437bb2eaaf99e0d327348fba9",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a276f1bfe8aeb34aa23257ba11f672b7c0f128c18bcdf201b0f19beed6040113",
+    "subjects": [
+      {
+        "id": "d9041c93-e129-42e6-aeff-6ddc547a694e",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b"
+      },
+      {
+        "id": "4e242bf4-c6d0-44a8-b79b-131897fa4b41",
+        "type": "source",
+        "relation": "implements",
+        "hash": "f9dab53ac2debe82511baf03740bdf86683edf6e64fc96f9a363f652fadbae3f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时落实静态检测、诊断两处出处、导入排除、来源处豁免及恢复两个词法阈值。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"根据用户后续要求更新阈值选择，既有规则与阈值职责分开描述。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"锁定版 README 明示 5 行与 50 词元默认值。CheckDuplication 移除两项覆盖，其他静态选项继续传递。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d9041c93-e129-42e6-aeff-6ddc547a694e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b\"\n}\n",
+  "recordedAt": "2026-12-06T19:22:52.589Z"
+}

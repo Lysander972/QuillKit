@@ -1,0 +1,121 @@
+model {
+  pi_agent = system 'Pi 官方运行时' {
+    #external
+    description '外部 Pi v1.7.0，官方提交 fb0fe823539f6d04850f6e34748c01f01f212e1f。扩展和 MCP 接口以 https://github.com/earendil-works/pi/tree/v1.7.0 和官方发布包类型为依据。Pi 拥有会话、扩展事件、MCP 客户端以及工具取消与结果交付。'
+  }
+  extend resources {
+    pi_reference = document 'Pi 1.0.0 历史接口资料' {
+      #doc
+      description 'Pi v1.0.0 的官方原文及校验摘要，供查阅历史接口与版本差异。'
+      metadata { files ['res/architecture/pi/*.md', 'res/architecture/pi/*.json'] }
+    }
+  }
+  pi_plugin = system 'Pi 官方扩展适配' {
+    #build
+    description 'Pi 从 npm 安装的 QuillKit 扩展。包内 ESM 入口交付独立 Host、Worker、SDK、字体和同版本 Skill，CanvasKit 等运行依赖由 npm 解析。'
+    metadata {
+      files ['src/pi_plugin/package.json']
+    }
+    logic = container '扩展生命周期与接入' {
+      #common
+      description '扩展在 Pi 进程内运行。会话按 ctx.cwd 装配一个 memory Host 与回环 HTTP 服务。各原生工具在同一会话消费 Host，Pi 官方 MCP 客户端交付非视图工具。'
+      metadata {
+        sourcePath 'src/pi_plugin'
+        boundedContext 'integration'
+        domainLayer 'presentation'
+        resource ['component', 'Pi 会话、Host 和回环连接', '按会话接入工作区', '切换或结束会话时关闭连接和 Host']
+        directLifecycle 'component'
+        aggregateLifecycle 'component'
+        files ['src/pi_plugin/*.ts']
+      }
+      registration = container '扩展工厂与 flags' {
+        description '默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。'
+        metadata { classes ['src/pi_plugin/PiExtension.ts#PiExtension'] }
+      }
+      lifecycle = container '会话拥有的工作区资源' {
+        description '根设置通过预检后按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。'
+        metadata { classes ['src/pi_plugin/PiWorkspace.ts#PiWorkspace'] }
+      }
+      context = container 'Skill 与系统提示词' {
+        description 'resources_discover 提供同版本的 QuillKit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。'
+        metadata { classes ['src/pi_plugin/PiContext.ts#PiContext'] }
+      }
+      native_views = container '原生视图工具' {
+        description 'read、edit、write 复用 Pi 原生路径、分页和批量匹配。当前工程的虚拟视图由 Host 交付，受管脚本、派生视图和测试源码经 Host 校验和实体事务写回。普通文件和工程外路径透传原生工具。'
+        metadata { classes ['src/pi_plugin/PiViewTools.ts#PiViewTools'] }
+      }
+    }
+    tests = container 'Pi 生命周期与交付验证' {
+      #test
+      description '用真的 Pi 会话核对工具可用性、提示词、写回、失败后字节、零派生文件以及 reload 和退出释放回环服务。'
+      metadata {
+        sourcePath 'test/modules/toolkit-pi-plugin'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['test/modules/toolkit-pi-plugin/*.ts']
+      }
+    }
+  }
+  extend toolkit.assets.remote.config.logic {
+    pi = container 'Pi 只读参数归一化' {
+      description 'PiConfigSource 将 Pi 的显式端口标志归一为 ToolkitConfig，0 表示系统分配。'
+      metadata { methods ['src/toolkit/assets/remote/config/PiConfigSource.ts#PiConfigSource.read'] }
+    }
+  }
+  pi_agent -> pi_plugin.logic '官方扩展加载、会话事件、MCP 连接与结果交付'
+  pi_plugin.logic -> toolkit.workspace.host.composition.logic '专属 memory Host 的建立与释放'
+  pi_plugin.logic -> mcp.logic '以 Pi 发布范围启动回环 HTTP，交付与原生文件工具互补的具名业务'
+  pi_plugin.logic -> toolkit.assets.remote.config.logic '官方显式参数进入统一只读配置'
+  pi_plugin.logic -> toolkit.project.logic '对照视图依赖基准及派生区定义'
+  pi_plugin.logic -> toolkit.workspace.delivery.presentation.service '读取和提交具名派生视图'
+  pi_plugin.logic.registration -> pi_plugin.logic.lifecycle '声明会话唯一工作区资源'
+  pi_plugin.logic.registration -> pi_plugin.logic.context '绑定官方上下文输入'
+  pi_plugin.logic.registration -> pi_plugin.logic.native_views '注册接管原生文件工具'
+  pi_plugin.logic.native_views -> toolkit.workspace.host.composition.logic '读取并提交内存视图'
+  pi_plugin.logic.lifecycle -> toolkit.workspace.host.composition.logic.lifecycle '绑定唯一 Host 生命周期合同'
+  pi_plugin.logic -> documentation.manual '同树版本的 QuillKit Skill'
+  pi_plugin.logic -> specifications.runtime
+  pi_plugin.tests -> tools.cli '通过正式 pnpm 进程入口安装实际 npm tarball'
+  pi_plugin.tests -> toolkit.canvas.formats.logic '核对写回的原版 Canvas 正文'
+  pi_plugin.tests -> toolkit.project.logic '用原生载体编码提供正式工程输入'
+  pi_plugin.tests -> toolkit.script.language.format.first '解析实际提交到工程的脚本'
+  pi_plugin.tests -> toolkit.script.language.format.local_ast '核对写回的调用与参数'
+}
+views {
+  dynamic view pi_session_start {
+    title '06c · Pi 会话启动与读取交付'
+    pi_agent -> pi_plugin.logic 'session_start：ctx.cwd 与 flags'
+    pi_plugin.logic -> toolkit.assets.remote.config.logic '读取显式配置'
+    pi_plugin.logic -> toolkit.workspace.host.composition.logic '建立 memory Host'
+    pi_plugin.logic -> mcp.logic '启动回环 HTTP，取得 endpoint'
+    pi_plugin.logic -> pi_agent '登记本会话 HTTP endpoint'
+    pi_agent -> mcp.logic '查询、重构及其它 MCP 请求'
+    pi_plugin.logic.native_views -> toolkit.workspace.host.composition.logic '虚拟 read、edit、write 请求与取消信号'
+    toolkit.workspace.host.composition.logic -> toolkit.workspace.delivery.presentation.service '计算具名视图'
+  }
+  dynamic view pi_session_shutdown {
+    title '06d · Pi 关闭、替换与 reload'
+    pi_agent -> pi_plugin.logic 'session_shutdown'
+    pi_plugin.logic -> pi_agent 'unregisterMcpServer：结束连接与调用'
+    pi_plugin.logic -> mcp.logic '关闭回环 HTTP'
+    pi_plugin.logic -> toolkit.workspace.host.composition.logic '关闭 Scope，取消调用并释放候选'
+  }
+  view pi_context {
+    title '06 · Pi 系统上下文'
+    include pi_agent
+    include toolkit
+    include documentation.manual
+  }
+  view pi_integration of pi_plugin {
+    title '06a · Pi 容器与生命周期'
+    include pi_plugin.logic.*
+    include toolkit.assets.remote.config.logic.pi
+    include toolkit.workspace.host.composition.logic
+    include mcp.logic
+    include toolkit.workspace.host.composition.invocations
+  }
+  view pi_components of pi_plugin.logic {
+    title '06b · Pi 扩展组件与代码端口'
+    include pi_plugin.logic.*
+  }
+}

@@ -1,0 +1,13 @@
+begincodeV2
+name:ContinueTutorial
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String tutorial)
+if{fun create.bool(var allowed)
+  String action=varf Dict.tutorial_view.readString(String action:Bool 1)
+  if{fun string.equal(var action:String dialogue)
+    Float nextStep=fun float.add(var tutorial_step_index:Float 1)
+    act 1101.this.SetTutorialStep(var nextStep)
+    fun map.localSave()
+  }
+}
+endcode

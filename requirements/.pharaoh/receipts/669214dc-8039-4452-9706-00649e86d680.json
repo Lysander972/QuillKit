@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "669214dc-8039-4452-9706-00649e86d680",
+    "token": "d5362d89b1c88178bd5c70a006b5a31551ccecb8f2352096b5417307d4a6a580",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "26be61870482a3a41252eace5c5665c5d95b7d76",
+      "tree": "26be61870482a3a41252eace5c5665c5d95b7d76",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "33399ee7feed81d3f8e752f0ee4bed6a73013ad6c541aa50a371d3086503fb14",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3be1813901f9d06f5a0b52cd182a0af1a28469c71c3ea22d702d03d46adb06a3",
+    "subjects": [
+      {
+        "id": "669214dc-8039-4452-9706-00649e86d680",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "33399ee7feed81d3f8e752f0ee4bed6a73013ad6c541aa50a371d3086503fb14"
+      },
+      {
+        "id": "54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe",
+        "type": "design",
+        "relation": "implements",
+        "hash": "592d7b8b41cbd66cee2c473c3ce3a78d155fe61fe01bdf7bc9d79be24ce261a1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现覆盖设计的组件关系去重、投影成环、各项预算及公开文件检查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同一 dependency-cruiser 原生解析构建有向图，Graphlib 在组件和各层投影运行循环检查。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"预算回归测试实测文件无环而归并有环、超限拒绝；当前正式 C4 检查通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"669214dc-8039-4452-9706-00649e86d680\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"33399ee7feed81d3f8e752f0ee4bed6a73013ad6c541aa50a371d3086503fb14\"\n}\n",
+  "recordedAt": "2026-12-11T09:20:19.642Z"
+}

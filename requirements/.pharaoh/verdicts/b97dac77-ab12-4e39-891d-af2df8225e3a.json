@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "四个完整迁移解读分别保留语言、Hjson、Canvas 和分析合同，决策按来源及消费者身份组织。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "复用 Hjson、Chevrotain、TypeScript、Effect 与 LikeC4 的选择直接回溯现行解读，业务验证归所属域。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "紧邻的迁移设计及各能力域设计给出实施归属，当前 Canvas 转换和 Host 行为已由真实回归及 BDD 验证。"
+    }
+  },
+  "schema": 2,
+  "need": "b97dac77-ab12-4e39-891d-af2df8225e3a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "98a9f8ea797964655e4e023915b94048aa015a17b14cc93292e4c9614afafa08"
+}

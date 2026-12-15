@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "6338728d-0bca-4b96-9cc0-9f9af5069aad",
+    "token": "87923cdf7ab402c5f7faa8cdecc95c35eb8271f2f58536b34032a994973cf774",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "366d8f6ca124b489462f5dfd9b23cc8466b59e2356f6e996ca4dbc1ca464b882",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fa7554b73c1eef3bf864cabfadcc96c5cf53900b22c4c716d4b042dbd43f2bcf",
+    "subjects": [
+      {
+        "id": "6338728d-0bca-4b96-9cc0-9f9af5069aad",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "366d8f6ca124b489462f5dfd9b23cc8466b59e2356f6e996ca4dbc1ca464b882"
+      },
+      {
+        "id": "048d32e6-485f-426c-a33a-012ecd1e28f8",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "5b1daba4a267c5008279caca6596e51f7a73710bac830ecad8317bd89113aaac"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"值类型和属主注册沿用原 SDK 声明和同一个解释器，覆盖精度、复制、序列化、过滤与不支持项。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把 storage 和 bases 放在显式元数据中，用原签名与压缩表分派，容器共享字节协议，单次用例独立保存响应。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"SdkDocument.prepare、SdkTypeDeclarations.valueClass 和 GameTestSerialization 的投影贯通声明与调用，SdkValueSteps.verify 对实际两种模式运行值与失败案例。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"6338728d-0bca-4b96-9cc0-9f9af5069aad\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"366d8f6ca124b489462f5dfd9b23cc8466b59e2356f6e996ca4dbc1ca464b882\"\n}\n",
+  "recordedAt": "2026-12-13T18:11:13.961Z"
+}

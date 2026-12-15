@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "工程编排、编辑候选、实体提交、预览及 Pi 接入的所有者与上游一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "将预检放在会话入口，避免子目录工程标记触发第二套状态和工具注册。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Host 的 requests 与 refresh、Editing 的候选职责以及 WorkspaceDisplays 的订阅边界各有投影。嵌套场景断言普通读取和 QuillKit 技能缺席。"
+    }
+  },
+  "schema": 2,
+  "need": "8232ccd1-7cde-4d62-858d-184de5a5cdc8",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "106d7bbf8b217143b6636cc3f15c948e5605882069a922c0fb058a85c8d3ec5f"
+}

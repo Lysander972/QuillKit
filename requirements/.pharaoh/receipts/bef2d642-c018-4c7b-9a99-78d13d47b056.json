@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "bef2d642-c018-4c7b-9a99-78d13d47b056",
+    "token": "e6f3308f8b53adbf84f3ff49c9b51b1377a0ac0d34a63b0080b6a2f82e15071a",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "c623ce34b0a52a5a7e1d800735a8decd980fe29d",
+      "tree": "c623ce34b0a52a5a7e1d800735a8decd980fe29d",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "0a3df04bd509fed4c93867479d0f0608cad9fd3b389979f0bcd1ea44d80f44c1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "601a7308595244dcffc2748d650ed5e65fd2e4558de02e0bec8b5fa33a55ff2f",
+    "subjects": [
+      {
+        "id": "bef2d642-c018-4c7b-9a99-78d13d47b056",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "0a3df04bd509fed4c93867479d0f0608cad9fd3b389979f0bcd1ea44d80f44c1"
+      },
+      {
+        "id": "0215bfb7-af97-4651-b01b-c0d58b667b09",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "84fa67004eb46aa72dc9a701b0d67d06cb5b43a3bd92234fc478fc4351977cb4"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"直接解读要求四格式保真、无状态六向转换和按代持有结果，修订后明确视图负责已生成正文，方向与切片属于调用输入。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"遍历布局和保存完整输入都会占用内存，故把正式结果交给视图复用，格式层采用官方 AST、同一文档和原生读写器，预览另按实际依赖复用。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"核对转换服务构造器、六向入口与 C4 pure 声明。四格式 BDD 验证非整数坐标、颜色、历史位置及各入口切片。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"bef2d642-c018-4c7b-9a99-78d13d47b056\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0a3df04bd509fed4c93867479d0f0608cad9fd3b389979f0bcd1ea44d80f44c1\"\n}\n",
+  "recordedAt": "2026-12-13T13:43:55.250Z"
+}

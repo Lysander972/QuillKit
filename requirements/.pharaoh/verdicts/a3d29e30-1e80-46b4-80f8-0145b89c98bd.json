@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留两种显示环境的共同造型，侧栏使用无底板的单色图。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "缩小彩色底板会压缩可辨轮廓，减少羽片切口适配活动栏。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "两份矢量资源展示相同笔尖与开口，彩色源图标题已改为 QuillKit，侧栏保留主题填色。"
+    }
+  },
+  "schema": 2,
+  "need": "a3d29e30-1e80-46b4-80f8-0145b89c98bd",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d1f39f4c6db42415b3d85130e45ecf2faa6037a935623f2d10ce7cc708cf8ae2"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "5e33610b-68b1-48cb-ac12-b945469f2442",
+    "token": "8a6b28ea6dc849add7c044a21641a9f1b3d371efd4a4c395166c8468c3e088e0",
+    "snapshot": {
+      "head": "30ab19d634f84d1e1befd755d98397bb49c37566",
+      "index": "77c45fe545a0f346c7ae2a6cd2e387f9be7eb37e",
+      "tree": "77c45fe545a0f346c7ae2a6cd2e387f9be7eb37e",
+      "parents": [
+        "30ab19d634f84d1e1befd755d98397bb49c37566"
+      ]
+    },
+    "fingerprint": "69cb01b7cab5b4936ad01d8926fdd4323d582ed8983e76c9026981022bd3836b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "692a8c97ca5f0917bc73da6de06f59a62b43d0fd521989f7bf8e471dc0e0e4ec",
+    "subjects": [
+      {
+        "id": "5e33610b-68b1-48cb-ac12-b945469f2442",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "69cb01b7cab5b4936ad01d8926fdd4323d582ed8983e76c9026981022bd3836b"
+      },
+      {
+        "id": "9fdf7d80-4e79-498e-8e86-b56adeb43e62",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "e0c51e4585276b577f7d28ef99081246c3c665a12eb2aaf1484836501f7daa59"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"model\": \"unknown\",\n  \"summary\": \"以真实 Git 树与新令牌验证低分发现、棘轮和纠偏闭环。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验收覆盖待审纠偏信息、三个棘轮方向及新合格意见清偿。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"测试逐项改变分数或证明状态并按 HEAD 基线重新比较，最后修正输入再领取、评分，观察同一义务清偿。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"requirements_debt.test.ts 中对应低分场景及全套 13 项测试在全量回归通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5e33610b-68b1-48cb-ac12-b945469f2442\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"69cb01b7cab5b4936ad01d8926fdd4323d582ed8983e76c9026981022bd3836b\"\n}\n",
+  "recordedAt": "2026-12-13T08:00:53.070Z"
+}

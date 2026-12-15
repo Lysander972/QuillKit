@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "b1cfb33a-b43a-4619-9d59-ff97cf84290b",
+    "token": "20189ea4661e9e4eed66eb0ebc3d8c40b54249408db4b92a08341be5705b921d",
+    "snapshot": {
+      "head": "e90d2ba212d38207610025dc994ef5fbdc6e7c74",
+      "index": "ce6135c5e0a15c3b4ac2d2b09cbe6ae9680a9443",
+      "tree": "ce6135c5e0a15c3b4ac2d2b09cbe6ae9680a9443",
+      "parents": [
+        "e90d2ba212d38207610025dc994ef5fbdc6e7c74"
+      ]
+    },
+    "fingerprint": "efb8cdfa7a14cd1a07d3e135234d72b98efedfda8d66f8bdb899c5604f1f88e9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4ebe670f0ae56dbd07a180ab22adc6052fc10783eceab947dffe757002082f78",
+    "subjects": [
+      {
+        "id": "b1cfb33a-b43a-4619-9d59-ff97cf84290b",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "efb8cdfa7a14cd1a07d3e135234d72b98efedfda8d66f8bdb899c5604f1f88e9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整保留用户列出的两项改动及测试要求，来源为当前会话用户消息。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原文同时约束 SDK 构造和两个调色板引用，断链由 TypeScript 检查发现，对照解读可逐项核对。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原文与用户消息逐项一致，相关改动及验收由后续解读和验证条目承接。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b1cfb33a-b43a-4619-9d59-ff97cf84290b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"efb8cdfa7a14cd1a07d3e135234d72b98efedfda8d66f8bdb899c5604f1f88e9\"\n}\n",
+  "recordedAt": "2026-12-07T15:28:04.704Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "4c3e1ef5-0a5c-4bd6-8a3c-6f944dbcce5b",
+    "token": "5fb17b46c15893aacf571b3532191d7dc427e28eff2a341df14805138ef166fa",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "0355e0d132b916b02ac855ddadba7a84962a30bb61ebc9971863668abc4b9daf",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "096b2d5b5437d094fde962f118726f72bd210c281e1f9468940c4c80c0eb3901",
+    "subjects": [
+      {
+        "id": "4c3e1ef5-0a5c-4bd6-8a3c-6f944dbcce5b",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "0355e0d132b916b02ac855ddadba7a84962a30bb61ebc9971863668abc4b9daf"
+      },
+      {
+        "id": "8c35e560-70c8-47c0-8aad-d845767df6c2",
+        "type": "design",
+        "relation": "implements",
+        "hash": "4773ae882362e8bed8851427e4214654d9c8ae0e5fe23ea966f04e60513f9f4e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现落实上游 Gherkin：SourceAlpha 偏移着色、异步完成后应用、非图片走形状阴影。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"滤镜定义生命周期与特效关闭清除的推导与设计一致。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"上游含像素级 Gherkin；实现点名 CanvasRenderNode 渲染器路径。\"\n    }\n  },\n  \"summary\": \"旧版画布 SourceAlpha 滤镜挂载。\",\n  \"schema\": 2,\n  \"need\": \"4c3e1ef5-0a5c-4bd6-8a3c-6f944dbcce5b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0355e0d132b916b02ac855ddadba7a84962a30bb61ebc9971863668abc4b9daf\"\n}\n",
+  "recordedAt": "2026-12-07T20:43:26.035Z"
+}

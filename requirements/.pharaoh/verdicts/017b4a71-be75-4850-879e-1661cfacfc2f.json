@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "GitHub 默认作业和本地 CI 都传入 regression。手动入口实现设计中的三个专项和全量覆盖率。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "专项以同一 suite 输入约束测试与浏览器步骤。覆盖率比较在采集之后复用 TestMetrics。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "解析器测试验证默认命令和四个选组的条件及顺序。性能组只执行准备和对应测试，Canvas 与覆盖率组另准备 Chromium。"
+    }
+  },
+  "schema": 2,
+  "need": "017b4a71-be75-4850-879e-1661cfacfc2f",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "89725d436a757895a28e9176b78a9f22a47e40a9ad492f036ab36462d0459292"
+}

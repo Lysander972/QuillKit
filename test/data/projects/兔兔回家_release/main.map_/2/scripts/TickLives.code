@@ -1,0 +1,46 @@
+begincodeV2
+private:1
+name:TickLives
+params:Long life,Float delta,Bool refresh
+lines:
+Long heartCursor=fun create.long(Long 1)
+Bool looping=fun long.lte(var heartCursor:Long 3)
+while{fun create.bool(var looping)
+  Long indexLong=fun long.add(var heartCursor:Long -1)
+  Float index=varf Long.indexLong.toFloat()
+  Float elapsed=varf List.heart_elapsed.readFloat(var index)
+  Bool animating=fun float.lt(var elapsed:Float 0.3)
+  if{fun bool.or(var refresh:var animating)
+    Bool kept=fun long.lte(var heartCursor:var life)
+    Bool remainingVisible=fun create.bool(var kept)
+    Float scale=fun create.float(Float 1)
+    Color tint=fun create.color(Color 255,255,255,255,贴图原色)
+    if{fun create.bool(var kept)
+      Float elapsed=fun create.float(Float 0.3)
+    }
+    if{fun bool.not(var kept)
+      if{fun create.bool(var animating)
+        Float elapsed=fun float.add(var elapsed:var delta)
+        Float elapsed=fun float.min(var elapsed:Float 0.3)
+        Float progress=fun float.division(var elapsed:Float 0.3)
+        Float scale=fun float.SmoothStep(Float 1:Float 0.25:var progress)
+        Float opacity=fun float.lerp(Float 1:Float 0:var progress)
+        varf Color.tint.setA(var opacity)
+        Bool remainingVisible=fun float.lt(var elapsed:Float 0.3)
+      }
+    }
+    varf List.heart_elapsed.replace(var index:var elapsed)
+    String path=fun string.Format1(String GameRoot/TopArea/InfoBar/InfoPlate/Lives/Heart%1:var heartCursor)
+    UIRect slot=varf Canvas.level_canvas.readUIRect(var path)
+    UIRawImage remainingImage=varf UIRect.slot.getSonUIRawImage(String Remaining)
+    UIRawImage emptyImage=varf UIRect.slot.getSonUIRawImage(String Empty)
+    Bool emptyVisible=fun bool.not(var kept)
+    varf UIRawImage.remainingImage.scale(var scale)
+    varf UIRawImage.remainingImage.setColor(var tint)
+    varf UIRawImage.remainingImage.active(var remainingVisible)
+    varf UIRawImage.emptyImage.active(var emptyVisible)
+  }
+  varf Long.heartCursor.addEqual(Long 1)
+  Bool looping=fun long.lte(var heartCursor:Long 3)
+}
+endcode

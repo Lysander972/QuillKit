@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "fb5bd501-73ab-4e7f-8eb1-f27b2179b333",
+    "token": "f6d66688d6378c2e54f4203fa0bc395c2ffac89c34f2516ad05fa93bcae8a489",
+    "snapshot": {
+      "head": "5e7ce5f24700b3769ab0ce59ddfb25a644e016ba",
+      "index": "a472c30d6970b4b3d17649d44fc50b6f8a732469",
+      "tree": "a472c30d6970b4b3d17649d44fc50b6f8a732469",
+      "parents": [
+        "5e7ce5f24700b3769ab0ce59ddfb25a644e016ba"
+      ]
+    },
+    "fingerprint": "16dc9a5ea87799e4169e1748e17b2edc601fa1eeaa8ce3d1cde451c447a1aee2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3f4f37c78063358dbdd4c730fac5de0b08b037928505ec9bcbcf24446711b103",
+    "subjects": [
+      {
+        "id": "fb5bd501-73ab-4e7f-8eb1-f27b2179b333",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "16dc9a5ea87799e4169e1748e17b2edc601fa1eeaa8ce3d1cde451c447a1aee2"
+      },
+      {
+        "id": "5483c8aa-c2a3-461d-a991-168246217d67",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "6f40458f5bbe7dde823bdc882f87edae1446f7cb3e5b8fdba73993662e688f54"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"配置测试、术语场景和需求构建分别核对实现承诺的结构、引用及文档覆盖。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"单元回归用不同行为输入验证诊断，场景经相同检查入口运行，构建核对实际生成正文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"定向配置测试、术语场景和正式需求构建均已执行，实际输出可复查。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"fb5bd501-73ab-4e7f-8eb1-f27b2179b333\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"16dc9a5ea87799e4169e1748e17b2edc601fa1eeaa8ce3d1cde451c447a1aee2\"\n}\n",
+  "recordedAt": "2026-12-11T17:29:08.237Z"
+}

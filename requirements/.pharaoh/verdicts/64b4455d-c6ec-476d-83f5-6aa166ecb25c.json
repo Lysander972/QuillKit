@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证正文分别对应分级路由、嵌套异常、Host 生命周期及调用面板交付。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "把 VS Code API 边界与正文内容分别落到扩展产物和真实 Pino 的场景，调用页面通过 Webview 消息和实际 MCP 调用核对。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "三份相关测试共五项通过。单独的日志 BDD 场景核对 error 收到一行组件、消息和两层异常正文。"
+    }
+  },
+  "schema": 2,
+  "need": "64b4455d-c6ec-476d-83f5-6aa166ecb25c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "824bfb8c3eb6a12a3102a00de0aaeb3bbb6d8d05932c6510c17d036bc6488c65"
+}

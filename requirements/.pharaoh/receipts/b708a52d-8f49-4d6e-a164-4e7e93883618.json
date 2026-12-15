@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b708a52d-8f49-4d6e-a164-4e7e93883618",
+    "token": "4a402f71941551312f27970e9f094954bb64937a31f204b0678fda52a36d9ade",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "64a874912cee2f395133bca1fa6049842e8ef4a51ff5567397ab6c0bcc8a28c5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "61a77f6519f5fb3eb7c13009d6e24bd316f9459563cfbbaae6ce40cb190b7541",
+    "subjects": [
+      {
+        "id": "b708a52d-8f49-4d6e-a164-4e7e93883618",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "64a874912cee2f395133bca1fa6049842e8ef4a51ff5567397ab6c0bcc8a28c5"
+      },
+      {
+        "id": "5405b650-1e0b-4041-8bd6-3a3fe6e885a9",
+        "type": "design",
+        "relation": "implements",
+        "hash": "7aae03b6ac95e7a5dc75b9e3260f5a0023b4d48858ae010e7681dad1645a6b7e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原生命令、保留侧栏、分阶段启动和独立记录面板均与设计职责对齐。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"扩展宿主拥有计时和生命周期，Webview 使用快照渲染，派生声明决定真实总数。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ExtensionLifecycle、SidebarProvider 与 ProjectViewsService 的装配位置对应启动、重发和逐项进度，根设置重试场景给出可观察顺序。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b708a52d-8f49-4d6e-a164-4e7e93883618\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"64a874912cee2f395133bca1fa6049842e8ef4a51ff5567397ab6c0bcc8a28c5\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.673Z"
+}

@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:ClearMotions
+params:Dict context
+lines:
+List contextMotions=varf Dict.context.readList(String motions:Bool 1)
+varf List.contextMotions.clear()
+act 1101.this.ClearSceneEntities(var context)
+Float clock=fun create.float(Float 0)
+varf Dict.context.insert(String clock:var clock)
+endcode

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "353817a5-1311-4ccd-8d19-94899a19b687",
+    "token": "b97af11c0c2ee5d82a2bfc6116f68c519cad41ec664621b50822af910381a4f8",
+    "snapshot": {
+      "head": "9cd61a70a068bc0af56de1c7083d3389ffd421e0",
+      "index": "51050d6e157a7e743bd6a145b77720b3acb049fd",
+      "tree": "51050d6e157a7e743bd6a145b77720b3acb049fd",
+      "parents": [
+        "9cd61a70a068bc0af56de1c7083d3389ffd421e0"
+      ]
+    },
+    "fingerprint": "7f6422a6d02b9a98c798a71692d2188f93afca26be075c8d7c70e0ae0546dbc8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "46f859380b9b7b59770722150d95c186f6a2d991b0955f4ed73523acc2dfef10",
+    "subjects": [
+      {
+        "id": "353817a5-1311-4ccd-8d19-94899a19b687",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "7f6422a6d02b9a98c798a71692d2188f93afca26be075c8d7c70e0ae0546dbc8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"本条逐字保留当前会话中用户对 LSP 懒生成、整库批次、缓存复用和刷新策略的完整要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原文直接提出期望与待决方案，未将设计选择混入用户授权。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"需求正文即当前会话用户原话，可逐句核对。\"\n    }\n  },\n  \"summary\": \"完整登记 LSP 业务设计与 CPU 成本决策要求。\",\n  \"schema\": 2,\n  \"need\": \"353817a5-1311-4ccd-8d19-94899a19b687\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7f6422a6d02b9a98c798a71692d2188f93afca26be075c8d7c70e0ae0546dbc8\"\n}\n",
+  "recordedAt": "2026-12-10T19:23:42.382Z"
+}

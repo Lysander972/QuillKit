@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "bbe7a131-6986-4fdd-93b4-02f1576f4e7b",
+    "token": "d22417b48553671349af3544f5b7ff14abeaf9572b2605e2a4b6dd71c12b4b5a",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "9e1d7f81388f4e1116aeb2ac4f979e64518052fe81a23f240b8ef51099b6660e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "29eff2d11c671f7f9a02edb7e93853ed7188780073f33477a03099e988be8bd7",
+    "subjects": [
+      {
+        "id": "bbe7a131-6986-4fdd-93b4-02f1576f4e7b",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "9e1d7f81388f4e1116aeb2ac4f979e64518052fe81a23f240b8ef51099b6660e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"用户 source「工作区和 Pi 配置卡」为原话摘录，范围由下游解读承接。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"原话给出出发点与要求，推导闭包由下游承担。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"仅用户原话，不含实现或测试指针。\",\n      \"suggestion\": \"由下游 design/verification 绑定可复核验收。\"\n    }\n  },\n  \"summary\": \"工作区和 Pi 配置卡：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"bbe7a131-6986-4fdd-93b4-02f1576f4e7b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9e1d7f81388f4e1116aeb2ac4f979e64518052fe81a23f240b8ef51099b6660e\"\n}\n",
+  "recordedAt": "2026-12-07T22:40:33.334Z"
+}

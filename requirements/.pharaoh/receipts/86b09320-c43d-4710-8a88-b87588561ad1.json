@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "86b09320-c43d-4710-8a88-b87588561ad1",
+    "token": "1bdfd323a946cb8482e9a8d6e0b4ad77fe5c85177ba7e82011f9b0bb10eb2fe8",
+    "snapshot": {
+      "head": "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5",
+      "index": "21e61cbad8b2fc6d85004d496cc0ddeee0977b18",
+      "tree": "21e61cbad8b2fc6d85004d496cc0ddeee0977b18",
+      "parents": [
+        "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5"
+      ]
+    },
+    "fingerprint": "d822632590afe0534293d159af53dfc8b7d2b07cbc1750de8102ce7cb5b12c32",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a529b37c4290f190bce6b893ebc217ddb14d92affc90c5d692f5c67c1e600e83",
+    "subjects": [
+      {
+        "id": "86b09320-c43d-4710-8a88-b87588561ad1",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "d822632590afe0534293d159af53dfc8b7d2b07cbc1750de8102ce7cb5b12c32"
+      },
+      {
+        "id": "f3f07909-a3bd-4271-941c-a590c640298c",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "0f45a499abd6d676dc105338b3fa37109ea58a4bd5a43b6cc87e90a2d9ede76d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"采用固定历史规则并核对可观察行为，对应上游关于规则表、实际发出条件和新版入口验收的要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分运行时接受条件与 Toolkit 建议级别，保留现有模型，说明另建扫描和执行旧版的代价。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"条件常量的单行 Warning 和动作能力的确认目标示例分别验证该选型。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"86b09320-c43d-4710-8a88-b87588561ad1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d822632590afe0534293d159af53dfc8b7d2b07cbc1750de8102ce7cb5b12c32\"\n}\n",
+  "recordedAt": "2026-12-07T19:14:50.271Z"
+}

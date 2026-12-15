@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证覆盖载体与零件编辑、重复创建与原文失配以及独立重命名入口退役，对应协议与编辑实现。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "使用未占用路径执行创建、占用路径重复创建、已替换原文再次匹配，分别触发三种业务路径。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RuntimeMcpSteps 检查实际文件字节、读取视图及工具列表，并校验重复创建和原文失配对应的结构化错误。"
+    }
+  },
+  "schema": 2,
+  "need": "7583d981-bc5e-4bc6-9fdf-ebf690e6ce9a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "dee6365e9a8cf48bc8ecd5d789a93d39439cb8ce9514d9756fe171d9390e4235"
+}

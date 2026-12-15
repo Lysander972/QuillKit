@@ -1,0 +1,11 @@
+begincodeV2
+name:DebugOpen
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101.this.RefreshDebugResources()
+UIRect panel=varf Canvas.gm_canvas.readUIRect(String Root/Panel)
+varf UIRect.panel.active(Bool 1)
+UILabel status=varf Canvas.gm_canvas.readUILabel(String Root/Panel/Window/Status)
+varf UILabel.status.text(String )
+act 1101./lobby.SetDebugPaused(Bool 1)
+endcode

@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "四向转换字节无损、颜色 256 整数压缩与其余精度可读性原则均保留，含双精度截断规则。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "高精度读/受控写与「刚好等同 256 值则压整数」在同一摘录内可推导。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "来源型；往返证据在 canvas-format 下游测试。",
+      "suggestion": "链接四格式往返 verification need。"
+    }
+  },
+  "summary": "Canvas 精度来源完整。",
+  "schema": 2,
+  "need": "0ca6dcdd-7ae9-4d37-906a-3f1dc0b6016d",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "10fbc117c728fb39e82c7254b3946e252c24b2e4701294ce9fcc5c2e609b9a08"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7d208b83-8abe-4c9f-b0f2-377f0b764153",
+    "token": "d497df0d4c607b61c971d3314fc792f2328551ed974c4dff4c7b182747486c38",
+    "snapshot": {
+      "head": "ffa9d634ead470c2a6f9fa89aeb88f98df535b01",
+      "index": "9ba2ef2307501f02ae93546f9a92b995be58bfdc",
+      "tree": "9ba2ef2307501f02ae93546f9a92b995be58bfdc",
+      "parents": [
+        "ffa9d634ead470c2a6f9fa89aeb88f98df535b01"
+      ]
+    },
+    "fingerprint": "075f2f959412561156cfef3a7beaafb521c7f13f3405a46e436952ebb3c0f355",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "844609110db9f5c3070013f1a6b6100fb93e668c487cdde389092dfe6eb4576b",
+    "subjects": [
+      {
+        "id": "7d208b83-8abe-4c9f-b0f2-377f0b764153",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "075f2f959412561156cfef3a7beaafb521c7f13f3405a46e436952ebb3c0f355"
+      },
+      {
+        "id": "1f643127-49d9-4f3a-825c-e550ab7763c7",
+        "type": "design",
+        "relation": "implements",
+        "hash": "6a9ddfa99c7ea0c93d729104d6a49441dd123f831881c9901234e0e33e3b070b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"summary\": \"预检在正式 check 子命令中先验证流程和评分配置。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"预检由 RequirementsDoctor 承担，与上游 CheckConfiguration 和原生工具准备分工一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsCli 先取得配置并调用 RequirementsDoctor.validate，再调用 graph，阶段、trace 与评分校验共用读入的配置。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsDoctor 的阶段、关系与评分验证用于正式 check，错误从实际校验点抛出。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7d208b83-8abe-4c9f-b0f2-377f0b764153\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"075f2f959412561156cfef3a7beaafb521c7f13f3405a46e436952ebb3c0f355\"\n}\n",
+  "recordedAt": "2026-12-13T10:08:22.748Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8b76cb8a-7350-42af-951f-57373bb5f2e8",
+    "token": "94e98cdca4fe5062956fecb6a3ed7f7660e029b28c8d5ecfd77433cb3b38c2bf",
+    "snapshot": {
+      "head": "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2",
+      "index": "9ecf99db415372a8409af8fdae69ab6d396f77f7",
+      "tree": "9ecf99db415372a8409af8fdae69ab6d396f77f7",
+      "parents": [
+        "a90e0d8c16fdd5a2dd5c68f7f7118f280cf46ec2"
+      ]
+    },
+    "fingerprint": "34ef1a2ece0ca4d09fc3187e6b05fc4f94687dcc18e438e447d2b55cde545623",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "db807c02af878264f9d0db6d4e2eecb47003630cb37430c55c14316ba61a7694",
+    "subjects": [
+      {
+        "id": "8b76cb8a-7350-42af-951f-57373bb5f2e8",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "34ef1a2ece0ca4d09fc3187e6b05fc4f94687dcc18e438e447d2b55cde545623"
+      },
+      {
+        "id": "0c48ab37-e408-4071-8ba9-01747c9585a2",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "8739d0f34ba32d96f419068fbaeffb9b83e325f7a7625c6d9b903aee5bebd95b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"summary\": \"决策复用现有 WorkspaceUpdates 队列，并用候选依赖解释请求串行和组内文件并发。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策明确记录已有工作区顺序许可、Editing 候选和 ProjectEntities 实体事务，并比较并发候选、工具局部锁和共享队列三种方案。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"因后续候选必须读取前序提交状态而选全局队列，独立文件仍按真实依赖并发，取舍推导完整。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"实际 WorkspaceUpdates、实体提交批次及 MCP 绘制门闩测试支持该决策。\",\n      \"suggestion\": \"继续把 MCP 其他写入口接入该统一队列行为回归。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8b76cb8a-7350-42af-951f-57373bb5f2e8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"34ef1a2ece0ca4d09fc3187e6b05fc4f94687dcc18e438e447d2b55cde545623\"\n}\n",
+  "recordedAt": "2026-12-09T16:18:31.695Z"
+}

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "2e7c4a91-8b3d-4f16-a5c8-1d9e0b6f2473",
+    "token": "1dbe1c83395c24e61b6596caae14bf9c3255e49a843bea7318026db952bfb13c",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "tree": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "2567cc5fe184b83a3a6e28fae6f6121ed0e0ed06050ecc1db74c9bbcba096a00",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7f719c6990c260bf5f693acad90e99a3fc6fe8b7168d89668d9612f170f0ed03",
+    "subjects": [
+      {
+        "id": "2e7c4a91-8b3d-4f16-a5c8-1d9e0b6f2473",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "2567cc5fe184b83a3a6e28fae6f6121ed0e0ed06050ecc1db74c9bbcba096a00"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"source 完整保留用户关于 lint 禁止泛哈希、架构图白名单登记每处哈希及理由的原话要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"目标明确（白名单+说明），但未结构化列出允许 case 的验收格式；情绪性措辞不影响语义提取。\",\n      \"suggestion\": \"拆成 lint 规则要求与 LikeC4 白名单登记要求两条，各附 acceptance 句式。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"要求架构图与 lint 落地，本条目自身无实现或检视证明；迁移欠账状态下证据只能低分。\",\n      \"suggestion\": \"在 LikeC4 与 lint 规则条目补白名单枚举及对应测试后再升 evidence 轴。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2e7c4a91-8b3d-4f16-a5c8-1d9e0b6f2473\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2567cc5fe184b83a3a6e28fae6f6121ed0e0ed06050ecc1db74c9bbcba096a00\"\n}\n",
+  "recordedAt": "2026-12-07T20:20:59.738Z"
+}

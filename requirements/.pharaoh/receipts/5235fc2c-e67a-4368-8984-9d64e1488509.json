@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "5235fc2c-e67a-4368-8984-9d64e1488509",
+    "token": "c0f8206fbb861452a9b55b015ed7f4ef895d500861ac2d6b41f909d701f31b42",
+    "snapshot": {
+      "head": "a8e03db997f5da6e4f9413f1b1b8ae6582d848a4",
+      "index": "c68a99144e412cf5d9b78ff553bd3fbe20c9215f",
+      "tree": "c68a99144e412cf5d9b78ff553bd3fbe20c9215f",
+      "parents": [
+        "a8e03db997f5da6e4f9413f1b1b8ae6582d848a4"
+      ]
+    },
+    "fingerprint": "495baebe68c0ae56ce376409d94f711088a0e1f6d28c50623552402440482847",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4beb62076c13a2e7aa1f11b810e5d807cb310bc88783aebfb733cd25a613dc6a",
+    "subjects": [
+      {
+        "id": "5235fc2c-e67a-4368-8984-9d64e1488509",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "495baebe68c0ae56ce376409d94f711088a0e1f6d28c50623552402440482847"
+      },
+      {
+        "id": "7cc839c8-dfe6-4933-a501-a2470c6b5fd3",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "4953a923ac429796f42df264970db3c594893806edf4857d9fd18385ee4fa033"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"配置归工具和界面入口，图标与语言资源归前端，符合上游按消费者和模型划分文件职责的方案。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"根配置由统一 TypeScript 入口读取，两个 Vite 入口独立。插件图标随前端目录交付，分享图只服务仓库展示，归属各有依据。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"TypeScriptProjectConfiguration.read 与 RepositoryTypeScript.open 对应配置消费。resources.frontend 覆盖两版标识，VSIX 清单与归档字节核对通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5235fc2c-e67a-4368-8984-9d64e1488509\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"495baebe68c0ae56ce376409d94f711088a0e1f6d28c50623552402440482847\"\n}\n",
+  "recordedAt": "2026-12-15T06:33:38.192Z"
+}

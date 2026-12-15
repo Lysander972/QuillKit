@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2357b5ca-031c-4de8-be6d-3d402f4dfdd9",
+    "token": "08201f729710586fbe72d083cfd12e2a5f0567df751bba4c811b4efdee1f8caa",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "ccaec7365a0d93ab81525ad4cf2aea1fc6de021f",
+      "tree": "ccaec7365a0d93ab81525ad4cf2aea1fc6de021f",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "71645eaf15cdee97ee36ce2ec78bbeff367214a1f9c7b74331a1972375e52897",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "849248a34cff0e9aa662feedb915b854674e0d7c8226341635b62de905fdef0f",
+    "subjects": [
+      {
+        "id": "2357b5ca-031c-4de8-be6d-3d402f4dfdd9",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "71645eaf15cdee97ee36ce2ec78bbeff367214a1f9c7b74331a1972375e52897"
+      },
+      {
+        "id": "9646feb9-6c40-4fa8-bd68-e83928781aa8",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "68946b06aeee261c60223f8c614985c6af855e0a70bf047522f95cb4ed54860e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"变量、常量、宽参数槽和普通继承仍由发行签名分工，不放宽赋值等其他语义。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"SdkDocument 保存隐式转换参数语义，ConversionBasis 接受具体子类型，再由常量映射校验字面量。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实参数场景覆盖 Any、Number、UI 和显式 String 转换、反向拒绝、Any 空构造及非空拒绝。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2357b5ca-031c-4de8-be6d-3d402f4dfdd9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"71645eaf15cdee97ee36ce2ec78bbeff367214a1f9c7b74331a1972375e52897\"\n}\n",
+  "recordedAt": "2026-12-11T09:49:25.764Z"
+}

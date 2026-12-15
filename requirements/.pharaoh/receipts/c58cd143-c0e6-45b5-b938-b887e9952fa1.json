@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "c58cd143-c0e6-45b5-b938-b887e9952fa1",
+    "token": "e4cd1c09811fa2328993b6b950ac29237735bbcda326251a21d2c697c18b189d",
+    "snapshot": {
+      "head": "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9",
+      "index": "1b1ef4ece70a40846a039d0446a39a3f6c53aa87",
+      "tree": "1b1ef4ece70a40846a039d0446a39a3f6c53aa87",
+      "parents": [
+        "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9"
+      ]
+    },
+    "fingerprint": "4e4389d5c6462b5ce2398f775be68c28519a555d80f0bc0c312a252431fba3fa",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "ae998021232c2fcf6ba843483a30b9649186c38ad1c3f55906def51edff62113",
+    "subjects": [
+      {
+        "id": "c58cd143-c0e6-45b5-b938-b887e9952fa1",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "4e4389d5c6462b5ce2398f775be68c28519a555d80f0bc0c312a252431fba3fa"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原话保留了工作区配置的排除范围、减少工程写入的目的，以及随后明确的用户级安装要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"分段摘录保留了两条用户消息的先后关系，第二条明确 Skill 的安装作用域。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文与本轮两条用户消息逐字对应，未把实现方案当成用户原话。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c58cd143-c0e6-45b5-b938-b887e9952fa1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4e4389d5c6462b5ce2398f775be68c28519a555d80f0bc0c312a252431fba3fa\"\n}\n",
+  "recordedAt": "2026-12-07T04:13:48.433Z"
+}

@@ -1,0 +1,8 @@
+begincodeV2
+private:1
+name:SaveActiveLevel
+params:Dict snapshot
+lines:
+varf Dict.save_data.insert(String activeLevel:var snapshot)
+fun map.localSave()
+endcode

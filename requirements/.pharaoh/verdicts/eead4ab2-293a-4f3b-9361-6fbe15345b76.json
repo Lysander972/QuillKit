@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "使用原生 Error/AggregateError 保存栈及原因，业务入口由具名失败传递代码和详情。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "语法门禁拒绝构造原生错误，保留外部错误识别与类型用途，协议层区分公开提示与原始诊断。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正式 ESLint 场景实际拒绝 new Error，并接受带具名分类和上下文的 Failure。"
+    }
+  },
+  "schema": 2,
+  "need": "eead4ab2-293a-4f3b-9361-6fbe15345b76",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "61ddaff95ea8919f4060134c1ff49414dc43ef32455a120675b6de2548eb85e4"
+}

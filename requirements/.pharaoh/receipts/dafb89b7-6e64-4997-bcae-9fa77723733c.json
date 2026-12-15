@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "dafb89b7-6e64-4997-bcae-9fa77723733c",
+    "token": "0e12a12f521ae547342e045ecb9d0b1aff6f373439a8b97de859253871ce9108",
+    "snapshot": {
+      "head": "cfe770a383aa0c4cb140f571451db54f7371d72f",
+      "index": "e351ea22d6ca41c6fb14af61fd2da393bc8132e0",
+      "tree": "e351ea22d6ca41c6fb14af61fd2da393bc8132e0",
+      "parents": [
+        "cfe770a383aa0c4cb140f571451db54f7371d72f"
+      ]
+    },
+    "fingerprint": "be60b2c0cb4a9af069aa1b96cdc87a73ac7ec41d8f0c6edade7b8565d6dcefd1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "31a9b393cdc9fbe73327679461ee79698d47d9e7c723a796fe36285cd32e0d61",
+    "subjects": [
+      {
+        "id": "dafb89b7-6e64-4997-bcae-9fa77723733c",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "be60b2c0cb4a9af069aa1b96cdc87a73ac7ec41d8f0c6edade7b8565d6dcefd1"
+      },
+      {
+        "id": "0d334440-8051-4ab0-9cb3-a927411c705e",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "7d988182aaa0b8b57cf686dbb5ab4478814c64f84f337166cb2a8b4a0e8a0849"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"正文、直接 implements 目标和受审设计投影分别交付，定位仍以受检树的文件、对象类型、选择器及架构身份为依据，符合上游的批次共享和局部失效范围。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"生成时按文件一次归组 AST 切片，正文与搬迁指纹共同读取同批结果，继续按类型和选择器选取全部同名片段，缺少已绑定目标仍失败。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsSources.generate 和 render、TypeScriptProjection、SourceText 及架构 fragments 保留坐标。原生检视回归验证指定多项、非法绑定、HEAD/index、投影变化，令牌争用和登记事务另有真实进程覆盖。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"dafb89b7-6e64-4997-bcae-9fa77723733c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"be60b2c0cb4a9af069aa1b96cdc87a73ac7ec41d8f0c6edade7b8565d6dcefd1\"\n}\n",
+  "recordedAt": "2026-12-13T15:54:45.026Z"
+}

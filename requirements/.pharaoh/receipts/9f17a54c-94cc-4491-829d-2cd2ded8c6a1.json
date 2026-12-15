@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9f17a54c-94cc-4491-829d-2cd2ded8c6a1",
+    "token": "e6df4dcaedce6154dcc2a219c3594bd17290b1417f08163d0c4c37f907a6c226",
+    "snapshot": {
+      "head": "11fd6c349dcaed61c848af9884500e2030d659d1",
+      "index": "78846669e678b4bb3acbd161b0f5e437c6a15553",
+      "tree": "78846669e678b4bb3acbd161b0f5e437c6a15553",
+      "parents": [
+        "11fd6c349dcaed61c848af9884500e2030d659d1"
+      ]
+    },
+    "fingerprint": "70f0e196596c15bccc37ca787945829d6e257042ebffa4a7efef50846b3e2201",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "905b196286ba6fdc655fce7e7796acdde9ed63f0c7c26769756786f974db9fce",
+    "subjects": [
+      {
+        "id": "9f17a54c-94cc-4491-829d-2cd2ded8c6a1",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "70f0e196596c15bccc37ca787945829d6e257042ebffa4a7efef50846b3e2201"
+      },
+      {
+        "id": "ebec740d-15d0-4555-a89c-b0d6083ed0ef",
+        "type": "source",
+        "relation": "implements",
+        "hash": "60fd8f6c5eba7dcde62f76e1736d2a4c33261c707352951b065a4826f5b8dc82"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留 Toolkit 驱动和 MCP 触发要求，固定工具保留原文的倾向性。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从同次工程脚本和一致依赖推出由 Toolkit 解析用例并交付结果。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"指定输入及可观察结果形成下游验收，未承诺已发行固定库。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9f17a54c-94cc-4491-829d-2cd2ded8c6a1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"70f0e196596c15bccc37ca787945829d6e257042ebffa4a7efef50846b3e2201\"\n}\n",
+  "recordedAt": "2026-12-08T18:15:54.516Z"
+}

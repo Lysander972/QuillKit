@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "781fc113-e8d5-4e8a-9537-ddaefbe66372",
+    "token": "89b72de3c541b9b026b19c19a9edcdff19f74f31f9461c1a30189adfc0513a6b",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "8210d69d0c552020c18bc958fe4e37240e44c873",
+      "tree": "8210d69d0c552020c18bc958fe4e37240e44c873",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "9e17a15e474e4266fa83283eb865bb471967088c62bfe16ca8855ef1ebd2965e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9c3915609eea7572d5cf6841e36a89870a927d4b121687e5a586aa058c5f99c2",
+    "subjects": [
+      {
+        "id": "781fc113-e8d5-4e8a-9537-ddaefbe66372",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "9e17a15e474e4266fa83283eb865bb471967088c62bfe16ca8855ef1ebd2965e"
+      },
+      {
+        "id": "82f0afb6-a0b5-4406-91d6-bbbb824146a4",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "484072b9e71d0494adee009787c51374b686895161720888926d44f6f4befaaa"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"正文逐项对应 UI 继承调用、实参数量、非继承属主、空字符串、删除实参和字节写回。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"实现投影 SdkTypeDeclarations 与 ConstantMapping 提供唯一签名和常量边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"sdk-document 发行 SDK 测试 5 项通过，脚本转换 22 项通过，实际 TypeScript 检查和原生脚本字节回归均通过。\"\n    }\n  },\n  \"summary\": \"按当前正文、实现投影和真实行为测试完成本条检视。\",\n  \"agent\": \"Codex\",\n  \"model\": \"gpt-6.2\",\n  \"schema\": 2,\n  \"need\": \"781fc113-e8d5-4e8a-9537-ddaefbe66372\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9e17a15e474e4266fa83283eb865bb471967088c62bfe16ca8855ef1ebd2965e\"\n}\n",
+  "recordedAt": "2026-12-06T23:01:11.103Z"
+}

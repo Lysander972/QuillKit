@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "无直接上游。原话给出旧版 pos 只读、新版 Pos 可读写的边界。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "未把字段实现写成原文。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原话可核对。"
+    }
+  },
+  "schema": 2,
+  "need": "e7aec42d-0859-42ab-b6ed-052348e3dd72",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "2baecd7750fbc9b7d408e659a56d96a9ee535f2d93c6d15aa5b58a1b84b9eeb1"
+}

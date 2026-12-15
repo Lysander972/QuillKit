@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7dcbbc4b-567b-423c-8994-d749ad57b3e7",
+    "token": "320280c4068e96099e262cc3e383251eb4a464004c64ea39fa2824f1ac74eec3",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "9cfe5120badd135540e39b956c7eae50d3775ade3eaff5e081e122331024c6db",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d09f6ba625e84974c569ee683a21767ef063e67c456f21d6c28fec2057f52ba7",
+    "subjects": [
+      {
+        "id": "7dcbbc4b-567b-423c-8994-d749ad57b3e7",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "9cfe5120badd135540e39b956c7eae50d3775ade3eaff5e081e122331024c6db"
+      },
+      {
+        "id": "14ee2d5b-fcff-438a-a036-854d593c9495",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "06ea3b1bc2998a5e87f76caa0e11de9392adf5e47ab1f36b93a01b534d0733c9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"空原文创建和已有对象修改分别复用结构及零件事务，覆盖原独立重命名退役。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按目标是否占用和空原文区分创建，拒绝覆盖和过期补丁，避免另建实体写入者。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ToolkitMcp.patch、Host.patchView 与 EditingService.changeView 的投影以及两条模型边连续，场景核对真实源与目录状态。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7dcbbc4b-567b-423c-8994-d749ad57b3e7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9cfe5120badd135540e39b956c7eae50d3775ade3eaff5e081e122331024c6db\"\n}\n",
+  "recordedAt": "2026-12-13T17:25:52.147Z"
+}

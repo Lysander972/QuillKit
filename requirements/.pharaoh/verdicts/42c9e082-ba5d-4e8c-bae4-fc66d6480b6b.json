@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "候选读取前全局队列、队列内独立写入并发及最新视图匹配与上游单一写队列一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "设计复用 Editing/ProjectEntities/WorkspaceUpdates/WorkspaceCompute，普通与大型脚本按实际工作量分别验收。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "mcp-script-lifecycle 保留六次真实写入、各阶段及无关读取计数，并以六次完整 Host 调用的算术平均校验 200 ms，实际文件结果仍逐次断言。"
+    }
+  },
+  "schema": 2,
+  "need": "42c9e082-ba5d-4e8c-bae4-fc66d6480b6b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "96bb417a10c802c5a5a2200b252cac0b46a3217a1a1828358692af44a8c6e29c"
+}

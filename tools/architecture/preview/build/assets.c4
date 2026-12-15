@@ -1,0 +1,9 @@
+model {
+  extend preview {
+    assets = container 'Canvas 展示资源准备' {
+      #common
+      description '显式命令将 Canvas 示例渲染为供站点读取的静态 PNG，也可将指定项目渲染为独立 PNG 和 TSX 产物。'
+      metadata { sourcePath 'src/preview/build' boundedContext 'preview' domainLayer 'infrastructure' directLifecycle 'pure' aggregateLifecycle 'pure' files ['src/preview/build/*.ts'] entries ['src/preview/build/main.ts', 'src/preview/build/assets.ts'] }
+    }
+  }
+}

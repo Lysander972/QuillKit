@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "三个来源分别要求独立打包、npm 发布、分块及性能验证，解读保留了范围和实际交付条件。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "手动发布缺少推送前状态，检查输入须来自检出历史。构建与发布使用同份产物以保证一致性。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原发布日志可定位缺失基线，正式包用例分别检查 VSIX 与 Pi 的模块预算、资源和运行入口。"
+    }
+  },
+  "schema": 2,
+  "need": "f3997fb5-9934-49fd-b985-c3e122933a7a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e80cf73c83ef53b4b720a8d4f5ebf9a5d02b9182edc4dbbc263a53e156680248"
+}

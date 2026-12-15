@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "覆盖设计对应按 UUID 比较 Git 基线的决定，场景减少和整体覆盖倒退均纳入约束。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从官方 Gherkin 编译结果计算场景实例，作者标签承载例外，验证入口复用需求树隔离。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RequirementsBddCoverage、Debt 和 ExecutableRequirements 投影对应计量链，三个场景直接覆盖不变、补充与减少边界。"
+    }
+  },
+  "schema": 2,
+  "need": "87e9d9b9-b0d3-467c-aba3-0c69eba1dfe0",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "e50350d0696b2ffc0dc63a2a71c0b4dc1aa18ef2363fccf9d4a0c74e790092ae"
+}

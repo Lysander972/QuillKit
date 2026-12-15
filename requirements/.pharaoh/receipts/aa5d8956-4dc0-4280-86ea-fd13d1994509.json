@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "aa5d8956-4dc0-4280-86ea-fd13d1994509",
+    "token": "62afab69cde6b35ced4cfb05096b9f1880c2e494b275011a1e8eeaa5a3d62be2",
+    "snapshot": {
+      "head": "91dd697aed8cd77b6c38e9c4983e750730f677cb",
+      "index": "8705a80e689bbb009bb813a0bce12d654b3aff98",
+      "tree": "8705a80e689bbb009bb813a0bce12d654b3aff98",
+      "parents": [
+        "91dd697aed8cd77b6c38e9c4983e750730f677cb"
+      ]
+    },
+    "fingerprint": "4c2ee0a65a8fd2204efe040362d75acfe62cf9c4755ef4f1ab6de41213b389f7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "9226531a9858093ffdd85060c0ec33f8531e2677c9df1275f268a0a2867a9498",
+    "subjects": [
+      {
+        "id": "aa5d8956-4dc0-4280-86ea-fd13d1994509",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "4c2ee0a65a8fd2204efe040362d75acfe62cf9c4755ef4f1ab6de41213b389f7"
+      },
+      {
+        "id": "6ca8c2ca-8dd4-4ff3-9234-53b2f4b22fed",
+        "type": "design",
+        "relation": "implements",
+        "hash": "38c48e7b8c9a648c06d1d0a2f5a5c4a8cab1ecf6499aab383391ae37c15c6336"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Git 文件系统读取修订后交给 Host，存量普通文件由实体订阅刷新，播放快照仍使用单一 CpuRenderSession 和节点几何。这与设计的独立修订快照和共享 Webview 一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"CanvasPreviewProvider 在 URI 边界区分 Git 修订与普通文件，WorkspaceDisplays 复用预览服务读取工程资源。二进制扫描只保留长度与起点，统一由 TextDecoder 按原 UTF-8 编码恢复字符串，消除浏览器对 Node Buffer 的依赖。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"VSIX 通过不同修订的节点和 PNG 证明读取版本正确，Host 预览和 Canvas 转换语料也核对了共享路径。播放器把实际 CanvasKit 软件帧呈现给画布，而原有刷新及关停场景继续执行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"aa5d8956-4dc0-4280-86ea-fd13d1994509\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4c2ee0a65a8fd2204efe040362d75acfe62cf9c4755ef4f1ab6de41213b389f7\"\n}\n",
+  "recordedAt": "2026-12-07T06:46:36.286Z"
+}

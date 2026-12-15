@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "自举配置检查落实上游的真实语法、逐行豁免及模块限制。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "ESQuery 属性谓词和值来源分别交由语法解析和 binding 识别。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "根 ESLint 规则场景覆盖正则拒绝、等值字符串通过及相邻行的豁免隔离。"
+    }
+  },
+  "schema": 2,
+  "need": "0538d32b-92d6-4b72-b345-9606d64b30f0",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "0b9cde55cd31a1bc1416fe4d4efe7488280bf681cbe8f4841307cf503d7aa9c4"
+}

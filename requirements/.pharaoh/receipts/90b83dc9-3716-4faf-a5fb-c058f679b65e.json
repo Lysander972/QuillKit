@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "90b83dc9-3716-4faf-a5fb-c058f679b65e",
+    "token": "cc74090d45c95399de6d2a7040e29262e04c2f598ef1f7144289fb27ce373bce",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "be20d25b0878658d5babb6cf267fcee9850cfcb0c625c865151731ffb5a65cd4",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "93eb157690c388e5fe80b84cc1765872bd660cad63baaca4a2144b5240648536",
+    "subjects": [
+      {
+        "id": "90b83dc9-3716-4faf-a5fb-c058f679b65e",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "be20d25b0878658d5babb6cf267fcee9850cfcb0c625c865151731ffb5a65cd4"
+      },
+      {
+        "id": "427c7b5c-4c7c-4fee-90d8-1636de395a7c",
+        "type": "design",
+        "relation": "implements",
+        "hash": "9b9c1ee40cfbe332e17ad8860a377573cf96902d14b052bb7bdc6fa7282ae40c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Host 读取保留测试并使用同代诊断的零件语法树，符合修改后重跑约束。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"串行取得输入与视图，使声明解析和脚本执行使用同批数据，限制执行语法保留位置诊断。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"GameScriptTests、DiagnosticsService 和 FloatScriptExecution 分别承担读取、提供增量 SourceFile 和求值。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"90b83dc9-3716-4faf-a5fb-c058f679b65e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"be20d25b0878658d5babb6cf267fcee9850cfcb0c625c865151731ffb5a65cd4\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.659Z"
+}

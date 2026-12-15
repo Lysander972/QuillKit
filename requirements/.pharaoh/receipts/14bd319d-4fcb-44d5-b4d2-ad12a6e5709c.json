@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "14bd319d-4fcb-44d5-b4d2-ad12a6e5709c",
+    "token": "d547d93bd8d6aecbc60e067ca4e7851907f4dea5d7d20309b92652eb466fafbc",
+    "snapshot": {
+      "head": "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa",
+      "index": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "tree": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "parents": [
+        "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa"
+      ]
+    },
+    "fingerprint": "835331f77a5bc847673b7747553a57532739b37207d409b4ba5c0ca036a03446",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3a45aa6615a639e6e2574822c82c66d2ea59a32e608b43ec15df79d091752229",
+    "subjects": [
+      {
+        "id": "14bd319d-4fcb-44d5-b4d2-ad12a6e5709c",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "835331f77a5bc847673b7747553a57532739b37207d409b4ba5c0ca036a03446"
+      },
+      {
+        "id": "1e165c0e-6f2f-47cf-b6f4-5197d157a851",
+        "type": "source",
+        "relation": "implements",
+        "hash": "72e096eac943add3b19e41e9c30bd579f38e9851d9e20aff03e899ee45905bcb"
+      },
+      {
+        "id": "bad7dd46-8ecd-4518-bce2-1a558f93bc38",
+        "type": "source",
+        "relation": "implements",
+        "hash": "5cbc6460df4b324bee98d3057b459c979a95b084916f2f080c7e5a39a4c0e5aa"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整派生树及用户报告的刷屏均在解读中落实，过期批次重读后按最新快照交付。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从源文件权威和整区声明推出失效批次停止，由 Host 重读后统一刷新，错误分类具有明确依据。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"WorkspaceUpdates 处理 BaselineConflict 并比较快照进展，真实发布竞争场景验证新 Canvas 和 GUID 收敛且日志为空。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"14bd319d-4fcb-44d5-b4d2-ad12a6e5709c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"835331f77a5bc847673b7747553a57532739b37207d409b4ba5c0ca036a03446\"\n}\n",
+  "recordedAt": "2026-12-11T10:24:52.519Z"
+}

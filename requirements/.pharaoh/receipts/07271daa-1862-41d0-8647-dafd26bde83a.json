@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "07271daa-1862-41d0-8647-dafd26bde83a",
+    "token": "9fef13a76d371cc9e8f6837cfcba8adb808105a68b0deecc8152ef141964e1a0",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "f79dd84c7889f58d5ccd8d8d956004456c5aee1e47c52bf23cb8d57073ee033e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "417350faef82d1ff21339fee815368c1d27c03a3e21d87e2a1ff676cb8aabd70",
+    "subjects": [
+      {
+        "id": "07271daa-1862-41d0-8647-dafd26bde83a",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "f79dd84c7889f58d5ccd8d8d956004456c5aee1e47c52bf23cb8d57073ee033e"
+      },
+      {
+        "id": "71e48a78-22e7-4b69-ac9c-9dac2e81dbdc",
+        "type": "source",
+        "relation": "implements",
+        "hash": "e945212292f042f27585a1440a11451a4524a449ab2e1b5aec9eb0f3b3dfe8bb"
+      },
+      {
+        "id": "d016d6e5-dc96-41c0-8f85-21c5176d83a3",
+        "type": "source",
+        "relation": "implements",
+        "hash": "f05d5d1ae904825e7f336c4a0acaf3a8d1b584cf44b78a69cd6141d47a401913"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Spine 包名/GUID、skinIndex/动画采样、Medium 字体、Mesh UV、图片描边 X/阴影 XY 均覆盖用户 Spine/字体原文与工程回归来源。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"从游戏保存与绘制行为分别推导字段与预览规则，新版 CPU 同步同一游戏规则。\",\n      \"suggestion\": \"明确「纤细字体」与 Medium 统一字体的验收指针（测试或样本工程）。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张工程 RGBA 回归；兔兔回家_release 扩展范围在来源层，验证条目应承接。\",\n      \"suggestion\": \"链接含 Spine 的工程回归 verification need。\"\n    }\n  },\n  \"summary\": \"Spine/字体解读与用户来源一致，工程扩展待验证条承接。\",\n  \"schema\": 2,\n  \"need\": \"07271daa-1862-41d0-8647-dafd26bde83a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f79dd84c7889f58d5ccd8d8d956004456c5aee1e47c52bf23cb8d57073ee033e\"\n}\n",
+  "recordedAt": "2026-12-07T19:39:53.986Z"
+}

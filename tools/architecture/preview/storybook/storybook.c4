@@ -1,0 +1,9 @@
+model {
+  extend preview {
+    storybook = container 'Storybook 原生装配' {
+      #build
+      description '装配固定场景与样式供 Storybook 构建；不拥有业务逻辑。'
+      metadata { sourcePath 'src/preview/storybook' boundedContext 'preview' domainLayer 'presentation' directLifecycle 'pure' aggregateLifecycle 'pure' files ['src/preview/storybook/*.ts', 'src/preview/storybook/*.tsx'] entries ['src/preview/storybook/main.ts', 'src/preview/storybook/preview.ts', 'src/preview/storybook/Sidebar.stories.tsx'] }
+    }
+  }
+}

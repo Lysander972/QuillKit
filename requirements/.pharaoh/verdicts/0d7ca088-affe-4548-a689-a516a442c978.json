@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "仅维护者入口+PR 格式门禁、不接受外部贡献，与解读「开源文档结构但不凭空引入外部贡献流程」一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从已有文档与 Actions 出发对比完整外部治理，删除重复 OpenSpec 存档的理由成立。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "取舍可对照 CONTRIBUTING/PR 模板与 check 脚本；本条未列文件。",
+      "suggestion": "链接 PR 标题/模板检查的 verification need。"
+    }
+  },
+  "summary": "开源门禁决策与维护者解读一致。",
+  "schema": 2,
+  "need": "0d7ca088-affe-4548-a689-a516a442c978",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "ed48ea207a87a9c7a3ef5aea74dcaf62e6c87f472c7ade5cef353c22df7a0b76"
+}

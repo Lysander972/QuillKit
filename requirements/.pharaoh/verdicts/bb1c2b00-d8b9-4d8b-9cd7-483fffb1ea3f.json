@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原话逐字保留了颜色、三类容器、UI、日期和排除其他类型。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "本条保存用户对已有全局状态需求的范围限定。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "和当前会话的最终类型清单完全一致。"
+    }
+  },
+  "schema": 2,
+  "need": "bb1c2b00-d8b9-4d8b-9cd7-483fffb1ea3f",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "9fa18cd6afe83adc2590fb53e8c278ef92fdc18098bb3693e0b327634418e687"
+}

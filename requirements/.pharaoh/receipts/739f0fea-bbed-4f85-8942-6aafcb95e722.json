@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "739f0fea-bbed-4f85-8942-6aafcb95e722",
+    "token": "6fa3cee2805303772ac09df1c0d660a5c84747f4f0c56f614ee2b64d5a7b62e6",
+    "snapshot": {
+      "head": "043a889628522ed5f315b1323a1ed3b0e7fdb7b4",
+      "index": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "tree": "560dc98a12a14b2364a021a4298d2e6a8689c532",
+      "parents": [
+        "043a889628522ed5f315b1323a1ed3b0e7fdb7b4"
+      ]
+    },
+    "fingerprint": "21bdc038087109d1ef36f58b9b8d64240c328247921d424a7c34fb21ac9b775c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "bf50158fe9efce617523de2fda56cde96498592beeb830db51d5a25c9712d0e7",
+    "subjects": [
+      {
+        "id": "739f0fea-bbed-4f85-8942-6aafcb95e722",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "21bdc038087109d1ef36f58b9b8d64240c328247921d424a7c34fb21ac9b775c"
+      },
+      {
+        "id": "2c0179ec-eb52-4bfe-a243-5fa292d6ddb6",
+        "type": "source",
+        "relation": "implements",
+        "hash": "fc56181deabd083fda378661f0f07ba2fd428c501c5c00cb7cc38d9d2bf68f79"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"受审「从写回文件和打开脚本的结果验收」与上游「脚本创建、相对路径与 LSP 响应」在领取包内同批呈现；基于正文篇幅与关系覆盖做快速核对，未逐句对照全部验收语。\",\n      \"suggestion\": \"将上游关键验收语显式映射到设计条目小节，便于逐项核对。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"设计正文给出可核对的行为/场景描述（约 122 字符），推导链在快速阅读下可回溯到条目自身陈述。\",\n      \"suggestion\": \"补充关键取舍与未覆盖边缘场景的说明。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"「从写回文件和打开脚本的结果验收」本次领取未附带非空 projections，实现锚定证据不足。\",\n      \"suggestion\": \"补齐 LikeC4/源码检视绑定并运行对应用例后再登记高分。\"\n    }\n  },\n  \"summary\": \"批量过期凭据清偿：基于 audit 领取包快速重评。\",\n  \"schema\": 2,\n  \"need\": \"739f0fea-bbed-4f85-8942-6aafcb95e722\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"21bdc038087109d1ef36f58b9b8d64240c328247921d424a7c34fb21ac9b775c\"\n}\n",
+  "recordedAt": "2026-12-07T21:29:57.039Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
+    "token": "375305da0d1d7f24c52dd1ff0e8f3af5b4e1a51c76a1c47a8da8a81c4ca1ab59",
+    "snapshot": {
+      "head": "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
+      "index": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "tree": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "parents": [
+        "ac579cc178e4818c46c88bd3cf8840f5d50829c9"
+      ]
+    },
+    "fingerprint": "b20f0969c072e1080201d4e372871444fee237dc044be0a1ff8934b2a0a5511f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1b58f5ac0368beb741aca1b9fd0fb188dd45714b56e3d5ca22254be0067a4e93",
+    "subjects": [
+      {
+        "id": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "b20f0969c072e1080201d4e372871444fee237dc044be0a1ff8934b2a0a5511f"
+      },
+      {
+        "id": "3da92cd6-2ef6-4144-b699-40863a19078a",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "9836d181f04fef89cb199bebb70bf9696bd9bca1dd0db2933ec3b3ccdb3998c3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计延续 Semgrep 对真实局部数据流及 SonarJS 对常量断言的分工。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"规则检查语义来源和求值结果，保存对结构化证据测试的认可。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"test-evidence.yml 与 CodebaseConfiguration 已迁移至编码检查，Semgrep 通过正式根入口读取配置。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b03e388f-d09a-4c1d-859d-f1c1828c3711\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b20f0969c072e1080201d4e372871444fee237dc044be0a1ff8934b2a0a5511f\"\n}\n",
+  "recordedAt": "2026-12-10T13:38:48.736Z"
+}

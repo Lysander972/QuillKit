@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "aa47d6ad-480a-4443-a3b5-6ce0807592da",
+    "token": "17cae8c9d06e1d96bb4f64547d3f9ff4a9e8c4e93496f208c6a60ced1c7f8a1e",
+    "snapshot": {
+      "head": "e26862f821bdd839c65fef7eaf9a9cf27bed03f8",
+      "index": "78a83fedaecfdce58752ffe559508b703197b2e4",
+      "tree": "78a83fedaecfdce58752ffe559508b703197b2e4",
+      "parents": [
+        "e26862f821bdd839c65fef7eaf9a9cf27bed03f8",
+        "492e5202e8922a20fc549c9d395077229a7acf14"
+      ]
+    },
+    "fingerprint": "7581d2839fbb3c17b553fddd75709ddd8ef7f84bd962ca3ee5dd6050726c38e7",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "322a27f18684607563cadd1f305867807362926d0739fea0b136a7c2e1bd134a",
+    "subjects": [
+      {
+        "id": "aa47d6ad-480a-4443-a3b5-6ce0807592da",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "7581d2839fbb3c17b553fddd75709ddd8ef7f84bd962ca3ee5dd6050726c38e7"
+      },
+      {
+        "id": "15392307-c8a2-4b92-8c3c-173400d85050",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "b857a0768e90ac9a123e83dccf6212eb46e856276f37358e0c15bb956ffaf649"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"由正式 HTTP 客户端和同一夹具取得工具枚举、初始化说明及三种响应，逐场景核对实际 Canvas 字节和结果结构，并单独衡量图片。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"将成功、无变化和匹配失败各自必须交付的事实锁定，只在实际存在跨文件结果时交付计数。schema 预算按实测从 892 更新为 1085，新增字节对应两个可选计数字段。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"mcp:measure 在真实回环 MCP 上执行通过，实际非图片响应分别为 117、77、153 字节。共享仓库脚本测试核对写入和诊断计数，避免用 schema 字段替代行为依据。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"aa47d6ad-480a-4443-a3b5-6ce0807592da\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7581d2839fbb3c17b553fddd75709ddd8ef7f84bd962ca3ee5dd6050726c38e7\"\n}\n",
+  "recordedAt": "2026-12-09T19:31:58.270Z"
+}

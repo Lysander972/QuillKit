@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "根标记必须通过 ProjectRoot 预检才能进入配置与宿主装配，VS Code 和 Pi 均符合根识别和组件分层设计。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "只读取根 setting.json，把格式解释留给 ProjectSettingsParser。HostResources 准备共享运行时输入，面板引用自己的 Webview 播放器。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Pi 工程根预检 BDD 实测嵌套标记仍作为普通文件交付。VsCodeHost 与 PiWorkspace 接收 HostResources 的 sdk 和 canvas，CanvasPreview 面板单独使用 Webview URI 引用播放器。"
+    }
+  },
+  "schema": 2,
+  "need": "2ccc1b0c-181f-4c95-a233-a28341ea5ed8",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "927fee84d2780fa18cba620ebbd55487bbdcbc8488233cc1cc334fd99ccffaf6"
+}

@@ -1,0 +1,17 @@
+begincodeV2
+name:ApplyViewport
+lines:
+Bool configured=varf Dict.live_board.readBool(String configured:Bool 1)
+if{fun create.bool(var configured)
+  UIRect area=varf Canvas.level_canvas.readUIRect(String GameRoot/BoardArea)
+  UIRect grid=varf Canvas.level_canvas.readUIRect(String GameRoot/BoardArea/Board/GridLayout)
+  Dict boardMetrics=act 1101.this.RelayoutBoard(var live_board:var board_ui:var grid:var area)
+  act 1101.this.LayoutTutorialBoardShades(var boardMetrics)
+}
+if{fun create.bool(var solution_ready)
+  Long stepCount=varf Dict.playback_view.readLong(String count:Bool 1)
+  act 1101.this.RenderReplayBoardViewport(var stepCount)
+}
+Bool dragging=fun create.bool(Bool 0)
+Bool view_dirty=fun create.bool(Bool 1)
+endcode

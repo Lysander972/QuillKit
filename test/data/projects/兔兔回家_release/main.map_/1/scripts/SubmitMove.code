@@ -1,0 +1,145 @@
+begincodeV2
+name:SubmitMove
+params:Long direction
+return:Dict result
+lines:
+Dict result=fun create.dict()
+Long selectedTarget=varf Dict.level_state.readLong(String selectedTarget:Bool 1)
+Long targetId=fun create.long(var selectedTarget)
+String currentPhase=varf Dict.level_state.readString(String phase:Bool 1)
+Bool canPlay=fun string.equal(var currentPhase:String playing)
+Bool hasTarget=fun long.gte(var selectedTarget:Long 0)
+Bool allowedMove=fun bool.and(var canPlay:var hasTarget)
+if{fun bool.not(var canPlay)
+  String __n_1=fun create.string(String terminal)
+  varf Dict.result.insert(String code:var __n_1)
+}
+if{fun create.bool(var canPlay)
+  if{fun bool.not(var allowedMove)
+    String notSelected=fun create.string(String not_selected)
+    varf Dict.result.insert(String code:var notSelected)
+  }
+}
+if{fun create.bool(var allowedMove)
+  Dict runtimeLevel=varf Dict.level_state.readDict(String runtimeData:Bool 1)
+  Dict runtimeLayers=varf Dict.runtimeLevel.readDict(String layers:Bool 1)
+  Dict targetsLayer=varf Dict.runtimeLayers.readDict(String unit:Bool 1)
+  List targets=varf Dict.targetsLayer.readList(String items:Bool 1)
+  Float targetIndex=varf Long.targetId.toFloat()
+  Dict target=varf List.targets.readDict(var targetIndex)
+  String targetType=varf Dict.target.readString(String type:Bool 1)
+  Dict workingBoard=varf Dict.runtimeLevel.clone()
+  Dict outcome=act 1101.this.ResolveMove(var workingBoard:var targetId:var direction:Bool 1)
+  Bool moved=varf Dict.outcome.readBool(String moved:Bool 1)
+  Bool failed=varf Dict.outcome.readBool(String failed:Bool 1)
+  Bool unproductive=fun bool.not(var moved)
+  if{fun create.bool(var failed)
+    Bool unproductive=fun create.bool(Bool 0)
+  }
+  if{fun create.bool(var moved)
+    if{fun bool.not(var failed)
+      Float historyCount=varf List.history.count()
+      if{fun float.gt(var historyCount:Float 0)
+        Float historyIndex=fun float.minus(var historyCount:Float 1)
+        Dict previous=varf List.history.readDict(var historyIndex)
+        Dict previousBoard=varf Dict.previous.readDict(String runtimeData:Bool 1)
+        String previousMaterial=act 1101.this.BoardMaterialKey(var previousBoard)
+        String previousKey=act 1101.this.BoardStateKey(var previousBoard:var previousMaterial)
+        String currentMaterial=act 1101.this.BoardMaterialKey(var workingBoard)
+        String currentKey=act 1101.this.BoardStateKey(var workingBoard:var currentMaterial)
+        Bool unproductive=fun string.equal(var previousKey:var currentKey)
+      }
+    }
+  }
+  Long unproductiveMoves=varf Dict.level_state.readLong(String unproductiveMoves:Bool 1)
+  Bool reversalCandidate=varf Dict.level_state.readBool(String reversalCandidate:Bool 1)
+  if{fun create.bool(var unproductive)
+    if{fun create.bool(var moved)
+      if{fun create.bool(var reversalCandidate)
+        varf Long.unproductiveMoves.addEqual(Long 1)
+        Bool reversalCandidate=fun create.bool(Bool 0)
+      }
+    }
+    if{fun bool.not(var moved)
+      // 无效操作中断前一笔移动的往返配对。
+      Bool reversalCandidate=fun create.bool(Bool 0)
+    }
+    varf Long.unproductiveMoves.addEqual(Long 1)
+  }
+  if{fun bool.not(var unproductive)
+    Long unproductiveMoves=fun create.long(Long 0)
+    Bool reversalCandidate=fun create.bool(var moved)
+    if{fun create.bool(var failed)
+      Bool reversalCandidate=fun create.bool(Bool 0)
+    }
+  }
+  varf Dict.level_state.insert(String unproductiveMoves:var unproductiveMoves)
+  varf Dict.level_state.insert(String reversalCandidate:var reversalCandidate)
+  String hintNudgeState=varf Dict.level_state.readString(String hintNudgeState:Bool 1)
+  if{fun long.gte(var unproductiveMoves:Long 30)
+    if{fun string.equal(var hintNudgeState:String none)
+      String hintNudgeState=fun create.string(String visible)
+      varf Dict.level_state.insert(String hintNudgeState:var hintNudgeState)
+    }
+  }
+  if{fun create.bool(var failed)
+    String lastFailure=varf Dict.outcome.readString(String reason:Bool 1)
+    varf Dict.level_state.insert(String lastFailure:var lastFailure)
+    Long __n_20=varf Dict.level_state.readLong(String life:Bool 1)
+    Long lifeAfterFail=fun long.add(var __n_20:Long -1)
+    varf Dict.level_state.insert(String life:var lifeAfterFail)
+    Long __n_21=varf Dict.level_state.readLong(String failCount:Bool 1)
+    Long __n_22=fun long.add(var __n_21:Long 1)
+    varf Dict.level_state.insert(String failCount:var __n_22)
+    if{fun long.lte(var lifeAfterFail:Long 0)
+      String __n_23=fun create.string(String lost_life)
+      varf Dict.level_state.insert(String phase:var __n_23)
+    }
+    String __n_24=fun create.string(String fail)
+    varf Dict.result.insert(String code:var __n_24)
+  }
+  if{fun bool.not(var failed)
+    if{fun create.bool(var moved)
+      Dict before=fun create.dict()
+      Long currentMoves=varf Dict.level_state.readLong(String moveCount:Bool 1)
+      Long previousMoves=fun create.long(var currentMoves)
+      Dict previousRuntime=varf Dict.runtimeLevel.clone()
+      varf Dict.before.insert(String runtimeData:var previousRuntime)
+      varf Dict.before.insert(String moveCount:var previousMoves)
+      varf List.history.add(var before)
+      varf Dict.level_state.insert(String runtimeData:var workingBoard)
+      Long __n_27=fun long.add(var previousMoves:Long 1)
+      varf Dict.level_state.insert(String moveCount:var __n_27)
+      Bool won=varf Dict.outcome.readBool(String won:Bool 1)
+      if{fun create.bool(var won)
+        String __n_29=fun create.string(String won)
+        varf Dict.level_state.insert(String phase:var __n_29)
+        Long stars=act 1101.this.CalculateStars()
+        varf Dict.level_state.insert(String stars:var stars)
+      }
+      String __n_30=fun create.string(String success)
+      varf Dict.result.insert(String code:var __n_30)
+      varf Dict.result.insert(String won:var won)
+      act 1101.this.MaintainSelection()
+    }
+    if{fun bool.not(var moved)
+      String __n_31=fun create.string(String invalid)
+      varf Dict.result.insert(String code:var __n_31)
+    }
+  }
+  varf Long.revision.addEqual(Long 1)
+  String eventCode=varf Dict.result.readString(String code:Bool 1)
+  Dict currentBoard=varf Dict.level_state.readDict(String runtimeData:Bool 1)
+  Dict currentLayers=varf Dict.currentBoard.readDict(String layers:Bool 1)
+  Dict currentUnitLayer=varf Dict.currentLayers.readDict(String unit:Bool 1)
+  List currentUnits=varf Dict.currentUnitLayer.readList(String items:Bool 1)
+  Dict currentTarget=varf List.currentUnits.readDict(var targetIndex)
+  Dict event=act 1101.this.MoveEvent(var outcome:var targetId:var targetType:var eventCode:var currentTarget)
+  if{fun create.bool(var failed)
+    Long eventLife=varf Dict.level_state.readLong(String life:Bool 1)
+    varf Dict.event.insert(String lifeAfter:var eventLife)
+  }
+  varf List.presentation_queue.add(var event)
+  act 1101.this.QueueSelectionChange(var targetId)
+}
+endcode

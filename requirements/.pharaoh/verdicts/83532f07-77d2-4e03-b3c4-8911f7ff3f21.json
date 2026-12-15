@@ -1,0 +1,22 @@
+{
+  "agent": "Codex",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现从唯一 needs.json 的版本选择图，保存关系与作者正文和自身投影的分离，符合统一图模型。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "按 id 和类型索引原生节点，前向与反向关系来自同一导出数据，来源身份由图输入提供。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RequirementsGraphReader/load 校验当前版本并构建 GraphNeed，真实 Sphinx 与投影测试核对原文、当前图关系、上下游正文和自身投影。"
+    }
+  },
+  "schema": 2,
+  "need": "83532f07-77d2-4e03-b3c4-8911f7ff3f21",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "10494e4b2bc5723e6dfcc2dfaea593c76a122de36ca9abfcfbfd6ebb7bc6c2ee"
+}

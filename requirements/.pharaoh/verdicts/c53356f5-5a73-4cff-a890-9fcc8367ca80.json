@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "文件事实、逻辑装配、候选事务与视图交付各有唯一所有者，源文件代决定读取及写入资格。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "按目录成员、文件修订和固定输入合并基准，编辑时隔离 Schematics 写副本，提交核验后由同一实体服务重读。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ProjectEntities.refresh 和 commit 均登记为实例方法，EntityState、EntitySources 和 EntityChange 的投影分别承担快照、装配与事务。实体回归覆盖在途批次、旧基准与真实重读。"
+    }
+  },
+  "schema": 2,
+  "need": "c53356f5-5a73-4cff-a890-9fcc8367ca80",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "665042dda625387119fc5789a7b3a8a96a1bed2f9d64efb562d3a3a85834d1eb"
+}

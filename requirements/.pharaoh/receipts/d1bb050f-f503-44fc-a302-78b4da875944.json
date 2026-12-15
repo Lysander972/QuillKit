@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "d1bb050f-f503-44fc-a302-78b4da875944",
+    "token": "135e966d03d6f3432f42c72f0ada9daa2a703f45dee0b035b178e71199a2dd8d",
+    "snapshot": {
+      "head": "d528e823a3f57680626ca82335631de36b57ecc7",
+      "index": "b113bb067a81e59dac7d12f77a72064e798d15e2",
+      "tree": "b113bb067a81e59dac7d12f77a72064e798d15e2",
+      "parents": [
+        "d528e823a3f57680626ca82335631de36b57ecc7"
+      ]
+    },
+    "fingerprint": "647314ad772a6b1c08359dcc0bc0c9aa2865d4c712fde2994269e48601a1a71e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "5e7ef0549a9f87b2bd2af5b606ac107009efec69a5ab7786c195ccfbc1b06d0b",
+    "subjects": [
+      {
+        "id": "d1bb050f-f503-44fc-a302-78b4da875944",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "647314ad772a6b1c08359dcc0bc0c9aa2865d4c712fde2994269e48601a1a71e"
+      },
+      {
+        "id": "b038b2b1-af30-4376-a757-15d4989dbdcd",
+        "type": "source",
+        "relation": "implements",
+        "hash": "c33e88076957b1ffa95d68f4d7b9849c0cbd8ea4325be590c0c4c6fdb38a7043"
+      },
+      {
+        "id": "e86ef366-b2c6-41f3-a38a-c5dcffcb8856",
+        "type": "source",
+        "relation": "implements",
+        "hash": "8cff988b21bd81a045ec195dce5d6ef10ab14bacdcf2915a22b92031c3220732"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留原 Issue 的交付与取消收尾，并增加标准连接的 GET 协商。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"根据 SDK 的独立 GET 文案定位失败路径，保留已有工具 POST 事件流用于协议终态。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"锁定 SDK 的 406 检查和官方客户端 405 后继续初始化及调用的回归均可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d1bb050f-f503-44fc-a302-78b4da875944\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"647314ad772a6b1c08359dcc0bc0c9aa2865d4c712fde2994269e48601a1a71e\"\n}\n",
+  "recordedAt": "2026-12-09T20:16:39.314Z"
+}

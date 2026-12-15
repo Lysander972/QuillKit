@@ -1,0 +1,14 @@
+begincodeV2
+private:1
+name:PlaySkippedMoveAudio
+params:Dict event
+lines:
+String kind=varf Dict.event.readString(String kind:Bool 1)
+Bool success=fun string.equal(var kind:String success)
+Bool failure=fun string.equal(var kind:String fail)
+if{fun bool.or(var success:var failure)
+  Dict timeline=act 1101./stateless_utils.BuildMotionTimeline(var event)
+  List cues=varf Dict.timeline.readList(String cues:Bool 1)
+  act 1101.this.PlayCommittedCues(var cues:Float 0)
+}
+endcode

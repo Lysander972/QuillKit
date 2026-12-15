@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "读取、更新和诊断以已发布代为单位，工作区持有文字排版资源。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "通知合并与过期批次退出避免旧结果覆盖新代，派生纠正沿用当前结果。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "WorkspaceUpdates 协调交付，DiagnosticsService 管理等待，StaticWorkspaceResources 管理固定会话，设计覆盖双模式和字号定位。"
+    }
+  },
+  "schema": 2,
+  "need": "ee28edb0-f66f-4378-9f30-adb5bb6354d7",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5eff9a4c779ce79a5922cc3e38b17146fed34e08944f51f976c1ca3d9481c535"
+}

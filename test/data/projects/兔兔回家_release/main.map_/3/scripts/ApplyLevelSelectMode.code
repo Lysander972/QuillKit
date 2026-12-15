@@ -1,0 +1,12 @@
+begincodeV2
+private:1
+name:ApplyLevelSelectMode
+lines:
+act 1101./stateless_utils.ApplyUiSurface(var level_select_canvas:String LevelSelect)
+UILabel levelTitle=varf Canvas.level_select_canvas.readUILabel(String LevelSelect/PanelTop/TitleGroup/Content/LevelTitle)
+act 1101./stateless_utils.ApplyUiText(var levelTitle:Color 84,59,40,255,正文棕)
+UILabel progress=varf Canvas.level_select_canvas.readUILabel(String LevelSelect/PanelTop/TitleGroup/Content/Progress)
+act 1101./stateless_utils.ApplyUiText(var progress:Color 151,110,75,255,浅棕说明)
+UILabel page=varf Canvas.level_select_canvas.readUILabel(String LevelSelect/Pagination/Page)
+act 1101./stateless_utils.ApplyUiText(var page:Color 84,59,40,255,正文棕)
+endcode

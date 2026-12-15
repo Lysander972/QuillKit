@@ -1,0 +1,26 @@
+begincodeV2
+private:1
+name:MotionTravelDistance
+params:Float time,Float total,Dict profile
+return:Float distance
+lines:
+Float distance=fun create.float(Float 0)
+Float duration=varf Dict.profile.readFloat(String duration:Bool 1)
+Float remaining=fun float.minus(var duration:var time)
+Float nearEnd=fun float.min(var time:var remaining)
+Float rampTime=varf Dict.profile.readFloat(String rampTime:Bool 1)
+if{fun float.lte(var nearEnd:var rampTime)
+  List samples=varf Dict.profile.readList(String samples:Bool 1)
+  Float distance=act 1101.this.SampleMotionRamp(var samples:var nearEnd:Bool 1)
+}
+if{fun float.gt(var nearEnd:var rampTime)
+  Float rampDistance=varf Dict.profile.readFloat(String rampDistance:Bool 1)
+  Float speed=varf Dict.profile.readFloat(String cruiseSpeed:Bool 1)
+  Float cruiseTime=fun float.minus(var nearEnd:var rampTime)
+  Float distance=fun float.multiply(var cruiseTime:var speed)
+  varf Float.distance.addEqual(var rampDistance)
+}
+if{fun float.gt(var time:var remaining)
+  Float distance=fun float.minus(var total:var distance)
+}
+endcode

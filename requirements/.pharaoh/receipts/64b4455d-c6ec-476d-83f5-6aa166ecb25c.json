@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "64b4455d-c6ec-476d-83f5-6aa166ecb25c",
+    "token": "f915a54f54a260a0bd5245f7f14617f3b80a9d4fe9adf3351bd4163db038f231",
+    "snapshot": {
+      "head": "d639c1882291097530a48410393f71425e3e59b3",
+      "index": "50dc85e0ffed2d594c6c8c9bd8a23a660b9268fa",
+      "tree": "50dc85e0ffed2d594c6c8c9bd8a23a660b9268fa",
+      "parents": [
+        "d639c1882291097530a48410393f71425e3e59b3"
+      ]
+    },
+    "fingerprint": "824bfb8c3eb6a12a3102a00de0aaeb3bbb6d8d05932c6510c17d036bc6488c65",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f635e91076e9f5d8cb401482dfd27beb1c93a62a909cf6745edca3777b0ae895",
+    "subjects": [
+      {
+        "id": "64b4455d-c6ec-476d-83f5-6aa166ecb25c",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "824bfb8c3eb6a12a3102a00de0aaeb3bbb6d8d05932c6510c17d036bc6488c65"
+      },
+      {
+        "id": "a0cb9317-149f-450a-9690-308adde5d8ac",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "2d238b9fe3acf0780ae511b400e5d10cbb183bc9853d8b96920ad1bd8ebcd0af"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证正文分别对应分级路由、嵌套异常、Host 生命周期及调用面板交付。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把 VS Code API 边界与正文内容分别落到扩展产物和真实 Pino 的场景，调用页面通过 Webview 消息和实际 MCP 调用核对。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"三份相关测试共五项通过。单独的日志 BDD 场景核对 error 收到一行组件、消息和两层异常正文。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"64b4455d-c6ec-476d-83f5-6aa166ecb25c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"824bfb8c3eb6a12a3102a00de0aaeb3bbb6d8d05932c6510c17d036bc6488c65\"\n}\n",
+  "recordedAt": "2026-12-10T05:10:24.993Z"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "902e10f8-0bbe-42d9-931b-8e396fb21803",
+    "token": "72c3626ecae9e81b06629cd8af560c164c8c45428af39cd00faee0c21400830f",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "dd453ce3f62dcf0728287037d31fb49be7889e0abc47ee6dd1e387172f7a3f93",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4ccb1d9fd964805a2d236c24b243d904fb87620d93479b3d30c45ba03f6b6fd0",
+    "subjects": [
+      {
+        "id": "902e10f8-0bbe-42d9-931b-8e396fb21803",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "dd453ce3f62dcf0728287037d31fb49be7889e0abc47ee6dd1e387172f7a3f93"
+      },
+      {
+        "id": "f2e919e4-7a1b-4bb3-9e1b-f89208552462",
+        "type": "design",
+        "relation": "implements",
+        "hash": "c634cf600b3d9f37f3dc2523dbf1910d52974d920ab7a6ab9711d1eb363e304e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与直接上游目标、范围及验收一致：按次调用与区间移动实现清晰。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"主张可由正文、Gherkin 或测试声明核对\"\n    }\n  },\n  \"summary\": \"按次调用与区间移动实现清晰。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"902e10f8-0bbe-42d9-931b-8e396fb21803\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dd453ce3f62dcf0728287037d31fb49be7889e0abc47ee6dd1e387172f7a3f93\"\n}\n",
+  "recordedAt": "2026-12-07T22:04:11.861Z"
+}

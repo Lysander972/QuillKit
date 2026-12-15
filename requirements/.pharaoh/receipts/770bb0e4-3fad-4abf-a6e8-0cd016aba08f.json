@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "770bb0e4-3fad-4abf-a6e8-0cd016aba08f",
+    "token": "96b098d790a6223411aeed4a9a2b1fa2d1fe50e202e0f3ddc6ab10c54692de1e",
+    "snapshot": {
+      "head": "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b",
+      "index": "ed4dc20d3c898adbf0b58954d0b32fa73dac2e94",
+      "tree": "ed4dc20d3c898adbf0b58954d0b32fa73dac2e94",
+      "parents": [
+        "0474e55794ffd5d2926dfc902d8da0a2b04d5c5b"
+      ]
+    },
+    "fingerprint": "cbfe8e9a1514dd5677c3b820cec1fced367ea4b1e684cec41f6ec9dc9585dec2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "51470fa3df3a2f342e85322d77b5190fba0c946e213a70053fc363193da45bca",
+    "subjects": [
+      {
+        "id": "770bb0e4-3fad-4abf-a6e8-0cd016aba08f",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "cbfe8e9a1514dd5677c3b820cec1fced367ea4b1e684cec41f6ec9dc9585dec2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"两轮类型与方法需求保留原话，最后一条保存用户对噪声的明确取舍。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"改动仅在 PerlinNoise 上缩小支持范围，先提交等操作指令留在会话。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话与三轮会话逐项核对，包括结构引用的前置条件。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"770bb0e4-3fad-4abf-a6e8-0cd016aba08f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cbfe8e9a1514dd5677c3b820cec1fced367ea4b1e684cec41f6ec9dc9585dec2\"\n}\n",
+  "recordedAt": "2026-12-10T17:02:14.099Z"
+}

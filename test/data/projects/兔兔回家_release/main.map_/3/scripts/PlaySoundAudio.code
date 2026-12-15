@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:PlaySoundAudio
+params:String clip,String scope
+lines:
+Bool enabled=varf Dict.save_data.readBool(String soundEnabled:Bool 1)
+if{fun create.bool(var enabled)
+  Dict voice=fun create.dict()
+  varf Dict.voice.insert(String clip:var clip)
+  varf Dict.voice.insert(String scope:var scope)
+  varf List.audio_voices.add(var voice)
+}
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "075aea45-3cb3-4920-9a0f-eadf32c26f96",
+    "token": "3a321fe7ce382fde7234d199ab082adf9c6a1e2d8478e172e97269f568853c8e",
+    "snapshot": {
+      "head": "30ab19d634f84d1e1befd755d98397bb49c37566",
+      "index": "bab85c40f50d255a406975ca468da9644e75e77f",
+      "tree": "bab85c40f50d255a406975ca468da9644e75e77f",
+      "parents": [
+        "30ab19d634f84d1e1befd755d98397bb49c37566"
+      ]
+    },
+    "fingerprint": "e27bd83d722bf2a5ee43bfa70c5b45a3579e6faa471209b24a76c89c8554431b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "cbf49483e148a6783f614bc1306a2b1db09975c1dbf44d2036602d5629268903",
+    "subjects": [
+      {
+        "id": "075aea45-3cb3-4920-9a0f-eadf32c26f96",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "e27bd83d722bf2a5ee43bfa70c5b45a3579e6faa471209b24a76c89c8554431b"
+      },
+      {
+        "id": "8336f1d6-edee-4800-8c8d-5808c9104506",
+        "type": "design",
+        "relation": "implements",
+        "hash": "830412eb717ad3dc79ebdab3f2b97187c98050d218b6c9bc9ef9360bf5b94f4f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"model\": \"unknown\",\n  \"summary\": \"实现按文件代构建并保留语言查询数据。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现覆盖视图发布时取得语义与视图、准备脚本布局及语言结构，并按同代供文档定位和查询使用。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"职责留在 LanguageQueries，输入直接来自 ViewGeneration 与已解析实体语义；结构、索引归同一文件代，生命周期与上游决策一致。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"代码在 publish 中建立脚本来源与零件 TS 结构，LanguageQueries.query 读取同一代缓存；真实 LSP 回归覆盖符号、诊断与语义 token。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"075aea45-3cb3-4920-9a0f-eadf32c26f96\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e27bd83d722bf2a5ee43bfa70c5b45a3579e6faa471209b24a76c89c8554431b\"\n}\n",
+  "recordedAt": "2026-12-13T07:02:24.406Z"
+}

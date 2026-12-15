@@ -1,0 +1,17 @@
+model {
+  extend toolkit.workspace.delivery.presentation {
+    canvas = container 'Canvas 与 TSX 片段双向转换' {
+      #common
+      description 'Canvas 实体、Base64 与 Hjson 和 TSX 六向互转。在零件 Context 就绪后生成内联与独立 Canvas 的 TSX 片段，结果交给视图流水线按文件代持有。实体携带同代图片切片元数据，在格式转换后投影到视图。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/delivery/presentation/conversion/canvas'
+        applicationServices ['src/toolkit/workspace/delivery/presentation/conversion/canvas/CanvasConversion.ts#CanvasConversionService']
+        boundedContext 'views'
+        domainLayer 'application'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/delivery/presentation/conversion/canvas/*.ts']
+      }
+    }
+  }
+}

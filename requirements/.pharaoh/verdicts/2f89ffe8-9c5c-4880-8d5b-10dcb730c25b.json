@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "同时覆盖工具链原文迁移及环境入口设计的已实现职责，根检查与正式准备保持同一范围。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "实现说明按准备、架构检查、文档收敛和既有 CLI 的责任对应两项上游设计。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "mise 的 prepare 与 prepare:requirements 保持依赖顺序，WorkspaceInstall 场景读取 Git 配置，迁移场景比较两个独立 Git 树的原文字节。",
+      "suggestion": "可在迁移验证标注根准备脚本及两项 Gherkin 的位置。"
+    }
+  },
+  "schema": 2,
+  "need": "2f89ffe8-9c5c-4880-8d5b-10dcb730c25b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "ce39cf2fd794f7f8607c2e6e1bd7385ebe050cff67d20dd7f467ae5f59ea3962"
+}

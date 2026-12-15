@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策落实解读：一次构建 CompressionTable、正反索引同源，禁止查询期再跑旧规则，与 TS 调用双射范围一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "生成器与转换器分叉风险、接口展开取舍均有依据，推导链完整。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ConversionBasis.ts 的 CompressionTable 与 SdkTypeDeclarations 消费同一表，可复查实现。"
+    }
+  },
+  "summary": "CompressionTable 单次构建双射，与旧版压缩合同一致。",
+  "schema": 2,
+  "need": "3b6855f3-4bf1-48c7-99e4-6674be24d0e6",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5ede42e2231d36d84bc8fbe5ba8717a1d9bb23ead08550e0c6cc35ee859d092f"
+}

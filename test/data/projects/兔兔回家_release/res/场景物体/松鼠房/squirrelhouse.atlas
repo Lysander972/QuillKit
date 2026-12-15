@@ -1,0 +1,90 @@
+
+squirrelhouse.png
+size: 639,413
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+acorn
+  rotate: false
+  xy: 79, 334
+  size: 72, 68
+  orig: 72, 68
+  offset: 0, 0
+  index: -1
+acorn2
+  rotate: false
+  xy: 1, 334
+  size: 76, 78
+  orig: 76, 78
+  offset: 0, 0
+  index: -1
+base
+  rotate: false
+  xy: 186, 212
+  size: 277, 104
+  orig: 277, 104
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 1, 1
+  size: 222, 209
+  orig: 222, 209
+  offset: 0, 0
+  index: -1
+body2
+  rotate: false
+  xy: 225, 1
+  size: 237, 201
+  orig: 237, 201
+  offset: 0, 0
+  index: -1
+ear_l
+  rotate: false
+  xy: 306, 334
+  size: 37, 50
+  orig: 37, 50
+  offset: 0, 0
+  index: -1
+ear_l2
+  rotate: false
+  xy: 153, 334
+  size: 44, 54
+  orig: 44, 54
+  offset: 0, 0
+  index: -1
+ear_r
+  rotate: false
+  xy: 199, 334
+  size: 40, 53
+  orig: 40, 53
+  offset: 0, 0
+  index: -1
+ear_r2
+  rotate: true
+  xy: 241, 334
+  size: 52, 63
+  orig: 52, 63
+  offset: 0, 0
+  index: -1
+floor2
+  rotate: false
+  xy: 465, 212
+  size: 173, 81
+  orig: 173, 81
+  offset: 0, 0
+  index: -1
+tail
+  rotate: true
+  xy: 1, 212
+  size: 120, 183
+  orig: 120, 183
+  offset: 0, 0
+  index: -1
+tail2
+  rotate: false
+  xy: 464, 1
+  size: 128, 194
+  orig: 128, 194
+  offset: 0, 0
+  index: -1

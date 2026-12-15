@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "812c75e5-1ad6-4d7d-9874-2c2310d8532d",
+    "token": "c752eb574f6974ad78de47e91e5ea54578d1caf5eebe364c269b2d1fe8e88933",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "cb58fb04a70be94b7cfefbd4a38d90c30e68f86773793ee16b2db355006c80d5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a9e4b546a5c6f2a2e6e95b74007263865f0f05f4fa2e9ebf4d1904bf4eb23c49",
+    "subjects": [
+      {
+        "id": "812c75e5-1ad6-4d7d-9874-2c2310d8532d",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "cb58fb04a70be94b7cfefbd4a38d90c30e68f86773793ee16b2db355006c80d5"
+      },
+      {
+        "id": "2d1961f6-6110-4d0d-b15d-86297442a6f3",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "fee34a2fad13624170c22c175d52e07f5306797ffb37c6359c9ac5203ea7a335"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"方法内只消费既有 AST、绑定和类型依据，跨方法检查基于完整图的静态边，资源存在性由工作区提供。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"强连通分量用于找候选环，真实回链排除入环边和动态回调，变量规则保留实际声明位置。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ScriptLint.inspect、VariableLint、CallGraphLint.cycle 和 DiagnosticsService.missingResources 与分层一致，三组场景按源码位置和级别验证。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"812c75e5-1ad6-4d7d-9874-2c2310d8532d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cb58fb04a70be94b7cfefbd4a38d90c30e68f86773793ee16b2db355006c80d5\"\n}\n",
+  "recordedAt": "2026-12-13T18:02:45.561Z"
+}

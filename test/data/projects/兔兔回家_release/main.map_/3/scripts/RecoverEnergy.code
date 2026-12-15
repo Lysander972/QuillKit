@@ -1,0 +1,26 @@
+begincodeV2
+private:1
+name:RecoverEnergy
+return:Long energy
+lines:
+Long currentEnergy=act 1101.this.GetResource(String energy)
+Long energy=fun create.long(var currentEnergy)
+if{fun long.lt(var energy:Long 5)
+  Datetime now=fun time.datetime()
+  Long nowSeconds=varf Datetime.now.unixTime()
+  Long energyTime=varf Dict.save_data.readLong(String energyTime:Bool 1)
+  Long elapsed=fun long.minus(var nowSeconds:var energyTime)
+  if{fun long.gte(var elapsed:Long 180)
+    Float intervals=fun long.division(var elapsed:Long 180)
+    Float intervals=varf Float.intervals.floor()
+    Long recovered=varf Float.intervals.toLong()
+    Long energy=fun long.add(var energy:var recovered)
+    Long energy=fun long.min(var energy:Long 5)
+    Long elapsedIntervals=fun long.multiply(var recovered:Long 180)
+    Long nextEnergyTime=fun long.add(var energyTime:var elapsedIntervals)
+    act 1101.this.SetResource(String energy:var energy)
+    varf Dict.save_data.insert(String energyTime:var nextEnergyTime)
+    fun map.localSave()
+  }
+}
+endcode

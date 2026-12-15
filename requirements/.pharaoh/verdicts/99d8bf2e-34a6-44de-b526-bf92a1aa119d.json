@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "发行包发现、实际编辑、读回与会话释放对应 Pi 装配和事务入口。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "同名磁盘与内存内容区分路由，失败前后按字节比较验证候选原子性。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "pi_extension.test.ts 的 tarball 加载、reload 端点、无效脚本和真实测试文件操作均有具体观察项。"
+    }
+  },
+  "schema": 2,
+  "need": "99d8bf2e-34a6-44de-b526-bf92a1aa119d",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "eee4c60bc2d4445c9084178cfb6783c509395e69c2dfaaa761fa176cf7b25e93"
+}

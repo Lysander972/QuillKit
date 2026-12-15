@@ -1,0 +1,27 @@
+begincodeV2
+name:SelectTarget
+params:Long targetIndex
+return:Bool selected
+lines:
+Bool selected=fun create.bool(Bool 0)
+String currentPhase=varf Dict.level_state.readString(String phase:Bool 1)
+if{fun string.equal(var currentPhase:String playing)
+  Dict runtime=varf Dict.level_state.readDict(String runtimeData:Bool 1)
+  Dict layers=varf Dict.runtime.readDict(String layers:Bool 1)
+  Dict unitsLayer=varf Dict.layers.readDict(String unit:Bool 1)
+  List units=varf Dict.unitsLayer.readList(String items:Bool 1)
+  Float index=varf Long.targetIndex.toFloat()
+  Dict unit=varf List.units.readDict(var index)
+  Bool done=varf Dict.unit.readBool(String done:Bool 1)
+  if{fun bool.not(var done)
+    Long previousSelection=varf Dict.level_state.readLong(String selectedTarget:Bool 1)
+    Long previousTarget=fun create.long(var previousSelection)
+    if{fun long.notEqual(var previousTarget:var targetIndex)
+      varf Dict.level_state.insert(String selectedTarget:var targetIndex)
+      varf Long.revision.addEqual(Long 1)
+      act 1101.this.QueueSelectionChange(var previousTarget)
+    }
+    Bool selected=fun create.bool(Bool 1)
+  }
+}
+endcode

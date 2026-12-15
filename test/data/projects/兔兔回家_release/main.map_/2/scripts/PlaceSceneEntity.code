@@ -1,0 +1,20 @@
+begincodeV2
+private:1
+name:PlaceSceneEntity
+params:Dict context,Dict entity,Long cellX,Long cellY,String detail
+lines:
+Float column=varf Long.cellX.toFloat()
+Float row=varf Long.cellY.toFloat()
+act 1101.this.LayoutSceneEntity(var context:var entity:var column:var row)
+UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+Float actorScale=fun create.float(Float 1)
+String kind=varf Dict.entity.readString(String kind:Bool 1)
+if{fun string.equal(var kind:String animal)
+  Float actorScale=fun create.float(Float 1.2)
+}
+varf UIRect.root.scale(var actorScale)
+varf UIRect.root.active(Bool 1)
+Bool showInfo=fun string.notEqual(var detail:String )
+act 1101.this.SetSceneInfo(var entity:var detail:var showInfo)
+act 1101.this.TintSceneEntity(var entity:Color 255,255,255,255,贴图原色)
+endcode

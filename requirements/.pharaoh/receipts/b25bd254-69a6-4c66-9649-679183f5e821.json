@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b25bd254-69a6-4c66-9649-679183f5e821",
+    "token": "7a1e9727bff9e10f3114b41b9c0b1e36a53b2a0f3c0ac4e9c73b9b2d1a625cd3",
+    "snapshot": {
+      "head": "9b5a6735a8a6a56ab009c37b11e4d67cb0c5da87",
+      "index": "879abdc0bba3fcb788f0a8e184b8a59b90b1cdb8",
+      "tree": "879abdc0bba3fcb788f0a8e184b8a59b90b1cdb8",
+      "parents": [
+        "9b5a6735a8a6a56ab009c37b11e4d67cb0c5da87"
+      ]
+    },
+    "fingerprint": "1ab96f66dd644c766d726a308215cc49264cc63053ab4fba8349b6f11ca53dd2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "632b9029e904346bbb9a213e3602175fc40697d405dffc77cdcc80b1b52c6404",
+    "subjects": [
+      {
+        "id": "b25bd254-69a6-4c66-9649-679183f5e821",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "1ab96f66dd644c766d726a308215cc49264cc63053ab4fba8349b6f11ca53dd2"
+      },
+      {
+        "id": "0edbae01-9869-4909-8d47-4a108e0d58ee",
+        "type": "source",
+        "relation": "implements",
+        "hash": "ce59dcd3dd452d1cbc0e3f1f487eda78f66c368980c3bdb23ee6fd1b43fc6c22"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标、范围和验收与直接上游一致，包含首屏响应、真实阶段、计时、进度条、切换保留和单向状态。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"阶段事实来自实际 Host 执行点，视图总数来自声明，计时来自宿主单调时钟，设计选择与用户要求分开。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"主线相关前端、Host、SDK、视图和 VSIX 测试均通过，行为验证覆盖真实启动和发布产物。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b25bd254-69a6-4c66-9649-679183f5e821\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1ab96f66dd644c766d726a308215cc49264cc63053ab4fba8349b6f11ca53dd2\"\n}\n",
+  "recordedAt": "2026-12-07T11:38:24.827Z"
+}

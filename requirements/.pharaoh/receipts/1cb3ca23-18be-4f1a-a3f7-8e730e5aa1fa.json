@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "1cb3ca23-18be-4f1a-a3f7-8e730e5aa1fa",
+    "token": "894cb6bc20a62ee7779f84b7cdc7cc73d17841f455663633d6ef2ca2f73bd3fa",
+    "snapshot": {
+      "head": "5eb02b4b7da8d2465084253cf0cece8831349891",
+      "index": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "tree": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "parents": [
+        "5eb02b4b7da8d2465084253cf0cece8831349891"
+      ]
+    },
+    "fingerprint": "358a53281fcc58084a88de2df74a62c12ee39a438814ef3a0b5f8ae9978dfae2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "85ec56c98b4dc3c7b155c886cdae2d7f5c3c675373328672105aa25f14f15e8f",
+    "subjects": [
+      {
+        "id": "1cb3ca23-18be-4f1a-a3f7-8e730e5aa1fa",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "358a53281fcc58084a88de2df74a62c12ee39a438814ef3a0b5f8ae9978dfae2"
+      },
+      {
+        "id": "2d892980-50f8-4e5e-b6ae-0fcad335d4eb",
+        "type": "source",
+        "relation": "implements",
+        "hash": "5212e4a9a73f46f9f7189a1746ef614e8c3de805bdc7574a55ded2f953ed9e2f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖技能、架构、步骤及 CLI 四类落点\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从维护对象和依赖方向推到测试负责装配\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"领域步骤和构建引用可沿目录直接定位\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1cb3ca23-18be-4f1a-a3f7-8e730e5aa1fa\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"358a53281fcc58084a88de2df74a62c12ee39a438814ef3a0b5f8ae9978dfae2\"\n}\n",
+  "recordedAt": "2026-12-15T10:53:41.600Z"
+}

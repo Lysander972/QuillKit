@@ -1,0 +1,27 @@
+begincodeV2
+private:1
+name:OpenTutorial
+params:Long levelId,Bool freshBoard
+lines:
+Dict tutorial_view=fun create.dict()
+String tutorial_level_key=fun create.string(var levelId)
+if{varf Dict.tutorial_definitions.contains(var tutorial_level_key)
+  List tutorial_steps=varf Dict.tutorial_definitions.readList(var tutorial_level_key:Bool 1)
+  Dict progress=varf Dict.save_data.readDict(String tutorialProgress:Bool 1)
+  Float stepIndex=fun create.float(Float 0)
+  Bool hasProgress=varf Dict.progress.contains(var tutorial_level_key)
+  if{fun create.bool(var hasProgress)
+    Long savedStep=varf Dict.progress.readLong(var tutorial_level_key:Bool 1)
+    Float stepIndex=varf Long.savedStep.toFloat()
+  }
+  Float stepCount=varf List.tutorial_steps.count()
+  Bool hasTutorial=fun bool.or(var freshBoard:var hasProgress)
+  Bool pending=fun float.lt(var stepIndex:var stepCount)
+  if{fun bool.and(var hasTutorial:var pending)
+    if{fun create.bool(var freshBoard)
+      Float stepIndex=fun create.float(Float 0)
+    }
+    act 1101.this.SetTutorialStep(var stepIndex)
+  }
+}
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b863f483-b27c-4e45-95b9-664314213b9d",
+    "token": "c3e90a2c76cb9ea843a5f32fcb236f4a6e500007d7e3b023bede2804f93a022d",
+    "snapshot": {
+      "head": "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa",
+      "index": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "tree": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "parents": [
+        "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa"
+      ]
+    },
+    "fingerprint": "9ff17dc379ac440a27b87ebfbe0673e15ed9b10eebf0c782bd428118ebf29128",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2b16fb87b1681b7d6827e07fdd6ab090a5c0e7c3d27306b92a51c628e2c07ca6",
+    "subjects": [
+      {
+        "id": "b863f483-b27c-4e45-95b9-664314213b9d",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "9ff17dc379ac440a27b87ebfbe0673e15ed9b10eebf0c782bd428118ebf29128"
+      },
+      {
+        "id": "08ad8beb-2283-4f5d-838c-64ea417f51cc",
+        "type": "design",
+        "relation": "implements",
+        "hash": "8eb09d8837d695fca38fd7961ad0f20f6825a50516aa6e4c06c893ae3ff66681"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现读取 GUID 的 maxSize、slice2 及旧 slice，对应上游纹理预处理和裁切规则。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"GuidMetadataParser 解析字段，EntityCanvasResources 装配资源，ImageSlice.pixels 统一比例及像素坐标计算。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"比例优先和旧像素读取 BDD 均断言蓝色 PNG 像素，CPU 边界用例检查中点舍入与无效区间修正。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b863f483-b27c-4e45-95b9-664314213b9d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9ff17dc379ac440a27b87ebfbe0673e15ed9b10eebf0c782bd428118ebf29128\"\n}\n",
+  "recordedAt": "2026-12-11T10:24:52.592Z"
+}

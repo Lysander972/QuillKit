@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a3d29e30-1e80-46b4-80f8-0145b89c98bd",
+    "token": "b2df01e955bd4b4ca1b134f3fc69e74ec437f4694afbba3b91d184abc5b845aa",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "d1f39f4c6db42415b3d85130e45ecf2faa6037a935623f2d10ce7cc708cf8ae2",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "cc4eebd49396a9c7c28c3acb42bddbb8ea56e3dfcfb0ec27fca4686c9046f91e",
+    "subjects": [
+      {
+        "id": "a3d29e30-1e80-46b4-80f8-0145b89c98bd",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "d1f39f4c6db42415b3d85130e45ecf2faa6037a935623f2d10ce7cc708cf8ae2"
+      },
+      {
+        "id": "0d1ec9a7-6782-43de-bbbb-93a722eb7491",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "60932557bb808e5319903e9d477115a73486c213721a6dd380021c79d4a971f1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留两种显示环境的共同造型，侧栏使用无底板的单色图。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"缩小彩色底板会压缩可辨轮廓，减少羽片切口适配活动栏。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"两份矢量资源展示相同笔尖与开口，彩色源图标题已改为 QuillKit，侧栏保留主题填色。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a3d29e30-1e80-46b4-80f8-0145b89c98bd\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d1f39f4c6db42415b3d85130e45ecf2faa6037a935623f2d10ce7cc708cf8ae2\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.821Z"
+}

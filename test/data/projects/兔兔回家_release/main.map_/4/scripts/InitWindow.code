@@ -1,0 +1,16 @@
+begincodeV2
+name:InitWindow
+params:UIRect panel
+lines:
+Vector3 position=varf UIRect.panel.getCanvasPos()
+varf UIRect.panel.setCustomVector3(String windowPosition:var position)
+Float baseY=varf Vector3.position.y()
+varf UIRect.panel.setCustomFloat(String windowCurrentY:var baseY)
+varf UIRect.panel.setCustomFloat(String windowCurrentAngle:Float 0)
+varf UIRect.panel.setCustomFloat(String windowFromY:var baseY)
+varf UIRect.panel.setCustomFloat(String windowFromAngle:Float 0)
+varf UIRect.panel.setCustomFloat(String windowElapsed:Float 0)
+varf UIRect.panel.setCustomBool(String windowWanted:Bool 0)
+varf UIRect.panel.setCustomBool(String windowMoving:Bool 0)
+varf UIRect.panel.active(Bool 0)
+endcode

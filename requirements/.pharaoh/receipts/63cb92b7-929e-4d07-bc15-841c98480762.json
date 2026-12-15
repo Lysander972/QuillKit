@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "63cb92b7-929e-4d07-bc15-841c98480762",
+    "token": "b66cd64ecea667273209b49db0c92d78ac49f9a04acbd829a036708c448c3d85",
+    "snapshot": {
+      "head": "24f182bce2fc4608b9c84cb48499c424373d9e10",
+      "index": "3ac1ab732373911a225634feea838c737fbb8759",
+      "tree": "3ac1ab732373911a225634feea838c737fbb8759",
+      "parents": [
+        "24f182bce2fc4608b9c84cb48499c424373d9e10"
+      ]
+    },
+    "fingerprint": "2fc2bd86225ad1dc02ac305704cfd5d2058f2a57b821c528224b867502912ea5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "98dc3a3aa97358f5e9e2f9b7d170c10f0d431ddd0ad898fa9e45cc0f64b2d0ff",
+    "subjects": [
+      {
+        "id": "63cb92b7-929e-4d07-bc15-841c98480762",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "2fc2bd86225ad1dc02ac305704cfd5d2058f2a57b821c528224b867502912ea5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留视图读取、性能、常驻诊断、每代唯一计算和静态资源服务五项要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"依据用户连续要求扩展同一能力记录，明确文件代、十次读取、字体和固定支持文件的范围。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"用户消息直接授权了视图异步可用、Lint 常驻、静态资源服务和提交，正文逐项登记并有真实入口验证。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"63cb92b7-929e-4d07-bc15-841c98480762\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2fc2bd86225ad1dc02ac305704cfd5d2058f2a57b821c528224b867502912ea5\"\n}\n",
+  "recordedAt": "2026-12-11T20:29:56.026Z"
+}

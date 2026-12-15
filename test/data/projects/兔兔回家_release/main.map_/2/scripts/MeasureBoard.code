@@ -1,0 +1,33 @@
+begincodeV2
+private:1
+name:MeasureBoard
+params:Vector3 areaSize,Float columns,Float rows
+return:Dict metrics
+lines:
+Dict metrics=fun create.dict()
+Float coordinateScale=fun float.division(Float 232:Float 118)
+Float spacing=fun create.float(Float 0)
+Float cellRadius=fun float.multiply(Float 24:var coordinateScale)
+Float cellWidth=fun create.float(Float 232)
+Float cellHeight=fun create.float(Float 232)
+Float gridWidth=fun float.multiply(var columns:var cellWidth)
+Float gridHeight=fun float.multiply(var rows:var cellHeight)
+Float availableWidth=varf Vector3.areaSize.x()
+Float availableHeight=varf Vector3.areaSize.y()
+Float frameWidth=fun float.add(var gridWidth:Float 240)
+Float frameHeight=fun float.add(var gridHeight:Float 284)
+Float widthScale=fun float.division(var availableWidth:var frameWidth)
+Float heightScale=fun float.division(var availableHeight:var frameHeight)
+Float scale=fun float.min(var widthScale:var heightScale)
+Float skinWidth=fun float.multiply(var frameWidth:Float 0.5)
+Float skinHeight=fun float.multiply(var frameHeight:Float 0.5)
+Vector3 skinSize=fun creatVariable.Vector3(var skinWidth:var skinHeight:Float 1)
+Vector3 gridSize=fun creatVariable.Vector3(var gridWidth:var gridHeight:Float 1)
+varf Dict.metrics.insert(String cellWidth:var cellWidth)
+varf Dict.metrics.insert(String cellHeight:var cellHeight)
+varf Dict.metrics.insert(String cellRadius:var cellRadius)
+varf Dict.metrics.insert(String spacing:var spacing)
+varf Dict.metrics.insert(String gridSize:var gridSize)
+varf Dict.metrics.insert(String skinSize:var skinSize)
+varf Dict.metrics.insert(String scale:var scale)
+endcode

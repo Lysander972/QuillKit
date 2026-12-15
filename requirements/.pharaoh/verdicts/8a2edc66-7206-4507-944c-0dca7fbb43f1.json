@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "设计把 Code Maat、Atom、ESLint 和 XState 决策应用到既定输入，逐项确定第一父提交历史、TS 视图切片、原生报告及运行时状态路径。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "同一 Java 驱动 Code Maat 与 Atom，报告保留原生输出。TS 视图切片用于定位数据依赖，写入权仍由独立权限与行为合同判断。状态可达性直接从生产模型求得。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "MaintainabilityReport 实际用固定 HEAD 获取最近 500 条第一父路径历史，调用 Code Maat、SonarJS、ESLint 和 Atom，原生报告保存到 _build/maintainability。CI 在 push 时归档同次结果。正式 BDD 调用实际 XState 模型枚举所有公开状态并验证恢复拒绝取消和可结算。"
+    }
+  },
+  "schema": 2,
+  "need": "8a2edc66-7206-4507-944c-0dca7fbb43f1",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "c4243f1bc1fd745486d5460e932fd12d76e55260449894fed03c3bab2f712412"
+}

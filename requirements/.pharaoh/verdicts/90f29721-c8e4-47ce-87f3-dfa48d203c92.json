@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "与直接上游目标、范围及验收一致：常量表继承决策论证充分。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "推导与结论可回溯，设计选择与用户要求区分明确"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张可由正文、Gherkin 或测试声明核对",
+      "suggestion": "指向常量表相关测试锚点。"
+    }
+  },
+  "summary": "常量表继承决策论证充分。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "90f29721-c8e4-47ce-87f3-dfa48d203c92",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f51dd70ad008b0897f8f1917c287d528b1a90106d973a8693f655ed8ef3902a0"
+}

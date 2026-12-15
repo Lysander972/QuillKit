@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f706dc30-dd25-487c-abf9-3a16a79e1158",
+    "token": "334061238618cd504263d262c7232007de997daaeb39b96056c6adddde2c9da8",
+    "snapshot": {
+      "head": "578842f2361f7ee73cc7b12979bef7fcf69653d1",
+      "index": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "tree": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "parents": [
+        "578842f2361f7ee73cc7b12979bef7fcf69653d1"
+      ]
+    },
+    "fingerprint": "235ad56fb2436d29779be232eaf84a8e2b278042c8676355329568301b42b83b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "444bbedf19df6c30a9980d3fa8619bbab9708a6974e23429439dcccb7af85200",
+    "subjects": [
+      {
+        "id": "f706dc30-dd25-487c-abf9-3a16a79e1158",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "235ad56fb2436d29779be232eaf84a8e2b278042c8676355329568301b42b83b"
+      },
+      {
+        "id": "db3c6fc2-102d-43e0-b4e0-9f0e267d3054",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "6536418aedea147ccf8ea8e4cc5e03db89608d9d1fd76a88d70e286e2393d664"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"全局类型由原生 vars.json 投影决定，按支持类型建模并保留其余身份。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"明确复用视图声明避免重复用户定义，引用类型和标识足以表达身份传递。\",\n      \"suggestion\": \"可将下方扩展决策导航换成具体小节名。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"GlobalMapping.projectedTypes、GameTestGlobals.configure 和 MCP 断言验证所选边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f706dc30-dd25-487c-abf9-3a16a79e1158\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"235ad56fb2436d29779be232eaf84a8e2b278042c8676355329568301b42b83b\"\n}\n",
+  "recordedAt": "2026-12-08T16:29:29.100Z"
+}

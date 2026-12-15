@@ -1,0 +1,4 @@
+# 生成基线由 check:metrics 写入，不参与格式改写
+tools/test-metrics.json
+# 外部接口资料保留上游文件格式，供版本比对。
+res/architecture/pi/

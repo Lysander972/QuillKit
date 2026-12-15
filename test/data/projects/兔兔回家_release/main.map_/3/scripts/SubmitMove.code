@@ -1,0 +1,45 @@
+begincodeV2
+name:SubmitMove
+params:Long direction,Long originCell
+lines:
+String code=fun create.string(String terminal)
+Bool won=fun create.bool(Bool 0)
+Bool allowed=act 1101.this.CanLevelInput(String none)
+Bool guided=act 1101.this.CanLevelInput(String tutorial)
+if{fun create.bool(var guided)
+  String action=varf Dict.tutorial_view.readString(String action:Bool 1)
+  if{fun string.equal(var action:String swipe)
+    List openCells=varf Dict.tutorial_view.readList(String openCells:Bool 1)
+    Float cellIndex=varf List.openCells.find(var originCell)
+    Bool openCell=fun float.gte(var cellIndex:Float 0)
+    Long expected=varf Dict.tutorial_view.readLong(String direction:Bool 1)
+    Bool correct=fun long.equal(var direction:var expected)
+    Bool allowed=fun bool.and(var openCell:var correct)
+  }
+}
+if{fun create.bool(var allowed)
+  Dict result=act 1101./logical.SubmitMove(var direction)
+  String code=varf Dict.result.readString(String code:Bool 1)
+  if{fun string.equal(var code:String success)
+    Bool won=varf Dict.result.readBool(String won:Bool 1)
+    if{fun create.bool(var guided)
+      Float nextStep=fun float.add(var tutorial_step_index:Float 1)
+      act 1101.this.SetTutorialStep(var nextStep)
+    }
+  }
+}
+Bool moved=fun string.equal(var code:String success)
+Bool failed=fun string.equal(var code:String fail)
+Bool invalid=fun string.equal(var code:String invalid)
+if{fun bool.not(var won)
+  if{fun bool.or1(var moved:var failed:var invalid)
+    Dict currentSnapshot=act 1101./logical.GetSnapshot()
+    act 1101.this.SaveActiveLevel(var currentSnapshot)
+  }
+}
+if{fun create.bool(var won)
+  Dict snapshot=act 1101./logical.GetSnapshot()
+  =act 1101.this.UpdateTaskDay()
+  act 1101.this.RecordWin(var snapshot)
+}
+endcode

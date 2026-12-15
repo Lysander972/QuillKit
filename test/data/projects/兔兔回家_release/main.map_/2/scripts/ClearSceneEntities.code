@@ -1,0 +1,15 @@
+begincodeV2
+private:1
+name:ClearSceneEntities
+params:Dict context
+lines:
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+List keys=varf Dict.entities.names()
+Float count=varf List.keys.count()
+Float cursor=fun create.float(Float 0)
+while{fun float.lt(var cursor:var count)
+  String key=varf List.keys.readString(var cursor)
+  act 1101.this.ReleaseSceneEntity(var context:var key)
+  varf Float.cursor.addEqual(Float 1)
+}
+endcode

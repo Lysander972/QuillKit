@@ -1,0 +1,52 @@
+{
+  "ticket": {
+    "id": "28fa705d-c2a9-48b8-b1ae-347e2e636475",
+    "token": "d7ad322cadf3622fb1fa8755105c73aff6a73624e8f43c1972fb8cf0577c674e",
+    "snapshot": {
+      "head": "34a27e3be4d5e3240e8ec06e48896eb9d3533814",
+      "index": "ad1f7b0bf6a24ae7be5a4926494cb8b77a0054d1",
+      "tree": "ad1f7b0bf6a24ae7be5a4926494cb8b77a0054d1",
+      "parents": [
+        "34a27e3be4d5e3240e8ec06e48896eb9d3533814",
+        "19746d3ab14464ccfc42c7a6a0abeb1ea44d4b8c"
+      ]
+    },
+    "fingerprint": "54d655e694a0ffda7a315f2071057825cc5a3e4b72180f7db159c4b4e8c93ad6",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6efcccb1be36b3d807bf1ff9b765d1a59cc8423b33a11fa1031fe2c955e46a32",
+    "subjects": [
+      {
+        "id": "28fa705d-c2a9-48b8-b1ae-347e2e636475",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "54d655e694a0ffda7a315f2071057825cc5a3e4b72180f7db159c4b4e8c93ad6"
+      },
+      {
+        "id": "412b9ea2-8f77-4bcc-a707-011b267afba3",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "f164e92d17b15e17229afabe900cec159a95d64613882d7edf8e8fd6ae47b325"
+      },
+      {
+        "id": "54a62429-21be-4dd9-8d12-b2bef088d7a3",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "90a9593f006611b0d77b4f735c173cd11d11a3eee54677557593750e37ee8ec0"
+      },
+      {
+        "id": "c5771173-835a-4c8d-b3f6-b98d8bfddcd9",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "8f98a17c0d9f8f3863c687063418e9a4fa4cef8a6a5292a7f6b889a2ac7a91c8"
+      },
+      {
+        "id": "f53d611e-7476-455b-a404-dbca2d319846",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "bfdf2063fedd7729bdcadb13db67b1d3164636c7a1e5d0a446b10dbf983ca376"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"各验证项仍对应真实展示、派生读取、受控调用和工程提交。发行节点声明现在由当前派生树交付，验证继续使用成品入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用多订阅和不同视口区分资源生命周期，结合纹理变化、原生文件和派生视图验证控制权与数据来源。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原有同源订阅测试断言关闭和源删除；本次正式 VSIX、Pi 和旧版派生对照测试通过，检查真实包和工作区字节。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"28fa705d-c2a9-48b8-b1ae-347e2e636475\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"54d655e694a0ffda7a315f2071057825cc5a3e4b72180f7db159c4b4e8c93ad6\"\n}\n",
+  "recordedAt": "2026-12-11T10:27:01.188Z"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "工作区单一调度、实体基准及展示订阅所有权与组件设计一致；Views 的 Canvas 声明和参考路径与现役发布相符。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从同批语义与源快照生成参考、位置与类型，发行宿主只交付运行输入。删除渲染源码副本后，共享布局规则仍由同一 CPU 渲染器执行。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ProjectViews 使用 CanvasTypesReference 发布节点声明并复用现有整树交付，真实派生产物和 VSIX 验证均通过。"
+    }
+  },
+  "schema": 2,
+  "need": "c5771173-835a-4c8d-b3f6-b98d8bfddcd9",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8f98a17c0d9f8f3863c687063418e9a4fa4cef8a6a5292a7f6b889a2ac7a91c8"
+}

@@ -1,0 +1,37 @@
+model {
+  extend toolkit.script.language.format {
+    first = container 'BEScript 文本与局部 AST 转换' {
+      #common
+      description 'Issue 45 的实现归属：唯一正文词法、控制结构、调用与反向序列化入口；依赖文本合同和局部 AST，不依赖 Host'
+      metadata {
+        sourcePath 'src/toolkit/script/language/format/conversion'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/language/format/conversion/*.ts']
+      }
+    }
+  }
+}
+views {
+  view bescript_first_layer of toolkit.script.language {
+    title '第一层：BEScript 文本与局部 AST'
+    include toolkit.script.language.format.first
+    include toolkit.script.language.format.code_file, toolkit.script.language.format.vocabulary
+    include toolkit.script.language.format.local_ast
+    include specifications.bescript
+  }
+}
+
+model {
+  extend toolkit.script.language.format.first {
+    ast_identity = container 'AST 指纹' {
+      description 'AST 指纹用于识别反向转换短路'
+      metadata {
+        hash 'sha256'
+        staticMethods ['src/toolkit/script/language/format/conversion/BescriptConverter.ts#BescriptConverter.fingerprint']
+      }
+    }
+  }
+}

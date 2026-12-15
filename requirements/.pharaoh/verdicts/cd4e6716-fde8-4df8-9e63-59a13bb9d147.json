@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "按调用方选择发布范围，候选在一次调用中完成，结果和取消路径对应两个直接依据。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "Host 已持有实体和渲染能力，复用候选避免草稿分歧，日志通过原生文件读取，HTTP 会话关联请求和终态。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "McpToolProtocol 按发布表登记，QuillKit 技能指向 Player.log，Pi 原生工具与回环查询的实测结果符合分工。"
+    }
+  },
+  "schema": 2,
+  "need": "cd4e6716-fde8-4df8-9e63-59a13bb9d147",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "be9a8f7ecff6b65939141f2bb393298083aa3d35377d829ee5a712eed265ce2a"
+}

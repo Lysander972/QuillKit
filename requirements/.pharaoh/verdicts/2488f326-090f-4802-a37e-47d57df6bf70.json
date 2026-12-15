@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留开源格式规范、本地 CLI 安全质疑与 PR 格式要求的原话。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "并列诉求清楚。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "source 入图。"
+    }
+  },
+  "summary": "开源文档 PR source。",
+  "schema": 2,
+  "need": "2488f326-090f-4802-a37e-47d57df6bf70",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "65656b10192845de0c1ab2e4e160e2a1ea297d107a6cab0329af966064d3aae4"
+}

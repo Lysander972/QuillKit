@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "dbc7b102-b549-490a-a09a-7dfe7e7bbcba",
+    "token": "75abd253742f9d29cbfc2dd9459d00f41b3d46a111d4f385cda79c0d0c20b5b8",
+    "snapshot": {
+      "head": "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa",
+      "index": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "tree": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "parents": [
+        "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa"
+      ]
+    },
+    "fingerprint": "90d177d7b6af2dc9d37adc46c8fa0fc24c7e935b35af1cf8212079ed4c3ae3bb",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d631e1a48cda1405eeee0b6cc4b542d7078887d6457144d54b8dd0876bda4011",
+    "subjects": [
+      {
+        "id": "dbc7b102-b549-490a-a09a-7dfe7e7bbcba",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "90d177d7b6af2dc9d37adc46c8fa0fc24c7e935b35af1cf8212079ed4c3ae3bb"
+      },
+      {
+        "id": "aa7c964c-e367-41c2-be9b-d9aa6a4052c0",
+        "type": "design",
+        "relation": "implements",
+        "hash": "8c9947e6d7eb587d682ed2ff1502149abc268f263ebaded00a8408bf53d4c1d5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"确认恢复、panel-v1 合成及已确认素材应用对应资产设计，图片 GUID 保存比例切片。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"实体提交持有写入与重读结果，恢复按实际路径和指纹核对，Editing 复核素材定义及图片基准。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"asset_pipeline 与 asset_tasks 通过真实写入及重读失败验证一次提交和恢复，应用及多尺寸预览使用同一图片比例定义。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"dbc7b102-b549-490a-a09a-7dfe7e7bbcba\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"90d177d7b6af2dc9d37adc46c8fa0fc24c7e935b35af1cf8212079ed4c3ae3bb\"\n}\n",
+  "recordedAt": "2026-12-11T10:24:52.691Z"
+}

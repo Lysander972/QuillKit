@@ -1,0 +1,13 @@
+begincodeV2
+name:SelectAchievementCategory
+params:String category
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String achievements)
+  String achievement_category=fun create.string(var category)
+  varf Dict.save_data.insert(String achievementCategoryId:var achievement_category)
+  fun map.localSave()
+  act 1101.this.RefreshAchievements()
+}
+endcode

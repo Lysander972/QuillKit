@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "513e9f13-0b99-4c1c-8032-12b2e5a281d8",
+    "token": "448efff2ba401130051316b8d0fcdd89b6be312805d9adfd9b51066c88b7700f",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "601b170cf21fe55448e63f23773b5c6da694260535bc3e8e4e51a6024b2ad6ab",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4047755a26449765e4fea3df3e9a1c4d87bacceabf56c53ec49442406be30df1",
+    "subjects": [
+      {
+        "id": "513e9f13-0b99-4c1c-8032-12b2e5a281d8",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "601b170cf21fe55448e63f23773b5c6da694260535bc3e8e4e51a6024b2ad6ab"
+      },
+      {
+        "id": "b708a52d-8f49-4d6e-a164-4e7e93883618",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "64a874912cee2f395133bca1fa6049842e8ef4a51ff5567397ab6c0bcc8a28c5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证启动、重试、重启、面板恢复、进度和分发资源，覆盖扩展实现的交付点。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用真实扫描保留可见进行中的计时，再对照已完成用时和视图计数。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"打包测试执行标题栏命令并核对重启地址，组件测试核对进度和状态，解包产物实际生成 PNG。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"513e9f13-0b99-4c1c-8032-12b2e5a281d8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"601b170cf21fe55448e63f23773b5c6da694260535bc3e8e4e51a6024b2ad6ab\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.666Z"
+}

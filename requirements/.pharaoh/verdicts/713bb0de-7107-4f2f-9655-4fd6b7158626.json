@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "两份上游要求的可读入库 SDK、原始签名别名 Notes、无隐藏打包输入和实际行为验收逐项覆盖。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原话允许选择其他格式并明确 Registry 输出 TS，解读采用唯一静态模块且把类型豁免收窄到生成源。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "实际 SDK 注册检查和类型检查已运行，VS Code 发布入口和 SDK 调用双射的可执行验证分别运行。"
+    }
+  },
+  "schema": 2,
+  "need": "713bb0de-7107-4f2f-9655-4fd6b7158626",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "debb965897aac2e3eaa033234e41b8778dbec729eda0445f1197d6f2db37fa96"
+}

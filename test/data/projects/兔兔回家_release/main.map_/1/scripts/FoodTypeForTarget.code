@@ -1,0 +1,23 @@
+begincodeV2
+private:1
+name:FoodTypeForTarget
+params:String targetType
+return:String foodType
+lines:
+String foodType=fun create.string(String )
+if{fun string.equal(var targetType:String rabbit)
+  String foodType=fun create.string(String carrot)
+}
+if{fun string.equal(var targetType:String squirrel)
+  String foodType=fun create.string(String pinecone)
+}
+if{fun string.equal(var targetType:String bear)
+  String foodType=fun create.string(String honey)
+}
+if{fun string.equal(var targetType:String sheep)
+  String foodType=fun create.string(String clover)
+}
+if{fun string.equal(var targetType:String beaver)
+  String foodType=fun create.string(String branch)
+}
+endcode

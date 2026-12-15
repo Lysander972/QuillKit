@@ -1,0 +1,31 @@
+begincodeV2
+private:1
+name:ResetBoardCells
+params:List canvases,List cells,List labels,List guides,List texts
+lines:
+Color emptyColor=fun create.color(Color 0,0,0,0)
+String emptyText=fun create.string(String )
+Float poolCountFloat=varf List.cells.count()
+Long poolCount=varf Float.poolCountFloat.toLong()
+Long poolCursor=fun create.long(Long 0)
+Bool poolLoop=fun long.lt(var poolCursor:var poolCount)
+while{fun create.bool(var poolLoop)
+  Float skinCellIndex=varf Long.poolCursor.toFloat()
+  varf List.texts.replace(var skinCellIndex:var emptyText)
+  act 1101.this.SetBoardCell(var cells:var labels:var texts:var poolCursor:var emptyColor:var emptyText)
+  Canvas skinCell=varf List.canvases.readCanvas(var skinCellIndex)
+  UIRect ground=varf Canvas.skinCell.readUIRect(String Cell/Surface)
+  UIRect grassCell=varf List.cells.readUIRect(var skinCellIndex)
+  Bool grassVisible=varf UIRect.grassCell.customBool(String grassVisible)
+  varf UIRect.ground.active(var grassVisible)
+  Float poolIndex=varf Long.poolCursor.toFloat()
+  UIRect poolCell=varf List.cells.readUIRect(var poolIndex)
+  varf UIRect.poolCell.scale(Float 1)
+  UILabel poolGuide=varf List.guides.readUILabel(var poolIndex)
+  varf UILabel.poolGuide.text(String )
+  Canvas routeCanvas=varf List.canvases.readCanvas(var poolIndex)
+  act 1101.this.HideRouteMarks(var routeCanvas)
+  varf Long.poolCursor.addEqual(Long 1)
+  Bool poolLoop=fun long.lt(var poolCursor:var poolCount)
+}
+endcode

@@ -1,0 +1,30 @@
+begincodeV2
+name:AdvanceTime
+params:Float deltaTime
+lines:
+String phase=varf Dict.level_state.readString(String phase:Bool 1)
+if{fun string.equal(var phase:String playing)
+  Float durationMs=varf Dict.level_state.readFloat(String durationMs:Bool 1)
+  Float elapsedMs=fun float.multiply(var deltaTime:Float 1000)
+  varf Float.durationMs.addEqual(var elapsedMs)
+  varf Dict.level_state.insert(String durationMs:var durationMs)
+  Float timeRemainder=varf Dict.level_state.readFloat(String timeRemainder:Bool 1)
+  varf Float.timeRemainder.addEqual(var deltaTime)
+  if{fun float.gte(var timeRemainder:Float 1)
+    Long elapsedSeconds=varf Float.timeRemainder.toLong()
+    Float elapsedFloat=varf Long.elapsedSeconds.toFloat()
+    Float timeRemainder=fun float.minus(var timeRemainder:var elapsedFloat)
+    Long timeRemaining=varf Dict.level_state.readLong(String timeRemaining:Bool 1)
+    Long timeRemaining=fun long.minus(var timeRemaining:var elapsedSeconds)
+    if{fun long.lte(var timeRemaining:Long 0)
+      Long timeRemaining=fun create.long(Long 0)
+      Float timeRemainder=fun create.float(Float 0)
+      String phase=fun create.string(String lost_time)
+      varf Dict.level_state.insert(String phase:var phase)
+      varf Long.revision.addEqual(Long 1)
+    }
+    varf Dict.level_state.insert(String timeRemaining:var timeRemaining)
+  }
+  varf Dict.level_state.insert(String timeRemainder:var timeRemainder)
+}
+endcode

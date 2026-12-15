@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+sh tools/git-hooks/workspace-prepare </dev/null
+if [ "$1" = rebase ]; then
+  node tools/workspace.mjs exec -- pnpm requirements review reconcile --rewrite
+fi

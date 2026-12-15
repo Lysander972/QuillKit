@@ -1,0 +1,11 @@
+[
+ InitializeDebug
+ RefreshDebugResources
+ DebugOpen
+ DebugClose
+ DebugApply
+ DebugUnlock
+ DebugResetProgress
+ DebugResetAll
+ DebugResetTutorial
+]

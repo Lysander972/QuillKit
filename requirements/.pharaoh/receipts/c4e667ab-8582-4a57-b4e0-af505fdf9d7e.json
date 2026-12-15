@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "c4e667ab-8582-4a57-b4e0-af505fdf9d7e",
+    "token": "24ffa1c6a9d53e20a548ba8840c9bc2f1a9bdcbeb666ba8a715b8d737c24fba7",
+    "snapshot": {
+      "head": "11fd6c349dcaed61c848af9884500e2030d659d1",
+      "index": "78846669e678b4bb3acbd161b0f5e437c6a15553",
+      "tree": "78846669e678b4bb3acbd161b0f5e437c6a15553",
+      "parents": [
+        "11fd6c349dcaed61c848af9884500e2030d659d1"
+      ]
+    },
+    "fingerprint": "d38da18c59c54c6ad99f78e1e909d9f4f98272b10f5f53070d111cf1177539e1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6d29d1b75e18bdf43cea6917729e951a976dc58b85f2ffa63d1da09bf121d332",
+    "subjects": [
+      {
+        "id": "c4e667ab-8582-4a57-b4e0-af505fdf9d7e",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "d38da18c59c54c6ad99f78e1e909d9f4f98272b10f5f53070d111cf1177539e1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"摘录保留 TS 用例、视图接入、持续保留及目录约束的原话。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"保留用户明确给出的 GUID 干扰与目录选择的因果。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"验收指向用户可维护并反复运行的 TS 源码，路径在会话中可回查。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c4e667ab-8582-4a57-b4e0-af505fdf9d7e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d38da18c59c54c6ad99f78e1e909d9f4f98272b10f5f53070d111cf1177539e1\"\n}\n",
+  "recordedAt": "2026-12-08T18:15:54.546Z"
+}

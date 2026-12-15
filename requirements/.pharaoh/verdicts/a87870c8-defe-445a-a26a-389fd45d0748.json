@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证核对实际构建、独立资源引用和参考材料完整性。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "采用 Git 原件比较验证官方文件，采用正式架构检查验证归属。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "现有预览和 VSIX 产物入口得到执行，Pi 官方文件以暂存区和历史版本逐一比对。"
+    }
+  },
+  "schema": 2,
+  "need": "a87870c8-defe-445a-a26a-389fd45d0748",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "48178c8e7d291ccecb9fcec76921a8b1304d0684a43af6bb605873d3fbd6c13d"
+}

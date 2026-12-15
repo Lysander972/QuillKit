@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "资产状态集合及 MCP 读取符合设计的合同归属，状态转移由 AssetTasks 持有。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "任务类型和公开枚举共享资产合同，Host 查询返回任务事实，避免另建状态副本。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "资产任务状态与取消回归通过，相关 MCP 合同沿同一 AssetTaskState 输出，切片元数据改动继续复用现有任务入口。"
+    }
+  },
+  "schema": 2,
+  "need": "ce8d9f10-eb05-4e18-897c-1500621c0134",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "4fba406f6169c44ff28c8ce6657d4e2c5e839016d53d33819d3e8cb293af21ad"
+}

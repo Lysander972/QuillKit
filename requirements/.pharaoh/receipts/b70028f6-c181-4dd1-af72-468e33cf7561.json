@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b70028f6-c181-4dd1-af72-468e33cf7561",
+    "token": "aa9896916a5f0278c2f73c4e63f014137237bbb468973c021997db16872bb622",
+    "snapshot": {
+      "head": "46f6d30d1b5be5b9a7c6d8e6796b2d41778034cb",
+      "index": "5ff9d916b3477837f227bffa5f7cc8842a3b84c1",
+      "tree": "5ff9d916b3477837f227bffa5f7cc8842a3b84c1",
+      "parents": [
+        "46f6d30d1b5be5b9a7c6d8e6796b2d41778034cb"
+      ]
+    },
+    "fingerprint": "92aa27b6f01369b4e1b413d1b1e6c052764aab055504f8515d1b82c3dd73c5dd",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3298368c65121cc768bffa565827af47f09c120be30446e1f06d516f1bacc2d1",
+    "subjects": [
+      {
+        "id": "b70028f6-c181-4dd1-af72-468e33cf7561",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "92aa27b6f01369b4e1b413d1b1e6c052764aab055504f8515d1b82c3dd73c5dd"
+      },
+      {
+        "id": "81dfee65-8ca7-46c1-8e83-68712877c262",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "6d27abae8c751f88ee81a8bbf05afd38647672823b20e281bf8cfee8683817ff"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策用操作系统读数实施主动监测，以编译器、ESLint 和 LikeC4 已有能力满足共享要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"完成统计无法在运行时立即终止，所以复用系统进程计数。同时通过原生 Program 注入和弱引用复用既有对象，快照比较使用正文而非自造持久缓存。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"TypedCheck 复用增量 Program，ArchitectureProject 按源正文比较，ArchitectureRules 的延迟投影会复用一次调用结果。路径与正文变化的行为由临时 Git 工程覆盖。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b70028f6-c181-4dd1-af72-468e33cf7561\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"92aa27b6f01369b4e1b413d1b1e6c052764aab055504f8515d1b82c3dd73c5dd\"\n}\n",
+  "recordedAt": "2026-12-07T18:47:00.649Z"
+}

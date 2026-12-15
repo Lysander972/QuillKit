@@ -1,0 +1,17 @@
+begincodeV2
+private:1
+name:DispatchEvent
+params:String eventName,Dict facts,String eventDay
+lines:
+Datetime now=fun time.datetime()
+Long timestamp=varf Datetime.now.unixTime()
+List queue=fun create.list()
+Dict first=fun create.dict()
+varf Dict.first.insert(String type:var eventName)
+varf Dict.first.insert(String data:var facts)
+varf Dict.first.insert(String time:var timestamp)
+varf Dict.first.insert(String day:var eventDay)
+varf Dict.first.insert(String scopeDay:var eventDay)
+varf List.queue.add(var first)
+act 1101.this.DrainEvents(var queue)
+endcode

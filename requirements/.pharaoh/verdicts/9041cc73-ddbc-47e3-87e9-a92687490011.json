@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "无直接上游。该条要求旧版多阶段模糊以减少误匹配，自身完整；残留序号 1. 表明它原属列表。",
+      "suggestion": "把列表序号移到引文外，或把同一次列表的相邻原话作为分开的 code-block 补足。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "未把匹配阶段或实现写成原文。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原话可核对。"
+    }
+  },
+  "schema": 2,
+  "need": "9041cc73-ddbc-47e3-87e9-a92687490011",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "351ceb6c0a794a29485bd2896e87d9e3f89bb6f362fcb51a814224c7fc0795d7"
+}

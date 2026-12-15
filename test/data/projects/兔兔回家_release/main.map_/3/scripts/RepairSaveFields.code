@@ -1,0 +1,65 @@
+begincodeV2
+private:1
+name:RepairSaveFields
+params:Dict target,List rules,Bool firstLevel
+lines:
+Dict typeSamples=fun create.dict()
+Bool sampleBool=fun create.bool(Bool 0)
+Long sampleLong=fun create.long(Long 0)
+Dict sampleDict=fun create.dict()
+String sampleString=fun create.string(String )
+varf Dict.typeSamples.insert(String bool:var sampleBool)
+varf Dict.typeSamples.insert(String long:var sampleLong)
+varf Dict.typeSamples.insert(String dict:var sampleDict)
+varf Dict.typeSamples.insert(String string:var sampleString)
+Float count=varf List.rules.count()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  Dict rule=varf List.rules.readDict(var index)
+  String key=varf Dict.rule.readString(String key:Bool 1)
+  String kind=varf Dict.rule.readString(String type:Bool 1)
+  Bool exists=varf Dict.target.contains(var key)
+  if{fun create.bool(var exists)
+    String actualType=varf Dict.target.types(var key)
+    String expectedType=varf Dict.typeSamples.types(var kind)
+    if{fun string.notEqual(var actualType:var expectedType)
+      varf Dict.target.remove(var key)
+      Bool exists=fun create.bool(Bool 0)
+    }
+  }
+  if{fun bool.not(var exists)
+    if{fun string.equal(var kind:String dict)
+      Dict empty=fun create.dict()
+      varf Dict.target.insert(var key:var empty)
+    }
+    if{fun string.equal(var kind:String string)
+      String stringDefault=varf Dict.rule.readString(String default:Bool 1)
+      varf Dict.target.insert(var key:var stringDefault)
+    }
+    if{fun string.equal(var kind:String long)
+      Long longDefault=varf Dict.rule.readLong(String default:Bool 1)
+      Long longValue=fun create.long(var longDefault)
+      if{varf Dict.rule.contains(String policy)
+        String longPolicy=varf Dict.rule.readString(String policy:Bool 1)
+        if{fun string.equal(var longPolicy:String now)
+          Datetime now=fun time.datetime()
+          Long longValue=varf Datetime.now.unixTime()
+        }
+      }
+      varf Dict.target.insert(var key:var longValue)
+    }
+    if{fun string.equal(var kind:String bool)
+      Bool boolDefault=varf Dict.rule.readBool(String default:Bool 1)
+      Bool boolValue=fun create.bool(var boolDefault)
+      if{varf Dict.rule.contains(String policy)
+        String boolPolicy=varf Dict.rule.readString(String policy:Bool 1)
+        if{fun string.equal(var boolPolicy:String firstLevel)
+          Bool boolValue=fun create.bool(var firstLevel)
+        }
+      }
+      varf Dict.target.insert(var key:var boolValue)
+    }
+  }
+  varf Float.index.addEqual(Float 1)
+}
+endcode

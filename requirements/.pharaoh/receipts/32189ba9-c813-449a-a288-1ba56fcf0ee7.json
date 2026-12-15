@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "32189ba9-c813-449a-a288-1ba56fcf0ee7",
+    "token": "3db3216308d6976b7157e0558f19874e4495fc0c1f666124feea18503ab11112",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "f829cf32a35473b84e8d9163ee6cf5a4d6870ef4e0121f089c5f4e0fb9cdab57",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "124ae2410213320cced1de3aa14a11182ec50807fb4e09ba721613da28606034",
+    "subjects": [
+      {
+        "id": "32189ba9-c813-449a-a288-1ba56fcf0ee7",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "f829cf32a35473b84e8d9163ee6cf5a4d6870ef4e0121f089c5f4e0fb9cdab57"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"source 条目自声明 PR4 逐字迁移 file-entities 全文并保留未实现边界，与入图 source 职责一致，无 upstream 冲突。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"正文标明来源路径 requirements/sources/file-entities/spec.md，code-block 内嵌完整 Requirements 与 Scenario，迁移出发点清楚。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"内嵌正文覆盖 spec.md 全部 Requirement 章节与 TODO 边界，可与源文件逐项核对；需持续以 Git 源文件为准避免双份漂移。\",\n      \"suggestion\": \"在 source 正文只保留引用与迁移说明，或增加生成校验绑定源文件指纹。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"32189ba9-c813-449a-a288-1ba56fcf0ee7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f829cf32a35473b84e8d9163ee6cf5a4d6870ef4e0121f089c5f4e0fb9cdab57\"\n}\n",
+  "recordedAt": "2026-12-07T20:27:25.644Z"
+}

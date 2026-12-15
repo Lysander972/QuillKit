@@ -1,0 +1,144 @@
+/**
+ * Canvas View CSS
+ *
+ * 布局系统说明：
+ * - 位置和尺寸由 JS 计算并直接设置到 elem.style
+ * - 本文件仅处理排版容器（GRID/VERTICAL/HORIZONTAL）样式
+ */
+
+/* ===================== 基础重置 ===================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: rgba(45, 45, 48, 1);
+  color: rgba(204, 204, 204, 1);
+  user-select: none;
+}
+
+/* Viewport */
+.viewport {
+  position: relative;
+  overflow: hidden;
+  background: rgba(45, 45, 48, 1);
+}
+
+/* Canvas根元素 */
+MechCanvas {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: rgba(45, 45, 48, 1);
+}
+
+/* ===================== Canvas元素基础 ===================== */
+.canvas-element {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.canvas-element.highlighted {
+  outline: 2px solid rgba(0, 122, 204, 1);
+  outline-offset: -1px;
+}
+
+.canvas-element.hidden-by-user {
+  opacity: 0.15;
+}
+
+.canvas-mask-content {
+  position: absolute;
+  inset: 0;
+}
+
+/* ===================== 组件特定样式 ===================== */
+
+/* 文本组件共享 */
+.canvas-element.UIButton,
+.canvas-element.UILabel,
+.canvas-element.TextPro,
+.canvas-element.UIInput {
+  display: flex;
+  font-family: "ToolkitAlibabaPuHuiTiMedium";
+  font-weight: 400;
+}
+
+.canvas-element.UIButton *,
+.canvas-element.UILabel *,
+.canvas-element.TextPro *,
+.canvas-element.UIInput * {
+  font-weight: inherit !important;
+  font-family: inherit !important;
+}
+
+/* UIButton */
+.canvas-element.UIButton {
+  cursor: pointer;
+}
+
+.canvas-element.UIButton .button-text {
+  white-space: pre-wrap;
+}
+
+/* UILabel, TextPro */
+.canvas-element.UILabel,
+.canvas-element.TextPro {
+  white-space: pre-wrap;
+  overflow: visible;
+}
+
+/* UIInput */
+.canvas-element.UIInput {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2px 4px;
+}
+
+.canvas-element.UIInput.multiline {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.canvas-element.UIInput .input-placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+}
+
+/* 图片 */
+.canvas-element.has-image {
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.canvas-element.has-image.sliced {
+  background: none !important;
+}
+
+/* TextPro */
+.text-pro {
+  position: relative;
+}
+
+/* CB Tag */
+.cb-tag {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 10px;
+  background: rgba(0, 122, 204, 0.85);
+  color: rgba(255, 255, 255, 1);
+  padding: 1px 4px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* 错误提示 */
+.canvas-error {
+  color: rgba(244, 135, 113, 1);
+  font-family: sans-serif;
+  padding: 16px;
+}

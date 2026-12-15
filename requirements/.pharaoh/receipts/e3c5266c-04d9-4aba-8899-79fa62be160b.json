@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e3c5266c-04d9-4aba-8899-79fa62be160b",
+    "token": "9a6a962ac203cde5a659ebfa7d8a5b1b8f83de5ddf0186db9c849b6302cf8306",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "e7261dc78652e7c51571740f82d390115633cd7b88398e108b28ac710f152b89",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b090adbd3385839ebe2ca43d2b42fa89e52ded42a73e25a7e9a8385388a620a5",
+    "subjects": [
+      {
+        "id": "e3c5266c-04d9-4aba-8899-79fa62be160b",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "e7261dc78652e7c51571740f82d390115633cd7b88398e108b28ac710f152b89"
+      },
+      {
+        "id": "365a58b9-1309-4c92-bc9b-1f670a6a9f17",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "8b47076d11cec9d9f9976c9b6d70f8d8dcc2e201732a29ecab8726fa98c94646"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"磁盘稳定可读后收敛的要求覆盖事件遗漏与同路径保存，决策使用实际的 Node 递归监听。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"仅依赖查询唤醒会漏掉空闲期间变化，核对文件修订能发现目录时间未变的原地覆盖。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ProjectWatcher 使用原生 watch，ProjectFileTree 捕获目录成员与版本，决策保留每个核对周期的元数据工作量。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e3c5266c-04d9-4aba-8899-79fa62be160b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e7261dc78652e7c51571740f82d390115633cd7b88398e108b28ac710f152b89\"\n}\n",
+  "recordedAt": "2026-12-13T17:56:32.720Z"
+}

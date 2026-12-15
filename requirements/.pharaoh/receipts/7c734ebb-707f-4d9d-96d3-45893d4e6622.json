@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "7c734ebb-707f-4d9d-96d3-45893d4e6622",
+    "token": "ed0cc171e44612e3f7ca0207bfb1bb9a9800a4378ffc3966afe172943f6966f1",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "3fb87abe579eb0c6aab34bb30c470244306f9526765c5d42fc9e4a3293802958",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "87ff8a49e63980c7038f60c008f2fccf6c9a3b2327e6932bc33ffd98dd582410",
+    "subjects": [
+      {
+        "id": "7c734ebb-707f-4d9d-96d3-45893d4e6622",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "3fb87abe579eb0c6aab34bb30c470244306f9526765c5d42fc9e4a3293802958"
+      },
+      {
+        "id": "6c10f901-b679-442c-85ed-f583f325fcc2",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "74b6bdc55640a7f1689840d85d96fafc4b6b9c15efece2b30b7afc83789319f8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"替换顺序、失败原子性及编译诊断编码和位置都对应实现。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用后一步定位上一步写入的字符验证顺序，用损坏引用验证候选提交前校验。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"回归比较正文和伴生字节，read_lint 场景断言原始诊断码、一基行列及同批分页。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7c734ebb-707f-4d9d-96d3-45893d4e6622\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3fb87abe579eb0c6aab34bb30c470244306f9526765c5d42fc9e4a3293802958\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.686Z"
+}

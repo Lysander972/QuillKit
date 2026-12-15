@@ -1,0 +1,436 @@
+[[terms]]
+group = "仓库"
+zh = "Toolkit 仓库"
+en = "Toolkit repository"
+description = "开发 QuillKit 的 Git 仓库。仓库根目录包含 AGENTS.md 和 mise.toml。"
+
+[[terms]]
+group = "仓库"
+zh = "Git 工作树"
+en = "Git working tree"
+description = "Git 检出的文件目录及其中的改动。"
+
+[[terms]]
+group = "平台"
+zh = "CreatAI"
+en = "CreatAI"
+description = "本仓库沿用应用界面的自称指代游戏平台。Steam 发行名为 Machinist；约 2020 年在部分平台以《我的战舰》发行的早期版本已停止更新。"
+
+[[terms]]
+group = "工程"
+zh = "游戏工程"
+en = "CreatAI project"
+description = "用户打开的 CreatAI 游戏工程。工程根目录由 setting.json 定位。"
+
+[[terms]]
+group = "工程"
+zh = "运行时工作区"
+en = "runtime workspace"
+description = "Host 当前打开并管理的游戏工程。用于讨论生命周期、会话和工作区配置。涉及文件与目录时使用游戏工程或工程根目录。"
+
+[[terms]]
+group = "工程"
+zh = "测试夹具"
+en = "test fixture"
+description = "供 Toolkit 测试使用的样本或工程，例如 test/data/projects/ 中的测试工程。"
+
+[[terms]]
+group = "入口"
+zh = "QuillKit"
+en = "QuillKit"
+description = "面向 AI Agent 的 CreatAI 开发工具链。VS Code 扩展、Pi 扩展、MCP 和技能共用该名称。"
+
+[[terms]]
+group = "入口"
+zh = "Host"
+en = "QuillKit Host"
+description = "管理游戏工程的服务，协调实体读取、编辑、诊断、视图交付和预览。"
+
+[[terms]]
+group = "入口"
+zh = "VS Code 扩展宿主"
+en = "VS Code extension host"
+description = "运行 VS Code 扩展的环境。QuillKit 扩展在其中装配 Host。"
+
+[[terms]]
+group = "入口"
+zh = "Pi 扩展"
+en = "Pi extension"
+description = "在 Pi 会话中装配 Host 的 QuillKit 扩展。使用 Pi 原生 read、edit、write 操作内存视图，使用会话注册的 MCP 工具查询、诊断及重构。"
+
+[[terms]]
+group = "入口"
+zh = "模型上下文协议"
+en = "Model Context Protocol"
+abbreviation = "MCP"
+description = "向 Agent 提供查询、诊断、编辑及重构工具的协议。"
+
+[[terms]]
+group = "入口"
+zh = "语言服务器协议"
+en = "Language Server Protocol"
+abbreviation = "LSP"
+description = "向 VS Code 提供语义着色、导航和语言诊断的协议。"
+
+[[terms]]
+group = "入口"
+zh = "技能"
+en = "Skill"
+description = "面向 Agent 的操作指引及参考资料。QuillKit 的源码入口为 res/QuillKit/SKILL.md。"
+
+[[terms]]
+group = "工程对象"
+zh = "地图"
+en = "Map"
+description = "游戏场景载体。主体为 .map，零件位于同名 .map_ 伴生目录内。"
+
+[[terms]]
+group = "工程对象"
+zh = "机械"
+en = "Mech"
+description = "游戏对象载体。主体为 .mech，零件位于同名 .mech_ 伴生目录内。"
+
+[[terms]]
+group = "工程对象"
+zh = "载体"
+en = "carrier"
+description = "地图与机械的统称。"
+
+[[terms]]
+group = "工程对象"
+zh = "零件"
+en = "Device"
+description = "脚本、事件与全局变量的属主，由同一载体内的数字 ID 标识。 Device通常在该语境不应被翻译为'设备'或任何其他的错误称呼"
+
+[[terms]]
+group = "工程对象"
+zh = "实体"
+en = "entity"
+description = "QuillKit 从游戏工程文件识别并可查询的对象。"
+
+[[terms]]
+group = "工程对象"
+zh = "全局唯一标识符"
+en = "globally unique identifier"
+abbreviation = "GUID"
+description = "平台为部分实体使用的身份标识，可用于引用和查询。"
+
+[[terms]]
+group = "脚本"
+zh = "BeScript"
+en = "BeScript"
+description = "CreatAI 的脚本语言，原生脚本文件扩展名为 .code。"
+
+[[terms]]
+group = "脚本"
+zh = "脚本"
+en = "script"
+description = "游戏工程中的程序正文，按来源、事件、归属和写回路径管理。"
+
+[[terms]]
+group = "脚本"
+zh = "方法"
+en = "method"
+description = "对脚本声明或调用接口的称呼，可按签名、可见性和调用关系说明。"
+
+[[terms]]
+group = "脚本"
+zh = "事件"
+en = "event"
+description = "由平台触发且可运行对应事件脚本的机制。"
+
+[[terms]]
+group = "脚本"
+zh = "内联脚本"
+en = "inline script"
+description = "正文存放在零件所属脚本组中的脚本。"
+
+[[terms]]
+group = "脚本"
+zh = "代码仓库"
+en = "script repository"
+description = "游戏工程中保存独立共享脚本的区域。零件通过 GUID 引用其中的脚本。"
+
+[[terms]]
+group = "脚本"
+zh = "软件开发工具包"
+en = "software development kit"
+abbreviation = "SDK"
+description = "CreatAI 的平台 API。类型、函数、事件和枚举通过 SDK 声明查阅。"
+
+[[terms]]
+group = "脚本"
+zh = "SDK 声明"
+en = "SDK declarations"
+description = "bescript_reference/sdk.ts 提供平台签名和条目说明。"
+
+[[terms]]
+group = "视图"
+zh = "工程源文件"
+en = "project source file"
+description = "游戏工程保存的原生文件，例如 .code、.map、.mech、.canvas 及其伴生文件。"
+
+[[terms]]
+group = "视图"
+zh = "派生视图"
+en = "derived view"
+description = "Host 根据工程源文件生成的文本表示。VS Code 交付磁盘视图，Pi 按需交付内存视图。"
+
+[[terms]]
+group = "视图"
+zh = "零件 TS 视图"
+en = "device TypeScript view"
+description = "将零件脚本、事件与全局变量投影成可编辑的 TypeScript 类文本。"
+
+[[terms]]
+group = "视图"
+zh = "结构视图"
+en = "carrier structure view"
+description = "编辑载体名称、分组、零件成员及零件属性的 TS 声明。地图使用 .map.ts，机械使用 .mech.ts。脚本、事件和全局变量通过零件 TS 视图编辑。"
+
+[[terms]]
+group = "视图"
+zh = "Canvas TSX 视图"
+en = "Canvas TSX view"
+description = "独立 Canvas 的可编辑 TSX 文本。内联 Canvas 的 TSX 文本位于零件 TS 视图。"
+
+[[terms]]
+group = "视图"
+zh = "只读参考视图"
+en = "read-only reference view"
+description = "在 bescript_reference/CodeRepo.ts 浏览代码仓库脚本及 GUID，在 bescript_reference/custom-logic.d.ts 查找工程公开方法签名。编辑共享脚本正文时使用引用该脚本的零件 TS 视图。"
+
+[[terms]]
+group = "视图"
+zh = "派生产物"
+en = "derived artifact"
+description = "Host 交付的视图、参考声明、编译配置或首帧图像。"
+
+[[terms]]
+group = "视图"
+zh = "工程相对路径"
+en = "project-relative path"
+description = "以 setting.json 所在目录为基准，使用 / 分隔路径段，单独的点表示工程根目录。用于实体查询的 relativePath、重构的工程路径参数和 run_game_tests 的 test_path、test_paths，例如 ui/界面.canvas。按工程根访问相应视图时使用 temp/toolkit/views/ui/界面.tsx。"
+
+[[terms]]
+group = "视图"
+zh = "视图相对路径"
+en = "view-relative path"
+description = "以 temp/toolkit/ 为基准的路径，例如 views/ui/界面.tsx。MCP 的 view_path 和游戏脚本测试用例的 view 字段使用该基准。"
+
+[[terms]]
+group = "视图"
+zh = "写回"
+en = "writeback"
+description = "将通过校验的编辑保存到工程源文件。"
+
+[[terms]]
+group = "视图"
+zh = "刷新"
+en = "refresh"
+description = "根据工程状态更新派生产物。"
+
+[[terms]]
+group = "视图"
+zh = "重构"
+en = "refactoring"
+description = "通过具名工具改变脚本、变量或 Canvas 引用等工程关系。"
+
+[[terms]]
+group = "Canvas"
+zh = "Canvas 布局"
+en = "Canvas layout"
+description = "描述字段、顺序和父子关系的静态节点树。独立布局保存为 .canvas 文件，可通过 GUID 引用。内联布局在脚本中使用 Base64 或 Hjson 原生表示。"
+
+[[terms]]
+group = "Canvas"
+zh = "Canvas 实例"
+en = "Canvas instance"
+description = "游戏运行中根据布局创建的界面对象。同一布局可创建多个实例。"
+
+[[terms]]
+group = "Canvas"
+zh = "节点"
+en = "node"
+description = "组成 Canvas 静态布局树的元素，具有字段、顺序和父子关系。"
+
+[[terms]]
+group = "Canvas"
+zh = "组件"
+en = "component"
+description = "Canvas 实例中可通过游戏运行时 API 查找和操作的对象。"
+
+[[terms]]
+group = "Canvas"
+zh = "Canvas 首帧 PNG"
+en = "Canvas first-frame PNG"
+description = "Host 使用共享渲染实现在第 0 秒生成的静态图像。"
+
+[[terms]]
+group = "Canvas"
+zh = "Canvas 预览快照"
+en = "Canvas preview snapshot"
+description = "Host 向 VS Code 提供的首帧、节点几何、指纹及可选播放数据。"
+
+[[terms]]
+group = "Canvas"
+zh = "Canvas 预览"
+en = "Canvas preview"
+description = "VS Code 的交互画面，提供节点树、高亮和共享绘制实现驱动的动画播放。"
+
+[[terms]]
+group = "诊断"
+zh = "BeScript Lint"
+en = "BeScript Lint"
+description = "对 BeScript 脚本和调用关系进行的静态检查。"
+
+[[terms]]
+group = "诊断"
+zh = "TypeScript 编译诊断"
+en = "TypeScript compiler diagnostics"
+description = "TypeScript 编译器报告的诊断，可在 read_lint 的 tsc 区段查看。"
+
+[[terms]]
+group = "诊断"
+zh = "游戏日志"
+en = "game log"
+description = "CreatAI 游戏输出的日志，通常通过 Player.log 查阅。"
+
+[[terms]]
+group = "诊断"
+zh = "Host 日志"
+en = "Host log"
+description = "QuillKit 的运行日志，经 VS Code 输出面板或 Pi 的标准错误流提供。"
+
+[[terms]]
+group = "诊断"
+zh = "工具调用记录"
+en = "tool invocation record"
+description = "记录工具调用及其结果，在 VS Code 中有独立面板。"
+
+[[terms]]
+group = "诊断"
+zh = "游戏脚本测试"
+en = "game script test"
+description = "使用 run_game_tests 执行的工程脚本用例，范围以 SDK 声明的模拟支持为准。用例源码放在 temp/toolkit/tests/，跨视图刷新和工具重启保留。"
+
+[[terms]]
+group = "需求追踪"
+zh = "需求图"
+en = "requirements graph"
+description = "由 Sphinx-Needs 管理的需求正文和追踪关系。"
+
+[[terms]]
+group = "需求追踪"
+zh = "需求记录"
+en = "requirement record"
+description = "用中性语言归纳的有效需求，保留来源、成立条件及验收语义。"
+
+[[terms]]
+group = "需求追踪"
+zh = "解读"
+en = "interpretation"
+description = "从需求记录推导约束、范围及可观察结果。"
+
+[[terms]]
+group = "需求追踪"
+zh = "决策"
+en = "decision"
+description = "说明选型、已有能力与取舍。"
+
+[[terms]]
+group = "需求追踪"
+zh = "设计"
+en = "design"
+description = "描述行为、职责与边界，包含适用的可执行场景。"
+
+[[terms]]
+group = "需求追踪"
+zh = "实现"
+en = "implementation"
+description = "记录承担设计职责的实现组件与入口。"
+
+[[terms]]
+group = "需求追踪"
+zh = "验证"
+en = "verification"
+description = "说明检查入口以及实际核对的行为和结果。"
+
+[[terms]]
+group = "需求追踪"
+zh = "需求检视"
+en = "requirements review"
+description = "按标准核对条目及直接上游，登记评分意见和领取证明。"
+
+[[terms]]
+group = "需求追踪"
+zh = "验收"
+en = "acceptance"
+description = "按交付目标核对检查及可观察结果。"
+
+[[terms]]
+group = "需求追踪"
+zh = "行为驱动开发"
+en = "behavior-driven development"
+abbreviation = "BDD"
+description = "用可执行场景描述动作与外部可观察结果。"
+
+[[terms]]
+group = "架构"
+zh = "LikeC4"
+en = "LikeC4"
+description = "Toolkit 用来定义架构、组件职责和文件归属的模型。"
+
+[[terms]]
+group = "格式"
+zh = "Hjson"
+en = "Hjson"
+description = "工程文件和 Canvas 内联文本使用的结构化文本格式。"
+
+[[terms]]
+group = "Canvas"
+zh = "Canvas 渲染"
+en = "Canvas rendering"
+description = "将 Canvas 布局、资源和字体转换为节点几何与像素结果的共享实现。"
+
+[[terms]]
+group = "生命周期"
+zh = "纯函数"
+en = "pure"
+description = "仅由显式输入计算结果的无状态能力，架构生命周期标记为 pure。"
+
+[[terms]]
+group = "生命周期"
+zh = "进程作用域"
+en = "process scope"
+description = "由当前进程持有和释放的状态，架构标记为 process。"
+
+[[terms]]
+group = "生命周期"
+zh = "组件作用域"
+en = "component scope"
+description = "由宿主组件实例持有和释放的状态，架构标记为 component。"
+
+[[terms]]
+group = "生命周期"
+zh = "工作区作用域"
+en = "workspace scope"
+description = "从 Host 打开游戏工程到关闭期间的服务和状态，架构标记为 workspace。"
+
+[[terms]]
+group = "工程"
+zh = "文件系统抽象层"
+en = "file system abstraction layer"
+description = "维护运行时工作区的只读文件树。受管文件持有正文和元数据，其他文件只保留元数据。"
+
+[[terms]]
+group = "生命周期"
+zh = "工作区文件代作用域"
+en = "workspace file generation scope"
+description = "绑定同一已发布文件代及其实际输入的状态，架构标记为 workspace-file-generation。"
+
+[[terms]]
+group = "生命周期"
+zh = "请求作用域"
+en = "request scope"
+description = "由单次调用持有并随完成或取消释放的状态，架构标记为 request。"

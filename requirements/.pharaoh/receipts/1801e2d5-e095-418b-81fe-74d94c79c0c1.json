@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "1801e2d5-e095-418b-81fe-74d94c79c0c1",
+    "token": "df21ad5a732f8c51fa5c51d11a237a6ee70797b973204d87cfa6eb08c2bc6904",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "fb5742dc7b21101ea612da8636a25f220314f03c806f7d02a102b7614a1e8db4",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b2c32de20aa38a1c75b01b7d1a767dc1667660b4e291126f585eff056ea6d23f",
+    "subjects": [
+      {
+        "id": "1801e2d5-e095-418b-81fe-74d94c79c0c1",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "fb5742dc7b21101ea612da8636a25f220314f03c806f7d02a102b7614a1e8db4"
+      },
+      {
+        "id": "45dca1ad-8a0d-434d-a2db-b5fa8dfbd107",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "f5f66e0cfccfc1ef66328b1994f605cf2eddec5ea07ee2c50d35985aac240f22"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证覆盖两条实现关于批次读取、末尾复核、UTF-8/UTF-16 与伴生修改拒绝的场景。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"用具体操纵 GUID 伴生与编码边界验证实现合同。\",\n      \"suggestion\": \"验证正文列出测试文件名片段。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"实体与脚本测试目录可承载所述行为。\",\n      \"suggestion\": \"点名 entities 或 script 测试用例名。\"\n    }\n  },\n  \"summary\": \"脚本批次验证与实现对齐。\",\n  \"schema\": 2,\n  \"need\": \"1801e2d5-e095-418b-81fe-74d94c79c0c1\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"fb5742dc7b21101ea612da8636a25f220314f03c806f7d02a102b7614a1e8db4\"\n}\n",
+  "recordedAt": "2026-12-07T19:54:24.282Z"
+}

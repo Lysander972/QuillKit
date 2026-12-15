@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "顶层包清单、嵌套目录、入口可达性和公开文件约束对应原生模块依赖决策。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从真实入口可达性发现成组脱离模块，归并图检查跨组件环。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "checkSourcePackageShape、ownerOf 和 realEdges 贯通源码与依赖，场景含接回入口和同别名访问内部文件的对照。"
+    }
+  },
+  "schema": 2,
+  "need": "a247735a-08bc-450b-af21-34e992b667e4",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "70cfe8260a0fb946d0f8608cfbe95ba4ed5c76d1acfe2610dd7deca8fe023d9d"
+}

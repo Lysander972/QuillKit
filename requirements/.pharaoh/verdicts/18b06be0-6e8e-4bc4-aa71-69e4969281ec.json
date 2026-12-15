@@ -1,0 +1,22 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游选择在当前图形层处理 Filled/Sliced，避免裁掉普通子节点。设计明确整张裁后 Sprite 映射、ScrollRect 独立视口，以及仅启用 Mask 时再施加图形模板。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "设计分别描述纹理采样、当前图形填充、后代视口和模板裁剪的职责，滚动轴仅影响实际交互，静态按钮文字另按预制体和游戏换行规则布局。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "新场景检查填充内蓝色、填充外仍可见红色后代和旁邻透明像素。cpu_boundary 另测试 Rect/ScrollRect 裁后 Sprite 放大、滚动视口隐藏像素但保留节点几何，并验证禁用轴静态结果不变。",
+      "suggestion": "在 Filled 描述旁交叉引用贴图填充和后代边界的现有像素验收。"
+    }
+  },
+  "schema": 2,
+  "need": "18b06be0-6e8e-4bc4-aa71-69e4969281ec",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "0ffd774dd6fd7096d5d2e83144927a77cc650d5d4b14d0b3aebd94370a417236"
+}

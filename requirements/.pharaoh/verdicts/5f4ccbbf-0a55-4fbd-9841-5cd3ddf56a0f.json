@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现正文逐项对应设计的 Node 装载、esbuild 配置和 Vitest 线程池。VSIX 经 ExtensionPackage 到 NodeBundles，独立 Pi 和前端构建复用同一构建器，两个失败入口都由根 CLI 返回。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "将根脚本、CLI 装配、esbuild 构建选项和正式线程配置分别放在现有职责层，包装路径错误由 ExtensionPackage 提出并在根进程退出，不增加另一个打包入口。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Cli 的两个 PackageFrontend 分支调用 ExtensionPackage.build，后者调用 NodeBundles.buildFrontend 与 buildPi。NodeBundles 的构建 API 设置 ESM、Node 目标及各入口外部模块。根脚本 BDD 实际执行这两个 CLI 分支并捕获退出码和标准错误。"
+    }
+  },
+  "schema": 2,
+  "need": "5f4ccbbf-0a55-4fbd-9841-5cd3ddf56a0f",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b6cb3bebc6f1f15fc38fc5818571e2ecd0acb0687d04b43a6cacc201262ebc15"
+}

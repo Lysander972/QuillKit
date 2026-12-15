@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "与直接上游目标、范围及验收一致：mise exec 路径与 PATHEXT 验收明确。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "推导与结论可回溯，设计选择与用户要求区分明确"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "主张可由正文、Gherkin 或测试声明核对"
+    }
+  },
+  "summary": "mise exec 路径与 PATHEXT 验收明确。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "81af7e46-f9cf-4d1e-a834-695acb9fa3c3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "983aeab59637cde6dd7cdb8d6daaed6f15577866757b526ddd903c491b82b382"
+}

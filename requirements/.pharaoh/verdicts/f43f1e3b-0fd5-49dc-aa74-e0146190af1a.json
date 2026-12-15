@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "像素验收逐项对应图片绘制实现的尺寸、采样、特效、遮罩与合成。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "使用分色纹理、透明像素和完整 RGBA 区分取样及预乘阶段，观察值直接由输入像素计算。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "cpu_boundary、cpu_stages 和 legacy_parity 实际解码并比较渲染输出，全部相关测试通过且覆盖本次元数据输入。"
+    }
+  },
+  "schema": 2,
+  "need": "f43f1e3b-0fd5-49dc-aa74-e0146190af1a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "25a93c7972e79bfc9325db7ed886fc4e370c6a51cea4e7a28437aef273871fbb"
+}

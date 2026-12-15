@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "5325eced-392d-485a-b378-4360183e9e6e",
+    "token": "39010dbb1b594465ccc191e1724b590c10edd42e753548fe2df4e8f55393c2d6",
+    "snapshot": {
+      "head": "46f6d30d1b5be5b9a7c6d8e6796b2d41778034cb",
+      "index": "5ff9d916b3477837f227bffa5f7cc8842a3b84c1",
+      "tree": "5ff9d916b3477837f227bffa5f7cc8842a3b84c1",
+      "parents": [
+        "46f6d30d1b5be5b9a7c6d8e6796b2d41778034cb"
+      ]
+    },
+    "fingerprint": "a0c022899c37943c505b0efa823ed51cfad009fe12f896e8d5af8aa109881383",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c08057e3f6e95ea83d97c4ff71fa922997af51808416d39d25a4ac02da42a6bd",
+    "subjects": [
+      {
+        "id": "5325eced-392d-485a-b378-4360183e9e6e",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "a0c022899c37943c505b0efa823ed51cfad009fe12f896e8d5af8aa109881383"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整摘录持续监视、80% 内存上限、宿主档和 Actions 档，以及构造所有权与并发的用户原话。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"前五段限定本地模拟及防复制造成内存膨胀的语境，最后原句补足用户对其他重对象的一般要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"摘录可直接对应当前对话明确的动态预算、单实例和静态保护要求。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5325eced-392d-485a-b378-4360183e9e6e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a0c022899c37943c505b0efa823ed51cfad009fe12f896e8d5af8aa109881383\"\n}\n",
+  "recordedAt": "2026-12-07T18:47:00.635Z"
+}

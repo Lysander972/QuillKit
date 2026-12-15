@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证直接覆盖实现的等待、解析失败与有效根配置后进入装配三类结果。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "同一扩展产物用嵌套设置、同名目录、损坏 HJSON、缺失字段和复原配置区分根路径、格式和结构校验。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "扩展测试验证无效输入的 endpoint 为空、工程目录读和监听记录为空且读取配置次数为零，并在恢复完整设置后观察重启就绪。"
+    }
+  },
+  "schema": 2,
+  "need": "a3433534-5f3c-42d8-a57a-6de9034038ed",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "3fbc4d85973fe6a31e72f0b2c60e65e34d799a39a4eea06a2d965263b313158c"
+}

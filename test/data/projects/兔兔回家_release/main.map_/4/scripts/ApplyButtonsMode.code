@@ -1,0 +1,16 @@
+begincodeV2
+name:ApplyButtonsMode
+params:List buttons
+lines:
+Float index=fun create.float(Float 0)
+Float count=varf List.buttons.count()
+Bool loop=fun float.lt(var index:var count)
+while{fun create.bool(var loop)
+  Dict entry=varf List.buttons.readDict(var index)
+  Canvas canvas=varf Dict.entry.readCanvas(String canvas:Bool 1)
+  String root=varf Dict.entry.readString(String root:Bool 1)
+  act 1101.this.ApplyButtonMode(var canvas:var root)
+  varf Float.index.addEqual(Float 1)
+  Bool loop=fun float.lt(var index:var count)
+}
+endcode

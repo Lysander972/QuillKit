@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "具名异常、实际冲突、编辑匹配和公开 MCP 的验证各自覆盖上游实现的具体边界。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "版本化读取用外部文件改动触发，补丁偏移以 UTF-16 实际位置断言，公共通道通过真实协议观察。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原生异常 BDD 同时检查允许和拒绝样本，冲突场景保留磁盘字节及分类，回环 MCP 校验失败结果。"
+    }
+  },
+  "schema": 2,
+  "need": "4de36612-0070-4d3c-9edb-8175dfb575b5",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "1ce16a8efe95e4ed91f33e48bfb9b7b23a7a638cc6f6b284fa93aa0d6874402e"
+}

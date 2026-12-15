@@ -1,0 +1,242 @@
+begincodeV2
+name:BuildMotionTimeline
+params:Dict event
+return:Dict timeline
+lines:
+Dict timeline=fun create.dict()
+List path=varf Dict.event.readList(String path:Bool 1)
+List motionPath=varf List.path.clone()
+Float pathCount=varf List.path.count()
+String kind=varf Dict.event.readString(String kind:Bool 1)
+Bool failure=fun string.equal(var kind:String fail)
+Bool invalid=fun string.equal(var kind:String invalid)
+String arrivalState=varf Dict.event.readString(String arrivalState:Bool 1)
+varf Dict.timeline.insert(String kind:var kind)
+varf Dict.timeline.insert(String arrivalState:var arrivalState)
+String stopReason=varf Dict.event.readString(String stopReason:Bool 1)
+Long collisionTarget=varf Dict.event.readLong(String collisionTarget:Bool 1)
+varf Dict.timeline.insert(String stopReason:var stopReason)
+varf Dict.timeline.insert(String collisionTarget:var collisionTarget)
+if{fun float.lte(var pathCount:Float 1)
+  Dict origin=varf List.motionPath.readDict(Float 0)
+  varf List.motionPath.add(var origin)
+}
+if{fun create.bool(var failure)
+  Float reverseIndex=fun float.minus(var pathCount:Float 2)
+  while{fun float.gte(var reverseIndex:Float 0)
+    Float forwardIndex=fun float.add(var reverseIndex:Float 1)
+    Dict forwardCell=varf List.path.readDict(var forwardIndex)
+    Dict reverseCell=varf List.path.readDict(var reverseIndex)
+    Dict reverseStep=varf Dict.reverseCell.clone()
+    Bool reverseTeleport=varf Dict.forwardCell.readBool(String teleported:Bool 1)
+    Bool reverseAbsorbed=fun create.bool(Bool 0)
+    varf Dict.reverseStep.insert(String teleported:var reverseTeleport)
+    varf Dict.reverseStep.insert(String absorbed:var reverseAbsorbed)
+    varf List.motionPath.add(var reverseStep)
+    Float reverseIndex=fun float.minus(var reverseIndex:Float 1)
+  }
+}
+varf Dict.timeline.insert(String path:var motionPath)
+Float distance=fun create.float(Float 0)
+Float cursor=fun create.float(Float 1)
+Bool looping=fun float.lt(var cursor:var pathCount)
+while{fun create.bool(var looping)
+  Dict cell=varf List.path.readDict(var cursor)
+  Bool teleported=varf Dict.cell.readBool(String teleported:Bool 1)
+  if{fun bool.not(var teleported)
+    varf Float.distance.addEqual(Float 1)
+  }
+  varf Float.cursor.addEqual(Float 1)
+  Bool looping=fun float.lt(var cursor:var pathCount)
+}
+List nodes=fun create.list()
+Float clock=fun create.float(Float 0)
+Float phase=fun create.float(Float 0)
+Float impact=fun create.float(Float 0)
+Float phases=fun create.float(Float 1)
+if{fun create.bool(var failure)
+  Float phases=fun create.float(Float 2)
+}
+String motionState=fun create.string(String idle)
+Bool mirror=fun create.bool(Bool 0)
+Bool phaseLoop=fun float.lt(var phase:var phases)
+while{fun create.bool(var phaseLoop)
+  //普通滑行和失败时撞上去的那一段，都用这条曲线。
+  //曲线横轴 time 是加速进度，0 是刚起步，1 是加速结束。纵轴 value 是速度，单位是格/秒。
+  //首点保留 @40, 0@5，动物就会从静止起步。末点放在 time @3 1，末点的速度就是匀速滑行的速度。
+  //想让动物更早提速，可以加一个中间点。例如在 time @3 0.5 时把速度提到 5 格/秒。
+  Curve speedCurve=fun create.curve(Curve 0,0;1,6.25)
+  //加速用时，单位是秒。当前 0.2 秒加到 6.25 格/秒。把用时调小，起步会更利落。
+  //快到终点时按同一条曲线倒着减速。路程很短时，动物滑到一半就开始减速。
+  Float rampDuration=fun create.float(Float 0.2)
+  if{fun float.gt(var phase:Float 0)
+    //失败回程只控制动物撞上东西后滑回原位的速度。调法和普通滑行一样。
+    Curve speedCurve=fun create.curve(Curve 0,0;1,16)
+    //回程从静止加到 16 格/秒用 0.08 秒。
+    Float rampDuration=fun create.float(Float 0.08)
+    //撞到东西后先停 0.07 秒，留出撞击反馈，再往回滑。
+    varf Float.clock.addEqual(Float 0.07)
+  }
+  Dict travelProfile=act 1101.this.BuildMotionProfile(var speedCurve:var rampDuration:var distance)
+  Float traveled=fun create.float(Float 0)
+  Float travelClock=fun create.float(Float 0)
+  Float cursor=fun create.float(Float 1)
+  Bool looping=fun float.lt(var cursor:var pathCount)
+  while{fun create.bool(var looping)
+    Float pathIndex=fun create.float(var cursor)
+    if{fun float.gt(var phase:Float 0)
+      Float pathIndex=fun float.minus(var pathCount:var cursor)
+    }
+    Dict cell=varf List.path.readDict(var pathIndex)
+    Bool segmentTeleported=varf Dict.cell.readBool(String teleported:Bool 1)
+    Dict node=fun create.dict()
+    Float start=fun create.float(var clock)
+    varf Dict.node.insert(String start:var start)
+    Float nodeTravelStart=fun create.float(var travelClock)
+    Float nodeDistanceStart=fun create.float(var traveled)
+    varf Dict.node.insert(String travelStart:var nodeTravelStart)
+    varf Dict.node.insert(String distanceStart:var nodeDistanceStart)
+    varf Dict.node.insert(String teleported:var segmentTeleported)
+    varf Dict.node.insert(String travelProfile:var travelProfile)
+    if{fun bool.not(var segmentTeleported)
+      Float segmentIndex=varf List.nodes.count()
+      Float nextPathIndex=fun float.add(var segmentIndex:Float 1)
+      Dict fromCell=varf List.motionPath.readDict(var segmentIndex)
+      Dict toCell=varf List.motionPath.readDict(var nextPathIndex)
+      Long fromX=varf Dict.fromCell.readLong(String x:Bool 1)
+      Long toX=varf Dict.toCell.readLong(String x:Bool 1)
+      String motionState=fun create.string(String moveX)
+      Bool mirror=fun long.lt(var toX:var fromX)
+      if{fun long.equal(var fromX:var toX)
+        Long fromY=varf Dict.fromCell.readLong(String y:Bool 1)
+        Long toY=varf Dict.toCell.readLong(String y:Bool 1)
+        //棋盘行号向下递增。上滑复用右移动作，下滑复用左移动作。
+        Bool mirror=fun long.gt(var toY:var fromY)
+      }
+    }
+    varf Dict.node.insert(String sceneState:var motionState)
+    varf Dict.node.insert(String mirror:var mirror)
+    if{fun create.bool(var segmentTeleported)
+      varf Float.clock.addEqual(Float 0.08)
+    }
+    if{fun bool.not(var segmentTeleported)
+      varf Float.traveled.addEqual(Float 1)
+      Float travelEnd=act 1101.this.MotionTravelTime(var traveled:var distance:var travelProfile)
+      Float segmentTime=fun float.minus(var travelEnd:var travelClock)
+      varf Float.clock.addEqual(var segmentTime)
+      Float travelClock=fun create.float(var travelEnd)
+    }
+    Float end=fun create.float(var clock)
+    varf Dict.node.insert(String end:var end)
+    varf List.nodes.add(var node)
+    varf Float.cursor.addEqual(Float 1)
+    Bool looping=fun float.lt(var cursor:var pathCount)
+  }
+  if{fun float.lte(var phase:Float 0)
+    Float impact=fun create.float(var clock)
+  }
+  varf Float.phase.addEqual(Float 1)
+  Bool phaseLoop=fun float.lt(var phase:var phases)
+}
+Float travelEndTime=fun create.float(var clock)
+if{fun create.bool(var invalid)
+  Float clock=fun create.float(Float 0.28)
+}
+if{fun bool.not(var invalid)
+  if{fun bool.not(var failure)
+    varf Float.clock.addEqual(Float 0.08)
+  }
+  if{fun create.bool(var failure)
+    if{fun float.lte(var pathCount:Float 1)
+      Float clock=fun create.float(Float 0.28)
+    }
+  }
+}
+//失败动作最长 1.2 秒。超时会把前冲、撞击停顿和回程一起加快，避免玩家等太久。
+Float scale=fun create.float(Float 1)
+if{fun create.bool(var failure)
+  if{fun float.gt(var clock:Float 1.2)
+    Float scale=fun float.division(Float 1.2:var clock)
+  }
+}
+Float duration=fun float.multiply(var clock:var scale)
+varf Dict.timeline.insert(String nodes:var nodes)
+varf Dict.timeline.insert(String distance:var distance)
+varf Dict.timeline.insert(String travelEnd:var travelEndTime)
+varf Dict.timeline.insert(String impact:var impact)
+varf Dict.timeline.insert(String scale:var scale)
+varf Dict.timeline.insert(String duration:var duration)
+List effects=varf Dict.event.readList(String effects:Bool 1)
+List interactions=varf Dict.event.readList(String interactions:Bool 1)
+List cues=fun create.list()
+if{fun float.gt(var distance:Float 0)
+  Dict moveCue=fun create.dict()
+  String moveKind=fun create.string(String move)
+  Float moveTime=fun create.float(Float 0)
+  Dict movePayload=fun create.dict()
+  varf Dict.moveCue.insert(String kind:var moveKind)
+  varf Dict.moveCue.insert(String time:var moveTime)
+  varf Dict.moveCue.insert(String payload:var movePayload)
+  varf List.cues.add(var moveCue)
+}
+if{fun create.bool(var failure)
+  Dict damageCue=fun create.dict()
+  String damageKind=fun create.string(String damage)
+  Float damageTime=fun float.multiply(var impact:var scale)
+  Dict damagePayload=fun create.dict()
+  Long lifeAfter=varf Dict.event.readLong(String lifeAfter:Bool 1)
+  String reason=varf Dict.event.readString(String reason:Bool 1)
+  varf Dict.damagePayload.insert(String lifeAfter:var lifeAfter)
+  varf Dict.damagePayload.insert(String reason:var reason)
+  varf Dict.damageCue.insert(String kind:var damageKind)
+  varf Dict.damageCue.insert(String time:var damageTime)
+  varf Dict.damageCue.insert(String payload:var damagePayload)
+  varf List.cues.add(var damageCue)
+}
+Float source=fun create.float(Float 0)
+while{fun float.lt(var source:Float 2)
+  List entries=varf List.effects.ref()
+  String cueKind=fun create.string(String board)
+  if{fun float.gt(var source:Float 0)
+    List entries=varf List.interactions.ref()
+    String cueKind=fun create.string(String interaction)
+  }
+  Float entryCount=varf List.entries.count()
+  Float entryIndex=fun create.float(Float 0)
+  while{fun float.lt(var entryIndex:var entryCount)
+    Dict entry=varf List.entries.readDict(var entryIndex)
+    Float cueTime=act 1101.this.MotionEffectTime(var entry:var timeline)
+    if{fun float.gt(var source:Float 0)
+      Bool atImpact=varf Dict.entry.readBool(String impact:Bool 1)
+      if{fun create.bool(var atImpact)
+        Float cueTime=fun float.multiply(var impact:var scale)
+      }
+    }
+    Dict cue=fun create.dict()
+    String entryKind=fun create.string(var cueKind)
+    if{fun float.gt(var source:Float 0)
+      String layer=varf Dict.entry.readString(String layer:Bool 1)
+      if{fun string.equal(var layer:String unit)
+        String entryKind=fun create.string(String unitAction)
+      }
+    }
+    varf Dict.cue.insert(String kind:var entryKind)
+    varf Dict.cue.insert(String time:var cueTime)
+    varf Dict.cue.insert(String payload:var entry)
+    Float insertIndex=varf List.cues.count()
+    while{fun float.gt(var insertIndex:Float 0)
+      Float previousIndex=fun float.minus(var insertIndex:Float 1)
+      Dict previousCue=varf List.cues.readDict(var previousIndex)
+      Float previousTime=varf Dict.previousCue.readFloat(String time:Bool 1)
+      if{fun float.lte(var previousTime:var cueTime)
+        fun break()
+      }
+      Float insertIndex=fun create.float(var previousIndex)
+    }
+    varf List.cues.insert(var insertIndex:var cue)
+    varf Float.entryIndex.addEqual(Float 1)
+  }
+  varf Float.source.addEqual(Float 1)
+}
+varf Dict.timeline.insert(String cues:var cues)
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ead1b3ba-acd4-4d46-9c60-b72e540bf8d6",
+    "token": "227a6f03dbb40481d0b4d079f9c18f08814c878157b9699cdc82ad0e144c372b",
+    "snapshot": {
+      "head": "b3682daa7b46839e0580ea0127e50d8b563c19df",
+      "index": "7e212177b6459427c2a36ace226ec9f4683fbbb0",
+      "tree": "7e212177b6459427c2a36ace226ec9f4683fbbb0",
+      "parents": [
+        "b3682daa7b46839e0580ea0127e50d8b563c19df"
+      ]
+    },
+    "fingerprint": "93faf8eb9a72d198b84bf6be796278e44055bc1be07251a439ecb07b41b0d1a5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2bdc76718f5a206aa22e5bb569eb31d0a39fcefa1d4f2c860c41ac010aa2a83f",
+    "subjects": [
+      {
+        "id": "ead1b3ba-acd4-4d46-9c60-b72e540bf8d6",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "93faf8eb9a72d198b84bf6be796278e44055bc1be07251a439ecb07b41b0d1a5"
+      },
+      {
+        "id": "0241619e-5503-4099-b30b-3456be382f40",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "4400d605e7941cbd896778b7ec47a835c246bd42df3ad1e9503561f0897437c1"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"仅迁移原文、导航和追踪关系，符合上游工作区合同与参考配置的职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"Git blob 逐字保留与唯一解读分别保证原文和现行语义可追踪。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"设计场景切换真实 Git 树，并断言迁移前后正文、缩进和结尾空行一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ead1b3ba-acd4-4d46-9c60-b72e540bf8d6\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"93faf8eb9a72d198b84bf6be796278e44055bc1be07251a439ecb07b41b0d1a5\"\n}\n",
+  "recordedAt": "2026-12-14T13:07:42.868Z"
+}

@@ -1,0 +1,75 @@
+{
+  "ticket": {
+    "id": "aba08cfa-09a9-4759-9ed4-b2743b45e83f",
+    "token": "a34dedabb86e0bc2b11f4d09173bc80d9c08b136cbe37476a268cc554c9f5ae4",
+    "snapshot": {
+      "head": "123223ae6dbb164dde766c5c50fc19bd3aae89f1",
+      "index": "d4becddbdf122504206d6237da35e8d36952dfd7",
+      "tree": "d4becddbdf122504206d6237da35e8d36952dfd7",
+      "parents": [
+        "123223ae6dbb164dde766c5c50fc19bd3aae89f1"
+      ]
+    },
+    "fingerprint": "f6b5dfff7262c2f1505d1ccc30f5c58eed922a1fa4eed9c9b99aca2322e78f5c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6e9f61a46164698fe7f19deddcaadcc731cb075791bc3c18d05d2feaa7d6aeb7",
+    "subjects": [
+      {
+        "id": "aba08cfa-09a9-4759-9ed4-b2743b45e83f",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "f6b5dfff7262c2f1505d1ccc30f5c58eed922a1fa4eed9c9b99aca2322e78f5c"
+      },
+      {
+        "id": "18b694ac-74a6-4422-99d0-8ccb08ede19a",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d8d76546f03f2b5bd92bc9f04c4be1b099438b1173bf4ae6c9f8609de0da36ac"
+      },
+      {
+        "id": "1f7c2e82-5177-4499-8674-fb6c915b998a",
+        "type": "source",
+        "relation": "implements",
+        "hash": "dcc79b51bfb23404562346ee027b9e0dfe42ee01e7429b3c131554b3c493635e"
+      },
+      {
+        "id": "5fc3342a-af52-4c61-885b-94ab63fe9e0b",
+        "type": "source",
+        "relation": "implements",
+        "hash": "6be89e05ac09f269a81f0b110466c98d92bfdd381b91f1fabfe1fd9a963db6f0"
+      },
+      {
+        "id": "71d63ec0-cd93-4323-a29b-164eefbab281",
+        "type": "source",
+        "relation": "implements",
+        "hash": "4de01f1db2e6b3504cab34c1d80e66748b10f089e41bea2fca42e5191a790a93"
+      },
+      {
+        "id": "aa601cf5-83a5-4b3d-981e-b6dd5ec13451",
+        "type": "source",
+        "relation": "implements",
+        "hash": "e972028e9d2ea7230cd0f0b599083fd4191a6f32b8194099b1d8724856835f19"
+      },
+      {
+        "id": "d83dbfc1-56f1-4277-9f73-9f83ff4a3729",
+        "type": "source",
+        "relation": "implements",
+        "hash": "3a9bf95e265377ba6da0d51d57da49ae2a46b85d9e5faa24662adcef4783e8d1"
+      },
+      {
+        "id": "dabe45c5-7597-497b-b1b1-973328cea438",
+        "type": "source",
+        "relation": "implements",
+        "hash": "6567589f6d52aedd43041365877a2e4799f428049a4db0bd8e4a26ea93b4a1e4"
+      },
+      {
+        "id": "e680cffb-7f0b-4ea0-bf4f-e9948eeaf858",
+        "type": "source",
+        "relation": "implements",
+        "hash": "f470a992909c14edb91eef2d257f483815e955df81199a57ad19094e22c99ad8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整解读承接八条原文的生成能力、旧版对齐、授权差异、编译及渲染信息量，本次目录合并与压缩边界均有对应。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从用户 Agent 需要规则信息和支持文件须独立编译推出自包含声明加注释摘录，目录合并标为授权选择，构建期编入文本标为实现选择。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"旧版对照、空工程类型检查、实际产物树和发行 Host 参考全文比较测试通过，文件路径及生命周期要求可在下游设计和源码核对。\"\n    }\n  },\n  \"agent\": \"Codex\",\n  \"schema\": 2,\n  \"need\": \"aba08cfa-09a9-4759-9ed4-b2743b45e83f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f6b5dfff7262c2f1505d1ccc30f5c58eed922a1fa4eed9c9b99aca2322e78f5c\"\n}\n",
+  "recordedAt": "2026-12-11T12:53:46.387Z"
+}

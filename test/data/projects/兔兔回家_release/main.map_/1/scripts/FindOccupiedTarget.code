@@ -1,0 +1,29 @@
+begincodeV2
+private:1
+name:FindOccupiedTarget
+params:List targets,Long targetId,Long x,Long y
+return:Long index
+lines:
+Long index=fun create.long(Long -1)
+Long cursor=fun create.long(Long 0)
+Float countFloat=varf List.targets.count()
+Long count=varf Float.countFloat.toLong()
+Bool looping=fun long.lt(var cursor:var count)
+while{fun create.bool(var looping)
+  if{fun long.notEqual(var cursor:var targetId)
+    Float candidateIndex=varf Long.cursor.toFloat()
+    Dict candidate=varf List.targets.readDict(var candidateIndex)
+    List position=varf Dict.candidate.readList(String pos:Bool 1)
+    Long candidateX=varf List.position.readLong(Float 0)
+    Long candidateY=varf List.position.readLong(Float 1)
+    if{fun long.equal(var candidateX:var x)
+      if{fun long.equal(var candidateY:var y)
+        Long index=fun create.long(var cursor)
+        fun break()
+      }
+    }
+  }
+  varf Long.cursor.addEqual(Long 1)
+  Bool looping=fun long.lt(var cursor:var count)
+}
+endcode

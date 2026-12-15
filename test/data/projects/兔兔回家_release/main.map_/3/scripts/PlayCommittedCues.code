@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:PlayCommittedCues
+params:List cues,Float fromIndex
+lines:
+Float count=varf List.cues.count()
+Float index=fun create.float(var fromIndex)
+while{fun float.lt(var index:var count)
+  Dict cue=varf List.cues.readDict(var index)
+  act 1101.this.PlaySceneAudio(var cue:String live:Bool 1)
+  varf Float.index.addEqual(Float 1)
+}
+endcode

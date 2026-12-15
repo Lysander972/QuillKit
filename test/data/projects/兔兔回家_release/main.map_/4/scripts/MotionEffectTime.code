@@ -1,0 +1,21 @@
+begincodeV2
+name:MotionEffectTime
+params:Dict effect,Dict timeline
+return:Float offset
+lines:
+Float offset=fun create.float(Float 0)
+List nodes=varf Dict.timeline.readList(String nodes:Bool 1)
+Float count=varf List.nodes.count()
+Float effectAt=varf Dict.effect.readFloat(String at:Bool 1)
+if{fun float.gt(var count:Float 0)
+  if{fun float.gt(var effectAt:Float 0)
+    Float index=fun float.minus(var effectAt:Float 1)
+    Float last=fun float.minus(var count:Float 1)
+    Float index=fun float.min(var index:var last)
+    Dict node=varf List.nodes.readDict(var index)
+    Float end=varf Dict.node.readFloat(String end:Bool 1)
+    Float scale=varf Dict.timeline.readFloat(String scale:Bool 1)
+    Float offset=fun float.multiply(var end:var scale)
+  }
+}
+endcode

@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:RequestRevive
+lines:
+Bool allowed=act 1101.this.IsLevelAvailable()
+if{fun create.bool(var allowed)
+  Bool started=act 1101./logical.BeginRevive()
+  if{fun create.bool(var started)
+    act 1101.this.BeginOperation(String revive_ad)
+    fun map.showRewardAD(String OnReviveReward:String level_revive)
+  }
+}
+endcode

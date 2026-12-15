@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "47e7da68-5f23-40e4-95a6-dec6b3d67a36",
+    "token": "2557e0233655ee5acf62391cba2da0e18a948686fda59d4a6bc79cab515d9bcf",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "90b58607b016184d3f8b33dff13ef7fcda5be0e3be0be2cbdd6dc6a134795b0b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e6c6e2f984ce23f0b8050b47badd1c380c6062d45915ea78a648295da85b13ed",
+    "subjects": [
+      {
+        "id": "47e7da68-5f23-40e4-95a6-dec6b3d67a36",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "90b58607b016184d3f8b33dff13ef7fcda5be0e3be0be2cbdd6dc6a134795b0b"
+      },
+      {
+        "id": "44c184ca-c9b5-49a1-b5b5-da4d8c126480",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "86f9e65efa7b78a0795219b5a3b01a04e4aaea09931e44de52c69fe4b6f72544"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同一文字后端负责字号、样式、测量和绘制，Label 与 TextPro 保持各自参数语义。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"偏移分轴处理，百分比字距按实际字号换算，使用父布局给出的矩形。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CpuCanvasNodes 的 textParagraphs、fitText 和 labelShadows 由节点绘制类承担，场景对照相同内容在两种字号与控件下的像素跨度。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"47e7da68-5f23-40e4-95a6-dec6b3d67a36\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"90b58607b016184d3f8b33dff13ef7fcda5be0e3be0be2cbdd6dc6a134795b0b\"\n}\n",
+  "recordedAt": "2026-12-13T17:35:28.464Z"
+}

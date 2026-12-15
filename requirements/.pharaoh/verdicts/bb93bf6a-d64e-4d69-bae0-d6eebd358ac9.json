@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "范围贴合设计中由 Preview 组装实际资源、只读工程实体、调用共享 renderer 和交付首帧的边界。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "资源和颜色由实体快照给出，预览以同次基准为缓存依据，向 Host 返回绘制结果以供订阅和发布。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "CanvasPreview 的 prepare 与 renderPrepared 均由真实 Host 使用。新场景解码首帧并检查等指纹短路，现有纹理回归检查 PNG 像素和实际资源基准。"
+    }
+  },
+  "schema": 2,
+  "need": "bb93bf6a-d64e-4d69-bae0-d6eebd358ac9",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "c8abfa268becd5efe53dfcb83648bd64cfccd3b1de85b463164b18c8d1dbf205"
+}

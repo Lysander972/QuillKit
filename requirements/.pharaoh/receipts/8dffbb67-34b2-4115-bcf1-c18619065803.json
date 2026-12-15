@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8dffbb67-34b2-4115-bcf1-c18619065803",
+    "token": "e4ec58efea66d39444c650faa61f1f21c510d8087416a1679098ed0f3b38a4da",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c8293ac44b545f1c4e62e013125f8a58e3365d4d",
+      "tree": "c8293ac44b545f1c4e62e013125f8a58e3365d4d",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "51b5deab51d52aaf6b285d0b1b9766f89e6b38df2a890cbde2c8cb570bf5efd8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3c39888284d9ea467d625e34d4a284247fef98700c411516b2daa12ad6fe5708",
+    "subjects": [
+      {
+        "id": "8dffbb67-34b2-4115-bcf1-c18619065803",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "51b5deab51d52aaf6b285d0b1b9766f89e6b38df2a890cbde2c8cb570bf5efd8"
+      },
+      {
+        "id": "6be05692-18ba-4f2e-8d90-590fe5759ec9",
+        "type": "source",
+        "relation": "implements",
+        "hash": "258c0e9e87d32ef9ff02c59b8eaefed8ddf8b7bd443f8ebc1ed4e5557144bee5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求原生自洽、禁止旁路补丁并做缓存优化。解读按这三项展开，CI 范围交给决策。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"出发点、禁止旁路和工具选型边界都回到上游。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"禁止旁路、原生缓存和提效都能对照上游。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8dffbb67-34b2-4115-bcf1-c18619065803\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"51b5deab51d52aaf6b285d0b1b9766f89e6b38df2a890cbde2c8cb570bf5efd8\"\n}\n",
+  "recordedAt": "2026-12-06T17:23:40.020Z"
+}

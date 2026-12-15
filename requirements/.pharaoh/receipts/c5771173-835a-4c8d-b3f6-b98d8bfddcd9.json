@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "c5771173-835a-4c8d-b3f6-b98d8bfddcd9",
+    "token": "f55a7bb9005289e4461f23f25363cda1297a1fca1f5124341cd3b416b9458d6a",
+    "snapshot": {
+      "head": "34a27e3be4d5e3240e8ec06e48896eb9d3533814",
+      "index": "ad1f7b0bf6a24ae7be5a4926494cb8b77a0054d1",
+      "tree": "ad1f7b0bf6a24ae7be5a4926494cb8b77a0054d1",
+      "parents": [
+        "34a27e3be4d5e3240e8ec06e48896eb9d3533814",
+        "19746d3ab14464ccfc42c7a6a0abeb1ea44d4b8c"
+      ]
+    },
+    "fingerprint": "8f98a17c0d9f8f3863c687063418e9a4fa4cef8a6a5292a7f6b889a2ac7a91c8",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b3a39eee203abcc855d9fa63ab056cb398f9b8c5e8b25c6e163e107b498a0545",
+    "subjects": [
+      {
+        "id": "c5771173-835a-4c8d-b3f6-b98d8bfddcd9",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "8f98a17c0d9f8f3863c687063418e9a4fa4cef8a6a5292a7f6b889a2ac7a91c8"
+      },
+      {
+        "id": "8232ccd1-7cde-4d62-858d-184de5a5cdc8",
+        "type": "design",
+        "relation": "implements",
+        "hash": "155cfc37974dd1a8c79429c3ffc9bb0ee38e534a3173706910b1511efe099e89"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"工作区单一调度、实体基准及展示订阅所有权与组件设计一致；Views 的 Canvas 声明和参考路径与现役发布相符。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从同批语义与源快照生成参考、位置与类型，发行宿主只交付运行输入。删除渲染源码副本后，共享布局规则仍由同一 CPU 渲染器执行。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ProjectViews 使用 CanvasTypesReference 发布节点声明并复用现有整树交付，真实派生产物和 VSIX 验证均通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c5771173-835a-4c8d-b3f6-b98d8bfddcd9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8f98a17c0d9f8f3863c687063418e9a4fa4cef8a6a5292a7f6b889a2ac7a91c8\"\n}\n",
+  "recordedAt": "2026-12-11T10:27:01.259Z"
+}

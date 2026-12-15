@@ -1,0 +1,16 @@
+model {
+  extend toolkit.foundation {
+    failures = container '结构化异常' {
+      #common
+      description '提供项目受检异常共同父类、具名派生类型、可区分的错误代码、结构化上下文和原始原因，不负责业务分支或展示。'
+      metadata {
+        sourcePath 'src/toolkit/foundation/failures'
+        boundedContext 'foundation'
+        domainLayer 'shared'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/foundation/failures/*.ts']
+      }
+    }
+  }
+}

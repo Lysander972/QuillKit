@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0d1ec9a7-6782-43de-bbbb-93a722eb7491",
+    "token": "51ea7f832578f9706a4ee96361c8fd258e71ac813db553e7794004ea897b3ad8",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "60932557bb808e5319903e9d477115a73486c213721a6dd380021c79d4a971f1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "64b3328bb280365004832675d83f9f8809cfab55760d6fa3536a5c9ac9a21f1e",
+    "subjects": [
+      {
+        "id": "0d1ec9a7-6782-43de-bbbb-93a722eb7491",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "60932557bb808e5319903e9d477115a73486c213721a6dd380021c79d4a971f1"
+      },
+      {
+        "id": "6928afbf-188b-4683-b953-732ac004c2e1",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d6f6afaf773ae608082a8ab59a7d34dadbe59ab5ea5f4c87f172a643cac4e940"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"GitHub、README 与扩展共享正式图，侧栏单色版保留相同轮廓。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"由发现到安装后的识别需求推导复用，配色与格式归入设计选择。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"QuillKit 首页和扩展清单均引用 quillkit.png，单色 SVG 使用相同的羽毛和对话框。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0d1ec9a7-6782-43de-bbbb-93a722eb7491\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"60932557bb808e5319903e9d477115a73486c213721a6dd380021c79d4a971f1\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.764Z"
+}

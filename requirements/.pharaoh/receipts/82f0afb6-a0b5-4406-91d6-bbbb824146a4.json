@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "82f0afb6-a0b5-4406-91d6-bbbb824146a4",
+    "token": "8e726dce43e702f0fe4c0aeafbc39e61b20d6be7e9cb400f9002ed6c1653851c",
+    "snapshot": {
+      "head": "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9",
+      "index": "76715d90e98634af15babbce8081a9934823b241",
+      "tree": "76715d90e98634af15babbce8081a9934823b241",
+      "parents": [
+        "d809035c71f7bf69aa0428ffca6385f3e6ecb6f9"
+      ]
+    },
+    "fingerprint": "484072b9e71d0494adee009787c51374b686895161720888926d44f6f4befaaa",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "bf5fdc7c6e2057e385cf87663e7b1ab00936374ef7887e6eb8ec9f11bb3ad4de",
+    "subjects": [
+      {
+        "id": "82f0afb6-a0b5-4406-91d6-bbbb824146a4",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "484072b9e71d0494adee009787c51374b686895161720888926d44f6f4befaaa"
+      },
+      {
+        "id": "b6dd65cf-1079-4b8d-ac96-db60a4554d15",
+        "type": "design",
+        "relation": "implements",
+        "hash": "06b9bcfb9df554b3bb7482f78a00531a8d97a8e0a39ece78981f676fca20a416"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"与直接上游目标、范围及验收一致：实现陈述与 SDK 合同一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"推导与结论可回溯，设计选择与用户要求区分明确\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"主张可由正文、Gherkin 或测试声明核对\",\n      \"suggestion\": \"点名 SDK 投影测试文件。\"\n    }\n  },\n  \"summary\": \"实现陈述与 SDK 合同一致。\",\n  \"agent\": \"cursor-subagent\",\n  \"model\": \"composer-2.5\",\n  \"schema\": 2,\n  \"need\": \"82f0afb6-a0b5-4406-91d6-bbbb824146a4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"484072b9e71d0494adee009787c51374b686895161720888926d44f6f4befaaa\"\n}\n",
+  "recordedAt": "2026-12-07T21:56:15.472Z"
+}

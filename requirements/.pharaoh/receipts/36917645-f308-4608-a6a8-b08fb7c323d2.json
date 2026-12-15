@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "36917645-f308-4608-a6a8-b08fb7c323d2",
+    "token": "43ea9ff26f40074d509fb4009245d4cd1d66c1a62bfc40f1a89f26069c0e434e",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "f72bbe52df396a08414c0eea355de2b879f078ca30d566e1795dc514016f4bec",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "837c12c8fa40854e041b068ab7e46d608dc9e95ac6d93cb08b8b6ce1c2439a07",
+    "subjects": [
+      {
+        "id": "36917645-f308-4608-a6a8-b08fb7c323d2",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "f72bbe52df396a08414c0eea355de2b879f078ca30d566e1795dc514016f4bec"
+      },
+      {
+        "id": "38e5e8f5-39d9-4bca-913a-50315b395c62",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "92be8397423ac424ab64e57a8bef6c332ab2a00cd3d94df2ab25eae41b21d70c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证阈值与上游 SonarJS 15 分基线合同一致\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"明确 15 通过 16 失败及存量降分回归场景\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"cognitive_complexity.test.ts 使用真实 SonarJS 规则断言\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"36917645-f308-4608-a6a8-b08fb7c323d2\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f72bbe52df396a08414c0eea355de2b879f078ca30d566e1795dc514016f4bec\"\n}\n",
+  "recordedAt": "2026-12-07T20:29:04.550Z"
+}

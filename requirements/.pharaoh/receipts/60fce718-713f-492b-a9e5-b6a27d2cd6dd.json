@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "60fce718-713f-492b-a9e5-b6a27d2cd6dd",
+    "token": "5b6ecb2ef959967fba2acfad414d2c12c7bf3df2d8285950961665c43ad592d8",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "1a35637a626710f69eb2228c46007491816c61fccb5af53d346ce46556c96f44",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "ec6baffda55fcfd836e1652e0b2c0e63c6aa59bf5703d05fa85ad71978899c6e",
+    "subjects": [
+      {
+        "id": "60fce718-713f-492b-a9e5-b6a27d2cd6dd",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "1a35637a626710f69eb2228c46007491816c61fccb5af53d346ce46556c96f44"
+      },
+      {
+        "id": "431b6175-ad76-4577-8437-482f9e5685d5",
+        "type": "source",
+        "relation": "implements",
+        "hash": "53c05ac89d6dbcd0555490584589b94ed85acf3b902b43ba38ab2160bbd8bd88"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求验证独立 Canvas 和新版 Curve 等类型的视图读写。解读覆盖真实二进制往返和脚本类型读写。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"验收形态与实现选型分开，常量映射交给下游。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"独立 Canvas、Curve 和其他新类型都能对照上游。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"60fce718-713f-492b-a9e5-b6a27d2cd6dd\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1a35637a626710f69eb2228c46007491816c61fccb5af53d346ce46556c96f44\"\n}\n",
+  "recordedAt": "2026-12-06T17:21:26.002Z"
+}

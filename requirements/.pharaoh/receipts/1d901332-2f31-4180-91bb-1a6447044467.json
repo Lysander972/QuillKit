@@ -1,0 +1,57 @@
+{
+  "ticket": {
+    "id": "1d901332-2f31-4180-91bb-1a6447044467",
+    "token": "c0ece3c1696af2e9f3e03bf63ce7ec67f179ec469f2a570f8b33b07087e30577",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "b547a57b6fa25010e795d728067df2c5cf816444240f273014f53399df3302df",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b9b5f9968dbcb8dadf3e7fc8e6b64729c3001e861989a76bdfb0d3d5eeb702b8",
+    "subjects": [
+      {
+        "id": "1d901332-2f31-4180-91bb-1a6447044467",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "b547a57b6fa25010e795d728067df2c5cf816444240f273014f53399df3302df"
+      },
+      {
+        "id": "4dbce6e8-5b80-49cc-a907-3fa8119f5ec6",
+        "type": "source",
+        "relation": "implements",
+        "hash": "709afd429ba3b3a433b2d1c8389f7ffce799dc8d7a67dcdec21888ab7956624d"
+      },
+      {
+        "id": "629f867d-f33f-4583-a9e4-1a8518b16047",
+        "type": "source",
+        "relation": "implements",
+        "hash": "40a4cd17b017e87c7d03dcbdf35486618426ff48a896912896fb6fdf80c8c244"
+      },
+      {
+        "id": "7166508c-6f47-49f0-b4c2-32479d410390",
+        "type": "source",
+        "relation": "implements",
+        "hash": "b0e3993ed289f5cb7529503b7f6197e78956a8789884b2c5c3233fe53a123714"
+      },
+      {
+        "id": "8d4678e8-279a-4023-be20-45d48a883761",
+        "type": "source",
+        "relation": "implements",
+        "hash": "2fd6a8aeec568a2550bfa03527497c72ec3d468c2bd2e81c4c3dfd4002408199"
+      },
+      {
+        "id": "a6701359-1f3e-4f46-958b-ad338c2c5a87",
+        "type": "source",
+        "relation": "implements",
+        "hash": "59f006251fe1402cdddccabfb191387089d44cb72af1f37d9d4a77c15295cc0c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Git 两侧独立版本、Spine 行为回归、持续播放与首帧拆分、LSP-only 语法与一键配置范围均逐项对应各 source 原文，无遗漏或偷换。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"由修订字节与工作区路径定位推导出 Git diff 合同；播放验收从像素推进串联恢复预览体验条目，设计选择与用户要求区分明确。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"解读正文引用的 VSIX 夹具与三帧像素观察、UTF-16 token 与取消验收在 vscode-frontend 验证层可定位。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1d901332-2f31-4180-91bb-1a6447044467\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b547a57b6fa25010e795d728067df2c5cf816444240f273014f53399df3302df\"\n}\n",
+  "recordedAt": "2026-12-07T19:45:53.878Z"
+}

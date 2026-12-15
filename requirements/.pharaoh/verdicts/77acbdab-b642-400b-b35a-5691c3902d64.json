@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留全量实测、必要工作解释、消除冗余和环境自愈四项要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从同一输入的重复解析、进程启动与安装震荡推导优化位置，具体实现交给已有设计。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "RequirementsSphinx 与 requirements/pyproject.toml 的实际改动分别对应解析复用和依赖组选中一致。"
+    }
+  },
+  "schema": 2,
+  "need": "77acbdab-b642-400b-b35a-5691c3902d64",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "fc36a9bed210dd21e3b213130f5bcbe1d8666e2010a17c71e110eef048ab5e03"
+}

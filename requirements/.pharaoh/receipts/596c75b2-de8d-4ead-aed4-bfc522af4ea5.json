@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "596c75b2-de8d-4ead-aed4-bfc522af4ea5",
+    "token": "4f56e9680f3fa7420ec897f847e0dfcf2485a9ff6908db743c1d7e6a9112d48d",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "06148ad99f489c0a301a547f94479dd22b5a52ab",
+      "tree": "06148ad99f489c0a301a547f94479dd22b5a52ab",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "a6c0fd5032481293f905151cac0a948ca6a4bbbd4c45a2e9411921efe63fdf4d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "45b82426e65a8e5b7db1fc5ea07b5e2dd5790fcf7500945876a7c03210730d2c",
+    "subjects": [
+      {
+        "id": "596c75b2-de8d-4ead-aed4-bfc522af4ea5",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "a6c0fd5032481293f905151cac0a948ca6a4bbbd4c45a2e9411921efe63fdf4d"
+      },
+      {
+        "id": "9b8dcbaa-37be-44cd-aab3-5ff7d85363fc",
+        "type": "design",
+        "relation": "implements",
+        "hash": "228542eadec5798d6f04c6e211c7280cf2c625d37b2c02f687fe77ded3938e9e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现描述保持上游要求的四类测试文件和根 ESLint 入口。真实文件行为由独占工作区承担，替身和目标风险由绑定分析报告。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"TypedCheck 将 BDD 与支持文件交给同一次 lint，CodebaseConfiguration 按文件范围加载统一的 TestFileIsolation 规则。新增扫描复用原 TypeScript Program 和 ESLint 缓存。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式 lint 完成测试文件扫描，BDD 路径上的 fs 别名写入场景在指定行报错。并发选项和套件级共享目录的两个失败用例也通过。\"\n    }\n  },\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"596c75b2-de8d-4ead-aed4-bfc522af4ea5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a6c0fd5032481293f905151cac0a948ca6a4bbbd4c45a2e9411921efe63fdf4d\"\n}\n",
+  "recordedAt": "2026-12-13T13:32:52.230Z"
+}

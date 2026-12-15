@@ -1,0 +1,67 @@
+{
+  "ignoreDependencies": ["@appthreat/atom-parsetools", "gitnexus"],
+  "workspaces": {
+    ".": {
+      "entry": [
+        "test/modules/**/*.{test,spec}.{ts,tsx}",
+        "test/bdd/tooling/RequirementsBddRunner.ts"
+      ],
+      "project": [
+        "tools/**/*.ts",
+        "test/modules/**/*.{ts,tsx}",
+        "test/bdd/**/*.ts",
+        "test/support/*.ts"
+      ],
+      "vitest": {
+        "config": ["vitest.config.mjs"]
+      },
+      "stryker": {
+        "config": ["test/stryker.config.mjs"]
+      },
+      "vite": {
+        "config": ["src/frontend/ui/vite.config.mjs", "src/preview/site/vite.config.mjs"]
+      }
+    },
+    "src/frontend": {
+      "entry": ["plugin/extension.ts", "ui/main.tsx", "ui/CanvasPreviewPlayer.ts"],
+      "project": ["host/*.ts", "host_client/*.ts", "plugin/*.ts", "language/*.ts", "ui/*.{ts,tsx}"]
+    },
+    "src/toolkit": {
+      "entry": ["workspace/compute/ComputeWorker.ts", "canvas/render/CanvasViewSchema.ts"],
+      "project": ["**/*.ts"]
+    },
+    "src/mcp": {
+      "entry": [],
+      "project": ["*.ts"]
+    },
+    "src/pi_plugin": {
+      "entry": [],
+      "project": ["*.ts"]
+    },
+    "src/preview": {
+      "entry": [
+        "build/main.ts",
+        "build/assets.ts",
+        "site/main.tsx",
+        "storybook/*.ts",
+        "storybook/*.stories.tsx"
+      ],
+      "project": ["**/*.{ts,tsx}"],
+      "storybook": {
+        "config": ["storybook/main.ts"],
+        "entry": ["storybook/preview.ts", "storybook/*.stories.tsx"]
+      }
+    }
+  },
+  "include": [
+    "dependencies",
+    "unlisted",
+    "files",
+    "exports",
+    "types",
+    "enumMembers",
+    "namespaceMembers",
+    "duplicates",
+    "unresolved"
+  ]
+}

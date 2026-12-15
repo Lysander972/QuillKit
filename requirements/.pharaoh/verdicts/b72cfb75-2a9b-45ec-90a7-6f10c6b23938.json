@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "WorkspaceMaintenance 统一形成变更意图，投影中的实体事务和资格判定与设计一致。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "CanvasCorpusFixtures 在用例作用域提供工作副本，正常和异常路径释放。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "真实自愈验证孤立项从副本清除，原始样本逐字节保持，副本在离开作用域后释放。"
+    }
+  },
+  "schema": 2,
+  "need": "b72cfb75-2a9b-45ec-90a7-6f10c6b23938",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "3ce8f625cf6aa80369aa697d1042e093d0c5ac8ba31d69e1e676811078672588"
+}

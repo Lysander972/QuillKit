@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "Spine 包名/GUID、skinIndex/动画采样、Medium 字体、Mesh UV、图片描边 X/阴影 XY 均覆盖用户 Spine/字体原文与工程回归来源。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "从游戏保存与绘制行为分别推导字段与预览规则，新版 CPU 同步同一游戏规则。",
+      "suggestion": "明确「纤细字体」与 Medium 统一字体的验收指针（测试或样本工程）。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张工程 RGBA 回归；兔兔回家_release 扩展范围在来源层，验证条目应承接。",
+      "suggestion": "链接含 Spine 的工程回归 verification need。"
+    }
+  },
+  "summary": "Spine/字体解读与用户来源一致，工程扩展待验证条承接。",
+  "schema": 2,
+  "need": "07271daa-1862-41d0-8647-dafd26bde83a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f79dd84c7889f58d5ccd8d8d956004456c5aee1e47c52bf23cb8d57073ee033e"
+}

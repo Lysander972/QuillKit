@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "原文完整保留七项约束，正文只摘录持续有效的规则范围。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "来源条目区分用户要求与后续设计，未扩张授权。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正文可逐项回查当前会话原话。"
+    }
+  },
+  "schema": 2,
+  "need": "23174907-4e41-4085-bf99-8480ef55051c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "094061b37832652e177d44a19a55da845f17886f2119c0972540a99a3217d502"
+}

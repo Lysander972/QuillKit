@@ -1,0 +1,24 @@
+model {
+  mcp = system 'MCP 协议接入' {
+    #build
+    description '提供协议工具与传输接入；领域操作经 Host，不直接访问工程文件。预览消费 Host 的 PNG，资产结果消费任务交付的已校验原图及实际 MIME，协议边界编码原生图像内容。'
+    metadata { files ['src/mcp/package.json'] }
+    logic = container '工具合同与 HTTP 接入' {
+      #common
+      description '回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。'
+      metadata {
+        sourcePath 'src/mcp'
+        boundedContext 'integration'
+        domainLayer 'presentation'
+        resource ['workspace', '回环 HTTP 服务停止信号', '终止工作区的在途协议请求', '关闭监听时取消并释放']
+        directLifecycle 'workspace'
+        aggregateLifecycle 'workspace'
+        files ['src/mcp/*.ts']
+      }
+      exposure = container '工具发布规则' {
+        description '按端点的调用方逐项选择已接通的工具。标准 MCP 提供派生视图补丁，共用的具名业务按清单交付。官方 SDK 根据同一注册集合枚举和分派调用。'
+        metadata { methods ['src/mcp/McpToolProtocol.ts#McpToolProtocol.register'] }
+      }
+    }
+  }
+}

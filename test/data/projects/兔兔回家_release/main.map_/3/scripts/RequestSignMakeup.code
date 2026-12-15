@@ -1,0 +1,20 @@
+begincodeV2
+name:RequestSignMakeup
+lines:
+act 1101.this.PlayButtonAudio()
+Bool allowed=act 1101.this.CanUseSignPanel()
+if{fun create.bool(var allowed)
+  =act 1101.this.UpdateTaskDay()
+  String missingDate=act 1101.this.FindMissingSign()
+  Bool hasTarget=fun string.notEqual(var missingDate:String )
+  if{fun create.bool(var hasTarget)
+    Bool cancelled=fun create.bool(Bool 0)
+    varf Dict.pending_makeup.insert(String date:var missingDate)
+    varf Dict.pending_makeup.insert(String cancelled:var cancelled)
+  }
+  act 1101.this.RefreshSignIn()
+  if{fun create.bool(var hasTarget)
+    fun map.showRewardAD(String FinishSignMakeup:String sign_makeup)
+  }
+}
+endcode

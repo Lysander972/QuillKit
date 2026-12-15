@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "cd4e6716-fde8-4df8-9e63-59a13bb9d147",
+    "token": "22b801b65aff2a39b8850aca63028f5e8441ac46647706b61e0953e5097cdfaa",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "be9a8f7ecff6b65939141f2bb393298083aa3d35377d829ee5a712eed265ce2a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b437626bcfc2db1f15f744dfb84b41c0e667e211446b8ea925e8175f042c0dd1",
+    "subjects": [
+      {
+        "id": "cd4e6716-fde8-4df8-9e63-59a13bb9d147",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "be9a8f7ecff6b65939141f2bb393298083aa3d35377d829ee5a712eed265ce2a"
+      },
+      {
+        "id": "b09b358a-8bde-4b30-a0ae-602e63619a83",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "220218b6393d578e6940e3bb5099b771d44fdee00004c6b7b24803f0794512a2"
+      },
+      {
+        "id": "d1bb050f-f503-44fc-a302-78b4da875944",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "647314ad772a6b1c08359dcc0bc0c9aa2865d4c712fde2994269e48601a1a71e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"按调用方选择发布范围，候选在一次调用中完成，结果和取消路径对应两个直接依据。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"Host 已持有实体和渲染能力，复用候选避免草稿分歧，日志通过原生文件读取，HTTP 会话关联请求和终态。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"McpToolProtocol 按发布表登记，QuillKit 技能指向 Player.log，Pi 原生工具与回环查询的实测结果符合分工。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"cd4e6716-fde8-4df8-9e63-59a13bb9d147\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"be9a8f7ecff6b65939141f2bb393298083aa3d35377d829ee5a712eed265ce2a\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.835Z"
+}

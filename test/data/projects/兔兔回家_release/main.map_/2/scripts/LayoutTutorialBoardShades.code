@@ -1,0 +1,30 @@
+begincodeV2
+private:1
+name:LayoutTutorialBoardShades
+params:Dict metrics
+lines:
+UIRect shades=varf Canvas.level_canvas.readUIRect(String GameRoot/BoardArea/TutorialShades)
+Vector3 size=varf UIRect.shades.getSize()
+Float width=varf Vector3.size.x()
+Float height=varf Vector3.size.y()
+Vector3 gridSize=varf Dict.metrics.readVector3(String gridSize:Bool 1)
+Float scale=varf Dict.metrics.readFloat(String scale:Bool 1)
+Float gridWidth=varf Vector3.gridSize.x()
+Float gridHeight=varf Vector3.gridSize.y()
+Float gridWidth=fun float.multiply(var gridWidth:var scale)
+Float gridHeight=fun float.multiply(var gridHeight:var scale)
+Float sideWidth=fun float.minus(var width:var gridWidth)
+Float sideWidth=fun float.multiply(var sideWidth:Float 0.5)
+Float bandHeight=fun float.minus(var height:var gridHeight)
+Float bandHeight=fun float.multiply(var bandHeight:Float 0.5)
+Vector3 bandSize=fun creatVariable.Vector3(var width:var bandHeight:Float 1)
+Vector3 sideSize=fun creatVariable.Vector3(var sideWidth:var gridHeight:Float 1)
+UIRect above=varf UIRect.shades.getSonUIRect(String Above)
+UIRect below=varf UIRect.shades.getSonUIRect(String Below)
+UIRect left=varf UIRect.shades.getSonUIRect(String Left)
+UIRect right=varf UIRect.shades.getSonUIRect(String Right)
+varf UIRect.above.size(var bandSize)
+varf UIRect.below.size(var bandSize)
+varf UIRect.left.size(var sideSize)
+varf UIRect.right.size(var sideSize)
+endcode

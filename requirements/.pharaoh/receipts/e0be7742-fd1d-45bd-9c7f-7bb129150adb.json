@@ -1,0 +1,45 @@
+{
+  "ticket": {
+    "id": "e0be7742-fd1d-45bd-9c7f-7bb129150adb",
+    "token": "0aab2478bda0a18271913246a74763156ecbbbbf6570374bb8f77c2f552900a6",
+    "snapshot": {
+      "head": "ffa9d634ead470c2a6f9fa89aeb88f98df535b01",
+      "index": "9ba2ef2307501f02ae93546f9a92b995be58bfdc",
+      "tree": "9ba2ef2307501f02ae93546f9a92b995be58bfdc",
+      "parents": [
+        "ffa9d634ead470c2a6f9fa89aeb88f98df535b01"
+      ]
+    },
+    "fingerprint": "0f8a2734d0b8a05f7fd6a4ae7ee688816e3f60339ada63506d148122c5347562",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3e6b6fd8696830c12a707fa1215ee965d9f1a60314198a7adab7dcff6269bdf8",
+    "subjects": [
+      {
+        "id": "e0be7742-fd1d-45bd-9c7f-7bb129150adb",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "0f8a2734d0b8a05f7fd6a4ae7ee688816e3f60339ada63506d148122c5347562"
+      },
+      {
+        "id": "4c578e4c-4427-4455-bc1d-5a42cfb515fe",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "e14c8c13834bc4cfa966178772fe5d4328f0b8f3d1ba96312f66d751d35f68a3"
+      },
+      {
+        "id": "4e2602b0-8ba5-438e-ac9a-e0387938a39f",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "6ac3e36a2d4b8e4cad6864d96095533814ce7d3088d4f22b0b5a283dccd1f66a"
+      },
+      {
+        "id": "ac284ea6-39ad-4231-a09c-fbedf8a1d6bf",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "5a383a94ba1f1d4d3b1c5c4056ee79182130294124a7e1e32c1da3abab9b2935"
+      }
+    ]
+  },
+  "verdict": "{\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"summary\": \"保留原子领取、严格登记与同树证明边界。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"直接落实三项决定的严格原始提交校验、单次令牌事务、按受检图清理和 Git 树只读验证。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"默认 stdin 从 CLI 注入为读取函数，审核分支仍先验证原始数组和票据，图加载、快照及待发布事务继续沿同一入口。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实 audit 与 record 已验证领取和登记，独立 Git 树回归覆盖过期、撤除与低分棘轮，ReviewStore 测试覆盖两个连接或进程争用同一令牌的单次消费。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e0be7742-fd1d-45bd-9c7f-7bb129150adb\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0f8a2734d0b8a05f7fd6a4ae7ee688816e3f60339ada63506d148122c5347562\"\n}\n",
+  "recordedAt": "2026-12-13T10:08:22.761Z"
+}

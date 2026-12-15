@@ -1,0 +1,73 @@
+begincodeV2
+name:ReadSolutionReplay
+params:Long step
+return:Dict replay
+lines:
+Dict replay=fun create.dict()
+Long levelId=varf Dict.level_state.readLong(String levelId:Bool 1)
+if{fun long.notEqual(var solution_replay_level:var levelId)
+  String source=fun readExcel2_String(var levelId:String 原文:String 关卡解法)
+  Dict fixed=fun create.dict()
+  varf Dict.fixed.fromJson(var source)
+  List loaded=varf Dict.fixed.readList(String steps:Bool 1)
+  List solution_replay_actions=varf List.loaded.ref()
+  Dict opening=act 1101.this.PrepareLevelBoard(var levelId)
+  varf List.solution_replay_boards.clear()
+  varf List.solution_replay_boards.add(var opening)
+  varf List.solution_replay_events.clear()
+  Long solution_replay_level=fun create.long(var levelId)
+}
+Float actionCountFloat=varf List.solution_replay_actions.count()
+Long actionCount=varf Float.actionCountFloat.toLong()
+Long target=fun create.long(var step)
+if{fun long.lt(var target:Long 0)
+  Long target=fun create.long(Long 0)
+}
+if{fun long.gt(var target:var actionCount)
+  Long target=fun create.long(var actionCount)
+}
+Float boardCountFloat=varf List.solution_replay_boards.count()
+Long applied=varf Float.boardCountFloat.toLong()
+Long applied=fun long.minus(var applied:Long 1)
+Long lookahead=fun long.add(var target:Long 1)
+Bool extra=fun long.gt(var applied:var lookahead)
+while{fun create.bool(var extra)
+  Float extraBoardCount=varf List.solution_replay_boards.count()
+  Float extraBoardIndex=fun float.minus(var extraBoardCount:Float 1)
+  varf List.solution_replay_boards.remove(var extraBoardIndex)
+  Float extraEventCount=varf List.solution_replay_events.count()
+  Float extraEventIndex=fun float.minus(var extraEventCount:Float 1)
+  varf List.solution_replay_events.remove(var extraEventIndex)
+  Long applied=fun long.minus(var applied:Long 1)
+  Bool extra=fun long.gt(var applied:var lookahead)
+}
+if{fun long.gt(var applied:var target)
+  if{fun long.equal(var target:var actionCount)
+    Float finishBoardCount=varf List.solution_replay_boards.count()
+    Float finishBoardIndex=fun float.minus(var finishBoardCount:Float 1)
+    varf List.solution_replay_boards.remove(var finishBoardIndex)
+    Float finishEventCount=varf List.solution_replay_events.count()
+    Float finishEventIndex=fun float.minus(var finishEventCount:Float 1)
+    varf List.solution_replay_events.remove(var finishEventIndex)
+    Long applied=fun long.minus(var applied:Long 1)
+  }
+}
+Bool pushing=fun long.lt(var applied:var target)
+while{fun create.bool(var pushing)
+  act 1101.this.PushSolutionReplay()
+  varf Long.applied.addEqual(Long 1)
+  Bool pushing=fun long.lt(var applied:var target)
+}
+Float targetIndex=varf Long.target.toFloat()
+Dict stackedBoard=varf List.solution_replay_boards.readDict(var targetIndex)
+Dict board=varf Dict.stackedBoard.clone()
+varf Dict.replay.insert(String board:var board)
+if{fun long.lt(var target:var actionCount)
+  if{fun long.equal(var applied:var target)
+    act 1101.this.PushSolutionReplay()
+  }
+  Dict stackedEvent=varf List.solution_replay_events.readDict(var targetIndex)
+  Dict event=varf Dict.stackedEvent.clone()
+  varf Dict.replay.insert(String event:var event)
+}
+endcode

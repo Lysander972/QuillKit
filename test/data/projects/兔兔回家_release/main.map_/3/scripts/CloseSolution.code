@@ -1,0 +1,8 @@
+begincodeV2
+name:CloseSolution
+lines:
+Bool allowed=act 1101.this.CanLevelInput(String level_solution)
+if{fun create.bool(var allowed)
+  act 1101./logical.CloseSolution()
+}
+endcode

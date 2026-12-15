@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "在旧版 DOM 中隔离后代合成：与直接上游目标、范围及验收一致（本轴 5 分）。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "出发点、推导与结论可回溯，设计/实现选择与用户要求区分明确（本轴 5 分）。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "主张可由正文/场景/测试声明核对（本轴 4 分）。",
+      "suggestion": "指向 Canvas 渲染实现中后代合成锚点。"
+    }
+  },
+  "summary": "DOM/CSS 路径裁剪理由与上游 Mask 行为对齐。",
+  "agent": "cursor-subagent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "5f225707-276e-4270-a139-d4ad199eb23a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "261e2e4ab30d3c7ed52714fbe45533915317dc72bd15514bf0468fde495b80b0"
+}

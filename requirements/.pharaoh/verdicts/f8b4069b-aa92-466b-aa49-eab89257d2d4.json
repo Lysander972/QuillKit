@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "将直接作用域与聚合范围分开，原生模型约束和 TypeScript 事实核对对应上游。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "子级持有状态时聚合范围必须覆盖它，检查模块事实和层级可以定位漏报。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "模型保留 toolkit 身份并更新展示名。ArchitectureLifecycleValidation 包含声明、聚合与源码事实校验，反例明确预期的 workspace 缺口。"
+    }
+  },
+  "schema": 2,
+  "need": "f8b4069b-aa92-466b-aa49-eab89257d2d4",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "55e581877e4dcf5a517d647b0a85972d5a08699e7a00d1be2e057294fb5688ba"
+}

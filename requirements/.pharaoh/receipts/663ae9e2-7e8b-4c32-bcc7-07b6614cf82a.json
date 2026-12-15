@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "663ae9e2-7e8b-4c32-bcc7-07b6614cf82a",
+    "token": "321c0c3c8b64a349d9c8f6d8c29f2209a21cdf659b3fcbd6b607e09c602bda0e",
+    "snapshot": {
+      "head": "91dd697aed8cd77b6c38e9c4983e750730f677cb",
+      "index": "345abad46ef83ac0f58e5700265b2b9116561d1b",
+      "tree": "345abad46ef83ac0f58e5700265b2b9116561d1b",
+      "parents": [
+        "91dd697aed8cd77b6c38e9c4983e750730f677cb"
+      ]
+    },
+    "fingerprint": "a501e907c8876d3ea210db6cfdd3e5521dedf8a3a8456778e362d49c27eb4841",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8e8b6befa9ccb765d6fda64c532b87ef30aa4427fd4028a42956cf00cb5b9205",
+    "subjects": [
+      {
+        "id": "663ae9e2-7e8b-4c32-bcc7-07b6614cf82a",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "a501e907c8876d3ea210db6cfdd3e5521dedf8a3a8456778e362d49c27eb4841"
+      },
+      {
+        "id": "d1d9a2e4-b398-4502-9b06-f8324961776a",
+        "type": "design",
+        "relation": "implements",
+        "hash": "312f5216ad66637522216257a921a82fac14dce6c117aee190eac1e01b562106"
+      },
+      {
+        "id": "ead1b3ba-acd4-4d46-9c60-b72e540bf8d6",
+        "type": "design",
+        "relation": "implements",
+        "hash": "93faf8eb9a72d198b84bf6be796278e44055bc1be07251a439ecb07b41b0d1a5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现分别对应语言与工程迁移设计，逐项列出两组共八份原文及真实导航入口，保持业务绑定由所属能力域持有。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同一 bindings 负责来源正文，各域 RST 负责解读和业务证据，统一 index 和 LikeC4 分别提供文档导航与架构路径。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"两次迁移提交的八个原文均保持 Git R100，严格构图成功，新增原文迁移场景验证被选树交付原字节。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"663ae9e2-7e8b-4c32-bcc7-07b6614cf82a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a501e907c8876d3ea210db6cfdd3e5521dedf8a3a8456778e362d49c27eb4841\"\n}\n",
+  "recordedAt": "2026-12-07T08:20:27.788Z"
+}

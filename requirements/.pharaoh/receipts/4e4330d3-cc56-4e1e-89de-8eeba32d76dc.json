@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "4e4330d3-cc56-4e1e-89de-8eeba32d76dc",
+    "token": "36dcef3158463ae3e141976ea13c49e17e93200b65f956012f7cdad1ac6c5399",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "ae8292f97cee7399038677ad7d416fa42c5f4998b62b612e098c06c4dda7c01f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c967b52684e816fb7e5e08eba0335599c974876d90979749994ac3614dfaed41",
+    "subjects": [
+      {
+        "id": "4e4330d3-cc56-4e1e-89de-8eeba32d76dc",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "ae8292f97cee7399038677ad7d416fa42c5f4998b62b612e098c06c4dda7c01f"
+      },
+      {
+        "id": "0fbff254-996c-47dd-a249-64e5e4454691",
+        "type": "design",
+        "relation": "implements",
+        "hash": "e1a75a7038fde6a4d03bd23bfe3a19685651fdfd1bceee94009ec90a0c7d7873"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现与上游预览/Canvas 设计边界一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"资源准备链与共享渲染决策相符。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"实现正文充分；像素验收在 canvas 测试。\",\n      \"suggestion\": \"链接 preview BDD 文件。\"\n    }\n  },\n  \"summary\": \"预览场景与资源准备实现。\",\n  \"schema\": 2,\n  \"need\": \"4e4330d3-cc56-4e1e-89de-8eeba32d76dc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ae8292f97cee7399038677ad7d416fa42c5f4998b62b612e098c06c4dda7c01f\"\n}\n",
+  "recordedAt": "2026-12-07T20:44:55.798Z"
+}

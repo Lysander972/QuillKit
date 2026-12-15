@@ -1,0 +1,10 @@
+begincodeV2
+private:1
+name:IsLevelAvailable
+return:Bool allowed
+lines:
+String phase=act 1101./logical.GetLevelPhase()
+Bool active=fun string.notEqual(var phase:String inactive)
+Bool inLevel=fun string.equal(var page_state:String level)
+Bool allowed=fun bool.and(var active:var inLevel)
+endcode

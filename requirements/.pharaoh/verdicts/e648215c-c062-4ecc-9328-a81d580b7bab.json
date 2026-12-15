@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "普通 Git 对象随同一源码树提供固定字体，可覆盖测试、预览和发行入口。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "比对继续使用 LFS 的额外对象交付和系统字体的外部依赖，以 9,560,068 字节的现有资源选择普通 Git。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "实际归档提取的字体与原对象逐字节一致，说明无需运行第二套资源获取流程。"
+    }
+  },
+  "schema": 2,
+  "need": "e648215c-c062-4ecc-9328-a81d580b7bab",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "2ba2ada63e02128dab58a4bc98fc3b31c0be5d124d4879a9d3d5967e7b73e76d"
+}

@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现从实际工具注册交付详情，按 Host 事件流更新统计，与默认折叠及启停生命周期匹配。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "McpToolCatalog 只按正式描述分组，SidebarProvider 负责交付快照，Host 独立累计而不会因 UI 清空重算。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "VSIX 工具相关断言比较正式 SDK 工具清单、描述和两类 Schema，并检查清空调用页面后统计仍累计。组件回归独立通过。"
+    }
+  },
+  "schema": 2,
+  "need": "84728109-d856-4089-a4ae-df469807dd57",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "29478ed0d532a483386c110ae1067eb7e5ad5945ab06a68d1bea8f43a67c4fa5"
+}

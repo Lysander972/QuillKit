@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "5d74b3af-6ec6-4f7b-aa50-bc3b2969ffe8",
+    "token": "69c14d549ba6150a3b3fd2f5f76a2ab2d983af9999f10b6eebcb7ad58845bbd5",
+    "snapshot": {
+      "head": "73cb11603401e6360f28637954a0f568e720e5bf",
+      "index": "71a1d31b52ebf5859a99ae38f15997f20eb69b2b",
+      "tree": "71a1d31b52ebf5859a99ae38f15997f20eb69b2b",
+      "parents": [
+        "73cb11603401e6360f28637954a0f568e720e5bf"
+      ]
+    },
+    "fingerprint": "c17fb49d31d3162d22717607c652eb63bd6c9954fe93792c902ede8df701130f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "1cd7f52cc43864041d00fba25d5a7fd5added902723e6a9f106d97ed1abf5b77",
+    "subjects": [
+      {
+        "id": "5d74b3af-6ec6-4f7b-aa50-bc3b2969ffe8",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "c17fb49d31d3162d22717607c652eb63bd6c9954fe93792c902ede8df701130f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐字保留用户四项要求及全量、缺失两种条件。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原文作为需求来源，精确匹配、列表及指引的条件直接呈现。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"来源正文与当前会话四项原话一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5d74b3af-6ec6-4f7b-aa50-bc3b2969ffe8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c17fb49d31d3162d22717607c652eb63bd6c9954fe93792c902ede8df701130f\"\n}\n",
+  "recordedAt": "2026-12-11T15:56:18.619Z"
+}

@@ -1,0 +1,150 @@
+begincodeV2
+private:1
+name:CreateSceneEntity
+params:String resourceKey,String kind,UIRect parent
+return:Dict entity
+lines:
+Dict entity=fun create.dict()
+String configKey=fun create.string(var resourceKey)
+Bool violetPortal=fun string.equal(var resourceKey:String portal_violet)
+// 两种传送门各用固定 Canvas，共用同一行待机和传送动作配置。
+if{fun create.bool(var violetPortal)
+  String configKey=fun create.string(String portal)
+}
+Dict resource=varf Dict.scene_resources.readDict(var configKey:Bool 1)
+String configuredTemplate=varf Dict.resource.readString(String template:Bool 1)
+String template=fun create.string(var configuredTemplate)
+if{fun create.bool(var violetPortal)
+  String template=fun create.string(String ScenePortalViolet)
+}
+Bool exists=varf Dict.resource.readBool(String exists:Bool 1)
+if{fun string.equal(var template:String SceneRabbit)
+  Canvas rabbitCanvas=fun create.canvas(Canvas ==guid@1f2b63cbe4d014d51a211e779195571ff==)
+  varf Dict.entity.insert(String canvas:var rabbitCanvas)
+}
+if{fun string.equal(var template:String SceneSquirrel)
+  Canvas squirrelCanvas=fun create.canvas(Canvas ==guid@1018697899efc475b8fd2d6368c751fe7==)
+  varf Dict.entity.insert(String canvas:var squirrelCanvas)
+}
+if{fun string.equal(var template:String SceneBear)
+  Canvas bearCanvas=fun create.canvas(Canvas ==guid@178ec5c319433455d86061d2efb3c0b41==)
+  varf Dict.entity.insert(String canvas:var bearCanvas)
+}
+if{fun string.equal(var template:String SceneSheep)
+  Canvas sheepCanvas=fun create.canvas(Canvas ==guid@12b995ce7605946f2a4b0d4c2386905a6==)
+  varf Dict.entity.insert(String canvas:var sheepCanvas)
+}
+if{fun string.equal(var template:String SceneBeaver)
+  Canvas beaverCanvas=fun create.canvas(Canvas ==guid@18082a6c2d67b4020b2757aa004c594f1==)
+  varf Dict.entity.insert(String canvas:var beaverCanvas)
+}
+if{fun string.equal(var template:String SceneCarrot)
+  Canvas carrotCanvas=fun create.canvas(Canvas ==guid@1c4a0e9af3ab548399e209a373d73636e==)
+  varf Dict.entity.insert(String canvas:var carrotCanvas)
+}
+if{fun string.equal(var template:String ScenePinecone)
+  Canvas pineconeCanvas=fun create.canvas(Canvas ==guid@1e2fd54d6f72446498bc814775655864c==)
+  varf Dict.entity.insert(String canvas:var pineconeCanvas)
+}
+if{fun string.equal(var template:String SceneHoney)
+  Canvas honeyCanvas=fun create.canvas(Canvas ==guid@13152c7f4ed6344dc8889424bd301f83d==)
+  varf Dict.entity.insert(String canvas:var honeyCanvas)
+}
+if{fun string.equal(var template:String SceneClover)
+  Canvas cloverCanvas=fun create.canvas(Canvas ==guid@17d0e94a9fcc146adb5e46dd1ce456cbb==)
+  varf Dict.entity.insert(String canvas:var cloverCanvas)
+}
+if{fun string.equal(var template:String SceneBranch)
+  Canvas branchCanvas=fun create.canvas(Canvas ==guid@1f10a169728fb4353b7d100e5cc001822==)
+  varf Dict.entity.insert(String canvas:var branchCanvas)
+}
+if{fun string.equal(var template:String SceneHomeRabbit)
+  Canvas rabbitHomeCanvas=fun create.canvas(Canvas ==guid@16eb7dc64f766443c9378407aac87c917==)
+  varf Dict.entity.insert(String canvas:var rabbitHomeCanvas)
+}
+if{fun string.equal(var template:String SceneHomeSquirrel)
+  Canvas squirrelHomeCanvas=fun create.canvas(Canvas ==guid@1d9c557bd0f4f485695d54507adfb6d1c==)
+  varf Dict.entity.insert(String canvas:var squirrelHomeCanvas)
+}
+if{fun string.equal(var template:String SceneHomeBear)
+  Canvas bearHomeCanvas=fun create.canvas(Canvas ==guid@1707e3c5512bf43d9a928189135624fc3==)
+  varf Dict.entity.insert(String canvas:var bearHomeCanvas)
+}
+if{fun string.equal(var template:String SceneHomeSheep)
+  Canvas sheepHomeCanvas=fun create.canvas(Canvas ==guid@160aa188329834cc8a68709ccf59e53ef==)
+  varf Dict.entity.insert(String canvas:var sheepHomeCanvas)
+}
+if{fun string.equal(var template:String SceneHomeBeaver)
+  Canvas beaverHomeCanvas=fun create.canvas(Canvas ==guid@1e35273fab3f94358b2c52f2d631b6e94==)
+  varf Dict.entity.insert(String canvas:var beaverHomeCanvas)
+}
+if{fun string.equal(var template:String SceneObstacle)
+  Canvas obstacleCanvas=fun create.canvas(Canvas ==guid@19ea2c5ba84c14e60a5bf54472a57d655==)
+  varf Dict.entity.insert(String canvas:var obstacleCanvas)
+}
+if{fun string.equal(var template:String SceneCounted)
+  Canvas countedCanvas=fun create.canvas(Canvas ==guid@1b99f535c2fc74ab9a3d3d0a97005878a==)
+  varf Dict.entity.insert(String canvas:var countedCanvas)
+}
+if{fun string.equal(var template:String ScenePortal)
+  Canvas goldPortalCanvas=fun create.canvas(Canvas ==guid@1f3ad784325294930a9465d3a9cc8642c==)
+  varf Dict.entity.insert(String canvas:var goldPortalCanvas)
+}
+if{fun string.equal(var template:String ScenePortalViolet)
+  Canvas violetPortalCanvas=fun create.canvas(Canvas ==guid@1f5a4b1e1faa84ece97e6d72bd7983768==)
+  varf Dict.entity.insert(String canvas:var violetPortalCanvas)
+}
+if{fun string.equal(var template:String SceneTrap)
+  Canvas trapCanvas=fun create.canvas(Canvas ==guid@1a4ce4e9833ba45c2984814c6b10ada64==)
+  varf Dict.entity.insert(String canvas:var trapCanvas)
+}
+if{fun string.equal(var template:String SceneIce)
+  Canvas iceCanvas=fun create.canvas(Canvas ==guid@1b6e5f004cf2e4f85a3a813ef02005b3c==)
+  varf Dict.entity.insert(String canvas:var iceCanvas)
+}
+if{fun string.equal(var template:String SceneText)
+  Canvas placeholderCanvas=fun create.canvas(Canvas ==guid@1ffec4e6030d347ddafdc1cf9504e580b==)
+  varf Dict.entity.insert(String canvas:var placeholderCanvas)
+}
+Canvas canvas=varf Dict.entity.readCanvas(String canvas:Bool 1)
+UIRect root=varf Canvas.canvas.readUIRect(String Entity)
+varf UIRect.root.setColor(Color 255,255,255,0)
+Bool food=fun string.equal(var kind:String food)
+Bool counted=fun string.equal(var kind:String counted)
+if{fun bool.or(var food:var counted)
+  UIRect badge=varf Canvas.canvas.readUIRect(String Entity/NumberBadge)
+  varf UIRect.badge.active(Bool 0)
+}
+varf UIRect.parent.addSon(var root)
+varf UIRect.root.parentAnchor(Enum 7)
+varf UIRect.root.scale(Float 1)
+varf UIRect.root.setCanvasPos(Vector3 0,0,0)
+if{fun create.bool(var exists)
+  UISpine spine=varf Canvas.canvas.readUISpine(String Entity/Visual/Spine)
+  if{fun string.notEqual(var kind:String portal)
+    String skin=varf Dict.resource.readString(String skin:Bool 1)
+    List skins=fun create.list1(var skin)
+    varf UISpine.spine.SetSkin(var skins)
+  }
+  varf Dict.entity.insert(String spine:var spine)
+  Vector3 spinePosition=varf UISpine.spine.getCanvasPos()
+  varf Dict.entity.insert(String spinePosition:var spinePosition)
+}
+String state=fun create.string(String )
+Bool motionActive=fun create.bool(Bool 0)
+Bool mirror=fun create.bool(Bool 0)
+String lifetime=fun create.string(String alive)
+String restingState=fun create.string(String idle)
+Bool transient=fun create.bool(Bool 0)
+varf Dict.entity.insert(String lifetime:var lifetime)
+varf Dict.entity.insert(String restingState:var restingState)
+varf Dict.entity.insert(String transient:var transient)
+varf Dict.entity.insert(String resource:var resource)
+varf Dict.entity.insert(String root:var root)
+varf Dict.entity.insert(String kind:var kind)
+varf Dict.entity.insert(String state:var state)
+varf Dict.entity.insert(String motionActive:var motionActive)
+varf Dict.entity.insert(String mirror:var mirror)
+act 1101.this.TintSceneEntity(var entity:Color 255,255,255,255,贴图原色)
+act 1101.this.SetSceneState(var entity:String idle:String rest:Bool 0)
+endcode

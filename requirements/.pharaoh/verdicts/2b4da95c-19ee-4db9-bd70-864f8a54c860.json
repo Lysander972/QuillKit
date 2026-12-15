@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "复用接收方类型同时保留显式属主与类别语义，局部初始化设计兑现返回槽以外禁止裸声明的约束。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "基于既有名称转换、绑定和 SDK 双射，排除从原语句反查和重复类型表。条件守卫避免重复调用，禁用注释保留关联。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "StatementMapping 的启用写入集合、控制 DTO 与两个 BDD 场景对应首次初始化和例外。"
+    }
+  },
+  "schema": 2,
+  "need": "2b4da95c-19ee-4db9-bd70-864f8a54c860",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f474a95836f0f2b7940b64c4650a8dd08376c4f20600f33c5e546a14383d6892"
+}

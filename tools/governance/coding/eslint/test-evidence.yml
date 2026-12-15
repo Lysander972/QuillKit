@@ -1,0 +1,85 @@
+rules:
+  - id: toolkit-source-text-assertion
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: 测试在断言生产源码的片段。请调用真实入口并断言可观察结果。
+    mode: taint
+    options:
+      taint_assume_safe_functions: true
+    pattern-sources:
+      - label: SOURCE
+        exact: true
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  import * as $FS from 'node:fs'
+                  ...
+              - pattern-inside: |
+                  import $FS from 'node:fs'
+                  ...
+              - pattern-inside: |
+                  import * as $FS from 'node:fs/promises'
+                  ...
+              - pattern-inside: |
+                  import $FS from 'node:fs/promises'
+                  ...
+              - pattern-inside: |
+                  import { readFileSync as $READ } from 'node:fs'
+                  ...
+              - pattern-inside: |
+                  import { readFile as $READ } from 'node:fs'
+                  ...
+              - pattern-inside: |
+                  import { readFileSync as $READ } from 'node:fs/promises'
+                  ...
+              - pattern-inside: |
+                  import { readFile as $READ } from 'node:fs/promises'
+                  ...
+          - pattern-either:
+              - pattern: $FS.readFileSync('$SOURCE', ...)
+              - pattern: $FS.readFile('$SOURCE', ...)
+              - pattern: $FS.promises.readFile('$SOURCE', ...)
+              - pattern: $FS.readFileSync(new URL('$SOURCE', import.meta.url), ...)
+              - pattern: $FS.readFile(new URL('$SOURCE', import.meta.url), ...)
+              - pattern: $READ('$SOURCE', ...)
+              - pattern: $READ(new URL('$SOURCE', import.meta.url), ...)
+          - metavariable-regex:
+              metavariable: $SOURCE
+              # Semgrep 没有面向字符串值的路径 glob。只匹配仓库生产源文件，不把测试夹具标为源码。
+              regex: '^(?:\.\.?/)*(?:src|tools)/.+\.[cm]?[jt]sx?$'
+    pattern-propagators:
+      - from: $TEXT
+        to: $RESULT
+        by-side-effect: false
+        requires: SOURCE
+        label: MATCH
+        replace-labels: [SOURCE]
+        patterns:
+          - pattern: $RESULT
+          - pattern-either:
+              - pattern: $TEXT.includes(...)
+              - pattern: $TEXT.startsWith(...)
+              - pattern: $TEXT.endsWith(...)
+              - pattern: $TEXT.match(...)
+              - pattern: $TEXT.search(...)
+              - pattern: $TEXT.indexOf(...)
+              - pattern: $TEXT.split(...)
+    pattern-sinks:
+      - requires: SOURCE
+        patterns:
+          - pattern-either:
+              - pattern: expect($TEXT).toContain(...)
+              - pattern: expect($TEXT).not.toContain(...)
+              - pattern: expect($TEXT).toMatch(...)
+              - pattern: expect($TEXT).not.toMatch(...)
+              - pattern: assert.match($TEXT, ...)
+              - pattern: assert.doesNotMatch($TEXT, ...)
+          - focus-metavariable: $TEXT
+      - requires: MATCH
+        patterns:
+          - pattern-either:
+              - pattern: expect($MATCH).$METHOD(...)
+              - pattern: expect($MATCH).not.$METHOD(...)
+              - pattern: assert($MATCH, ...)
+              - pattern: assert.$METHOD($MATCH, ...)
+          - focus-metavariable: $MATCH

@@ -1,0 +1,9 @@
+begincodeV2
+name:DebugResetAll
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.DebugClearAll()
+act 1101.this.RefreshDebugResources()
+UILabel status=varf Canvas.gm_canvas.readUILabel(String Root/Panel/Window/Status)
+varf UILabel.status.text(String 全部数据已清除)
+endcode

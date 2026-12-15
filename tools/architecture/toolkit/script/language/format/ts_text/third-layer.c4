@@ -1,0 +1,27 @@
+model {
+  extend toolkit.script.language.format {
+    third = container '第四、五阶段：标准 TS AST 与官方打印' {
+      #common
+      description 'TsSyntax 局部调整扩展 TS AST 得到官方 AST，不缓存中间树，独占注释解释。官方 parser、factory、printer 直接处理完整 AST；生成时以同一次 DTO 和打印文本交付来源与位置。写回只解析编辑文本，并按原视图已交付的范围移动来源引用。'
+      metadata {
+        sourcePath 'src/toolkit/script/language/format/ts_text'
+        boundedContext 'script'
+        domainLayer 'domain'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/script/language/format/ts_text/*.ts']
+      }
+    }
+  }
+}
+views {
+  view bescript_third_layer of toolkit {
+    title '第三层：官方 TS 解析打印与 TS 转换服务'
+    include toolkit.script.language.format.third
+    include toolkit.workspace.host.composition.logic
+    include toolkit.workspace.delivery.presentation.ts
+    include toolkit.workspace.delivery.presentation.canvas
+    include toolkit.workspace.delivery.presentation.service
+    include specifications.bescript
+  }
+}

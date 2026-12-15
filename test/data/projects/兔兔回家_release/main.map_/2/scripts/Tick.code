@@ -1,0 +1,167 @@
+begincodeV2
+name:Tick
+params:Dict frame,Dict event,Dict snapshot,Bool changed
+lines:
+Bool levelChanged=varf Dict.frame.readBool(String levelChanged:Bool 1)
+Bool presentationReset=varf Dict.frame.readBool(String presentationReset:Bool 1)
+Bool initializeBoard=fun bool.or(var levelChanged:var presentationReset)
+if{fun create.bool(var changed)
+  Dict presented_snapshot=varf Dict.snapshot.ref()
+  Dict scene_resources=varf Dict.snapshot.readDict(String sceneResources:Bool 1)
+  Dict theme=varf Dict.snapshot.readDict(String theme:Bool 1)
+  // 生命周期初始化先于动效推进和首次快照渲染。
+  if{fun create.bool(var initializeBoard)
+    act 1101.this.OpenLevel()
+    act 1101.this.ConfigureBoard(var snapshot)
+    Long initialLife=varf Dict.snapshot.readLong(String life:Bool 1)
+    varf Dict.live_board.insert(String life:var initialLife)
+  }
+  String phase=varf Dict.snapshot.readString(String phase:Bool 1)
+  Bool solutionVisible=fun string.equal(var phase:String solution_show)
+  if{fun create.bool(var solutionVisible)
+    if{fun bool.not(var solution_ready)
+      act 1101.this.BuildSolution(var snapshot)
+    }
+  }
+  if{fun bool.not(var solutionVisible)
+    if{fun create.bool(var solution_ready)
+      act 1101.this.ClearMotions(var replay_board)
+    }
+    Bool solution_ready=fun create.bool(Bool 0)
+  }
+}
+Float sceneDelta=varf Dict.frame.readFloat(String presentationDelta:Bool 1)
+Bool sceneRunning=varf Dict.frame.readBool(String presentationRunning:Bool 1)
+act 1101.this.TickSceneEntities(var live_board:var sceneDelta)
+act 1101.this.TickSceneEntities(var goal_portraits:var sceneDelta)
+Bool replayRunning=varf Dict.frame.readBool(String replayRunning:Bool 1)
+Float replayDelta=varf Dict.frame.readFloat(String replayDelta:Bool 1)
+act 1101.this.TickSceneEntities(var replay_board:var replayDelta)
+Long timeRemaining=varf Dict.frame.readLong(String timeRemaining:Bool 1)
+if{fun long.notEqual(var timeRemaining:var last_time)
+  act 1101.this.UpdateTimer(var timeRemaining)
+}
+Float presentationClock=varf Dict.frame.readFloat(String presentationClock:Bool 1)
+Dict motionUpdates=varf Dict.frame.readDict(String motionUpdates:Bool 1)
+Dict playback=varf Dict.frame.readDict(String solutionPlayback:Bool 1)
+Dict playback_view=varf Dict.playback.ref()
+if{fun create.bool(var solution_ready)
+  Long playbackEpoch=varf Dict.playback.readLong(String epoch:Bool 1)
+  Long playbackRevision=varf Dict.playback.readLong(String revision:Bool 1)
+  Float replayElapsed=varf Dict.playback.readFloat(String elapsed:Bool 1)
+  Long boardEpoch=varf Dict.playback.readLong(String boardEpoch:Bool 1)
+  if{fun long.notEqual(var boardEpoch:var playback_board_epoch)
+    act 1101.this.ClearMotions(var replay_board)
+    Dict initialBoard=varf Dict.playback.readDict(String board:Bool 1)
+    Dict board=varf Dict.initialBoard.clone()
+    varf Dict.replay_board.insert(String board:var board)
+    act 1101.this.RenderReplayBoard(var board)
+    Long playback_board_epoch=fun create.long(var boardEpoch)
+  }
+  if{fun long.notEqual(var playbackEpoch:var playback_epoch)
+    Bool replayMotionActive=varf Dict.playback.readBool(String motionActive:Bool 1)
+    if{fun create.bool(var replayMotionActive)
+      Dict replayEvent=varf Dict.playback.readDict(String event:Bool 1)
+      List noCancelled=fun create.list()
+      Dict replayTimeline=varf Dict.playback.readDict(String timeline:Bool 1)
+      act 1101.this.StartMotion(var replay_board:var replayEvent:var replayTimeline:var playbackEpoch:var noCancelled)
+    }
+    Long playback_epoch=fun create.long(var playbackEpoch)
+  }
+  Dict replayUpdates=varf Dict.playback.readDict(String motionUpdates:Bool 1)
+  Float replayUpdateCount=varf Dict.replayUpdates.count()
+  if{fun float.gt(var replayUpdateCount:Float 0)
+    Bool replayChanged=act 1101.this.AdvanceMotions(var replay_board:var replayElapsed:var replayUpdates)
+    if{fun create.bool(var replayChanged)
+      Dict visibleReplayBoard=varf Dict.replay_board.readDict(String board:Bool 1)
+      act 1101.this.RenderReplayBoard(var visibleReplayBoard)
+    }
+  }
+  if{fun long.notEqual(var playbackRevision:var playback_revision)
+    act 1101.this.RenderSolutionStep()
+  }
+  Long playback_revision=fun create.long(var playbackRevision)
+}
+Long revision=varf Dict.frame.readLong(String revision:Bool 1)
+Bool refresh=fun long.notEqual(var revision:var last_revision)
+Bool refresh=fun bool.or(var refresh:var initializeBoard)
+if{fun create.bool(var view_dirty)
+  Bool refresh=fun create.bool(Bool 1)
+}
+if{varf Dict.event.contains(String kind)
+  Bool refresh=fun create.bool(Bool 1)
+}
+if{fun create.bool(var refresh)
+  if{varf Dict.event.contains(String kind)
+    String eventKind=varf Dict.event.readString(String kind:Bool 1)
+    Bool animateEvent=varf Dict.frame.readBool(String animateMotion:Bool 1)
+    if{fun string.equal(var eventKind:String undo)
+      Bool dragging=fun create.bool(Bool 0)
+      act 1101.this.ClearMotions(var live_board)
+      Dict undoRuntime=varf Dict.event.readDict(String board:Bool 1)
+      Dict undoBoard=varf Dict.undoRuntime.clone()
+      varf Dict.live_board.insert(String board:var undoBoard)
+      Long undoLife=varf Dict.event.readLong(String lifeAfter:Bool 1)
+      varf Dict.live_board.insert(String life:var undoLife)
+    }
+    if{fun create.bool(var animateEvent)
+      Long motionId=varf Dict.frame.readLong(String motionId:Bool 1)
+      List cancelledMotions=varf Dict.frame.readList(String cancelledMotions:Bool 1)
+      Dict motionTimeline=varf Dict.frame.readDict(String motionTimeline:Bool 1)
+      act 1101.this.StartMotion(var live_board:var event:var motionTimeline:var motionId:var cancelledMotions)
+    }
+  }
+  Long last_revision=fun create.long(var revision)
+  Bool view_dirty=fun create.bool(Bool 0)
+}
+Bool liveChanged=act 1101.this.AdvanceMotions(var live_board:var presentationClock:var motionUpdates)
+if{fun create.bool(var liveChanged)
+  Bool view_dirty=fun create.bool(Bool 1)
+}
+Bool refresh=fun bool.or(var refresh:var liveChanged)
+if{fun create.bool(var refresh)
+  act 1101.this.RenderSnapshot(var presented_snapshot)
+}
+Long currentLife=varf Dict.live_board.readLong(String life:Bool 1)
+act 1101.this.TickLives(var currentLife:var sceneDelta:var refresh)
+List sceneCues=varf Dict.frame.readList(String sceneCues:Bool 1)
+Float sceneCueCount=varf List.sceneCues.count()
+Float sceneCueIndex=fun create.float(Float 0)
+while{fun float.lt(var sceneCueIndex:var sceneCueCount)
+  Dict sceneCue=varf List.sceneCues.readDict(var sceneCueIndex)
+  act 1101.this.ApplySceneCue(var live_board:var sceneCue)
+  varf Float.sceneCueIndex.addEqual(Float 1)
+}
+Bool inputAllowed=varf Dict.frame.readBool(String inputAllowed:Bool 1)
+act 1101.this.ApplyBoardMotionSamples(var live_board)
+if{fun create.bool(var solution_ready)
+  act 1101.this.ApplyBoardMotionSamples(var replay_board)
+}
+act 1101.this.ApplyScenePlayback(var live_board:var sceneRunning)
+act 1101.this.ApplyScenePlayback(var goal_portraits:var sceneRunning)
+act 1101.this.ApplyScenePlayback(var replay_board:var replayRunning)
+Dict tutorial=varf Dict.frame.readDict(String tutorial:Bool 1)
+Long tutorialIndex=varf Dict.frame.readLong(String tutorialIndex:Bool 1)
+Bool tutorialInput=varf Dict.frame.readBool(String tutorialInput:Bool 1)
+Bool tutorialChanged=fun long.notEqual(var tutorialIndex:var tutorial_rendered)
+if{fun bool.or(var tutorialChanged:var initializeBoard)
+  act 1101.this.RenderTutorial(var tutorial:var tutorialIndex)
+}
+Bool tutorialSwipe=fun create.bool(Bool 0)
+if{fun long.gte(var tutorialIndex:Long 0)
+  String action=varf Dict.tutorial.readString(String action:Bool 1)
+  Bool swipe=fun string.equal(var action:String swipe)
+  Bool tutorialSwipe=fun bool.and(var swipe:var tutorialInput)
+  varf UISpine.tutorial_hand.active(var tutorialSwipe)
+  if{fun create.bool(var tutorialSwipe)
+    act 1101.this.AnimateTutorialHand(var tutorial:var sceneDelta)
+  }
+}
+Bool gestureAllowed=fun bool.or(var inputAllowed:var tutorialSwipe)
+if{fun create.bool(var gestureAllowed)
+  act 1101.this.HandleInput(var frame)
+}
+if{fun bool.not(var gestureAllowed)
+  Bool dragging=fun create.bool(Bool 0)
+}
+endcode

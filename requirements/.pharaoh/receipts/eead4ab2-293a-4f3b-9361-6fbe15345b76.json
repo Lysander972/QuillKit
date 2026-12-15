@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "eead4ab2-293a-4f3b-9361-6fbe15345b76",
+    "token": "8c43dddca2c0848f23c155d298b0a0fcea6bb4368c206160ee29d1e9e33ad8bf",
+    "snapshot": {
+      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
+      "index": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "tree": "f4852cc0013f75645cb222a1e7c6611e39d52e24",
+      "parents": [
+        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+      ]
+    },
+    "fingerprint": "61ddaff95ea8919f4060134c1ff49414dc43ef32455a120675b6de2548eb85e4",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4c0c3f800da0c58769fe45ff7d77c18fb3c61805a3424f5bea7ecb0352202138",
+    "subjects": [
+      {
+        "id": "eead4ab2-293a-4f3b-9361-6fbe15345b76",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "61ddaff95ea8919f4060134c1ff49414dc43ef32455a120675b6de2548eb85e4"
+      },
+      {
+        "id": "ba5284bd-7be9-4344-b13e-7fe3e0676302",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "a3a6e8225055e2495e09abf1d18d7a64e80f3f02914e4c6cb2c831fb241c2bc2"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"使用原生 Error/AggregateError 保存栈及原因，业务入口由具名失败传递代码和详情。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"语法门禁拒绝构造原生错误，保留外部错误识别与类型用途，协议层区分公开提示与原始诊断。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式 ESLint 场景实际拒绝 new Error，并接受带具名分类和上下文的 Failure。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"eead4ab2-293a-4f3b-9361-6fbe15345b76\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"61ddaff95ea8919f4060134c1ff49414dc43ef32455a120675b6de2548eb85e4\"\n}\n",
+  "recordedAt": "2026-12-11T09:39:22.017Z"
+}

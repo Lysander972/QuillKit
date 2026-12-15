@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "候选由编辑服务持有，纯计划只投影操作，实际写入与基准复核由实体层负责。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "改名、重排和工作区动作分为具名方法，直接选材与已确认定义分别取得基准，最后进入同一提交与重读流程。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "EditingService 实现 EditingPort，prepared 以候选为键，ChangePlan.plan 与 ProjectEntities.analyzeCandidate 分离。真实编辑与选材回归核对过期候选和落盘结果。"
+    }
+  },
+  "schema": 2,
+  "need": "f4b60a01-94a5-4cfa-8854-fda766a4c1bf",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "525e17e4bcfc25694f194b0dd35cce27a79fbc70c4aacb0439c31d07414c0a22"
+}

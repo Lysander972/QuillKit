@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ab8e635d-c873-4d85-8868-b1b0cc3f1f6c",
+    "token": "904a17d7d1f1162bb6e1a848a63fa16697352ccb0a006b2040a0b9c7f92421b6",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "tree": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "b72d400ccc4da88999acea054deed7c8a3f5a3df1aaee7f4c5cc92c16f84e036",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3055dd2439541aacc8a0925f63e261c37074065cc266f2385fdc4d0e75811c54",
+    "subjects": [
+      {
+        "id": "ab8e635d-c873-4d85-8868-b1b0cc3f1f6c",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "b72d400ccc4da88999acea054deed7c8a3f5a3df1aaee7f4c5cc92c16f84e036"
+      },
+      {
+        "id": "fe93d995-5d1a-4ca6-a37c-cbe58f85a5d4",
+        "type": "source",
+        "relation": "implements",
+        "hash": "0c99bdaa8d52d159bf0657363fe4f4944e808ef2d039e4b722c4ad8e3f0aae87"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"涵盖运行导航、源码类型、设计技能和有限范围的命名治理。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从同名声明不可互换推导访问边界，从工作区编排和展示差异导出角色。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"入口、文件归属和跨界声明分别对应可观察的导航、路径及声明事实。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ab8e635d-c873-4d85-8868-b1b0cc3f1f6c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b72d400ccc4da88999acea054deed7c8a3f5a3df1aaee7f4c5cc92c16f84e036\"\n}\n",
+  "recordedAt": "2026-12-13T17:11:29.160Z"
+}

@@ -1,0 +1,12 @@
+begincodeV2
+private:1
+name:BindUiButton
+params:Canvas canvas,String root
+lines:
+UIButton button=varf Canvas.canvas.readUIButton(var root)
+String surfacePath=fun string.Format1(String %1/Surface:var root)
+UIRect surface=varf Canvas.canvas.readUIRect(var surfacePath)
+varf UIButton.button.PointDownCB1(String PressSurface:var surface)
+varf UIButton.button.PointUpCB1(String ReleaseSurface:var surface)
+varf UIButton.button.PointerExitCB1(String ReleaseSurface:var surface)
+endcode

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "d091395a-d095-4443-8fa0-150575a801f3",
+    "token": "9de1406dbe721f75735f1603927ac71c837321d4656da901a6395f6e6b9d3412",
+    "snapshot": {
+      "head": "0a54cce9beb9c55014c6280ae2ba98727be4d07e",
+      "index": "7e52ffaf40fe76cb02f24ae59451e46e0295cb5f",
+      "tree": "7e52ffaf40fe76cb02f24ae59451e46e0295cb5f",
+      "parents": [
+        "0a54cce9beb9c55014c6280ae2ba98727be4d07e"
+      ]
+    },
+    "fingerprint": "c6cd638de31338fe588a948880336c7a5ae99b9890d61072573855bec8e32100",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "74dd6e2ba2d77964c99fed692f5638e45366ba3b36f15e6dfa774f0d9550c0fe",
+    "subjects": [
+      {
+        "id": "d091395a-d095-4443-8fa0-150575a801f3",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "c6cd638de31338fe588a948880336c7a5ae99b9890d61072573855bec8e32100"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"摘录对应当前会话的代码与规范一致、离散多档评分、发现差异后实际纠偏三项要求，保留了不可容忍项必须处理的约束。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"来源条目只保留持续有效的用户要求，六档和放行线由下游决定，原话中未授权的数值没有进入来源。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"本条两个引文可逐句在当前会话的评分要求和后续纠偏要求中核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d091395a-d095-4443-8fa0-150575a801f3\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c6cd638de31338fe588a948880336c7a5ae99b9890d61072573855bec8e32100\"\n}\n",
+  "recordedAt": "2026-12-06T15:55:20.645Z"
+}

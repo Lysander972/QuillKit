@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "逐字保留用户四项要求及全量、缺失两种条件。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "原文作为需求来源，精确匹配、列表及指引的条件直接呈现。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "来源正文与当前会话四项原话一致。"
+    }
+  },
+  "schema": 2,
+  "need": "5d74b3af-6ec6-4f7b-aa50-bc3b2969ffe8",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "c17fb49d31d3162d22717607c652eb63bd6c9954fe93792c902ede8df701130f"
+}

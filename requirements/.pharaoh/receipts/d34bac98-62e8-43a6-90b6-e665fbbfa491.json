@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "d34bac98-62e8-43a6-90b6-e665fbbfa491",
+    "token": "f4b9c1a0e2e8df73a9c30a107e95c40a4226123ca8680c0365005f3b16c2ebbb",
+    "snapshot": {
+      "head": "38955951b287d9dd209c0130e61342569dd057c5",
+      "index": "0cbd72ff51462dad6790894cb3b51146e23eb3d4",
+      "tree": "0cbd72ff51462dad6790894cb3b51146e23eb3d4",
+      "parents": [
+        "38955951b287d9dd209c0130e61342569dd057c5"
+      ]
+    },
+    "fingerprint": "cc73e22b2ee8c0c50840d29d808b624d06af854a6fa7044d3e75e65477ec153d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d065f274bd5aec51ac1e3ce8f4a7f28c6b0df9b67625ab2da1fe64aa84ccf303",
+    "subjects": [
+      {
+        "id": "d34bac98-62e8-43a6-90b6-e665fbbfa491",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "cc73e22b2ee8c0c50840d29d808b624d06af854a6fa7044d3e75e65477ec153d"
+      },
+      {
+        "id": "f19e7850-7ec7-4073-b4f7-81d95ecb910c",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "161b0e9699ec93bab5017a6f95af46a3360fd3bb1116ff78a7f24266f0b931b7"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"仍按同一个真实工具行验证折叠、总次数、完成分母与 Host 周期。场景选取现役 read_entities_by_name。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"记录层的开始与终态决定分母，统计由当前 Host 累计；侧栏折叠与清空属于显示行为。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"统计 BDD 执行真实记录实例，侧栏组件断言展开和 Schema；VSIX 真实请求断言成功失败计数，重新打开详情的前置调用均已执行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d34bac98-62e8-43a6-90b6-e665fbbfa491\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cc73e22b2ee8c0c50840d29d808b624d06af854a6fa7044d3e75e65477ec153d\"\n}\n",
+  "recordedAt": "2026-12-11T18:37:32.341Z"
+}

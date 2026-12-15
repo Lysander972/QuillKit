@@ -1,0 +1,25 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 4,
+      "reason": "用户 source「排查和消除包之间的循环依赖」为原话摘录，范围由下游解读承接。",
+      "suggestion": "按理由核对正文或绑定后复审该轴。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "原话给出出发点与要求，推导闭包由下游承担。",
+      "suggestion": "按理由核对正文或绑定后复审该轴。"
+    },
+    "evidence": {
+      "score": 2,
+      "reason": "仅用户原话，不含实现或测试指针。",
+      "suggestion": "由下游 design/verification 绑定可复核验收。"
+    }
+  },
+  "summary": "排查和消除包之间的循环依赖：发现必需项偏差，须按各轴建议纠偏后复审。",
+  "schema": 2,
+  "need": "e280b883-0978-4855-8acd-e5b22fcc33e5",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "92c095563ebcec7af53ac9d9f2bd2ee9d9651b11f11b6e76d6abbce0bcac042e"
+}

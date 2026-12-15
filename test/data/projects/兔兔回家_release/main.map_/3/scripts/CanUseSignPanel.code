@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:CanUseSignPanel
+return:Bool allowed
+lines:
+String operation=act 1101.this.GetOperation()
+Bool signIn=fun string.equal(var operation:String sign_in)
+Bool waiting=varf Dict.pending_makeup.contains(String date)
+Bool ready=fun bool.not(var waiting)
+Bool allowed=fun bool.and(var signIn:var ready)
+endcode

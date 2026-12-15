@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "ded4e677-851a-4803-acbc-6b0762d76aa8",
+    "token": "7da6089de2c4e8bc26135e6ad903f2984894641830258668038442671095e60b",
+    "snapshot": {
+      "head": "1501e8ccf994d0b935279118d93447d48f1b2d41",
+      "index": "7c7cec59830ed6ec23fd40daa3be39f0936ebee3",
+      "tree": "7c7cec59830ed6ec23fd40daa3be39f0936ebee3",
+      "parents": [
+        "1501e8ccf994d0b935279118d93447d48f1b2d41"
+      ]
+    },
+    "fingerprint": "4e984d9163b5ef1d310efb4c8e094877c3abddc02d708ae49e6e202103120b31",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "7989c397d63165e2c48a8646c88fe462701d4e831519574965d613594d53068c",
+    "subjects": [
+      {
+        "id": "ded4e677-851a-4803-acbc-6b0762d76aa8",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "4e984d9163b5ef1d310efb4c8e094877c3abddc02d708ae49e6e202103120b31"
+      },
+      {
+        "id": "76107300-1e7f-43ba-a2a8-ddb07efb9c3d",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "ab3a8c6b61df190e893f27a4c7af70a69d43fa8c7159106e58a1bf8606b3d373"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"复用文件实体意图和版本化提交，暂存隔离，夹具只读，涵盖直接解读。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"单测保留定点故障注入，磁盘与监听行为交给独占工程验证，原始样本只提供输入。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实体事务的补齐和删除、配置保存竞态及释放隔离目录都有实测。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"ded4e677-851a-4803-acbc-6b0762d76aa8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4e984d9163b5ef1d310efb4c8e094877c3abddc02d708ae49e6e202103120b31\"\n}\n",
+  "recordedAt": "2026-12-13T12:12:57.884Z"
+}

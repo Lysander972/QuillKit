@@ -1,0 +1,41 @@
+begincodeV2
+private:1
+name:BuildMotionProfile
+params:Curve speedCurve,Float rampDuration,Float total
+return:Dict profile
+lines:
+Float step=fun float.division(var rampDuration:Float 32)
+List samples=fun create.list()
+Float distance=fun create.float(Float 0)
+Float speed=varf Curve.speedCurve.evaluate(Float 0)
+List first=fun create.list3(var distance:var distance:var speed)
+varf List.samples.add(var first)
+//积分速度曲线，格子到达时刻和逐帧位置都读取这组采样。
+Float index=fun create.float(Float 1)
+while{fun float.lte(var index:Float 32)
+  Float seconds=fun float.multiply(var index:var step)
+  Float progress=fun float.division(var index:Float 32)
+  Float nextSpeed=varf Curve.speedCurve.evaluate(var progress)
+  Float meanSpeed=fun float.lerp(var speed:var nextSpeed:Float 0.5)
+  Float increment=fun float.multiply(var meanSpeed:var step)
+  Float nextDistance=fun float.add(var distance:var increment)
+  List sample=fun create.list3(var seconds:var nextDistance:var nextSpeed)
+  varf List.samples.add(var sample)
+  Float distance=fun create.float(var nextDistance)
+  Float speed=fun create.float(var nextSpeed)
+  varf Float.index.addEqual(Float 1)
+}
+Float half=fun float.multiply(var total:Float 0.5)
+Float rampDistance=fun float.min(var distance:var half)
+Float rampTime=act 1101.this.SampleMotionRamp(var samples:var rampDistance:Bool 0)
+Float cruiseDistance=fun float.minus(var half:var rampDistance)
+Float halfTime=fun float.division(var cruiseDistance:var speed)
+varf Float.halfTime.addEqual(var rampTime)
+Float duration=fun float.multiply(var halfTime:Float 2)
+Dict profile=fun create.dict()
+varf Dict.profile.insert(String samples:var samples)
+varf Dict.profile.insert(String rampTime:var rampTime)
+varf Dict.profile.insert(String rampDistance:var rampDistance)
+varf Dict.profile.insert(String cruiseSpeed:var speed)
+varf Dict.profile.insert(String duration:var duration)
+endcode

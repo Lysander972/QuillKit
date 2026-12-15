@@ -1,0 +1,35 @@
+model {
+  extend toolkit.assets.remote {
+    generation = container '生成能力与远端执行' {
+      #common
+      description '能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生 graph。Toolkit 侧复用 Node.js、Promise 和 CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地 ComfyUI。'
+      metadata {
+        sourcePath 'src/toolkit/assets/remote/generation'
+        boundedContext 'assets'
+        domainLayer 'infrastructure'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/assets/remote/generation/*.ts']
+      }
+      capabilities = container '能力输入与候选分组' {
+
+        description '生成能力限普通图片、九宫格和 Spine。普通图片覆盖背景、插图和静态图标。九宫格模板确定切片与主体，远端纹理由本地合成。Spine 候选包含骨架、图集及纹理。已入库 UI 素材按风格与角色应用，生成前复用接入后仅为缺项生成候选。'
+        metadata { interfaces ['src/toolkit/assets/remote/generation/GenerationContracts.ts#GenerationRequest'] }
+      }
+      workflows = container '生产工作流绑定' {
+
+        description '按显式提供者和 workflowId 选择已验证条目，绑定输入角色、模型节点及输出角色。RunningHub 用实际模型清单、账户收藏及六个月窗口校核。Comfy Cloud 核对其托管节点、模型和实际产物。向执行边界交付 graph、上传描述和输出映射。'
+        metadata { staticMethods ['src/toolkit/assets/remote/generation/WorkflowBindings.ts#WorkflowBindings.select'] }
+      }
+      transport = container 'Comfy 提供者执行边界' {
+
+        description '按显式配置调用一个提供者，以 Node fetch、AbortSignal 和 Zod 执行该提供者的 HTTP 协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。'
+        metadata { methods ['src/toolkit/assets/remote/generation/ComfyExecution.ts#ComfyExecution.submit'] }
+      }
+      entry = container '生成与评阅调用入口' {
+        description '以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。'
+        metadata { interfaces ['src/toolkit/assets/remote/generation/GenerationContracts.ts#AssetProvider', 'src/toolkit/assets/remote/generation/GenerationContracts.ts#GenerationJob'] }
+      }
+    }
+  }
+}

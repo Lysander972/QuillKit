@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "efd394fc-3ca1-496a-aba9-43920cb7e87d",
+    "token": "17001c36985535797cf4c8de0a710893885f4b8d7375bdd00534c57d4f6c2221",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "1dbc511703d65caf846bdaf5d00e55e95618b361ea17e854d9e1715144d59e79",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4ed762b50f6bba4060bffa677b0105591b6812b23150ae284e99dd9b778a5eed",
+    "subjects": [
+      {
+        "id": "efd394fc-3ca1-496a-aba9-43920cb7e87d",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "1dbc511703d65caf846bdaf5d00e55e95618b361ea17e854d9e1715144d59e79"
+      },
+      {
+        "id": "4da8de45-41a8-4901-b7eb-883be5f35adc",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "eab9601497f5ada62cf77f9843a22a97734767ac905415b85e8ed9faa9d4fbe9"
+      },
+      {
+        "id": "a767af1c-78dd-4211-b9b8-e9ed97d859fe",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "2c48262ad4043af14292230bcc0b5c42a1daa63e3a62a9c7560d4089c9a7b2f0"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"与上游并存但正文较短，可能未逐条覆盖上游全部验收语。\",\n      \"suggestion\": \"对照上游全文补全遗漏的 MUST/场景。\"\n    },\n    \"reasoning\": {\n      \"score\": 3,\n      \"reason\": \"正文偏概括，关键假设或条件未充分展开。\",\n      \"suggestion\": \"补足出发点、条件与验收推导。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"格式与提交入口装配行为验证：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"efd394fc-3ca1-496a-aba9-43920cb7e87d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1dbc511703d65caf846bdaf5d00e55e95618b361ea17e854d9e1715144d59e79\"\n}\n",
+  "recordedAt": "2026-12-07T23:12:50.479Z"
+}

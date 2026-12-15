@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "解析、架构检查与根 ESLint 使用同一个按文件和方法组织的许可集合。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "相对路径确定文件，选择器限定执行体，哈希计算与声明存在性分别验证。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "公开 render、私有 digest 及 md5 对应真实架构站点，架构及哈希行为场景已运行通过。"
+    }
+  },
+  "schema": 2,
+  "need": "7a1c5f83-4e26-49b0-a3d8-2f9c6b0e1584",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d3a4df20e6efbe8f01bfa5e79206cc43cec9893f4f14b9439f8cf380de208064"
+}

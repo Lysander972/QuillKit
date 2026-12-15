@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "4ada3ffc-d995-40ff-a09c-a4bf6fac807f",
+    "token": "5c01ae2c72143a20dd2d74dc47e5198813cf8f42e4420521884877eccbe736ea",
+    "snapshot": {
+      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
+      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "parents": [
+        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+      ]
+    },
+    "fingerprint": "3659f3aea03530630cd23f9b697ef86af959a6e620ee4dda48182629d3554c4a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "a7135a9195103a4e0466c0a2896cc6494cb88b0fecebca55d052ee9f6763ddfa",
+    "subjects": [
+      {
+        "id": "4ada3ffc-d995-40ff-a09c-a4bf6fac807f",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "3659f3aea03530630cd23f9b697ef86af959a6e620ee4dda48182629d3554c4a"
+      },
+      {
+        "id": "3914ad8c-3eb9-4caf-842e-0fb26e673528",
+        "type": "source",
+        "relation": "implements",
+        "hash": "4e57c0e191aef715788f9e11c7a1c8ae80eff552039008324cbd865b5d681f8e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整承接用户格式入口原话并明确双 CLI 与同范围修复。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从消灭手搓修格式到幂等修复验收的推导清楚。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"解读层；FormatCommand BDD 在下游。\",\n      \"suggestion\": \"链接 format 域 verification。\"\n    }\n  },\n  \"summary\": \"检查与修复同范围解读。\",\n  \"schema\": 2,\n  \"need\": \"4ada3ffc-d995-40ff-a09c-a4bf6fac807f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3659f3aea03530630cd23f9b697ef86af959a6e620ee4dda48182629d3554c4a\"\n}\n",
+  "recordedAt": "2026-12-07T20:43:26.016Z"
+}

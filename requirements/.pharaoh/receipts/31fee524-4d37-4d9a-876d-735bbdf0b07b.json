@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "31fee524-4d37-4d9a-876d-735bbdf0b07b",
+    "token": "e84f4fccfe9c6fdd88eea79ad1a80f9d614fe870ab41680c94bba173611da645",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "ccbbf361da3b7f773ac08dd31a1aa9b93f44fd8aae23a180f22a4ac48061c2d9",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "bc62a687917cf472e38fb50eb5be3b3aea35d75a7463ba0790ad057583113dfe",
+    "subjects": [
+      {
+        "id": "31fee524-4d37-4d9a-876d-735bbdf0b07b",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "ccbbf361da3b7f773ac08dd31a1aa9b93f44fd8aae23a180f22a4ac48061c2d9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。code-block 记录 60 边距九宫格只剩左下角贴图，缺陷现象完整。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把修复方案写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"31fee524-4d37-4d9a-876d-735bbdf0b07b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ccbbf361da3b7f773ac08dd31a1aa9b93f44fd8aae23a180f22a4ac48061c2d9\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.174Z"
+}

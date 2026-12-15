@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "c75364d8-f277-42ba-b815-3629b9b2b142",
+    "token": "c46ff1c78c97565e202366e16d0dc684e84d0b1b5bfd8e087e63cd348e56770f",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "tree": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "5544e07c60a4eab003c375cc2fcffda17302c39b54b0ad7dc452bf958b890d0f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b45ef989334c8aabdda1b34c949620cba1d77e9158159df1fb7be65c3eefa11a",
+    "subjects": [
+      {
+        "id": "c75364d8-f277-42ba-b815-3629b9b2b142",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "5544e07c60a4eab003c375cc2fcffda17302c39b54b0ad7dc452bf958b890d0f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"四条逐项保留了用户对取消固定进程上限、多前驱、上层任务、取消、成熟依赖和只读结果共享的要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分资源预算和重复工作两类问题，明确低成本提前计算适用范围，未指定未经用户要求的库。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"可由单项排队解除、工作量、共享和写隔离直接验收，V8 堆与进程峰值各自语义清楚。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"c75364d8-f277-42ba-b815-3629b9b2b142\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5544e07c60a4eab003c375cc2fcffda17302c39b54b0ad7dc452bf958b890d0f\"\n}\n",
+  "recordedAt": "2026-12-13T13:28:42.428Z"
+}

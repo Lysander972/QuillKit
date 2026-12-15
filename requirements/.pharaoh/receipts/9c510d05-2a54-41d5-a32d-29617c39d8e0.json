@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9c510d05-2a54-41d5-a32d-29617c39d8e0",
+    "token": "d230160af4a98a7acc8f998ffc254d5ebaf97024348400f6708b4349a71f45a6",
+    "snapshot": {
+      "head": "a5ac3f70cefa107bd5c2673dcf5f350190de3302",
+      "index": "418351e81b241b712891805af12ef098b5a8e600",
+      "tree": "418351e81b241b712891805af12ef098b5a8e600",
+      "parents": [
+        "a5ac3f70cefa107bd5c2673dcf5f350190de3302"
+      ]
+    },
+    "fingerprint": "7c5248466ff84ebc97b44700b02662bffced3a6484201d098446118427f9fef5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2f657248f1f3c388b5096a7f712b96ba20ad8067276af5d2462239a2d250eb34",
+    "subjects": [
+      {
+        "id": "9c510d05-2a54-41d5-a32d-29617c39d8e0",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "7c5248466ff84ebc97b44700b02662bffced3a6484201d098446118427f9fef5"
+      },
+      {
+        "id": "7e016fb0-b416-412c-a434-b2b76581bbbf",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "f1780392b1ffa5f8ed6fc5356d9b368fbb240a68e03d08730cabb41ac750254a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐段对照直接解读，选型同时落实源码静态门禁、根启动链静默、解释器启动前拒绝和退出状态传递。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"ESLint 作用域及常量求值、Yarn shell 解析器用于已有语法；mise where、npm_execpath 和包发布 JS bin 各有现成来源。VSCE 与 Vite 的隐式解释器调用分别收敛到 execFile，安装由锁文件补丁声明自动重建。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"workspace 实际查询受管 pnpm 目录，HostProcess 直接运行 Node；VSCE npm 枚举保留完整参数，Vite 直接执行 net.exe use；定向回归真实运行 pnpm 并验证 stderr 与退出码 7。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9c510d05-2a54-41d5-a32d-29617c39d8e0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7c5248466ff84ebc97b44700b02662bffced3a6484201d098446118427f9fef5\"\n}\n",
+  "recordedAt": "2026-12-10T09:08:59.805Z"
+}

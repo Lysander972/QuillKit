@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:ReadSignRewards
+params:Long day
+return:List rewards
+lines:
+Long previous=fun long.minus(var day:Long 1)
+Long rewardIndex=fun long.mod(var previous:Long 7)
+Float index=varf Long.rewardIndex.toFloat()
+List rewards=varf List.sign_rewards.readList(var index)
+endcode

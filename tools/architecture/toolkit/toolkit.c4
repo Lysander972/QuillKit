@@ -1,0 +1,50 @@
+model {
+  extend toolkit {
+    workspace = container '工作区运行' {
+      description '管理工作区的启动、状态、交付和受限计算，关闭时释放作用域内服务。'
+    }
+    script = container '脚本' {
+      description '负责 BEScript 格式、TypeScript 视图转换、分析、诊断和离线执行。'
+    }
+    canvas = container 'Canvas' {
+      description '负责 Canvas 文件与视图格式转换、布局和绘制。'
+    }
+    assets = container '资产' {
+      description '负责生成、候选处理和交付，工程提交由工作区控制。'
+      remote = container '远端生成' {
+        description '从宿主取得提供者配置与凭据，选择工作流并交付具名远端产物。'
+      }
+      delivery = container '候选交付' {
+        description '在工作区生命周期内调度任务，校验、暂存和预览候选，再经 Host 提交。'
+        candidate_lifecycle = container '候选生命周期' {
+          description '从任务执行到候选登记、暂存、确认和释放，保持任务与字节所有权一致。'
+        }
+        image_processing = container '图像处理' {
+          description '计算九宫格放置几何，合成和验证产物，并渲染选定候选的切片预览。'
+        }
+      }
+    }
+    foundation = container '基础能力' {
+      description '提供结构化异常和通用文本、Hjson 与 TypeScript 语法规则。'
+    }
+  }
+}
+
+views {
+  view toolkit_modules of toolkit {
+    #onboarding
+    title 'Toolkit 模块与依赖方向'
+    description '每个模块对应 src/toolkit 下的一个领域目录。沿依赖方向查看交付能力与工作区生命周期。'
+    include toolkit.workspace with { navigateTo runtime }
+    include toolkit.script with { navigateTo script_modules }
+    include toolkit.canvas with { navigateTo canvas_modules }
+    include toolkit.assets with { navigateTo assets_pipeline }
+    include toolkit.project with { navigateTo project_modules }
+    include toolkit.foundation with { navigateTo foundation_modules }
+    include toolkit.sdk_registry with { navigateTo sdk_registry_modules }
+    autoLayout TopBottom
+    style toolkit.workspace { color primary }
+    style toolkit.script, toolkit.canvas, toolkit.assets, toolkit.project { color secondary }
+    style toolkit.foundation, toolkit.sdk_registry { color muted }
+  }
+}

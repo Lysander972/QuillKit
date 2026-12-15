@@ -1,0 +1,25 @@
+begincodeV2
+name:ClaimSignReward
+params:String period,Long day
+lines:
+act 1101.this.PlayButtonAudio()
+Bool allowed=act 1101.this.CanUseSignPanel()
+if{fun create.bool(var allowed)
+  =act 1101.this.UpdateTaskDay()
+  Bool currentDate=act 1101.this.IsCurrentSignDate(var period:var day)
+  if{fun create.bool(var currentDate)
+    Dict target=act 1101.this.ReadSignDay(var day)
+    String state=varf Dict.target.readString(String state:Bool 1)
+    if{fun string.equal(var state:String claimable)
+      List reward=act 1101.this.ReadSignRewards(var day)
+      act 1101.this.GrantResources(var reward)
+      String claimKey=varf Dict.target.readString(String claimKey:Bool 1)
+      Bool claimed=fun create.bool(Bool 1)
+      varf Dict.task_states.insert(var claimKey:var claimed)
+      fun map.localSave()
+      act 1101.this.UpdateEnergy()
+    }
+  }
+  act 1101.this.RefreshSignIn()
+}
+endcode

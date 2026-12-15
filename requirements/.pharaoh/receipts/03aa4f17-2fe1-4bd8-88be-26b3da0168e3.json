@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "03aa4f17-2fe1-4bd8-88be-26b3da0168e3",
+    "token": "e7b06480a2619c8700931481509570dc2b8b5db2c81ad60edf10c2bbedc342bb",
+    "snapshot": {
+      "head": "5e747a3ecc6e9398baf19b0e57969219fcefd6de",
+      "index": "94006b008a511230cd26cdf5cb8c0712df518589",
+      "tree": "94006b008a511230cd26cdf5cb8c0712df518589",
+      "parents": [
+        "5e747a3ecc6e9398baf19b0e57969219fcefd6de"
+      ]
+    },
+    "fingerprint": "2aadb43d90c2c49f3508b1fd07cd0572e8a96742a8831bdab40db17a01cd587d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "cc625d686e9f5ee06c93355ae82cce315f33f7cbca854633a648cee859427cd7",
+    "subjects": [
+      {
+        "id": "03aa4f17-2fe1-4bd8-88be-26b3da0168e3",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "2aadb43d90c2c49f3508b1fd07cd0572e8a96742a8831bdab40db17a01cd587d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"来源无直接上游。单点及批量允许 replace_all，与 read_lint 同时交付 BeScript Lint 和 TypeScript 编译诊断并列。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"两条分开编号。补丁未点名 MCP 单点与批量工具名。\",\n      \"suggestion\": \"在第 1 条写明 patch 与 multiedit 两个 MCP 入口。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ToolkitMcp 两入口共用 replace_all；read_lint 含独立 tsc 区段。host-invocations.test.ts 验证 replace_all，RuntimeMcpSteps 解析 tsc。\"\n    }\n  },\n  \"summary\": \"来源两项并列完整。\",\n  \"schema\": 2,\n  \"need\": \"03aa4f17-2fe1-4bd8-88be-26b3da0168e3\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2aadb43d90c2c49f3508b1fd07cd0572e8a96742a8831bdab40db17a01cd587d\"\n}\n",
+  "recordedAt": "2026-12-14T12:00:06.418Z"
+}

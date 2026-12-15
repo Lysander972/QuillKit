@@ -1,0 +1,27 @@
+begincodeV2
+private:1
+name:BoardStateKey
+params:Dict board,String materialKey
+return:String key
+lines:
+String __n_1=fun create.string(String U)
+List parts=fun create.list1(var __n_1)
+Dict layers=varf Dict.board.readDict(String layers:Bool 1)
+Dict unitLayer=varf Dict.layers.readDict(String unit:Bool 1)
+List units=varf Dict.unitLayer.readList(String items:Bool 1)
+Float unitCount=varf List.units.count()
+Float unitIndex=fun create.float(Float 0)
+while{fun float.lt(var unitIndex:var unitCount)
+  Dict unit=varf List.units.readDict(var unitIndex)
+  List unitPosition=varf Dict.unit.readList(String pos:Bool 1)
+  Long unitX=varf List.unitPosition.readLong(Float 0)
+  Long unitY=varf List.unitPosition.readLong(Float 1)
+  Long absorbed=varf Dict.unit.readLong(String absorbCount:Bool 1)
+  Bool done=varf Dict.unit.readBool(String done:Bool 1)
+  String unitKey=fun string.Format4(String ;%1,%2,%3,%4:var unitX:var unitY:var absorbed:var done)
+  varf List.parts.add(var unitKey)
+  varf Float.unitIndex.addEqual(Float 1)
+}
+varf List.parts.add(var materialKey)
+String key=fun string.join(var parts:String )
+endcode

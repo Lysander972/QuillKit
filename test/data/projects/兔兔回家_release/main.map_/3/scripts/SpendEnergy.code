@@ -1,0 +1,13 @@
+begincodeV2
+private:1
+name:SpendEnergy
+params:Long energy
+lines:
+if{fun long.equal(var energy:Long 5)
+  Datetime now=fun time.datetime()
+  Long nowSeconds=varf Datetime.now.unixTime()
+  varf Dict.save_data.insert(String energyTime:var nowSeconds)
+}
+Long remainingEnergy=fun long.minus(var energy:Long 1)
+act 1101.this.SetResource(String energy:var remainingEnergy)
+endcode

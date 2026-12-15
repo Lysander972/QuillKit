@@ -1,0 +1,26 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游源点要求图片乘色逐分量相乘且 alpha 参与相乘。解读把三条 Registry 路径写清：普通图先 RGBA 乘色再对乘积 alpha 做 2.2 幂，软遮罩再乘遮罩 alpha，九宫格仅线性乘色，未改范围也未否定 alpha 相乘。"
+    },
+    "reasoning": {
+      "score": 4,
+      "reason": "从 ScriptRawImage、SoftMaskScript、ProceduralImage 三类入口归纳材质差异，并单独说明 GammaAlpha 与九宫格分流及透明片元不写背景，取舍可辨。",
+      "suggestion": "开篇一句标明解读对象即上游所说的旧版与新版图片渲染对应行为，便于与源点 highlights 对齐。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "legacy CanvasLayoutEngine.applyBlend 在 alphaExponent 2.2 时对 coverage 与染色 alpha 先乘后幂，线性路径用 feColorMatrix 四通道矩阵；新版 CpuRenderSession.rawImageTint 对 source.a*tint.a 做五次根修正幂且 RGB 乘 tint.rgb，proceduralImage 输出 tint.rgb*coverage 线性预乘；legacy_parity 区分普通图 GammaAlpha、九宫格与软遮罩。",
+      "suggestion": "正文可指向半透明 RGBA 乘色验证 need，并注明 GammaAlpha.shader/SoftMaskShader 以补丁分支 Registry 为准核对。"
+    }
+  },
+  "summary": "纹理乘色解读与源点及可核对渲染路径一致，材质分流清楚。",
+  "agent": "cursor-agent",
+  "model": "composer-2.5",
+  "schema": 2,
+  "need": "0ec47736-9bf2-4f5a-a88d-78701bae4ae3",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "b88f421706a91058416fcb9bd4b2ce482f82d382962876eb58e7eb95a4c14d79"
+}

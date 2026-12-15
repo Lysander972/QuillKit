@@ -1,0 +1,7 @@
+begincodeV2
+name:ShareLevel
+lines:
+act 1101./lobby.PlayButtonAudio()
+Bool dragging=fun create.bool(Bool 0)
+act 1101./lobby.ShareLevel()
+endcode

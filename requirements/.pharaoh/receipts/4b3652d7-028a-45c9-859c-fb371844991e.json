@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "4b3652d7-028a-45c9-859c-fb371844991e",
+    "token": "aba73eabe0b55b595ceb16787803112e7f9a18a8606f3690d7c56704ba8ee489",
+    "snapshot": {
+      "head": "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5",
+      "index": "9083fb12a1516dbf91ed82c180063da80864879e",
+      "tree": "9083fb12a1516dbf91ed82c180063da80864879e",
+      "parents": [
+        "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5"
+      ]
+    },
+    "fingerprint": "b3d6064e175c2732c5cf1da29f2df652b5fa3f203e0a58b0b2f36e7c339e4c17",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "52ae26468694d33ad8c30bdcb0ab8ad13ff3e527a5c89a766f47ad43aea0e14e",
+    "subjects": [
+      {
+        "id": "4b3652d7-028a-45c9-859c-fb371844991e",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "b3d6064e175c2732c5cf1da29f2df652b5fa3f203e0a58b0b2f36e7c339e4c17"
+      },
+      {
+        "id": "8d09ee31-64ae-431f-b853-d8c0fe29f043",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "e3ebb691451cb3c76c0aa45e8d40fa47f994734b149e5ff8f5411960e3c79c2d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"以完整路径声明驱动生成和清理，独立 CPU 工作和 IO 分别推进，单路径校验及顺序约束对应解读。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"复用现有池及异步文件层，独立任务按预算推进，父子路径才构成交付约束。\",\n      \"suggestion\": \"在决策正文增加运行时线程预算设计的链接。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"实盘用例同时挂起慢产物和无关旧目录枚举，已就绪文件先落盘。同字节文件保留原身份，旧目录清除。Node 主线程拒绝正式 Worker 入口，TS 转换和 Canvas 首帧经过正式构建执行。\",\n      \"suggestion\": \"在决策正文注明对应的视图、前端和线程测试入口，以便定位证据。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4b3652d7-028a-45c9-859c-fb371844991e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b3d6064e175c2732c5cf1da29f2df652b5fa3f203e0a58b0b2f36e7c339e4c17\"\n}\n",
+  "recordedAt": "2026-12-07T18:03:16.841Z"
+}

@@ -1,0 +1,14 @@
+begincodeV2
+name:ToggleMusic
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String settings)
+  Bool current=varf Dict.save_data.readBool(String musicEnabled:Bool 1)
+  Bool enabled=fun bool.not(var current)
+  varf Dict.save_data.insert(String musicEnabled:var enabled)
+  act 1101.this.RefreshMusicAudio()
+  fun map.localSave()
+  act 1101.this.RefreshSettings()
+}
+endcode

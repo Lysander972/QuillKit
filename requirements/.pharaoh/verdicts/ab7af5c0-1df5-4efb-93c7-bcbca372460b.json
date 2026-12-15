@@ -1,0 +1,24 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "摘录保留了四项要求以及文件和实体两层共同忽略以节省时间的目的。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "工程内链接、工程祖先链接和旧版名单分别指向用户原话，具体旧版名单交由解读核对。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "登记正文与当前会话原话逐项对应，行为由下游设计和验证条目证明。"
+    }
+  },
+  "summary": "摘录保留了四项要求以及文件和实体两层共同忽略以节省时间的目的。",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "schema": 2,
+  "need": "ab7af5c0-1df5-4efb-93c7-bcbca372460b",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "0a35baf7ad4f81d311ec010d26e3b1c5b13ffc9aaf35c4e0f8bdadd6bf3d3fe3"
+}

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f72d5e9a-7637-4ad8-bfc7-23d6712b8c8e",
+    "token": "acc7a33d6399d77a5b294bb54003b6ef771613d3038c9ef98a1d3d719f5e1ff7",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "9d761249ac6d9c899421990e79868ab3810fb0b4",
+      "tree": "9d761249ac6d9c899421990e79868ab3810fb0b4",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "aaacdf9ba49831270de81bb59cc9fb45800c018955ba7177e5c8ba24b4218e16",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "61788d0a7c6a078043a75159aca27c3563356af4d695d83cb99ba4319d1b0cc2",
+    "subjects": [
+      {
+        "id": "f72d5e9a-7637-4ad8-bfc7-23d6712b8c8e",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "aaacdf9ba49831270de81bb59cc9fb45800c018955ba7177e5c8ba24b4218e16"
+      },
+      {
+        "id": "e280b883-0978-4855-8acd-e5b22fcc33e5",
+        "type": "source",
+        "relation": "implements",
+        "hash": "92c095563ebcec7af53ac9d9f2bd2ee9d9651b11f11b6e76d6abbce0bcac042e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留排查并持续避免包环这一目标，覆盖原文示例中依赖链接和目录包含组合产生的循环。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从真实路径的 MCP 至 Host 链接和 Host 至 MCP 的目录包含推导两个有向边。工作区级门禁是持续预防要求的落实，布局和工具选择留待下游决定。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原文的 realpath 复现给出环的三个路径点。隔离工作区测试覆盖直接、间接和合法单向布局。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f72d5e9a-7637-4ad8-bfc7-23d6712b8c8e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"aaacdf9ba49831270de81bb59cc9fb45800c018955ba7177e5c8ba24b4218e16\"\n}\n",
+  "recordedAt": "2026-12-06T19:13:12.616Z"
+}

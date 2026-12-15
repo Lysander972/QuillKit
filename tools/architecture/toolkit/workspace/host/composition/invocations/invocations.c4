@@ -1,0 +1,19 @@
+model {
+  extend toolkit.workspace.host.composition {
+    invocations = container '调用记录与取消' {
+      #common
+      description 'Host 单侧提交具名开始和结束事件。本服务在同一工作区 Scope 保存调用标识、时间、结果状态、诊断和查询、编辑及资产操作的具名摘要，向日志和侧栏交付同一只读记录。业务执行及取消归 Host 的 AbortSignal，关闭释放记录。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/host/composition/invocations'
+        applicationServices ['src/toolkit/workspace/host/composition/invocations/InvocationRecords.ts#InvocationRecordsService']
+        boundedContext 'host'
+        domainLayer 'application'
+        journal ['workspace', '调用记录和耗时统计', '调用追踪与取消定位', '结束移除活动调用，按记录上限淘汰，关闭释放']
+        subscription ['workspace', 'BehaviorSubject 持有当前调用状态', '向面板交付最新记录与统计投影', '面板解除订阅，工作区关闭清空并结束广播']
+        directLifecycle 'workspace'
+        aggregateLifecycle 'workspace'
+        files ['src/toolkit/workspace/host/composition/invocations/*.ts']
+      }
+    }
+  }
+}

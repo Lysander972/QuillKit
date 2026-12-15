@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留排查并持续避免包环这一目标，覆盖原文示例中依赖链接和目录包含组合产生的循环。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "从真实路径的 MCP 至 Host 链接和 Host 至 MCP 的目录包含推导两个有向边。工作区级门禁是持续预防要求的落实，布局和工具选择留待下游决定。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原文的 realpath 复现给出环的三个路径点。隔离工作区测试覆盖直接、间接和合法单向布局。"
+    }
+  },
+  "schema": 2,
+  "need": "f72d5e9a-7637-4ad8-bfc7-23d6712b8c8e",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "aaacdf9ba49831270de81bb59cc9fb45800c018955ba7177e5c8ba24b4218e16"
+}

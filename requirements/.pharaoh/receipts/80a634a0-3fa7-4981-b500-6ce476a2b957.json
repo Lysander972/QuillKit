@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "80a634a0-3fa7-4981-b500-6ce476a2b957",
+    "token": "3150c5a32a2832bb244e2bcac3f888f7f53d99db4ac7ad9cd31b43b65c18f916",
+    "snapshot": {
+      "head": "58e504feaba47b0c0cc8b6f1462df56bc167d3eb",
+      "index": "c1f14a39c3bcb3dfe77b90e82c2c99cbf53067ff",
+      "tree": "c1f14a39c3bcb3dfe77b90e82c2c99cbf53067ff",
+      "parents": [
+        "58e504feaba47b0c0cc8b6f1462df56bc167d3eb"
+      ]
+    },
+    "fingerprint": "e18abed2c66ff320372e1451a9f4ea76afbb819ac136397b2406e224287d4246",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "fb062936649a835396b52da11f7feb8741af388642d4db9d0100b7582d6befe4",
+    "subjects": [
+      {
+        "id": "80a634a0-3fa7-4981-b500-6ce476a2b957",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "e18abed2c66ff320372e1451a9f4ea76afbb819ac136397b2406e224287d4246"
+      },
+      {
+        "id": "e298144a-ecd5-4f23-ad41-8c0856fbaa58",
+        "type": "design",
+        "relation": "implements",
+        "hash": "62d22fd212d5b968a0bfa1657bec0cda88307637f80f54b86a51cc13a8d3495b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"PiExtension、PiWorkspace、PiContext、PiViewTools 各自承担上游会话与资源发现合同的一部分。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"会话启动拥有唯一 memory Host 和 HTTP，按路径转发原生文件或 Host，编译归根脚本。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式 tarball 内的扩展经 Pi 加载，检测活跃端点及真实工具列表，写回 Canvas 后核对工程字节。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"80a634a0-3fa7-4981-b500-6ce476a2b957\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e18abed2c66ff320372e1451a9f4ea76afbb819ac136397b2406e224287d4246\"\n}\n",
+  "recordedAt": "2026-12-11T06:29:37.670Z"
+}

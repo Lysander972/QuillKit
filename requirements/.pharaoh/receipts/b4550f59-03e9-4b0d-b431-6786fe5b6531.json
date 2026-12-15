@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "b4550f59-03e9-4b0d-b431-6786fe5b6531",
+    "token": "64f51877c4dbac99b1709a91b17a1889bf692aeabd8f8fe5fa1cd7fc56417677",
+    "snapshot": {
+      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
+      "index": "c34a1608cc71a87d97fad49ec38b57500a9b995d",
+      "tree": "c34a1608cc71a87d97fad49ec38b57500a9b995d",
+      "parents": [
+        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+      ]
+    },
+    "fingerprint": "b4a756c022fce4ad97c7b41341c09b1143025e9d4f44d619bbab51c37d70018a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "99620cf6b3df71b109eaaee45c3dd087ca2b9c3828582916fa371a918f49cf00",
+    "subjects": [
+      {
+        "id": "b4550f59-03e9-4b0d-b431-6786fe5b6531",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "b4a756c022fce4ad97c7b41341c09b1143025e9d4f44d619bbab51c37d70018a"
+      },
+      {
+        "id": "0ae3d4a0-a59a-4f52-9421-69a74fda7a82",
+        "type": "design",
+        "relation": "implements",
+        "hash": "ee78594dd7bce95d2c1f6886101e1eecbc6a17455ae639aea7c337e15f881948"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现登记与设计的同级包根、pnpm 原生锁文件和目录包含检查对应。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"消费者显式依赖，由同一 CheckWorkspaceHygiene 门禁组装链接与包含边。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"新加两种实际工作区输入已执行，检查分别接收同级依赖和拒绝回链。真实 pnpm 回归另覆盖直接与间接的其他环。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b4550f59-03e9-4b0d-b431-6786fe5b6531\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b4a756c022fce4ad97c7b41341c09b1143025e9d4f44d619bbab51c37d70018a\"\n}\n",
+  "recordedAt": "2026-12-06T21:02:03.454Z"
+}

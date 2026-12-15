@@ -1,0 +1,25 @@
+begincodeV2
+private:1
+name:ObserveTaskCompletion
+params:Dict event
+lines:
+String eventType=varf Dict.event.readString(String type:Bool 1)
+if{fun string.equal(var eventType:String task_complete)
+  Dict facts=varf Dict.event.readDict(String data:Bool 1)
+  String instance=varf Dict.facts.readString(String instance:Bool 1)
+  Float count=varf List.achievement_definitions.count()
+  Float index=fun create.float(Float 0)
+  Bool looping=fun float.lt(var index:var count)
+  while{fun create.bool(var looping)
+    Dict definition=varf List.achievement_definitions.readDict(var index)
+    Dict achievementTask=varf Dict.definition.readDict(String task:Bool 1)
+    String achievementKey=act 1101.this.TaskInstanceKey(var achievementTask:var task_day)
+    if{fun string.equal(var instance:var achievementKey)
+      String title=varf Dict.achievementTask.readString(String title:Bool 1)
+      varf List.achievement_notice_queue.add(var title)
+    }
+    varf Float.index.addEqual(Float 1)
+    Bool looping=fun float.lt(var index:var count)
+  }
+}
+endcode

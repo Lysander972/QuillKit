@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "bce620e2-7f82-40b5-a8d9-b1e3614ceefe",
+    "token": "48a23650d648e223a5d8d0cf1d9654261e5a4784265bb19ff8dec462b63f0c38",
+    "snapshot": {
+      "head": "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9",
+      "index": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "tree": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "parents": [
+        "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9"
+      ]
+    },
+    "fingerprint": "ff62b77aa9eddff0fc304444237c8e11fa02d12ffadc7282048a5802e70b1123",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "0a850939cd3249b0903a9a724c7e78f034f44d4a6187a1b2b09eb3f63565ac4c",
+    "subjects": [
+      {
+        "id": "bce620e2-7f82-40b5-a8d9-b1e3614ceefe",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "ff62b77aa9eddff0fc304444237c8e11fa02d12ffadc7282048a5802e70b1123"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"记录原生字面量和改善测试覆盖的用户要求，并附数据错误应从源头修正的限制。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从 Long 的精度问题推导出 bigint，Bool 与 Float 选择直接表达各自值的字面量，原话与方案说明分开。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"引用用户的批准和数据纠偏原话，精度选择对应发行 SDK 的 Int64 和超安全整数的测试数据。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"bce620e2-7f82-40b5-a8d9-b1e3614ceefe\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ff62b77aa9eddff0fc304444237c8e11fa02d12ffadc7282048a5802e70b1123\"\n}\n",
+  "recordedAt": "2026-12-07T05:12:32.261Z"
+}

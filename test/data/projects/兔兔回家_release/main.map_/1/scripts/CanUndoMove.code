@@ -1,0 +1,11 @@
+begincodeV2
+private:1
+name:CanUndoMove
+return:Bool allowed
+lines:
+String phase=varf Dict.level_state.readString(String phase:Bool 1)
+Bool playing=fun string.equal(var phase:String playing)
+Float count=varf List.history.count()
+Bool hasHistory=fun float.gt(var count:Float 0)
+Bool allowed=fun bool.and(var playing:var hasHistory)
+endcode

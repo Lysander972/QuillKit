@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "aa601cf5-83a5-4b3d-981e-b6dd5ec13451",
+    "token": "103e06feb1e6a947695ae11e4f0a53c85012110a01a85dcf3c23269ddb2491fd",
+    "snapshot": {
+      "head": "abab3cd7cf68dc95a030a27f8d6bf1e81fa6d0d3",
+      "index": "9e01c3c9879fb810af3faaf89e546ba5aba5d3cc",
+      "tree": "9e01c3c9879fb810af3faaf89e546ba5aba5d3cc",
+      "parents": [
+        "abab3cd7cf68dc95a030a27f8d6bf1e81fa6d0d3"
+      ]
+    },
+    "fingerprint": "e972028e9d2ea7230cd0f0b599083fd4191a6f32b8194099b1d8724856835f19",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d158c443820c4c274020525301993c4b7cff808598305011df246ad3c0b415f2",
+    "subjects": [
+      {
+        "id": "aa601cf5-83a5-4b3d-981e-b6dd5ec13451",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "e972028e9d2ea7230cd0f0b599083fd4191a6f32b8194099b1d8724856835f19"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原话指定保留 JSDoc 壳和一行 sourcePath，与旧有的成员命名约束并存。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"示例路径表达每个脚本自己的工程相对路径，属于显示注释。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"本次源条目保留示例路径和对注释壳的要求，Host 产物可复核其结果。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"aa601cf5-83a5-4b3d-981e-b6dd5ec13451\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e972028e9d2ea7230cd0f0b599083fd4191a6f32b8194099b1d8724856835f19\"\n}\n",
+  "recordedAt": "2026-12-07T14:11:55.361Z"
+}

@@ -1,0 +1,16 @@
+model {
+  extend toolkit.workspace.compute {
+    performance = container '运行时性能观测' {
+      #common
+      description '调用与启动各自拥有计时上下文；采集单调耗时和有界阶段计数，交付给现有日志与调用终态。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/compute/performance'
+        boundedContext 'workspace'
+        domainLayer 'shared'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/compute/performance/*.ts']
+      }
+    }
+  }
+}

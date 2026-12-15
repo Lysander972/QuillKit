@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "bc57958b-7569-4e20-8c0f-4560bc5eb0dc",
+    "token": "52af055eab93dbffcdb913c52ef0788c69082a1d8c614f0f1ed80c8e36a2fbe5",
+    "snapshot": {
+      "head": "101fd537a9ba212918be676cf70e4fe892584cea",
+      "index": "d222d334c60bec6e4183b941c1aef74a1e53f01e",
+      "tree": "d222d334c60bec6e4183b941c1aef74a1e53f01e",
+      "parents": [
+        "101fd537a9ba212918be676cf70e4fe892584cea"
+      ]
+    },
+    "fingerprint": "7436a096a8f782279c18dbd8c7950572cd70921ad17b5aa7c68654c01f0e4a6d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "01c683f10a78150e92f764df470d95a0c13ab43f4a7e15fdf668422e6d6e2d8b",
+    "subjects": [
+      {
+        "id": "bc57958b-7569-4e20-8c0f-4560bc5eb0dc",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "7436a096a8f782279c18dbd8c7950572cd70921ad17b5aa7c68654c01f0e4a6d"
+      },
+      {
+        "id": "43445daa-9a1c-45ba-8178-d56c3a86b9ba",
+        "type": "source",
+        "relation": "implements",
+        "hash": "f34c0042ab937a181dbc3a19f67946a2ad4f4959a3dfebcc7993a9ddbb5102e3"
+      },
+      {
+        "id": "ab7af5c0-1df5-4efb-93c7-bcbca372460b",
+        "type": "source",
+        "relation": "implements",
+        "hash": "0a35baf7ad4f81d311ec010d26e3b1c5b13ffc9aaf35c4e0f8bdadd6bf3d3fe3"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"旧合同的相对路径、版本、缓存、原子操作和监听约束继续适用，新原文替代工程内链接跟随。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"旧版 WorkspacePath 按点前缀屏蔽文件与目录，GuidGuard 的资产特定范围独立，明确保留正常载体目录。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"标出可在旧补丁分支直接核对的两个 WorkspacePath 判定，并说明 node_modules 的新增来源。\"\n    }\n  },\n  \"summary\": \"旧合同的相对路径、版本、缓存、原子操作和监听约束继续适用，新原文替代工程内链接跟随。\",\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"bc57958b-7569-4e20-8c0f-4560bc5eb0dc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7436a096a8f782279c18dbd8c7950572cd70921ad17b5aa7c68654c01f0e4a6d\"\n}\n",
+  "recordedAt": "2026-12-08T06:00:23.170Z"
+}

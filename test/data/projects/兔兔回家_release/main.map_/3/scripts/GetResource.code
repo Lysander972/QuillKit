@@ -1,0 +1,8 @@
+begincodeV2
+private:1
+name:GetResource
+params:String id
+return:Long amount
+lines:
+Long amount=varf Dict.save_data.readLong(var id:Bool 1)
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "df38b342-1f1e-47d8-9034-eceda1160841",
+    "token": "07936c8619bee513527c54216cf9bf09996a8b483dfd103d3cac91d40aa1de15",
+    "snapshot": {
+      "head": "30977e470134f0ee40a1ef5e028bde75afc4ea88",
+      "index": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
+      "tree": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
+      "parents": [
+        "30977e470134f0ee40a1ef5e028bde75afc4ea88"
+      ]
+    },
+    "fingerprint": "316b21aa61555cbf342538a1e3c5e56f052cc39463a133f047c4cedd25730bcf",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "c07722ee33e9e1222e5abbb96ffed03ca475f753b5649bec2f7d760d76110fad",
+    "subjects": [
+      {
+        "id": "df38b342-1f1e-47d8-9034-eceda1160841",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "316b21aa61555cbf342538a1e3c5e56f052cc39463a133f047c4cedd25730bcf"
+      },
+      {
+        "id": "05f2944b-9678-4913-b373-72527a082e19",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "64b336c3278baecbf40509b03457d977f36bd8cce244551569629b963694116e"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"TypeScript 类型身份和唯一工厂边界保持不变。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"共享 parser Program 入口消除了重复类型服务解析。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"构造规则回归和根类型检查通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"df38b342-1f1e-47d8-9034-eceda1160841\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"316b21aa61555cbf342538a1e3c5e56f052cc39463a133f047c4cedd25730bcf\"\n}\n",
+  "recordedAt": "2026-12-11T14:56:40.487Z"
+}

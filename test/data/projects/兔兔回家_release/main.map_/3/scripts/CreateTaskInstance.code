@@ -1,0 +1,27 @@
+begincodeV2
+private:1
+name:CreateTaskInstance
+params:Dict task,String instanceId,String scope,Long start,Long end
+return:Dict definition
+lines:
+Dict definition=fun create.dict()
+Dict identity=fun create.dict()
+varf Dict.identity.insert(String id:var instanceId)
+varf Dict.identity.insert(String scope:var scope)
+varf Dict.identity.insert(String start:var start)
+String registryDay=fun create.string(String )
+String key=act 1101.this.TaskInstanceKey(var identity:var registryDay)
+Bool exists=varf Dict.task_instances.contains(var key)
+if{fun create.bool(var exists)
+  Dict definition=varf Dict.task_instances.readDict(var key:Bool 1)
+}
+if{fun bool.not(var exists)
+  Dict definition=varf Dict.task.clone()
+  varf Dict.definition.insert(String id:var instanceId)
+  varf Dict.definition.insert(String scope:var scope)
+  varf Dict.definition.insert(String start:var start)
+  varf Dict.definition.insert(String end:var end)
+  varf Dict.task_instances.insert(var key:var definition)
+  varf List.task_definitions.add(var definition)
+}
+endcode

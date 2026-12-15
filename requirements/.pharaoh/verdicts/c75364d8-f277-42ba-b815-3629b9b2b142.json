@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "四条逐项保留了用户对取消固定进程上限、多前驱、上层任务、取消、成熟依赖和只读结果共享的要求。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "区分资源预算和重复工作两类问题，明确低成本提前计算适用范围，未指定未经用户要求的库。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "可由单项排队解除、工作量、共享和写隔离直接验收，V8 堆与进程峰值各自语义清楚。"
+    }
+  },
+  "schema": 2,
+  "need": "c75364d8-f277-42ba-b815-3629b9b2b142",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "5544e07c60a4eab003c375cc2fcffda17302c39b54b0ad7dc452bf958b890d0f"
+}

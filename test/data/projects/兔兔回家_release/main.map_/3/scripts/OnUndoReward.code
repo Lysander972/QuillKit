@@ -1,0 +1,12 @@
+begincodeV2
+name:OnUndoReward
+params:Bool watched
+lines:
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String undo_ad)
+  act 1101./logical.FinishUndoReward(var watched)
+  Dict snapshot=act 1101./logical.GetSnapshot()
+  act 1101.this.SaveActiveLevel(var snapshot)
+  act 1101.this.FinishOperation()
+}
+endcode

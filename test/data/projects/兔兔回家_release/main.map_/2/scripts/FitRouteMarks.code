@@ -1,0 +1,34 @@
+begincodeV2
+private:1
+name:FitRouteMarks
+params:Canvas canvas,Float cellSide
+lines:
+Float ringSide=fun float.multiply(var cellSide:Float 0.2)
+Float ringSide=fun float.multiply(var ringSide:Float 4)
+Float ringSide=fun float.division(var ringSide:Float 3)
+Float dotSide=fun float.multiply(var cellSide:Float 0.25)
+Float dotSide=fun float.multiply(var dotSide:Float 4)
+Float dotSide=fun float.division(var dotSide:Float 3)
+Float ringRadius=fun float.multiply(var ringSide:Float 0.5)
+Float dotRadius=fun float.multiply(var dotSide:Float 0.5)
+Float ringThickness=fun float.multiply(var ringSide:Float 0.22)
+Vector3 ringSize=fun creatVariable.Vector3(var ringSide:var ringSide:Float 0)
+Vector3 dotSize=fun creatVariable.Vector3(var dotSide:var dotSide:Float 0)
+UIRect ringBlue=varf Canvas.canvas.readUIRect(String Cell/RouteRingBlue)
+UIRect ringRed=varf Canvas.canvas.readUIRect(String Cell/RouteRingRed)
+UIRect dotBlue=varf Canvas.canvas.readUIRect(String Cell/RouteDotBlue)
+UIRect dotRed=varf Canvas.canvas.readUIRect(String Cell/RouteDotRed)
+varf UIRect.ringBlue.size(var ringSize)
+varf UIRect.ringBlue.Radius(var ringRadius)
+varf UIRect.ringBlue.Thickness(var ringThickness)
+varf UIRect.ringRed.size(var ringSize)
+varf UIRect.ringRed.Radius(var ringRadius)
+varf UIRect.ringRed.Thickness(var ringThickness)
+varf UIRect.dotBlue.size(var dotSize)
+varf UIRect.dotBlue.Radius(var dotRadius)
+varf UIRect.dotBlue.Thickness(Float -1)
+varf UIRect.dotRed.size(var dotSize)
+varf UIRect.dotRed.Radius(var dotRadius)
+varf UIRect.dotRed.Thickness(Float -1)
+act 1101.this.HideRouteMarks(var canvas)
+endcode

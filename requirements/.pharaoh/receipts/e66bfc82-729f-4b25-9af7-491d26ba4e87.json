@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e66bfc82-729f-4b25-9af7-491d26ba4e87",
+    "token": "eddf98352d16830748b57cca8c22fb2d07c0f192f252c28d9f64cc04b1f7e579",
+    "snapshot": {
+      "head": "578842f2361f7ee73cc7b12979bef7fcf69653d1",
+      "index": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "tree": "fcc1353d2b58fa6ae612e20b0ed692e17b5debb8",
+      "parents": [
+        "578842f2361f7ee73cc7b12979bef7fcf69653d1"
+      ]
+    },
+    "fingerprint": "20488f529430b145296a2406b062217fb7e7eca6169a8551a0fa63e0dd1d5a3f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4c50261a54d162b984b197f100a557f11cf2fa6c9666f7d11091c04030a45065",
+    "subjects": [
+      {
+        "id": "e66bfc82-729f-4b25-9af7-491d26ba4e87",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "20488f529430b145296a2406b062217fb7e7eca6169a8551a0fa63e0dd1d5a3f"
+      },
+      {
+        "id": "38faea36-f8e4-477f-aa01-2e9ed731f5bd",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "f7683b4ffc244d4fc2545f2a9050bfd7a8fe6cb77f7b8ae458d36300e4f1bd29"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"采用固定字面量、类型化成员与按身份共享的 UI，覆盖上游的状态面。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"说明了沿用 AST、MCP 和 SDK 投影的依据，以及不引入完整 Canvas 运行时的范围取舍。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"GameTestObjects 的类型路由和身份表、GameTestValueCalls 的日期与控件调用以及 MCP 重跑对应此次选择。\",\n      \"suggestion\": \"可为导航补充每个行为族对应用法页的标题。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e66bfc82-729f-4b25-9af7-491d26ba4e87\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"20488f529430b145296a2406b062217fb7e7eca6169a8551a0fa63e0dd1d5a3f\"\n}\n",
+  "recordedAt": "2026-12-08T16:29:29.033Z"
+}

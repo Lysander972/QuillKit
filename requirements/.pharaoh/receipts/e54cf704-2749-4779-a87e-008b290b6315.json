@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "e54cf704-2749-4779-a87e-008b290b6315",
+    "token": "c9fc094039e6e762dfad795d5b86ba77ed3f8f568051ea125d60352fbed6796a",
+    "snapshot": {
+      "head": "5eb02b4b7da8d2465084253cf0cece8831349891",
+      "index": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "tree": "f6fcd0c95ddc5f6a085fdcfe4adab3dee03907ec",
+      "parents": [
+        "5eb02b4b7da8d2465084253cf0cece8831349891"
+      ]
+    },
+    "fingerprint": "a922d560b275244d366da9ac892b52cb13ece233703b8987bc7fed2dda2a433b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d0215a05691185c731686dbe6fec00e6aaf2afe7a3cf34f6b086fcba4bda671a",
+    "subjects": [
+      {
+        "id": "e54cf704-2749-4779-a87e-008b290b6315",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "a922d560b275244d366da9ac892b52cb13ece233703b8987bc7fed2dda2a433b"
+      },
+      {
+        "id": "b0a0faec-f94f-4b26-b44e-eccd6147e25e",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "163e8c0e199785321b36524f32e831de68a00cc2e4ce916974af045536be259a"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"沿用架构分析、执行器和分域装配\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"静态归属由清单和依赖图验证，行为由注册步骤执行\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"C4 分列四域与夹具，execute 接收场景和注册函数\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e54cf704-2749-4779-a87e-008b290b6315\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a922d560b275244d366da9ac892b52cb13ece233703b8987bc7fed2dda2a433b\"\n}\n",
+  "recordedAt": "2026-12-15T10:53:41.647Z"
+}

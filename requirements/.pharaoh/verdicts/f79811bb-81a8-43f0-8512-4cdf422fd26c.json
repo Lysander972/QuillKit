@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "用 Registry 生成的 TypeScript 字面量作为唯一数据依据，保留原始签名、参数顺序、别名和可读分组。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "直接导出对命名、返回值、参数位置与可读分组保留编译时类型，用窄豁免保留生成类型并继续类型检查。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "代码库具备实际静态模块、明确的单文件豁免与 Host 的直接导入，已运行类型、SDK 检查和工程视图行为场景。"
+    }
+  },
+  "schema": 2,
+  "need": "f79811bb-81a8-43f0-8512-4cdf422fd26c",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "cf264fdd6ac94e77bfba41a8cff62447777dce0a0e76b0222f4a734adb38e809"
+}

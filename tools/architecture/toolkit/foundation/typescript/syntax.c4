@@ -1,0 +1,17 @@
+model {
+  extend toolkit.foundation {
+    typescript = container '独立 TypeScript 语法诊断' {
+      #common
+      description '用官方 TypeScript 从单个源码树取得语法诊断。Canvas TSX 与 BEScript TS 视图共享隔离编译宿主，各自解释诊断。'
+      metadata {
+        sourcePath 'src/toolkit/foundation/typescript'
+        boundedContext 'foundation'
+        domainLayer 'shared'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/foundation/typescript/*.ts']
+        staticMethods ['src/toolkit/foundation/typescript/TypeScriptSyntax.ts#TypeScriptSyntax.diagnostics']
+      }
+    }
+  }
+}

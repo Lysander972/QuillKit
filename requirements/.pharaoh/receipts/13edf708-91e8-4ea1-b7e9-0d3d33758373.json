@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "13edf708-91e8-4ea1-b7e9-0d3d33758373",
+    "token": "b520b06ee0c486b11e0561db49be4def2293157b81da283bbbe631e8a9c3064e",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "f6f7b1a00f98fbe16ab5d894938fe97cc5fa5f08857eb0b458a6e7856a66204b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f6e9903ba2c3029f8ca62ecde808e73794a3bb475d828ca8f279983cf9dea471",
+    "subjects": [
+      {
+        "id": "13edf708-91e8-4ea1-b7e9-0d3d33758373",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "f6f7b1a00f98fbe16ab5d894938fe97cc5fa5f08857eb0b458a6e7856a66204b"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话把 Pi 读闭包限定为原文加视图且无其他，范围有否定。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把协议字段或实现写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"13edf708-91e8-4ea1-b7e9-0d3d33758373\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f6f7b1a00f98fbe16ab5d894938fe97cc5fa5f08857eb0b458a6e7856a66204b\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.160Z"
+}

@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "9cf51676-4ab6-4977-a601-46519970a99a",
+    "token": "9ac976b67cb84f9241469ebd403509e0afb27784378fe5308688f36833c02393",
+    "snapshot": {
+      "head": "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5",
+      "index": "4eebe548908de1e258744a712f3d3b2f02a9218e",
+      "tree": "4eebe548908de1e258744a712f3d3b2f02a9218e",
+      "parents": [
+        "3affc40f64b8f3b12dfebab5f5cef2a3815b07e5"
+      ]
+    },
+    "fingerprint": "4828f5080bd754d1b281b5e14349fdd96eb6ba4820a2d951fbd63b95f6162760",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "cb929ea353aa43453bf5827ad85fa2fffee293887ad54de219c2740f4315a228",
+    "subjects": [
+      {
+        "id": "9cf51676-4ab6-4977-a601-46519970a99a",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "4828f5080bd754d1b281b5e14349fdd96eb6ba4820a2d951fbd63b95f6162760"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原话分段保留误判刷屏、缺图转 Lint、递归链、其他规则对照和回归要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"摘录指向当前刷新与 Lint 行为，保留旧版作为证据来源。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"现版日志例子同时包含 source map 误判和 Canvas 缺失资源，原话可与两条输出链路对应。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9cf51676-4ab6-4977-a601-46519970a99a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4828f5080bd754d1b281b5e14349fdd96eb6ba4820a2d951fbd63b95f6162760\"\n}\n",
+  "recordedAt": "2026-12-07T17:52:40.055Z"
+}

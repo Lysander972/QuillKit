@@ -1,0 +1,69 @@
+begincodeV2
+private:1
+name:AdvanceMotions
+params:Dict context,Float motionClock,Dict motionUpdates
+return:Bool changed
+lines:
+Bool changed=fun create.bool(Bool 0)
+List contextMotions=varf Dict.context.readList(String motions:Bool 1)
+Float clock=fun create.float(var motionClock)
+varf Dict.context.insert(String clock:var clock)
+Float cursor=fun create.float(Float 0)
+Float count=varf List.contextMotions.count()
+while{fun float.lt(var cursor:var count)
+  Dict motion=varf List.contextMotions.readDict(var cursor)
+  Long motionId=varf Dict.motion.readLong(String id:Bool 1)
+  String updateKey=fun create.string(var motionId)
+  Dict update=varf Dict.motionUpdates.readDict(var updateKey:Bool 1)
+  Float elapsed=varf Dict.update.readFloat(String elapsed:Bool 1)
+  Float effectLimit=varf Dict.update.readFloat(String nextCue:Bool 1)
+  Bool completed=varf Dict.update.readBool(String completed:Bool 1)
+  Dict entity=varf Dict.motion.readDict(String entity:Bool 1)
+  if{fun float.gte(var elapsed:Float 0)
+    Dict timeline=varf Dict.motion.readDict(String timeline:Bool 1)
+    Dict sample=act 1101./stateless_utils.SampleMotionTimeline(var timeline:var elapsed)
+    varf Dict.motion.insert(String sample:var sample)
+    act 1101.this.ApplyMotionScene(var context:var motion:var sample)
+    List effects=varf Dict.motion.readList(String cues:Bool 1)
+    Float consumedCues=varf Dict.motion.readFloat(String nextCue:Bool 1)
+    Float nextCue=fun create.float(var consumedCues)
+    while{fun float.lt(var nextCue:var effectLimit)
+      Dict cue=varf List.effects.readDict(var nextCue)
+      String cueKind=varf Dict.cue.readString(String kind:Bool 1)
+      Bool boardCue=fun string.equal(var cueKind:String board)
+      Bool interactionCue=fun string.equal(var cueKind:String interaction)
+      if{fun bool.or(var boardCue:var interactionCue)
+        act 1101.this.ApplySceneCue(var context:var cue)
+      }
+      varf Float.nextCue.addEqual(Float 1)
+      Bool changed=fun create.bool(Bool 1)
+    }
+    varf Dict.motion.insert(String nextCue:var nextCue)
+    Bool started=varf Dict.motion.readBool(String started:Bool 1)
+    if{fun bool.not(var started)
+      Bool motionStarted=fun create.bool(Bool 1)
+      varf Dict.motion.insert(String started:var motionStarted)
+      Bool changed=fun create.bool(Bool 1)
+    }
+  }
+  if{fun create.bool(var completed)
+    Long targetIndex=varf Dict.motion.readLong(String targetId:Bool 1)
+    Float targetIndexFloat=varf Long.targetIndex.toFloat()
+    Dict targetAfter=varf Dict.motion.readDict(String targetAfter:Bool 1)
+    Dict finalUnit=varf Dict.targetAfter.clone()
+    Dict board=varf Dict.context.readDict(String board:Bool 1)
+    Dict layers=varf Dict.board.readDict(String layers:Bool 1)
+    Dict unitLayer=varf Dict.layers.readDict(String unit:Bool 1)
+    List units=varf Dict.unitLayer.readList(String items:Bool 1)
+    varf List.units.replace(var targetIndexFloat:var finalUnit)
+    act 1101.this.SetSceneState(var entity:String :String settle:Bool 0)
+    varf List.contextMotions.remove(var cursor)
+    Bool changed=fun create.bool(Bool 1)
+  }
+  if{fun bool.not(var completed)
+    varf Float.cursor.addEqual(Float 1)
+  }
+  Float count=varf List.contextMotions.count()
+}
+act 1101.this.SortSceneEntities(var context)
+endcode

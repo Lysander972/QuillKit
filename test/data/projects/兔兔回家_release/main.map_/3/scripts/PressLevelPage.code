@@ -1,0 +1,10 @@
+begincodeV2
+name:PressLevelPage
+params:UIButton button
+lines:
+Bool level_page_tap=fun create.bool(Bool 0)
+Bool level_page_pressed=act 1101.this.CanBrowseLevels()
+if{fun create.bool(var level_page_pressed)
+  Vector3 level_page_press_pos=varf UIButton.button.touchPos(Bool 0)
+}
+endcode

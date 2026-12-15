@@ -1,0 +1,16 @@
+begincodeV2
+name:RequestEnergyReward
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+if{fun string.equal(var operation:String energy_shortage)
+  Long energy=act 1101.this.RecoverEnergy()
+  if{fun long.gt(var energy:Long 0)
+    act 1101.this.FinishOperation()
+  }
+  if{fun long.lte(var energy:Long 0)
+    act 1101.this.BeginOperation(String energy_ad)
+    fun map.showRewardAD(String FinishEnergyReward:String energy)
+  }
+}
+endcode

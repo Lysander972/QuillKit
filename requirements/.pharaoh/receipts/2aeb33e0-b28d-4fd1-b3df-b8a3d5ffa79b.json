@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "2aeb33e0-b28d-4fd1-b3df-b8a3d5ffa79b",
+    "token": "3e8f60f8156f34a807516e7cd44c26679203bbe9344f5535f04e85ec3ec9088a",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "b28ed94c4dd5ea498f8d9349433296fd000268de9ade263e4aa4d527a5aa0f0c",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "21a87ad6ec02d5eedd5b037ddcb2ac7a98c0bdd3ebce9f34e5dc332ba1428f2c",
+    "subjects": [
+      {
+        "id": "2aeb33e0-b28d-4fd1-b3df-b8a3d5ffa79b",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "b28ed94c4dd5ea498f8d9349433296fd000268de9ade263e4aa4d527a5aa0f0c"
+      },
+      {
+        "id": "7e760d43-afa8-4715-ae53-f0e2be33fe10",
+        "type": "source",
+        "relation": "implements",
+        "hash": "16a552d9b94a92993abe546bbe1480e999c36ecdfe315bb651f538cc4d29e82f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"上游要求站点不依赖插件内容，只依赖渲染并保存的一张图。解读分开出图与构建；Host/Storybook 分建是额外边界。\",\n      \"suggestion\": \"Host 与 Storybook 分建标成设计选择，或移到 decision。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"出图一次、站点只读保存图可回溯。\",\n      \"suggestion\": \"把内部预览边界标成选择。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"一张保存图可核对。\",\n      \"suggestion\": \"分建边界另给决策依据。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2aeb33e0-b28d-4fd1-b3df-b8a3d5ffa79b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b28ed94c4dd5ea498f8d9349433296fd000268de9ade263e4aa4d527a5aa0f0c\"\n}\n",
+  "recordedAt": "2026-12-06T17:21:25.976Z"
+}

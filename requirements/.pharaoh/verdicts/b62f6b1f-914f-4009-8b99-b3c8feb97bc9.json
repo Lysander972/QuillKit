@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "设计区分当前范围和旧参考区，并维持规则冻结。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "CheckLegacyFreeze 使用模型标记和 Git 输入核对受保护范围。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "定向行为不依赖目录文本，冻结回归检查跟踪参考范围内的变化。"
+    }
+  },
+  "schema": 2,
+  "need": "b62f6b1f-914f-4009-8b99-b3c8feb97bc9",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "62fd4141af71acd6540ef96f50db95ffee8668721b4ebf4079bc0aa61656d8a9"
+}

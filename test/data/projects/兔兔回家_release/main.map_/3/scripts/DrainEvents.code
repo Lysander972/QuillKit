@@ -1,0 +1,17 @@
+begincodeV2
+private:1
+name:DrainEvents
+params:List queue
+lines:
+Float eventIndex=fun create.float(Float 0)
+Float eventCount=varf List.queue.count()
+Bool eventLoop=fun float.lt(var eventIndex:var eventCount)
+while{fun create.bool(var eventLoop)
+  Dict event=varf List.queue.readDict(var eventIndex)
+  act 1101.this.ProcessTaskEvent(var event:var queue)
+  act 1101.this.ObserveTaskCompletion(var event)
+  varf Float.eventIndex.addEqual(Float 1)
+  Float eventCount=varf List.queue.count()
+  Bool eventLoop=fun float.lt(var eventIndex:var eventCount)
+}
+endcode

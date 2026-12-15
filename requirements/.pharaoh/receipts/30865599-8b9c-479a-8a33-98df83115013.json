@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "30865599-8b9c-479a-8a33-98df83115013",
+    "token": "d32c8b3cbd22a03a018f4ce3af57ea53898045d262ee7e932b2c1d3798903519",
+    "snapshot": {
+      "head": "48c087c6855325b5a0eb739f1c22c8fc0c5535bd",
+      "index": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "tree": "59b796cdb6ac2b8ad3c621e7b5267bec6ba5b1b5",
+      "parents": [
+        "48c087c6855325b5a0eb739f1c22c8fc0c5535bd"
+      ]
+    },
+    "fingerprint": "677795664f7f4fceaeba7136bd95e7ee426d970457dfceb5d52b44713e86b089",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2c79fb4249410ceda54ebfa836e1fe4554e8e49c8980c2ab01c56b2696d53e57",
+    "subjects": [
+      {
+        "id": "30865599-8b9c-479a-8a33-98df83115013",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "677795664f7f4fceaeba7136bd95e7ee426d970457dfceb5d52b44713e86b089"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留 npm 交付、宿主复用、压缩和性能检查要求，并登记用户要求纠正的手动发布故障。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以能执行源码比较作为验收条件，具体 Git 引用归属设计选择。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"失败运行 49490809261 报告空提交引用。原工作流的表达式测试也实际得到空值。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"30865599-8b9c-479a-8a33-98df83115013\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"677795664f7f4fceaeba7136bd95e7ee426d970457dfceb5d52b44713e86b089\"\n}\n",
+  "recordedAt": "2026-12-15T08:28:45.805Z"
+}

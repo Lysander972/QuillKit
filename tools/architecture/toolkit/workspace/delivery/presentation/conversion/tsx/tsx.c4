@@ -1,0 +1,17 @@
+model {
+  extend toolkit.workspace.delivery.presentation {
+    tsx = container '独立 Canvas 与 TSX 视图双向转换' {
+      #common
+      description '构造器注入工作区共享的 CanvasConversion，由同一 Canvas 节点树构建 TSX 并导入字段声明，关联视图相对路径。反向保留原实体身份、来源和包含图片元数据的完整基准，切片修改交给变更计划。Views 调度交付与持久化，PNG 由共享渲染交付。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/delivery/presentation/conversion/tsx'
+        presentationAdapters ['src/toolkit/workspace/delivery/presentation/conversion/tsx/CanvasViewConversion.ts#CanvasViewConversionAdapter']
+        boundedContext 'views'
+        domainLayer 'presentation'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/delivery/presentation/conversion/tsx/*.ts']
+      }
+    }
+  }
+}

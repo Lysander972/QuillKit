@@ -1,0 +1,22 @@
+begincodeV2
+name:DebugApply
+lines:
+act 1101./lobby.PlayButtonAudio()
+List values=fun create.list()
+Float count=varf List.gm_resource_ids.count()
+Float index=fun create.float(Float 0)
+while{fun float.lt(var index:var count)
+  UIInput input=varf List.gm_resource_inputs.readUIInput(var index)
+  String text=varf UIInput.input.getText()
+  varf List.values.add(var text)
+  varf Float.index.addEqual(Float 1)
+}
+Bool valid=act 1101./lobby.DebugSetResources(var gm_resource_ids:var values)
+UILabel status=varf Canvas.gm_canvas.readUILabel(String Root/Panel/Window/Status)
+if{fun create.bool(var valid)
+  varf UILabel.status.text(String 已保存)
+}
+if{fun bool.not(var valid)
+  varf UILabel.status.text(String 请输入有效数量：体力 0–5，皮肤 0–1)
+}
+endcode

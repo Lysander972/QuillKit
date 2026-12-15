@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0207bc2a-90d5-4f99-8e32-a480a000c686",
+    "token": "62b51cc0e70b4613eaf6f9e2c1234a773d4e2304de1d851b801d4ed0e6635493",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "cd9257c0a17c5ff50148798ef23c0b7c7c8a8208ad6e301a0c34afac945a9caf",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f9ab53d40b964c0bccfb0ec93ae23cd097ee9d8bc86b69fce214bb760e1c47ab",
+    "subjects": [
+      {
+        "id": "0207bc2a-90d5-4f99-8e32-a480a000c686",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "cd9257c0a17c5ff50148798ef23c0b7c7c8a8208ad6e301a0c34afac945a9caf"
+      },
+      {
+        "id": "7ef1afaf-398a-4690-b45f-b78b05170434",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "1fce081d6d86d0130be297a2717328caf12799c54d195718e92ca8a622620c23"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"选择在共享渲染会话处理图片未命中，不引入占位文件或 GUID 映射变更，符合悬空图片解读。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"必要性写明会话保留节点索引与既有取色合成，取舍相对调用方自建占位更清晰。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"cpu_boundary 与 host-invocations 含白图警告与像素路径；决策本身为设计选择记录。\",\n      \"suggestion\": \"在同决策下补一句指向 preview.test 的 GUID 未命中场景标题。\"\n    }\n  },\n  \"summary\": \"白图结算归入共享渲染会话的决策与上游解读一致。\",\n  \"schema\": 2,\n  \"need\": \"0207bc2a-90d5-4f99-8e32-a480a000c686\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cd9257c0a17c5ff50148798ef23c0b7c7c8a8208ad6e301a0c34afac945a9caf\"\n}\n",
+  "recordedAt": "2026-12-07T19:28:44.686Z"
+}

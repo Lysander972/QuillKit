@@ -1,0 +1,39 @@
+{
+  "ticket": {
+    "id": "5d30c8f8-51af-4bd4-8dc8-88267fb083c9",
+    "token": "f15f86c13e301e4ecc80878f7a97c3a4e351cf73f1d6ccab6612fb63d0f2e1ce",
+    "snapshot": {
+      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
+      "index": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "tree": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "parents": [
+        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+      ]
+    },
+    "fingerprint": "35c28fe090178f7ad9bec17f5c39399e022ea17c58f2bd7a9eb637cd54bb690a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e722d2abec5bd45a2419c595924307d7668bbdc494fa92b5b22e2e6fecf2deae",
+    "subjects": [
+      {
+        "id": "5d30c8f8-51af-4bd4-8dc8-88267fb083c9",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "35c28fe090178f7ad9bec17f5c39399e022ea17c58f2bd7a9eb637cd54bb690a"
+      },
+      {
+        "id": "57ed9eda-6744-4a64-a13c-dddcf8b2a88e",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "d51801f71e0347e3ff403307768459d913b214ef6671dbea79434327184e97ad"
+      },
+      {
+        "id": "8d09ee31-64ae-431f-b853-d8c0fe29f043",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "e3ebb691451cb3c76c0aa45e8d40fa47f994734b149e5ff8f5411960e3c79c2d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时覆盖统一线程调度及逐项立即发布两个上游，计算和 IO 独立受限，提交按实际依赖结清。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"已有 Piscina 负责线程和执行中止，graphlib 负责拓扑校验，原队列缺单项取消，以 p-queue 接管可取消排队，保留通用与绘制资源分类。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"锁文件与实际队列的 AbortSignal 行为可核，单槽回归在占用未释放时已得到取消结果，真实首帧验证线程复用。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5d30c8f8-51af-4bd4-8dc8-88267fb083c9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"35c28fe090178f7ad9bec17f5c39399e022ea17c58f2bd7a9eb637cd54bb690a\"\n}\n",
+  "recordedAt": "2026-12-13T13:28:42.448Z"
+}

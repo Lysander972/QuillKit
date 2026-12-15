@@ -1,0 +1,10 @@
+begincodeV2
+name:SetDebugPaused
+params:Bool paused
+lines:
+Bool debug_paused=fun create.bool(var paused)
+act 1101.this.RefreshLevelForeground()
+if{fun bool.not(var paused)
+  act 1101.this.RefreshOperation()
+}
+endcode

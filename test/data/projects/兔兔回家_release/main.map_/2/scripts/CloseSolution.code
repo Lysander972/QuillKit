@@ -1,0 +1,6 @@
+begincodeV2
+name:CloseSolution
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.CloseSolution()
+endcode

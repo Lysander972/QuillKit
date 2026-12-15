@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "4f87da28-7355-45f8-908e-36b6766ad491",
+    "token": "99931f62d682ae2107b9a83c1436c2616f6bd56fe5463fafa1b4d2c40c4dd5b0",
+    "snapshot": {
+      "head": "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27",
+      "index": "8992c4b4748b37bbe825922bec8c469f5f591252",
+      "tree": "8992c4b4748b37bbe825922bec8c469f5f591252",
+      "parents": [
+        "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27"
+      ]
+    },
+    "fingerprint": "3ff0db7f184aa1dd95859b8ef7f915159bd9983c3f94e99fc9a94a096450d1c5",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "17f50f68d6f9f6e60aaba34ed2d6f6df007752837e635905a801939996707c33",
+    "subjects": [
+      {
+        "id": "4f87da28-7355-45f8-908e-36b6766ad491",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "3ff0db7f184aa1dd95859b8ef7f915159bd9983c3f94e99fc9a94a096450d1c5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原文完整保留存量低分不应持续阻断 Git 及改用棘轮两项要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"原文本身给出了当前问题和替代策略，具体比较粒度留待下游选择。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文直接取自本次用户消息的第二项要求。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4f87da28-7355-45f8-908e-36b6766ad491\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3ff0db7f184aa1dd95859b8ef7f915159bd9983c3f94e99fc9a94a096450d1c5\"\n}\n",
+  "recordedAt": "2026-12-08T08:21:17.915Z"
+}

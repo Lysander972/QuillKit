@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现覆盖治理配置与资源的布局，同时保留参考材料。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "第三方资料归独立文档节点，格式工具保留官方字节。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Pi 目录的 Git 差异核对为空，目录元数据可从聚合模型复查。"
+    }
+  },
+  "schema": 2,
+  "need": "a1642639-a3dc-4829-9f7c-e40359e06716",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "f2b0e340275a9ba39752702556bf5f5353fd7f68add3ba5bbf011e97480f4bec"
+}

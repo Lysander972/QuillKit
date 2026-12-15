@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8afeca9b-609a-48fe-a0f0-5e219e2ebf10",
+    "token": "225bec609e8d3090a50acbab4d5cd0565cd1310f2ca75ed3eceac5a0654b2692",
+    "snapshot": {
+      "head": "d528e823a3f57680626ca82335631de36b57ecc7",
+      "index": "62c61840d7fc24f2588afbe121a0a182c7f6d068",
+      "tree": "62c61840d7fc24f2588afbe121a0a182c7f6d068",
+      "parents": [
+        "d528e823a3f57680626ca82335631de36b57ecc7"
+      ]
+    },
+    "fingerprint": "6aa7c7afa8b2139adf93df6f9e2d981a5600aff68195baefe2a90d09f7df99ac",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "96271bd0bd8797b3bde5701e4f8705d10aef963dbc38275d944cbe868a8fae89",
+    "subjects": [
+      {
+        "id": "8afeca9b-609a-48fe-a0f0-5e219e2ebf10",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "6aa7c7afa8b2139adf93df6f9e2d981a5600aff68195baefe2a90d09f7df99ac"
+      },
+      {
+        "id": "0337c33f-c14b-4237-a4f7-baaa75fec796",
+        "type": "design",
+        "relation": "implements",
+        "hash": "fe900f6901dcdd4620069d3c5e17d34b7e768ca536657e7b7e9f5f3e66735fe5"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留资源静态边界、根脚本 Vitest 唯一入口和 VSIX 归档预算，允许静态声明 mise 准备任务。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"BackgroundScripts 对受管任务限定固定词数且拒绝选项，CheckConfiguration 继续核对完整根脚本。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"后台进程规则和工作流测试验证旧约束，真实 VSIX 测试解包并核对独占夹具大小。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8afeca9b-609a-48fe-a0f0-5e219e2ebf10\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6aa7c7afa8b2139adf93df6f9e2d981a5600aff68195baefe2a90d09f7df99ac\"\n}\n",
+  "recordedAt": "2026-12-09T20:16:07.248Z"
+}

@@ -1,0 +1,41 @@
+begincodeV2
+private:1
+name:RenderEnergy
+params:Long energy,Bool recovering,Long remaining
+lines:
+UIRect recoveryStrip=varf Canvas.lobby_canvas.readUIRect(String Lobby/LobbyTop/Energy/RecoveryStrip)
+UILabel recoveryLabel=varf Canvas.lobby_canvas.readUILabel(String Lobby/LobbyTop/Energy/RecoveryStrip/Recovery)
+UIRect restartRecovery=varf Canvas.restart_canvas.readUIRect(String ModalLayer/RestartRoot/RestartPanel/Content/Recovery)
+UILabel restartRecoveryLabel=varf Canvas.restart_canvas.readUILabel(String ModalLayer/RestartRoot/RestartPanel/Content/Recovery/Time)
+UILabel restartEnergyLabel=varf Canvas.restart_canvas.readUILabel(String ModalLayer/RestartRoot/RestartPanel/Content/EnergyBalance/Energy)
+UILabel shortageAmount=varf Canvas.energy_panel_canvas.readUILabel(String ModalLayer/EnergyRoot/EnergyPanel/Content/EnergyStatus/AmountRow/Amount)
+UIRect shortageRecovery=varf Canvas.energy_panel_canvas.readUIRect(String ModalLayer/EnergyRoot/EnergyPanel/Content/EnergyStatus/RecoveryRow)
+UILabel shortageRecoveryLabel=varf Canvas.energy_panel_canvas.readUILabel(String ModalLayer/EnergyRoot/EnergyPanel/Content/EnergyStatus/RecoveryRow/Recovery)
+String amountText=fun create.string(var energy)
+varf UILabel.energy_label.text(var amountText)
+varf UIRect.recoveryStrip.active(var recovering)
+varf UIRect.restartRecovery.active(var recovering)
+varf UIRect.shortageRecovery.active(var recovering)
+String energyStatusText=fun string.Format1(String 当前体力 %1:var energy)
+varf UILabel.restartEnergyLabel.text(var energyStatusText)
+varf UILabel.shortageAmount.text(var energyStatusText)
+if{fun create.bool(var recovering)
+  Float minutesFloat=fun long.division(var remaining:Long 60)
+  Float minutesFloat=varf Float.minutesFloat.floor()
+  Long minutes=varf Float.minutesFloat.toLong()
+  Long minuteSeconds=fun long.multiply(var minutes:Long 60)
+  Long seconds=fun long.minus(var remaining:var minuteSeconds)
+  String minutesText=fun create.string(var minutes)
+  if{fun long.lt(var minutes:Long 10)
+    String minutesText=fun string.add(String 0:var minutesText)
+  }
+  String secondsText=fun create.string(var seconds)
+  if{fun long.lt(var seconds:Long 10)
+    String secondsText=fun string.add(String 0:var secondsText)
+  }
+  String recoveryText=fun string.Format2(String %1@1%2:var minutesText:var secondsText)
+  varf UILabel.recoveryLabel.text(var recoveryText)
+  varf UILabel.restartRecoveryLabel.text(var recoveryText)
+  varf UILabel.shortageRecoveryLabel.text(var recoveryText)
+}
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "77322a21-2586-47b8-a1c0-f0f56c86d2b8",
+    "token": "5529fae128450f5047ab7e51110be3b93ba94bed2a9cc18a1943385760f74034",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "2686c1a5244148661b761f26e3ae5ac6efff1b01e4372751d240740f93bffb6b",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "6212e69ef66dcc2f8461e3f4914e6f2da60fcf03ab3428fdd747eb19efdd363a",
+    "subjects": [
+      {
+        "id": "77322a21-2586-47b8-a1c0-f0f56c86d2b8",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "2686c1a5244148661b761f26e3ae5ac6efff1b01e4372751d240740f93bffb6b"
+      },
+      {
+        "id": "9cf73077-3115-4ff2-9727-c24b17cb0baf",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "78530cf555725260784d6eeaff247785ad4dfcfdfc07ae54e63159514b5c7cb9"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"文件改写、故障后的新通知、关闭释放和跨批次顺序对照具体实现。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"先剥离 change 事件再推进期限能区分主动核对，重建后的新写入验证订阅已恢复。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"三组 32 个测试通过，真实 Host 设置文件和 BDD 同大小派生覆盖分别验证源和派生路径。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"77322a21-2586-47b8-a1c0-f0f56c86d2b8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2686c1a5244148661b761f26e3ae5ac6efff1b01e4372751d240740f93bffb6b\"\n}\n",
+  "recordedAt": "2026-12-13T17:56:32.743Z"
+}

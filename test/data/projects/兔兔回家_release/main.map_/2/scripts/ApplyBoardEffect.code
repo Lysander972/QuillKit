@@ -1,0 +1,76 @@
+begincodeV2
+private:1
+name:ApplyBoardEffect
+params:Dict context,Dict effect
+lines:
+Dict board=varf Dict.context.readDict(String board:Bool 1)
+Dict layers=varf Dict.board.readDict(String layers:Bool 1)
+String layerName=varf Dict.effect.readString(String layer:Bool 1)
+Dict layer=varf Dict.layers.readDict(var layerName:Bool 1)
+List items=varf Dict.layer.readList(String items:Bool 1)
+Dict changedItem=varf Dict.effect.readDict(String item:Bool 1)
+List position=varf Dict.changedItem.readList(String pos:Bool 1)
+Long positionX=varf List.position.readLong(Float 0)
+Long positionY=varf List.position.readLong(Float 1)
+String action=varf Dict.effect.readString(String action:Bool 1)
+Dict entities=varf Dict.context.readDict(String entities:Bool 1)
+String key=fun string.Format3(String %1@1%2@1%3:var layerName:var positionX:var positionY)
+Dict entity=varf Dict.entities.readDict(var key:Bool 1)
+Bool retire=varf Dict.effect.readBool(String retire:Bool 1)
+String entityKind=varf Dict.entity.readString(String kind:Bool 1)
+Bool counted=fun string.equal(var entityKind:String counted)
+Bool food=fun string.equal(var entityKind:String food)
+if{fun bool.or(var counted:var food)
+  String detail=fun create.string(String )
+  Bool showInfo=fun create.bool(Bool 0)
+  if{fun create.bool(var counted)
+    Long remainingHits=varf Dict.changedItem.readLong(String remain:Bool 1)
+    String detail=fun create.string(var remainingHits)
+    Bool showInfo=fun long.gt(var remainingHits:Long 0)
+  }
+  act 1101.this.SetSceneInfo(var entity:var detail:var showInfo)
+}
+String after=varf Dict.effect.readString(String after:Bool 1)
+act 1101.this.SetSceneState(var entity:var after:String rest:Bool 0)
+String transition=fun create.string(String action)
+if{fun create.bool(var retire)
+  String transition=fun create.string(String retire)
+}
+act 1101.this.SetSceneState(var entity:var action:var transition:Bool 0)
+if{varf Dict.effect.contains(String targetProgress)
+  Dict progress=varf Dict.effect.readDict(String targetProgress:Bool 1)
+  Long targetId=varf Dict.progress.readLong(String targetId:Bool 1)
+  Float targetIndex=varf Long.targetId.toFloat()
+  Dict targetLayer=varf Dict.layers.readDict(String unit:Bool 1)
+  List targets=varf Dict.targetLayer.readList(String items:Bool 1)
+  Dict target=varf List.targets.readDict(var targetIndex)
+  Long absorbCount=varf Dict.progress.readLong(String absorbCount:Bool 1)
+  Bool done=varf Dict.progress.readBool(String done:Bool 1)
+  varf Dict.target.insert(String absorbCount:var absorbCount)
+  varf Dict.target.insert(String done:var done)
+}
+Float count=varf List.items.count()
+Float cursor=fun create.float(Float 0)
+Bool loop=fun float.lt(var cursor:var count)
+while{fun create.bool(var loop)
+  Dict item=varf List.items.readDict(var cursor)
+  List itemPosition=varf Dict.item.readList(String pos:Bool 1)
+  Long itemX=varf List.itemPosition.readLong(Float 0)
+  Long itemY=varf List.itemPosition.readLong(Float 1)
+  Bool sameX=fun long.equal(var positionX:var itemX)
+  Bool sameY=fun long.equal(var positionY:var itemY)
+  if{fun bool.and(var sameX:var sameY)
+    Bool removed=varf Dict.effect.readBool(String removed:Bool 1)
+    if{fun create.bool(var removed)
+      varf List.items.remove(var cursor)
+    }
+    if{fun bool.not(var removed)
+      Dict updatedItem=varf Dict.changedItem.clone()
+      varf List.items.replace(var cursor:var updatedItem)
+    }
+    fun break()
+  }
+  varf Float.cursor.addEqual(Float 1)
+  Bool loop=fun float.lt(var cursor:var count)
+}
+endcode

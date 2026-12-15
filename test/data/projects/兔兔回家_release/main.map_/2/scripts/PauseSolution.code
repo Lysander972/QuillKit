@@ -1,0 +1,6 @@
+begincodeV2
+name:PauseSolution
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.PauseSolution()
+endcode

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "d2d1093b-4481-42fe-8985-94fee6b62c66",
+    "token": "38cb1ec593eb073048816df5d5ab56cb0df2540581b4cdc80f97a89e98a81482",
+    "snapshot": {
+      "head": "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa",
+      "index": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "tree": "5597c861cfa5d60235f8294240f690eeb572910e",
+      "parents": [
+        "0d7b19010f93a90dd4e8bd333f94c0ef7ebaf5aa"
+      ]
+    },
+    "fingerprint": "78e9577dc52fb788f6dfba301cae11e2fa5849049bcc7b1f2a7802ca71b8353f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b4bb4c06080a63e1f0d0bede6d7280cfec1251aba1cf4045c750badc6ae6da81",
+    "subjects": [
+      {
+        "id": "d2d1093b-4481-42fe-8985-94fee6b62c66",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "78e9577dc52fb788f6dfba301cae11e2fa5849049bcc7b1f2a7802ca71b8353f"
+      },
+      {
+        "id": "14bd319d-4fcb-44d5-b4d2-ad12a6e5709c",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "835331f77a5bc847673b7747553a57532739b37207d409b4ba5c0ca036a03446"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"完整声明驱动交付及重读过期批次的决策对应整区解读和用户日志问题。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"纯产物声明、实体对照和 Host 调度各有唯一职责，过期数据重读后重新生成，复用已有基准异常。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ProjectViews、EntityViewFiles 与 WorkspaceUpdates 连续传播冲突，真实发布竞争用例验证最终文件和最新快照一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d2d1093b-4481-42fe-8985-94fee6b62c66\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"78e9577dc52fb788f6dfba301cae11e2fa5849049bcc7b1f2a7802ca71b8353f\"\n}\n",
+  "recordedAt": "2026-12-11T10:24:52.632Z"
+}

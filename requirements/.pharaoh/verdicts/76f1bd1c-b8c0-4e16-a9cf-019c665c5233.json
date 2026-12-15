@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "通知、核对和编辑共用发布许可，独立期限与重建后的即时核对符合单一事件源设计。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "定时器只标记一次待处理核对，文件层负责差异，提交后仍由 WorkspaceUpdates 串行消费。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "复审核对 subscribe、interval、drain 和 watch，实盘测试屏蔽 change 后推进十秒读到 Bravo，注入失效后恢复 Delta 并继续读到 Gamma。"
+    }
+  },
+  "schema": 2,
+  "need": "76f1bd1c-b8c0-4e16-a9cf-019c665c5233",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "04c341eb362a3304bf62594fa83f97265fd4eb75a7c759c360b47309f616d540"
+}

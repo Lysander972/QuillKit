@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "04358cd2-3d4d-4fd5-b5b0-6f41c0f9e2da",
+    "token": "ff5ede5d449301229b341b759362912f30bab7273690d35b9d5362f7d6f6ed2c",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "1b795c5240b0c012d96bb6ff8ddeba08807ab7b052f5fe831495eb3f081dbb85",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "02686a12238718ef236bb3ebb206a93a91d06338714516313c8cc216dd9bad02",
+    "subjects": [
+      {
+        "id": "04358cd2-3d4d-4fd5-b5b0-6f41c0f9e2da",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "1b795c5240b0c012d96bb6ff8ddeba08807ab7b052f5fe831495eb3f081dbb85"
+      },
+      {
+        "id": "d7afb3d9-9344-49d2-bd66-aa956e86f8ef",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "38a1c646626a430edd5dc9ffe25e26a700a9977e99fabefb62a8b3434b763b70"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"CanvasDocument+独占会话+显式资源/字体/时间与上游「字段保真、同次几何、Node PNG」解读一致，未引入浏览器子进程出图。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"必要性同时点出持久化语义、确定性像素与插件几何交付，选型 CanvasKit/Spine3.8 有并列依据。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"决策陈述可对照 canvas-render 实现与 CPU 测试；本条未列具体测试名。\",\n      \"suggestion\": \"链接 canvas CPU 回归 verification need。\"\n    }\n  },\n  \"summary\": \"Canvas CPU 会话决策与迁移解读一致。\",\n  \"schema\": 2,\n  \"need\": \"04358cd2-3d4d-4fd5-b5b0-6f41c0f9e2da\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1b795c5240b0c012d96bb6ff8ddeba08807ab7b052f5fe831495eb3f081dbb85\"\n}\n",
+  "recordedAt": "2026-12-07T19:41:07.811Z"
+}

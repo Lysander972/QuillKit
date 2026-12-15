@@ -1,0 +1,23 @@
+{
+  "summary": "解读将写队列、最新视图匹配、非阻断诊断、反馈折叠和同口径性能目标合为 MCP 写合同。",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "逐项承接两条上游原文，涵盖全局排队、命中成功、实际冲突、诊断不阻断、目标优先反馈和新旧性能基线。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "区分用户给出的旧版实测参考与新版 100 ms 优化目标，并以实际依赖说明队列内并发和同工程热调用比较。"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "真实 MCP 队列、冲突、反馈、重构及文件行为测试均已通过，正常和大文件性能样本也有完整 Host 调用记录。",
+      "suggestion": "继续在同一工程配置下积累更多约 100 KB 以上文件的分阶段延迟样本。"
+    }
+  },
+  "schema": 2,
+  "need": "0c48ab37-e408-4071-8ba9-01747c9585a2",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "8739d0f34ba32d96f419068fbaeffb9b83e325f7a7625c6d9b903aee5bebd95b"
+}

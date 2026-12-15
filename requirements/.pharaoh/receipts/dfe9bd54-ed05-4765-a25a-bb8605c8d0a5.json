@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "dfe9bd54-ed05-4765-a25a-bb8605c8d0a5",
+    "token": "99b96f6d4cd9f0dba4095e79da139ac7207c9197603a4ecadb486aa973a97bae",
+    "snapshot": {
+      "head": "e90d2ba212d38207610025dc994ef5fbdc6e7c74",
+      "index": "cefc41e507a752ff379ef7ef0e1a1ac2d6eb3884",
+      "tree": "cefc41e507a752ff379ef7ef0e1a1ac2d6eb3884",
+      "parents": [
+        "e90d2ba212d38207610025dc994ef5fbdc6e7c74"
+      ]
+    },
+    "fingerprint": "85a06cad76e7f22ecd726fd8ad3770949e86004ab3931f3933b266ca6aeac050",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "05f29fb6702e7fe5a24c814b59cee71008160a28adf1964330505cbc282541a4",
+    "subjects": [
+      {
+        "id": "dfe9bd54-ed05-4765-a25a-bb8605c8d0a5",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "85a06cad76e7f22ecd726fd8ad3770949e86004ab3931f3933b266ca6aeac050"
+      },
+      {
+        "id": "5f4ccbbf-0a55-4fbd-9841-5cd3ddf56a0f",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "b6cb3bebc6f1f15fc38fc5818571e2ecd0acb0687d04b43a6cacc201262ebc15"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"直接上游描述根脚本、ExtensionPackage 到 NodeBundles 的装配、线程配置和进程启动约定。验证正文对应真实脚本失败回传、实际扩展产物、Vitest 配置及进程规则。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"正式打包负例通过命令结果核对失败路径，扩展集成通过产物使用验证运行入口，实际配置校验和 ESLint 行为回归承担后台启动门禁。各证据对应不同边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"BDD 执行开发及正式 pnpm 脚本并检查精确退出码与诊断，扩展集成解包真实 VSIX 并调用扩展及 Canvas Webview。CheckConfiguration 加载测试配置并核对 threads，后台进程回归检查安全具名启动和禁止的解释器。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"dfe9bd54-ed05-4765-a25a-bb8605c8d0a5\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"85a06cad76e7f22ecd726fd8ad3770949e86004ab3931f3933b266ca6aeac050\"\n}\n",
+  "recordedAt": "2026-12-07T14:37:00.655Z"
+}

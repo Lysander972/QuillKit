@@ -1,0 +1,7 @@
+begincodeV2
+private:1
+name:SubmitRankingScore
+params:Long score
+lines:
+fun map.ReportMiniGameRank(var score)
+endcode

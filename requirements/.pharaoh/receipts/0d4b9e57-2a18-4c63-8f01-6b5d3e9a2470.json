@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470",
+    "token": "bea9e99a3001e431d47c6d29c588da1c12c12d99f8b81990848393149fd8c4a7",
+    "snapshot": {
+      "head": "e71022761d311471223315b5a0ee9f222229365e",
+      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "parents": [
+        "e71022761d311471223315b5a0ee9f222229365e"
+      ]
+    },
+    "fingerprint": "96100569aba9f15604820d98b6369e71bed5c65af404c05ebd104679c84ab8da",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "063554db696dca81820320a9be0346608eb8d1c5459c7111afe99c5129f08f75",
+    "subjects": [
+      {
+        "id": "0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "96100569aba9f15604820d98b6369e71bed5c65af404c05ebd104679c84ab8da"
+      },
+      {
+        "id": "8f3a6c12-1e59-4d80-9b24-7c0e5a1d3862",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "351a3c10bed7258064699e063b3dac941ea18acaaeada501d4e43139bbba9090"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计覆盖算法、用途、声明内调用及同文件非许可计算。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按实际计算节点与登记方法比对，避免用导入或其他方法代替，区分绘制摘要与预览短路。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"review_binding 的私有静态 digest 与 render.entry 的公开静态 render 分开登记。HashComputation 的检查和两个 ESLint 场景均可复查。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"96100569aba9f15604820d98b6369e71bed5c65af404c05ebd104679c84ab8da\"\n}\n",
+  "recordedAt": "2026-12-13T17:14:20.611Z"
+}

@@ -1,0 +1,124 @@
+begincodeV2
+private:1
+name:RenderSceneLayer
+params:Dict context,Dict board,String layerName
+lines:
+Dict layers=varf Dict.board.readDict(String layers:Bool 1)
+Dict layer=varf Dict.layers.readDict(var layerName:Bool 1)
+List items=varf Dict.layer.readList(String items:Bool 1)
+Float count=varf List.items.count()
+Float cursor=fun create.float(Float 0)
+Float firstPortalIndex=fun create.float(var count)
+while{fun float.lt(var cursor:var count)
+  Dict item=varf List.items.readDict(var cursor)
+  Bool visible=fun create.bool(Bool 1)
+  String kind=fun create.string(var layerName)
+  String resourceKey=fun create.string(String )
+  String detail=fun create.string(String )
+  Long filledBy=fun create.long(Long -1)
+  if{fun string.equal(var layerName:String terrain)
+    String resourceKey=varf Dict.item.readString(String type:Bool 1)
+    String kind=fun create.string(String ice)
+  }
+  if{fun string.equal(var layerName:String obstacle)
+    String resourceKey=fun create.string(String obstacle)
+    if{varf Dict.item.contains(String type)
+      String resourceKey=varf Dict.item.readString(String type:Bool 1)
+    }
+    String kind=fun create.string(var resourceKey)
+    if{fun string.equal(var resourceKey:String counted)
+      Long remain=varf Dict.item.readLong(String remain:Bool 1)
+      if{fun long.gt(var remain:Long 0)
+        String detail=fun create.string(var remain)
+      }
+    }
+  }
+  if{fun string.equal(var layerName:String gadget)
+    String resourceKey=fun create.string(String trap)
+    if{varf Dict.item.contains(String type)
+      String resourceKey=varf Dict.item.readString(String type:Bool 1)
+    }
+    String kind=fun create.string(var resourceKey)
+    if{fun string.equal(var resourceKey:String portal)
+      Float firstPortalIndex=fun float.min(var firstPortalIndex:var cursor)
+      List destination=varf Dict.item.readList(String dest:Bool 1)
+      Long destX=varf List.destination.readLong(Float 0)
+      Long destY=varf List.destination.readLong(Float 1)
+      Float pairIndex=fun create.float(var cursor)
+      Float pairCursor=fun create.float(Float 0)
+      while{fun float.lt(var pairCursor:var count)
+        Dict pair=varf List.items.readDict(var pairCursor)
+        List pairPosition=varf Dict.pair.readList(String pos:Bool 1)
+        Long pairX=varf List.pairPosition.readLong(Float 0)
+        Long pairY=varf List.pairPosition.readLong(Float 1)
+        if{fun long.equal(var pairX:var destX)
+          if{fun long.equal(var pairY:var destY)
+            Float pairIndex=fun float.min(var pairIndex:var pairCursor)
+          }
+        }
+        varf Float.pairCursor.addEqual(Float 1)
+      }
+      // 以配对两端较早的下标选色，同一对始终使用同一套资源。
+      if{fun float.gt(var pairIndex:var firstPortalIndex)
+        String resourceKey=fun create.string(String portal_violet)
+      }
+      varf Float.pairIndex.addEqual(Float 1)
+      String detail=fun create.string(var pairIndex)
+    }
+  }
+  if{fun string.equal(var layerName:String marker)
+    String resourceKey=varf Dict.item.readString(String type:Bool 1)
+    String kind=fun create.string(String food)
+    Bool consumed=varf Dict.item.readBool(String consumed:Bool 1)
+    Bool visible=fun bool.not(var consumed)
+    if{varf Dict.item.contains(String order)
+      Long foodOrder=varf Dict.item.readLong(String order:Bool 1)
+      if{fun long.gt(var foodOrder:Long 0)
+        String detail=fun create.string(var foodOrder)
+      }
+    }
+  }
+  if{fun string.equal(var layerName:String goal)
+    String requiredType=varf Dict.item.readString(String required_type:Bool 1)
+    String resourceKey=fun string.add(String home_:var requiredType)
+    String kind=fun create.string(String home)
+    Long filledBy=varf Dict.item.readLong(String filledBy:Bool 1)
+    if{fun long.gte(var filledBy:Long 0)
+      String detail=fun create.string(String ✓)
+    }
+  }
+  if{fun create.bool(var visible)
+    List position=varf Dict.item.readList(String pos:Bool 1)
+    Long cellX=varf List.position.readLong(Float 0)
+    Long cellY=varf List.position.readLong(Float 1)
+    String key=fun string.Format3(String %1@1%2@1%3:var layerName:var cellX:var cellY)
+    Dict entity=act 1101.this.EnsureSceneEntity(var context:var key:var resourceKey:var kind)
+    act 1101.this.PlaceSceneEntity(var context:var entity:var cellX:var cellY:var detail)
+    if{fun string.equal(var kind:String ice)
+      // 冰块原图朝左。Canvas 正角度为逆时针。
+      String exit=varf Dict.item.readString(String exit:Bool 1)
+      Float angle=fun create.float(Float 0)
+      if{fun string.equal(var exit:String up)
+        Float angle=fun create.float(Float -90)
+      }
+      if{fun string.equal(var exit:String right)
+        Float angle=fun create.float(Float 180)
+      }
+      if{fun string.equal(var exit:String down)
+        Float angle=fun create.float(Float 90)
+      }
+      UIRect root=varf Dict.entity.readUIRect(String root:Bool 1)
+      UIRect pivot=varf UIRect.root.getSonUIRect(String Visual/DirectionPivot)
+      varf UIRect.pivot.rot(var angle)
+    }
+    String resting=fun create.string(String idle)
+    if{fun string.equal(var kind:String home)
+      if{fun long.gte(var filledBy:Long 0)
+        String resting=fun create.string(String occupied)
+      }
+    }
+    act 1101.this.SetSceneState(var entity:var resting:String rest:Bool 0)
+  }
+  varf Float.cursor.addEqual(Float 1)
+}
+endcode

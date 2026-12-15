@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "0caeaf27-665c-48ff-a2f2-7ef18f388552",
+    "token": "0c500f6b747659e7a7571fe2e75fc054deb30076253e472a8513dc72e6e1ab12",
+    "snapshot": {
+      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
+      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "parents": [
+        "397eaddcc682bcfd0828688115347eda76b34a5d"
+      ]
+    },
+    "fingerprint": "14be8c726cd88b396405457719ee9122a690fa8b5545c5872bb440dd3380ed9f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "020c7533efc67d910f5ff5143268439e43e9f8fa6737d2a9e89b95c26e38e83b",
+    "subjects": [
+      {
+        "id": "0caeaf27-665c-48ff-a2f2-7ef18f388552",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "14be8c726cd88b396405457719ee9122a690fa8b5545c5872bb440dd3380ed9f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。code-block 原话同时给出业务与测试均须迁移，目标与范围完整。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"摘录是用户原话，未把迁移方式或目录选择写成原文要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文仅含可核对的原话摘录，与标题一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0caeaf27-665c-48ff-a2f2-7ef18f388552\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"14be8c726cd88b396405457719ee9122a690fa8b5545c5872bb440dd3380ed9f\"\n}\n",
+  "recordedAt": "2026-12-06T17:18:18.120Z"
+}

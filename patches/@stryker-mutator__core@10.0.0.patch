@@ -1,0 +1,26 @@
+diff --git a/dist/src/child-proxy/child-process-proxy.js b/dist/src/child-proxy/child-process-proxy.js
+--- a/dist/src/child-proxy/child-process-proxy.js
++++ b/dist/src/child-proxy/child-process-proxy.js
+@@ -27,8 +27,9 @@
+     constructor(modulePath, namedExport, loggingServerAddress, options, fileDescriptions, pluginModulePaths, workingDirectory, logger, execArgv, idGenerator) {
+         const workerId = idGenerator.next().toString();
+         this.worker = childProcess.fork(fileURLToPath(new URL('./child-process-proxy-worker.js', import.meta.url)), {
+             silent: true,
++            windowsHide: true,
+             execArgv,
+             env: { STRYKER_MUTATOR_WORKER: workerId, ...process.env },
+         });
+         this.initTask = new Task();
+diff --git a/dist/src/sandbox/sandbox.js b/dist/src/sandbox/sandbox.js
+--- a/dist/src/sandbox/sandbox.js
++++ b/dist/src/sandbox/sandbox.js
+@@ -67,8 +67,9 @@
+             this.log.debug('(using PATH: %s)', env.PATH);
+             await this.execCommand(this.options.buildCommand, {
+                 cwd: this.workingDirectory,
+                 env,
++                windowsHide: true,
+             });
+         }
+     }
+     async symlinkNodeModulesIfNeeded() {

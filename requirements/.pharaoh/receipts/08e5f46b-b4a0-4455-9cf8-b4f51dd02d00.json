@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "08e5f46b-b4a0-4455-9cf8-b4f51dd02d00",
+    "token": "427e3542c61cdd6be135601c33d66464e9d66f96c2b23b7da98969f68cad54aa",
+    "snapshot": {
+      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
+      "index": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "tree": "db578c98102dc59b444b291ed3fc1e08cee7e83b",
+      "parents": [
+        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+      ]
+    },
+    "fingerprint": "41470d70775863687bf68629dc63a811c2a8be4d710ec879b9b53d71d0b8af02",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f921f4bc996ca527b8e3e61b39b6f66d2087f1393ef2e0ec186b124b1cbed0c7",
+    "subjects": [
+      {
+        "id": "08e5f46b-b4a0-4455-9cf8-b4f51dd02d00",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "41470d70775863687bf68629dc63a811c2a8be4d710ec879b9b53d71d0b8af02"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留偏序并发、消除无头浏览器不确定性与确定性最终目标，语境完整。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"图像依赖链与可乱序部分的分层思路在原文中已给出，推导不必再扩写。\",\n      \"suggestion\": \"若已有解读 need，在 organization 层挂接避免孤立来源。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"来源条目；落地见旧版渲染实现与验证下游。\",\n      \"suggestion\": \"链接 legacy 确定性相关的 decision/design need（若已登记）。\"\n    }\n  },\n  \"summary\": \"旧版确定性来源保留完整授权语义。\",\n  \"schema\": 2,\n  \"need\": \"08e5f46b-b4a0-4455-9cf8-b4f51dd02d00\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"41470d70775863687bf68629dc63a811c2a8be4d710ec879b9b53d71d0b8af02\"\n}\n",
+  "recordedAt": "2026-12-07T19:41:29.277Z"
+}

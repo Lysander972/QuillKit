@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "设计沿用上游锁定的 jsdiff 8.0.4 对齐路径，提供逐条重放的文本编辑而非仅比较最终文本。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "码点匹配与 UTF-16 区间分工能同时保留重复片段对齐和代理对语义。文件尾部换行单独计算。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "第三层 C4 归属和 ComputeWorker 边已迁移，正式 BDD 的重复字串、换行、代理对及无差异场景通过。"
+    }
+  },
+  "schema": 2,
+  "need": "540d65ba-c391-4768-9be8-753596a39b8a",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "42e0c4fdc0670a9b6f58d0aab48b0ea7fac2de8fc7a7e199411bdc740e1c2cc8"
+}

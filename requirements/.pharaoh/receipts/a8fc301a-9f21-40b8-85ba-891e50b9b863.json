@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a8fc301a-9f21-40b8-85ba-891e50b9b863",
+    "token": "84c891506e3fde7dcb2313e7c3f1741e17a6889b7b084a9973483ef2ffcb552b",
+    "snapshot": {
+      "head": "35b6bb952f5f18b36e8548785701b31c4b783210",
+      "index": "bebaa08515d9c7fe7a93c20d46c3f70c0968ed78",
+      "tree": "bebaa08515d9c7fe7a93c20d46c3f70c0968ed78",
+      "parents": [
+        "35b6bb952f5f18b36e8548785701b31c4b783210"
+      ]
+    },
+    "fingerprint": "b18e7bd1f19a4d948850c5341399b3e48547a1876a79fa3a8ba9fd662dac9c34",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "02145a1e4579f8daffa91c06a3012d14010f3bde5e140d2f5bc4393f7d994282",
+    "subjects": [
+      {
+        "id": "a8fc301a-9f21-40b8-85ba-891e50b9b863",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "b18e7bd1f19a4d948850c5341399b3e48547a1876a79fa3a8ba9fd662dac9c34"
+      },
+      {
+        "id": "23525edf-0f5d-47f7-a98f-d488ac7c0699",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "a14abb2e5956da96498f93c8574a8694c0526ef81a96ad97ff3ef9a6774cde34"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖实现的 Git 字节、中文出图与两种发行装配。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"Git 普通对象、PNG 实际像素和成品字体字节分别验证交付链不同阶段的可观察结果。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"Git 归档、旧 LFS 哈希、独立 Pi 和 VSIX 字节比对均一致，正式 BDD 的 115 个块通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a8fc301a-9f21-40b8-85ba-891e50b9b863\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b18e7bd1f19a4d948850c5341399b3e48547a1876a79fa3a8ba9fd662dac9c34\"\n}\n",
+  "recordedAt": "2026-12-09T14:43:11.236Z"
+}

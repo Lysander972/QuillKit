@@ -1,0 +1,24 @@
+{
+  "agent": "Codex",
+  "model": "unknown",
+  "summary": "真实 Host 与 LSP 测试验证语言结构在文件代发布后可复用。",
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证覆盖同代发布、首次 BeScript 文档访问及源码修改后的新代复用，符合实现职责和设计验收。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "测试以真实 Host 和标准 LSP 发起打开、导航、诊断与语义 token 请求，直接观察首次准备及跨请求同代复用。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "language.test.ts 和 LanguageBehaviorSteps.ts 执行真实协议行为；完整回归 116 个文件、1278 项测试全部通过。"
+    }
+  },
+  "schema": 2,
+  "need": "1ad79809-5fca-44ac-a85c-16a6da375576",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "acef04fab047668278d56a26e0fc3cbd328abafb6f141cd978438267eaa1feb2"
+}

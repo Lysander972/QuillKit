@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f322f03d-1096-41b9-bf41-f55fc9324cab",
+    "token": "fcbeabee1684080815d9a2c2628ea6bc699104d2c3278f2beb1d05264747171c",
+    "snapshot": {
+      "head": "73cb11603401e6360f28637954a0f568e720e5bf",
+      "index": "9c24245de2e582a6d17a1cd439681a612d510b6c",
+      "tree": "9c24245de2e582a6d17a1cd439681a612d510b6c",
+      "parents": [
+        "73cb11603401e6360f28637954a0f568e720e5bf"
+      ]
+    },
+    "fingerprint": "7986eaa6b1462b10b1bf18c80e01475ef0486d5c3b684af0306709007598df7e",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e79b340c764b7bedc7d25856885879d0238690335b844ed505f0fd53fa10cc3f",
+    "subjects": [
+      {
+        "id": "f322f03d-1096-41b9-bf41-f55fc9324cab",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "7986eaa6b1462b10b1bf18c80e01475ef0486d5c3b684af0306709007598df7e"
+      },
+      {
+        "id": "cdc5ee3c-4f83-4921-94e6-28c4efc65599",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "58586e68c82e2a52413a641df65d54fe0aac5f7c8a65974082d73cd0396a3689"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"迁移案例覆盖上游的匹配阶段、顺序替换、原文区间和失败边界，测试区精确模式另由运行时 MCP 验证覆盖。\",\n      \"suggestion\": \"可在正文增加测试区验证条目的导航。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"依据匹配阶段和原文映射划分案例，顺序依赖、重叠和 Unicode 单元均有对应边界。\",\n      \"suggestion\": \"可补充测试区验证条目的交叉引用。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"patch-matching 行为测试检查输出、失败及原文范围，测试区精确匹配由 runtime_mcp_mock 的真实入口覆盖。\",\n      \"suggestion\": \"可在正文增加测试区验证条目的导航。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f322f03d-1096-41b9-bf41-f55fc9324cab\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7986eaa6b1462b10b1bf18c80e01475ef0486d5c3b684af0306709007598df7e\"\n}\n",
+  "recordedAt": "2026-12-11T16:06:16.627Z"
+}

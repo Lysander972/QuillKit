@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f439ba5d-c42b-4346-a21b-7691cda77944",
+    "token": "971f9dac4c9cab9aaf11b704103d9de724c81e93ab4f7acff30ed7d2b50a89c2",
+    "snapshot": {
+      "head": "91dd697aed8cd77b6c38e9c4983e750730f677cb",
+      "index": "38e92e1312e8bdf1af1f7e2efa6d0b10f4221e0b",
+      "tree": "38e92e1312e8bdf1af1f7e2efa6d0b10f4221e0b",
+      "parents": [
+        "91dd697aed8cd77b6c38e9c4983e750730f677cb"
+      ]
+    },
+    "fingerprint": "22e4c911e3250129fcabd4ff1153051d8b15718db363e8db1d61d87c380af9c1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "17b88ab7387e2ac4243a728b9d1ca7868dd3a1d1d31cb9b9c1a6eb878477f955",
+    "subjects": [
+      {
+        "id": "f439ba5d-c42b-4346-a21b-7691cda77944",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "22e4c911e3250129fcabd4ff1153051d8b15718db363e8db1d61d87c380af9c1"
+      },
+      {
+        "id": "7f789fe3-66cf-42b8-80ae-f8a82027abde",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "aa70c4e40d7fa0a7ecd5b123753811598106d091e0d3e302b79ede3657c906df"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Vite 同次构建站点交给发布作业，只有 main 推送且工具检查与正式审计通过才发布，静态资产入口独立。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从自包含静态站点的选择推导发布依赖与同次产物流向，CPU 生成与 Storybook 继续由独立入口承接。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"场景用 Actions 原生表达式解释器执行实际工作流发布条件，验证 main 推送、PR、其他分支、失败及取消，工作流测试同时核对实际命令和产物依赖。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f439ba5d-c42b-4346-a21b-7691cda77944\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"22e4c911e3250129fcabd4ff1153051d8b15718db363e8db1d61d87c380af9c1\"\n}\n",
+  "recordedAt": "2026-12-07T07:44:21.070Z"
+}

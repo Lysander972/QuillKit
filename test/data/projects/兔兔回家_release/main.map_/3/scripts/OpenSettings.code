@@ -1,0 +1,16 @@
+begincodeV2
+name:OpenSettings
+lines:
+act 1101.this.PlayButtonAudio()
+String operation=act 1101.this.GetOperation()
+Bool allowed=fun string.equal(var page_state:String home)
+if{fun string.equal(var page_state:String level)
+  String phase=act 1101./logical.GetLevelPhase()
+  Bool allowed=fun string.equal(var phase:String playing)
+}
+Bool noModal=fun string.equal(var operation:String none)
+Bool allowed=fun bool.and(var allowed:var noModal)
+if{fun create.bool(var allowed)
+  act 1101.this.BeginOperation(String settings)
+}
+endcode

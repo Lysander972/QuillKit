@@ -1,0 +1,38 @@
+model {
+  extend toolkit.workspace.delivery.presentation {
+    artifacts = container 'Canvas 视图产物' {
+      #common
+      description '声明 Canvas TSX 和首帧，读取调用方注入的来源与渲染能力，声明由视图服务按代持有，首帧交给工作区渲染服务。'
+      metadata {
+        sourcePath 'src/toolkit/workspace/delivery/presentation/views/artifacts'
+        boundedContext 'views'
+        domainLayer 'application'
+        directLifecycle 'pure'
+        aggregateLifecycle 'pure'
+        files ['src/toolkit/workspace/delivery/presentation/views/artifacts/*.ts']
+        classes ['src/toolkit/workspace/delivery/presentation/views/artifacts/CanvasViewArtifacts.ts#CanvasViewArtifacts']
+      }
+    }
+  }
+}
+model {
+  extend toolkit.workspace.delivery.presentation.artifacts {
+    canvas_artifacts = container 'Canvas 派生产物声明' {
+      description '消费同次工作区快照与只读 Canvas、脚本来源，声明 TSX、原生字段类型，以及独立与内联 Canvas 的首帧。不切换可读批次或写入工程。'
+      metadata { methods ['src/toolkit/workspace/delivery/presentation/views/artifacts/CanvasViewArtifacts.ts#CanvasViewArtifacts.declare'] }
+
+    }
+  }
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.canvas.formats.logic
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.canvas.render
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.foundation.failures
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.project.logic
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.script.language.format.local_ast
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.workspace.compute.compute
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.workspace.compute.performance '按实际调度记录首帧绘制工作量'
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.workspace.delivery.presentation.tsx
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.workspace.delivery.inspection.preview
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.workspace.delivery.presentation.references
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.workspace.state.entities.service
+  toolkit.workspace.delivery.presentation.artifacts -> toolkit.workspace.state.entities.formats
+}

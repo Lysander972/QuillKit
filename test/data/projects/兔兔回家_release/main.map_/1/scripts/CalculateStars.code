@@ -1,0 +1,27 @@
+begincodeV2
+private:1
+name:CalculateStars
+return:Long stars
+lines:
+Dict levelData=varf Dict.level_state.readDict(String runtimeData:Bool 1)
+Dict meta=varf Dict.levelData.readDict(String meta:Bool 1)
+Long optimalMoves=varf Dict.meta.readLong(String optimal_moves:Bool 1)
+Long initialLife=varf Dict.meta.readLong(String lives:Bool 1)
+Long life=varf Dict.level_state.readLong(String life:Bool 1)
+Long moves=varf Dict.level_state.readLong(String moveCount:Bool 1)
+Long stars=fun create.long(Long 1)
+Long twoStarLimit=fun long.add(var optimalMoves:Long 6)
+if{fun long.gt(var moves:var optimalMoves)
+  if{fun long.lt(var moves:var twoStarLimit)
+    Long stars=fun create.long(Long 2)
+  }
+}
+if{fun long.lt(var life:Long 3)
+  Long stars=fun create.long(Long 2)
+}
+if{fun long.lte(var moves:var optimalMoves)
+  if{fun long.equal(var life:var initialLife)
+    Long stars=fun create.long(Long 3)
+  }
+}
+endcode

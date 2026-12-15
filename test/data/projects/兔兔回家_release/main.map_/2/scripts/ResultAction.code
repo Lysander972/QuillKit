@@ -1,0 +1,6 @@
+begincodeV2
+name:ResultAction
+lines:
+act 1101./lobby.PlayButtonAudio()
+act 1101./lobby.HandleResultAction()
+endcode

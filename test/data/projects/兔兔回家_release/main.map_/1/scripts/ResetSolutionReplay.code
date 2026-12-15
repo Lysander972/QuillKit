@@ -1,0 +1,9 @@
+begincodeV2
+private:1
+name:ResetSolutionReplay
+lines:
+Long solution_replay_level=fun create.long(Long -1)
+varf List.solution_replay_actions.clear()
+varf List.solution_replay_boards.clear()
+varf List.solution_replay_events.clear()
+endcode

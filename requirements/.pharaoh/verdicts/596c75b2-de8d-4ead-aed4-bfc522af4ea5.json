@@ -1,0 +1,23 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "实现描述保持上游要求的四类测试文件和根 ESLint 入口。真实文件行为由独占工作区承担，替身和目标风险由绑定分析报告。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "TypedCheck 将 BDD 与支持文件交给同一次 lint，CodebaseConfiguration 按文件范围加载统一的 TestFileIsolation 规则。新增扫描复用原 TypeScript Program 和 ESLint 缓存。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "正式 lint 完成测试文件扫描，BDD 路径上的 fs 别名写入场景在指定行报错。并发选项和套件级共享目录的两个失败用例也通过。"
+    }
+  },
+  "agent": "Codex",
+  "model": "GPT-6",
+  "schema": 2,
+  "need": "596c75b2-de8d-4ead-aed4-bfc522af4ea5",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "a6c0fd5032481293f905151cac0a948ca6a4bbbd4c45a2e9411921efe63fdf4d"
+}

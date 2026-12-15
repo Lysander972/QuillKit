@@ -1,0 +1,34 @@
+{
+  "ticket": {
+    "id": "298ae518-9395-4b8b-b58d-877c7a96f898",
+    "token": "446f383a01e44f27cc1599d819f09e75af9f3aa066464c30e7721f6cc89513ab",
+    "snapshot": {
+      "head": "34a27e3be4d5e3240e8ec06e48896eb9d3533814",
+      "index": "ad1f7b0bf6a24ae7be5a4926494cb8b77a0054d1",
+      "tree": "ad1f7b0bf6a24ae7be5a4926494cb8b77a0054d1",
+      "parents": [
+        "34a27e3be4d5e3240e8ec06e48896eb9d3533814",
+        "19746d3ab14464ccfc42c7a6a0abeb1ea44d4b8c"
+      ]
+    },
+    "fingerprint": "b977eadef870b80e52602a63fe6ca33a8ccc58c0054d94f6ae24d04def4de922",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8ab16d7b02cfba355b3c868f3eb3d3fb3785348ebc3d15bb1b43fdc891c5abaf",
+    "subjects": [
+      {
+        "id": "298ae518-9395-4b8b-b58d-877c7a96f898",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "b977eadef870b80e52602a63fe6ca33a8ccc58c0054d94f6ae24d04def4de922"
+      },
+      {
+        "id": "f333bee0-86c6-436a-afd8-d5cbc31a572c",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "8867617f1d58291da9d1a5866649e9cb87829a03bfd5e43da65324a296893c15"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"构造器、颜色表和静态事件沿用既有 AST 与工程索引；合入的 MethodMapping 精简已绑定 AST 写回并保留这些语义。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"编辑语法在官方 AST 边界校验，保留原生颜色的键和通道，绑定写回传递既有节点结构。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"脚本与 Host 转换测试通过，旧版产物对照按字节验证静态事件与视图成员；构造规则的行为场景检查旧工厂拒绝和颜色回写。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"298ae518-9395-4b8b-b58d-877c7a96f898\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b977eadef870b80e52602a63fe6ca33a8ccc58c0054d94f6ae24d04def4de922\"\n}\n",
+  "recordedAt": "2026-12-11T10:27:01.195Z"
+}

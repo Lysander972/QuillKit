@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "决策同时落实导入纹理坐标与新增 slice2 要求，旧像素切片仍按读取语义处理。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "先按 maxSize 得到实际导入宽高，再计算比例裁切与边距，排序依据与上游坐标合同对应。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ImageSlice.pixels、CanvasImageComposition 和资源投影执行该顺序，BDD 与真实像素测试验证缩图后的切片。"
+    }
+  },
+  "schema": 2,
+  "need": "866e3933-0f61-449d-8031-e951888e8808",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "d7efd2afa9bc8887c2759aea0fa078b9888c5bcae98c9e2564c045cbf7308c62"
+}

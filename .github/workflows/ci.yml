@@ -1,0 +1,175 @@
+name: tools
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &relevant-inputs
+      - 'tools/**'
+      - 'src/**'
+      - 'test/modules/**'
+      - 'test/bdd/**'
+      - 'test/support/**'
+      - 'test/data/**'
+      - 'res/**'
+      - 'legacy/**'
+      - 'requirements/**'
+      - '.agents/skills/**'
+      - 'package.json'
+      - 'mise.toml'
+      - '.github/pull_request_template.md'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'patches/**'
+      - 'tsconfig.json'
+      - '.prettierignore'
+      - 'vitest.config.mjs'
+      - 'test/stryker.config.mjs'
+      - '.github/workflows/**'
+      - '.gitignore'
+      - '.gitattributes'
+      - '.editorconfig'
+      - '.vscode/launch.json'
+      - 'LICENSE'
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, closed]
+    paths: *relevant-inputs
+
+concurrency:
+  group: ci-${{ github.event_name == 'workflow_dispatch' && 'pi-npm-release' || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    if: github.event.action != 'closed' && (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@v5.5.0
+        with:
+          version: '2026.12.0'
+          install: false
+          cache_save_post: true
+          env: false
+          export_path: false
+          add_shims_to_path: false
+      - uses: actions/cache@v5
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/**') }}
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.local/share/uv/python
+          key: uv-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('requirements/uv.lock') }}
+      - run: mise run prepare:requirements
+      - uses: actions/cache@v5
+        with:
+          path: |
+            _build/tsc
+            _build/eslint
+            _build/vitest
+          key: tooling-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.mjs', 'src/frontend/ui/vite.config.mjs', 'tools/governance/coding/eslint/workspace.mjs', 'tools/**/*.c4') }}-${{ github.sha }}
+          restore-keys: |
+            tooling-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.mjs', 'src/frontend/ui/vite.config.mjs', 'tools/governance/coding/eslint/workspace.mjs', 'tools/**/*.c4') }}-
+      - run: mise exec -- pnpm pull-request:check -- "$GITHUB_EVENT_PATH"
+        if: github.event_name == 'pull_request'
+      - name: Resolve manual release baseline
+        if: github.event_name == 'workflow_dispatch'
+        id: release
+        # 根提交没有父节点，手动发布以首个公开快照建立基线。
+        run: echo "base=$(git rev-list --first-parent --max-count=2 HEAD | tail -1)" >> "$GITHUB_OUTPUT"
+      - run: mise exec -- pnpm check:ci
+        env:
+          NODE_OPTIONS: &node-fatal-report >-
+            --report-on-fatalerror --report-exclude-env --report-exclude-network
+            --report-directory="${{ github.workspace }}/_build"
+          # 首次推送前的全零 SHA 不是 Git 对象。
+          TOOLKIT_DUPLICATION_BASE: ${{ github.event_name == 'workflow_dispatch' && steps.release.outputs.base || github.event.pull_request.base.sha || github.event.created && github.sha || github.event.before }}
+          TOOLKIT_REQUIREMENTS_BASE: ${{ github.event.pull_request.base.sha }}
+      - uses: actions/cache@v5
+        with:
+          path: _build/mise-task-cache
+          key: test-artifacts-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+          restore-keys: test-artifacts-${{ runner.os }}-${{ runner.arch }}-
+      - name: Run default tests
+        run: node tools/workspace.mjs exec -- pnpm --silent test --project=regression
+        env:
+          NODE_OPTIONS: *node-fatal-report
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: pi-npm-package
+          path: _build/integration/toolkit-pi.tgz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: node-fatal-reports
+          path: _build/report.*.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Measure maintainability on main
+        if: github.event_name == 'push'
+        run: mise run report:maintainability
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push'
+        with:
+          name: maintainability
+          path: _build/maintainability/report-*/*
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          path: _build/preview/site/
+  audit:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    uses: ./.github/workflows/audit.yml
+  publish:
+    needs: [tools, audit]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: quillkit-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  publish-pi:
+    needs: [tools, audit]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.5.0
+        with:
+          version: '2026.12.0'
+      - uses: actions/download-artifact@v8
+        with:
+          name: pi-npm-package
+          path: _build/integration/
+      - run: |
+          printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+          node tools/workspace.mjs exec -- pnpm publish _build/integration/toolkit-pi.tgz --access public --ignore-scripts --registry https://registry.npmjs.org/
+        env:
+          NPM_CONFIG_USERCONFIG: ${{ github.workspace }}/_build/integration/npmrc
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

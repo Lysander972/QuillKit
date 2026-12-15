@@ -1,0 +1,15 @@
+begincodeV2
+private:1
+name:SetSkinPreview
+params:Dict theme,String key,String path
+lines:
+UIRawImage image=varf Canvas.skin_canvas.readUIRawImage(var path)
+Bool assetsReady=varf Dict.theme.readBool(String assetsReady:Bool 1)
+varf UIRawImage.image.active(var assetsReady)
+if{fun create.bool(var assetsReady)
+  Dict assets=varf Dict.theme.readDict(String assets:Bool 1)
+  UIRawImage source=varf Dict.assets.readUIRawImage(var key:Bool 1)
+  varf UIRawImage.image.setTextureFrom(var source)
+  varf UIRawImage.image.setColor(Color 255,255,255,255,贴图原色)
+}
+endcode

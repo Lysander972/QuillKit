@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "保留原文要求的 Git 密集型 CLI 与 Canvas 专项，并继续执行其余默认回归。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "把机器负载会影响的绝对耗时场景列为专项，明确这是执行边界选择。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "原 CI 的 2.088 秒记录显示时长阈值会受环境影响。Vitest 已有独立性能项目，工作流可单独选用。"
+    }
+  },
+  "schema": 2,
+  "need": "fc20c546-2cab-4ded-86ce-f8ef845914f2",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "daf4b4cb8fe8f3ef563d928e05a002b35371e5a30db76567f0244c77b84189d2"
+}

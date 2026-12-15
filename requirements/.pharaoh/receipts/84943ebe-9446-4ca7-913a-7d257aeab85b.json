@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "84943ebe-9446-4ca7-913a-7d257aeab85b",
+    "token": "6d14d33c25b4a8ea574b2246364737876a9662a15e3ab17040f603b7ceb41dc4",
+    "snapshot": {
+      "head": "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d",
+      "index": "e1cb5b651682643859b47e6c1c91211651d594af",
+      "tree": "e1cb5b651682643859b47e6c1c91211651d594af",
+      "parents": [
+        "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d"
+      ]
+    },
+    "fingerprint": "ece104b2e8bc8ff3aae85233cde4ebb1dc2b00d4cc384ca82493fb4b16b58f74",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "3574f77466608cbdbf3b16d52a25157d2293c7947f1701cb22c2474a5e1ec3c1",
+    "subjects": [
+      {
+        "id": "84943ebe-9446-4ca7-913a-7d257aeab85b",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "ece104b2e8bc8ff3aae85233cde4ebb1dc2b00d4cc384ca82493fb4b16b58f74"
+      },
+      {
+        "id": "4da4bef0-4c2e-45cb-8eee-ec518329e1f0",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "f01209af8dd2df5610f1d67bbbccd8ff9b426d490092c8f7ea38d274ce275752"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"真实 HTTP 测试覆盖实现条目的初始化说明及视图、查询、资产参数原文交付。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用二进制写回结果、字面名称查询和前端真实握手直接观察语义，避免检查实现字符。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"定向回归中原文参数与前端 Host 测试通过，说明可从协议初始化读取而且字面和正文保持正确。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"84943ebe-9446-4ca7-913a-7d257aeab85b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ece104b2e8bc8ff3aae85233cde4ebb1dc2b00d4cc384ca82493fb4b16b58f74\"\n}\n",
+  "recordedAt": "2026-12-09T11:48:50.652Z"
+}

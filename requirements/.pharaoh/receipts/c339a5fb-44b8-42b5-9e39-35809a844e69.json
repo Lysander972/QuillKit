@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "c339a5fb-44b8-42b5-9e39-35809a844e69",
+    "token": "5e4f70316718cae9f2c71687008a0e7517e53b27f0a874a1b456a64d17e1d838",
+    "snapshot": {
+      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
+      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "parents": [
+        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+      ]
+    },
+    "fingerprint": "8946bea39b97e993cdff13e93c8015d6f1a45c9c4e127304532252c5d8ecc26a",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "72c3dc0c6266c634fbdd8e96efe4f8cf97edaf158e7ea70d36faa0bb45e8510b",
+    "subjects": [
+      {
+        "id": "c339a5fb-44b8-42b5-9e39-35809a844e69",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "8946bea39b97e993cdff13e93c8015d6f1a45c9c4e127304532252c5d8ecc26a"
+      },
+      {
+        "id": "6f7369ef-afe3-424f-bb6f-f510e27a24a0",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d6673a5ecc9f5fa1299f729ae059bb894a3aba0a9292ec65bb49ee47407902ae"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"与上游并存但正文较短，可能未逐条覆盖上游全部验收语。\",\n      \"suggestion\": \"对照上游全文补全遗漏的 MUST/场景。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"取舍与结论可回溯到上游或用户原文；正文未逐句展开全部候选。\",\n      \"suggestion\": \"可补一句未选方案及拒绝理由。\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"主张有部分依据，仍缺可定位的验收或实现锚点。\",\n      \"suggestion\": \"链接 verification 或实现类/测试。\"\n    }\n  },\n  \"summary\": \"并发度随宿主资源调整：发现必需项偏差，须按各轴建议纠偏后复审。\",\n  \"schema\": 2,\n  \"need\": \"c339a5fb-44b8-42b5-9e39-35809a844e69\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8946bea39b97e993cdff13e93c8015d6f1a45c9c4e127304532252c5d8ecc26a\"\n}\n",
+  "recordedAt": "2026-12-07T22:44:53.189Z"
+}

@@ -1,0 +1,34 @@
+views {
+  view runtime of toolkit {
+    #onboarding
+    title 'Toolkit 运行分层'
+    description '请求进入 Host，交付层组织读取和变更，工程状态层拥有源事实与提交。选择任一层查看目录职责和数据契约。'
+    include mcp.logic
+    include toolkit.workspace.host with { navigateTo host_layer }
+    include toolkit.workspace.delivery with { navigateTo delivery_layer }
+    include toolkit.workspace.state with { navigateTo state_layer }
+    include toolkit.workspace.compute with { navigateTo runtime_support_layer }
+    include creat_ai_project
+    autoLayout TopBottom
+    style mcp.logic { color muted }
+    style toolkit.workspace.delivery { color secondary }
+    style toolkit.workspace.state, creat_ai_project { color green; shape storage }
+    style toolkit.workspace.compute { color muted }
+  }
+  view workspace_services of toolkit {
+    #onboarding
+    title '工作区组件与生命周期'
+    description 'Host 持有工作区 Scope。文件服务提供工程事实，实体服务装配快照并提交变更，视图服务发布派生文件。选择模块深入查看相应时序。'
+    include toolkit.workspace.host.composition.logic with { navigateTo runtime }
+    include toolkit.workspace.state.files with { navigateTo workspace_close }
+    include toolkit.workspace.state.entities.service with { navigateTo initial_read }
+    include toolkit.workspace.delivery.presentation.service with { navigateTo source_refresh }
+    include toolkit.workspace.delivery.staticResources
+    include toolkit.workspace.delivery.authoring.editing with { navigateTo commit_refresh }
+    include toolkit.workspace.delivery.inspection.preview with { navigateTo preview_flow }
+    autoLayout LeftRight
+    style toolkit.workspace.delivery.presentation.service, toolkit.workspace.delivery.authoring.editing, toolkit.workspace.delivery.inspection.preview { color secondary }
+    style toolkit.workspace.state.files, toolkit.workspace.state.entities.service { color green; shape storage }
+    style toolkit.workspace.delivery.staticResources { color muted }
+  }
+}

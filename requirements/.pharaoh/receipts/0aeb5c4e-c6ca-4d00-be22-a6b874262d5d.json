@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "0aeb5c4e-c6ca-4d00-be22-a6b874262d5d",
+    "token": "f89f5a8e1ef3ea18255aa5fe13eeefe323dcdd35d30ce2a668be4775607899d4",
+    "snapshot": {
+      "head": "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9",
+      "index": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "tree": "54033a7324be61524af2b77c55faee91a0331c9a",
+      "parents": [
+        "112740cf2b7a7ac000d2b03bd4be1c113b74ffd9"
+      ]
+    },
+    "fingerprint": "39d428b213678d8126e627cb0baaa230b318264accd63803fa765857a8ecf987",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "da18dd7056d7ccff8f57cbc233116554a165b34c14a954a04dff8d5354706ff5",
+    "subjects": [
+      {
+        "id": "0aeb5c4e-c6ca-4d00-be22-a6b874262d5d",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "39d428b213678d8126e627cb0baaa230b318264accd63803fa765857a8ecf987"
+      },
+      {
+        "id": "220e1fb2-4ea8-48cd-870c-8cae210ded94",
+        "type": "source",
+        "relation": "implements",
+        "hash": "5322b0630ca8f095ec9ad6a656c4b0628ea210173b3d73d37bb27ea0763cfc36"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时保留合并对象、点号标识符和返回槽特例，未把条件或禁用扩作裸声明例外。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从 Canvas 和容器调用推导用接收方声明类型，从冗余拆行推导首次赋值直接初始化。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"规定遍历生成视图的访问与初始化结构，并检查编辑后的原生调用，覆盖原文要求的回归断言。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0aeb5c4e-c6ca-4d00-be22-a6b874262d5d\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"39d428b213678d8126e627cb0baaa230b318264accd63803fa765857a8ecf987\"\n}\n",
+  "recordedAt": "2026-12-07T05:12:32.266Z"
+}

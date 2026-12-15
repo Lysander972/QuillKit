@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "四份上游的现役 Host、文件树、实体和参考配置边界均在迁移决策中保留。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "由单一需求图和唯一解读推导迁移，明确原文保全与现行实现的职责归属。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Host 的 NestJS 装配、ProjectWatcher 的原生递归监听及四份来源绑定与决策相符。"
+    }
+  },
+  "schema": 2,
+  "need": "0241619e-5503-4099-b30b-3456be382f40",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "4400d605e7941cbd896778b7ec47a835c246bd42df3ad1e9503561f0897437c1"
+}

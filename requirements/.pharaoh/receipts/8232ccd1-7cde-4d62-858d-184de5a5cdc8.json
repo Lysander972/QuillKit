@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8232ccd1-7cde-4d62-858d-184de5a5cdc8",
+    "token": "4723a8977d8a22b504641ac07d5ef7f89645864b563f49e1fffbdfad8ea607ee",
+    "snapshot": {
+      "head": "e743829e9eb79cd2adee0f0d8ad26fd5901869b3",
+      "index": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "tree": "5d7a6dc2fd33ee7ed4059f5e921161d411053ca6",
+      "parents": [
+        "e743829e9eb79cd2adee0f0d8ad26fd5901869b3"
+      ]
+    },
+    "fingerprint": "106d7bbf8b217143b6636cc3f15c948e5605882069a922c0fb058a85c8d3ec5f",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d09399052a840a8ed86dd463e22cc029a664e9c8ea21abe1045f038fff53afeb",
+    "subjects": [
+      {
+        "id": "8232ccd1-7cde-4d62-858d-184de5a5cdc8",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "106d7bbf8b217143b6636cc3f15c948e5605882069a922c0fb058a85c8d3ec5f"
+      },
+      {
+        "id": "ba16fd08-9d5a-4ea3-be9b-c638f4f47538",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "799810ebc6971fe3b95661ebf216cdb7c91cc440d147fb18dc793b12e2a8cb5f"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"工程编排、编辑候选、实体提交、预览及 Pi 接入的所有者与上游一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"将预检放在会话入口，避免子目录工程标记触发第二套状态和工具注册。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"Host 的 requests 与 refresh、Editing 的候选职责以及 WorkspaceDisplays 的订阅边界各有投影。嵌套场景断言普通读取和 QuillKit 技能缺席。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8232ccd1-7cde-4d62-858d-184de5a5cdc8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"106d7bbf8b217143b6636cc3f15c948e5605882069a922c0fb058a85c8d3ec5f\"\n}\n",
+  "recordedAt": "2026-12-15T07:16:38.804Z"
+}

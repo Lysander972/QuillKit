@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "65e4c32d-fc77-4e5d-8b0f-f55e701699f3",
+    "token": "e5673bf45247e21dcb618bacb735ad46f94b3cd8185a0875c272db0171beaeaf",
+    "snapshot": {
+      "head": "91dd697aed8cd77b6c38e9c4983e750730f677cb",
+      "index": "109ad97817ccd29f4c018f12500dfae78c35275c",
+      "tree": "109ad97817ccd29f4c018f12500dfae78c35275c",
+      "parents": [
+        "91dd697aed8cd77b6c38e9c4983e750730f677cb"
+      ]
+    },
+    "fingerprint": "467a2f01a4df84429a523ed8f9c6cec336ae8be0af92bcb9afb292687baf1b63",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8358128c01cb869639ebfdee88bc41e00c45157f789c7640bc40d76bbafd9d85",
+    "subjects": [
+      {
+        "id": "65e4c32d-fc77-4e5d-8b0f-f55e701699f3",
+        "type": "implementation",
+        "relation": "anchor",
+        "hash": "467a2f01a4df84429a523ed8f9c6cec336ae8be0af92bcb9afb292687baf1b63"
+      },
+      {
+        "id": "b0c4794e-fee7-451f-935a-7014bf99fc01",
+        "type": "design",
+        "relation": "implements",
+        "hash": "a2fe0266022378e2a2e2ef4cf6711d50fcc24f070530222b26d349e9be443433"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"DeviceTsConverter、DeviceEntity、ChangePlan、EntityOperations 和 ProjectEntities 分别接通设计声明的绑定、组候选和快照语义。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"语法决定方法归属，候选树交付多文件一致性，发布快照标识决定语义缓存复用。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"脚本组场景通过同一 Host 调用编辑首项和末项，核对底层 V2 和组清单，LanguageQueries 和 ProjectViews 从 ProjectEntities 消费语义缓存。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"65e4c32d-fc77-4e5d-8b0f-f55e701699f3\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"467a2f01a4df84429a523ed8f9c6cec336ae8be0af92bcb9afb292687baf1b63\"\n}\n",
+  "recordedAt": "2026-12-07T07:23:24.544Z"
+}

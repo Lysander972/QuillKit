@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "设计明确精确匹配、多处命中、顺序编辑、列表执行与指引，覆盖上游决策。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "以原样源码与工作区队列表达匹配和整组写入边界。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "真实 MCP 场景和回归测试检查两种模式、格式、多处替换和空列表。"
+    }
+  },
+  "schema": 2,
+  "need": "22fb58be-c9b0-42b4-9098-058f688f2adf",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "50f2969db685876eae042f87a1be69fa405bc9831bb9a0eed7198c3cc1d3927c"
+}
