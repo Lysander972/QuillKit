@@ -33,7 +33,7 @@ Mcp: {
   }
 }
 Toolkit: {
-  label: "Context Quill"
+  label: "QuillKit"
 
   WorkspaceHost: {
     label: "Host 调度"
@@ -316,7 +316,7 @@ SpecificationsAnalysis: {
 `;case`documentation`:return`direction: down
 
 DocumentationManual: {
-  label: "Context Quill 发布与开发指南"
+  label: "QuillKit 发布与开发指南"
 }
 `;case`pi_session_start`:return`direction: right
 
@@ -376,10 +376,10 @@ Pi_agent: {
   label: "Pi 官方运行时"
 }
 Toolkit: {
-  label: "Context Quill"
+  label: "QuillKit"
 }
 DocumentationManual: {
-  label: "Context Quill 发布与开发指南"
+  label: "QuillKit 发布与开发指南"
 }
 `;case`pi_integration`:return`direction: down
 
@@ -477,7 +477,7 @@ Asset_settings: {
   label: "VS Code 原生工作区配置"
 }
 Toolkit: {
-  label: "Context Quill"
+  label: "QuillKit"
 }
 Runninghub: {
   label: "RunningHub 原生 ComfyUI"
@@ -1064,7 +1064,7 @@ ToolkitWorkspaceDeliveryAuthoringEditingAsset_import -> ToolkitWorkspaceStateEnt
 `;case`canvas_modules`:return`direction: down
 
 Toolkit: {
-  label: "Context Quill"
+  label: "QuillKit"
 
   Workspace: {
     label: "工作区运行"
@@ -1532,7 +1532,7 @@ Tools: {
   }
 }
 Toolkit: {
-  label: "Context Quill"
+  label: "QuillKit"
 
   Script: {
     label: "脚本"

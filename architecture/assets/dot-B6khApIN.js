@@ -104,7 +104,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
     subgraph cluster_toolkit {
         graph [color="#1c3979",
             fillcolor="#1a468d",
-            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>CONTEXT QUILL</B></FONT>>,
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>QUILLKIT</B></FONT>>,
             likec4_depth=2,
             likec4_id=toolkit,
             likec4_level=0,
@@ -1074,7 +1074,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=""
     ];
     manual [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Context Quill 发布与开发指南</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地<BR/>reference 资料独立于仓库结构。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">QuillKit 发布与开发指南</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地<BR/>reference 资料独立于仓库结构。</FONT></TD></TR></TABLE>>,
         likec4_id="documentation.manual",
         likec4_level=0,
         margin="0.223,0.223",
@@ -1350,14 +1350,14 @@ var e=e=>{switch(e){case`index`:return`digraph {
         margin="0.223,0.223",
         width=4.445];
     toolkit [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Context Quill</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">QuillKit</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。</FONT></TD></TR></TABLE>>,
         likec4_id=toolkit,
         likec4_level=0,
         margin="0.223,0.223",
         width=4.445];
     pi_agent -> toolkit [style=invis];
     manual [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Context Quill 发布与开发指南</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地<BR/>reference 资料独立于仓库结构。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">QuillKit 发布与开发指南</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地<BR/>reference 资料独立于仓库结构。</FONT></TD></TR></TABLE>>,
         likec4_id="documentation.manual",
         likec4_level=0,
         margin="0.223,0.223",
@@ -1423,7 +1423,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
             width=4.445];
         context [group="pi_plugin.logic",
             height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Skill 与系统提示词</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">resources_discover 提供同版本的 Context Quill<BR/>Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和<BR/>MCP 业务工具。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Skill 与系统提示词</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">resources_discover 提供同版本的 QuillKit<BR/>Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和<BR/>MCP 业务工具。</FONT></TD></TR></TABLE>>,
             likec4_id="pi_plugin.logic.context",
             likec4_level=1,
             margin="0.223,0.223",
@@ -1551,7 +1551,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         minlen=1,
         style=dashed];
     context [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Skill 与系统提示词</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">resources_discover 提供同版本的 Context Quill<BR/>Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和<BR/>MCP 业务工具。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Skill 与系统提示词</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">resources_discover 提供同版本的 QuillKit<BR/>Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和<BR/>MCP 业务工具。</FONT></TD></TR></TABLE>>,
         likec4_id="pi_plugin.logic.context",
         likec4_level=0,
         margin="0.223,0.223",
@@ -1713,7 +1713,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         margin="0.223,0.223",
         width=4.445];
     toolkit [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Context Quill</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">QuillKit</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。</FONT></TD></TR></TABLE>>,
         likec4_id=toolkit,
         likec4_level=0,
         margin="0.223,0.223",
@@ -3917,7 +3917,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
     subgraph cluster_toolkit {
         graph [color="#1c356c",
             fillcolor="#1c417d",
-            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>CONTEXT QUILL</B></FONT>>,
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>QUILLKIT</B></FONT>>,
             likec4_depth=3,
             likec4_id=toolkit,
             likec4_level=0,
@@ -5493,7 +5493,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
     subgraph cluster_toolkit {
         graph [color="#1c3979",
             fillcolor="#1a468d",
-            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>CONTEXT QUILL</B></FONT>>,
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>QUILLKIT</B></FONT>>,
             likec4_depth=2,
             likec4_id=toolkit,
             likec4_level=0,
@@ -8809,7 +8809,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="clust4" class="cluster">
 <title>cluster_toolkit</title>
 <polygon fill="#1a468d" stroke="#1c3979" points="2915.02,-174 2915.02,-853 3861.78,-853 3861.78,-174 2915.02,-174"/>
-<text xml:space="preserve" text-anchor="start" x="2923.02" y="-840.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">CONTEXT QUILL</text>
+<text xml:space="preserve" text-anchor="start" x="2923.02" y="-840.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">QUILLKIT</text>
 </g>
 <g id="clust5" class="cluster">
 <title>cluster_host</title>
@@ -9973,7 +9973,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node1" class="node">
 <title>manual</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="505.21,-180 0,-180 0,0 505.21,0 505.21,-180"/>
-<text xml:space="preserve" text-anchor="start" x="134.24" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">Context Quill 发布与开发指南</text>
+<text xml:space="preserve" text-anchor="start" x="159.81" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">QuillKit 发布与开发指南</text>
 <text xml:space="preserve" text-anchor="start" x="20.06" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地</text>
 <text xml:space="preserve" text-anchor="start" x="156.33" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">reference 资料独立于仓库结构。</text>
 </g>
@@ -10246,14 +10246,14 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node2" class="node">
 <title>toolkit</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="516.45,-480 41.25,-480 41.25,-300 516.45,-300 516.45,-480"/>
-<text xml:space="preserve" text-anchor="start" x="221.61" y="-393" font-family="Arial" font-size="20.00" fill="#eff6ff">Context Quill</text>
+<text xml:space="preserve" text-anchor="start" x="247.18" y="-393" font-family="Arial" font-size="20.00" fill="#eff6ff">QuillKit</text>
 <text xml:space="preserve" text-anchor="start" x="61.31" y="-370" font-family="Arial" font-size="15.00" fill="#bfdbfe">拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。</text>
 </g>
 <!-- manual -->
 <g id="node3" class="node">
 <title>manual</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="531.46,-180 26.25,-180 26.25,0 531.46,0 531.46,-180"/>
-<text xml:space="preserve" text-anchor="start" x="160.48" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">Context Quill 发布与开发指南</text>
+<text xml:space="preserve" text-anchor="start" x="186.06" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">QuillKit 发布与开发指南</text>
 <text xml:space="preserve" text-anchor="start" x="46.3" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地</text>
 <text xml:space="preserve" text-anchor="start" x="182.57" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">reference 资料独立于仓库结构。</text>
 </g>
@@ -10298,7 +10298,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <title>context</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1081.88,-1104.8 634.12,-1104.8 634.12,-924.8 1081.88,-924.8 1081.88,-1104.8"/>
 <text xml:space="preserve" text-anchor="start" x="786.88" y="-1035.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Skill 与系统提示词</text>
-<text xml:space="preserve" text-anchor="start" x="708.36" y="-1012.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">resources_discover 提供同版本的 Context Quill</text>
+<text xml:space="preserve" text-anchor="start" x="727.54" y="-1012.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">resources_discover 提供同版本的 QuillKit</text>
 <text xml:space="preserve" text-anchor="start" x="654.18" y="-994.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和</text>
 <text xml:space="preserve" text-anchor="start" x="807.99" y="-976.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">MCP 业务工具。</text>
 </g>
@@ -10442,7 +10442,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <title>context</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1034.3,-180 586.55,-180 586.55,0 1034.3,0 1034.3,-180"/>
 <text xml:space="preserve" text-anchor="start" x="739.3" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Skill 与系统提示词</text>
-<text xml:space="preserve" text-anchor="start" x="660.79" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">resources_discover 提供同版本的 Context Quill</text>
+<text xml:space="preserve" text-anchor="start" x="679.96" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">resources_discover 提供同版本的 QuillKit</text>
 <text xml:space="preserve" text-anchor="start" x="606.6" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和</text>
 <text xml:space="preserve" text-anchor="start" x="760.42" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">MCP 业务工具。</text>
 </g>
@@ -10604,7 +10604,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node2" class="node">
 <title>toolkit</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1117.46,-502.8 642.26,-502.8 642.26,-322.8 1117.46,-322.8 1117.46,-502.8"/>
-<text xml:space="preserve" text-anchor="start" x="822.61" y="-415.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Context Quill</text>
+<text xml:space="preserve" text-anchor="start" x="848.18" y="-415.8" font-family="Arial" font-size="20.00" fill="#eff6ff">QuillKit</text>
 <text xml:space="preserve" text-anchor="start" x="662.31" y="-392.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。</text>
 </g>
 <!-- asset_settings -->
@@ -12989,7 +12989,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="clust1" class="cluster">
 <title>cluster_toolkit</title>
 <polygon fill="#1c417d" stroke="#1c356c" points="8,-8 8,-896.8 3030,-896.8 3030,-8 8,-8"/>
-<text xml:space="preserve" text-anchor="start" x="16" y="-883.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">CONTEXT QUILL</text>
+<text xml:space="preserve" text-anchor="start" x="16" y="-883.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">QUILLKIT</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_workspace</title>
@@ -14619,7 +14619,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="clust2" class="cluster">
 <title>cluster_toolkit</title>
 <polygon fill="#1a468d" stroke="#1c3979" points="8,-8 8,-374.4 1370,-374.4 1370,-8 8,-8"/>
-<text xml:space="preserve" text-anchor="start" x="16" y="-361.5" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">CONTEXT QUILL</text>
+<text xml:space="preserve" text-anchor="start" x="16" y="-361.5" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">QUILLKIT</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_script</title>

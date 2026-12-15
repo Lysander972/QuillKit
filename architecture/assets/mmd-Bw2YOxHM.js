@@ -1,5 +1,5 @@
 var e=e=>{switch(e){case`index`:return`---
-title: "Context Quill 如何读写 CreatAI 工程"
+title: "QuillKit 如何读写 CreatAI 工程"
 ---
 graph LR
   Vscode@{ icon: "fa:user", shape: rounded, label: "VS Code 编辑者" }
@@ -14,7 +14,7 @@ graph LR
   subgraph Mcp["\`MCP 协议接入\`"]
     Mcp.Logic@{ shape: rectangle, label: "工具合同与 HTTP 接入" }
   end
-  subgraph Toolkit["\`Context Quill\`"]
+  subgraph Toolkit["\`QuillKit\`"]
     subgraph Toolkit.WorkspaceHost["\`Host 调度\`"]
       Toolkit.WorkspaceHost.CompositionLogic@{ shape: rectangle, label: "Host 组合根与受控入口" }
     end
@@ -135,7 +135,7 @@ graph TB
 title: "13 · 产品文档"
 ---
 graph TB
-  DocumentationManual@{ shape: rectangle, label: "Context Quill 发布与开发指南" }
+  DocumentationManual@{ shape: rectangle, label: "QuillKit 发布与开发指南" }
 `;case`pi_session_start`:return`---
 title: "06c · Pi 会话启动与读取交付"
 ---
@@ -173,8 +173,8 @@ title: "06 · Pi 系统上下文"
 ---
 graph TB
   Pi_agent@{ shape: rectangle, label: "Pi 官方运行时" }
-  Toolkit@{ shape: rectangle, label: "Context Quill" }
-  DocumentationManual@{ shape: rectangle, label: "Context Quill 发布与开发指南" }
+  Toolkit@{ shape: rectangle, label: "QuillKit" }
+  DocumentationManual@{ shape: rectangle, label: "QuillKit 发布与开发指南" }
 `;case`pi_integration`:return`---
 title: "06a · Pi 容器与生命周期"
 ---
@@ -231,7 +231,7 @@ title: "07 · 资产管线上下文"
 graph TB
   Frontend@{ shape: rectangle, label: "单一前端扩展" }
   Asset_settings@{ shape: rectangle, label: "VS Code 原生工作区配置" }
-  Toolkit@{ shape: rectangle, label: "Context Quill" }
+  Toolkit@{ shape: rectangle, label: "QuillKit" }
   Runninghub@{ shape: rectangle, label: "RunningHub 原生 ComfyUI" }
   Comfy_cloud@{ shape: rectangle, label: "官方 Comfy Cloud" }
   Asset_storage@{ shape: rectangle, label: "工程外资产暂存" }
@@ -532,7 +532,7 @@ graph LR
 title: "Canvas · 文档、转换与绘制"
 ---
 graph TB
-  subgraph Toolkit["\`Context Quill\`"]
+  subgraph Toolkit["\`QuillKit\`"]
     subgraph Toolkit.Workspace["\`工作区运行\`"]
       subgraph Toolkit.Workspace.DeliveryPresentation["\`视图与语言呈现\`"]
         Toolkit.Workspace.DeliveryPresentation.Tsx@{ shape: rectangle, label: "独立 Canvas 与 TSX 视图双向转换" }
@@ -772,7 +772,7 @@ graph TB
   subgraph Tools["\`自举检查工具\`"]
     Tools.Cli@{ shape: rectangle, label: "CLI 与进程边界" }
   end
-  subgraph Toolkit["\`Context Quill\`"]
+  subgraph Toolkit["\`QuillKit\`"]
     subgraph Toolkit.Script["\`脚本\`"]
       Toolkit.Script.Semantic@{ shape: rectangle, label: "语义装配" }
     end

@@ -1,5 +1,5 @@
 var e=e=>{switch(e){case`index`:return`@startuml
-title "Context Quill 如何读写 CreatAI 工程"
+title "QuillKit 如何读写 CreatAI 工程"
 left to right direction
 
 hide stereotype
@@ -82,7 +82,7 @@ rectangle "MCP 协议接入" <<Mcp>> as Mcp {
 
   rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<McpLogic>> as McpLogic
 }
-rectangle "Context Quill" <<Toolkit>> as Toolkit {
+rectangle "QuillKit" <<Toolkit>> as Toolkit {
   skinparam RectangleBorderColor<<Toolkit>> #3b82f6
   skinparam RectangleFontColor<<Toolkit>> #3b82f6
   skinparam RectangleBorderStyle<<Toolkit>> dashed
@@ -634,7 +634,7 @@ skinparam rectangle<<DocumentationManual>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Context Quill 发布与开发指南\\n\\n技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地 reference 资料独立于仓库结构。" <<DocumentationManual>> as DocumentationManual
+rectangle "==QuillKit 发布与开发指南\\n\\n技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地 reference 资料独立于仓库结构。" <<DocumentationManual>> as DocumentationManual
 @enduml
 `;case`pi_session_start`:return`@startuml
 title "06c · Pi 会话启动与读取交付"
@@ -779,8 +779,8 @@ skinparam rectangle<<DocumentationManual>>{
   BorderColor #2563eb
 }
 rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.7.0，官方提交 fb0fe823539f6d04850f6e34748c01f01f212e1f。扩展和 MCP 接口以 https://github.com/earendil-works/pi/tree/v1.7.0 和官方发布包类型为依据。Pi 拥有会话、扩展事件、MCP 客户端以及工具取消与结果交付。" <<Pi_agent>> as Pi_agent
-rectangle "==Context Quill\\n\\n拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。" <<Toolkit>> as Toolkit
-rectangle "==Context Quill 发布与开发指南\\n\\n技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地 reference 资料独立于仓库结构。" <<DocumentationManual>> as DocumentationManual
+rectangle "==QuillKit\\n\\n拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。" <<Toolkit>> as Toolkit
+rectangle "==QuillKit 发布与开发指南\\n\\n技能与对外指南作为普通文件随本仓库提交维护；不作为 tools 自举输入。可选本地 reference 资料独立于仓库结构。" <<DocumentationManual>> as DocumentationManual
 @enduml
 `;case`pi_integration`:return`@startuml
 title "06a · Pi 容器与生命周期"
@@ -844,7 +844,7 @@ rectangle "扩展生命周期与接入" <<Pi_pluginLogic>> as Pi_pluginLogic {
 
   rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<Pi_pluginLogicRegistration>> as Pi_pluginLogicRegistration
   rectangle "==会话拥有的工作区资源\\n\\n根设置通过预检后按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。" <<Pi_pluginLogicLifecycle>> as Pi_pluginLogicLifecycle
-  rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 Context Quill Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<Pi_pluginLogicContext>> as Pi_pluginLogicContext
+  rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 QuillKit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<Pi_pluginLogicContext>> as Pi_pluginLogicContext
   rectangle "==原生视图工具\\n\\nread、edit、write 复用 Pi 原生路径、分页和批量匹配。当前工程的虚拟视图由 Host 交付，受管脚本、派生视图和测试源码经 Host 校验和实体事务写回。普通文件和工程外路径透传原生工具。" <<Pi_pluginLogicNative_views>> as Pi_pluginLogicNative_views
 }
 rectangle "==Pi 只读参数归一化\\n\\nPiConfigSource 将 Pi 的显式端口标志归一为 ToolkitConfig，0 表示系统分配。" <<ToolkitAssetsRemoteConfigLogicPi>> as ToolkitAssetsRemoteConfigLogicPi
@@ -898,7 +898,7 @@ skinparam rectangle<<Pi_pluginLogicNative_views>>{
 }
 rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<Pi_pluginLogicRegistration>> as Pi_pluginLogicRegistration
 rectangle "==会话拥有的工作区资源\\n\\n根设置通过预检后按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。" <<Pi_pluginLogicLifecycle>> as Pi_pluginLogicLifecycle
-rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 Context Quill Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<Pi_pluginLogicContext>> as Pi_pluginLogicContext
+rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 QuillKit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<Pi_pluginLogicContext>> as Pi_pluginLogicContext
 rectangle "==原生视图工具\\n\\nread、edit、write 复用 Pi 原生路径、分页和批量匹配。当前工程的虚拟视图由 Host 交付，受管脚本、派生视图和测试源码经 Host 校验和实体事务写回。普通文件和工程外路径透传原生工具。" <<Pi_pluginLogicNative_views>> as Pi_pluginLogicNative_views
 
 Pi_pluginLogicRegistration .[#8D8D8D,thickness=2].> Pi_pluginLogicLifecycle : <color:#8D8D8D>声明会话唯一工作区资源
@@ -1017,7 +1017,7 @@ skinparam rectangle<<Asset_storage>>{
 }
 rectangle "==单一前端扩展\\n\\n提供 VS Code 配置、侧栏与 Host 接入；领域状态保留在 Toolkit。" <<Frontend>> as Frontend
 rectangle "==VS Code 原生工作区配置\\n\\n提供显式 Comfy 提供者、公开端点、工作流选择和可选凭据。凭据从同一来源独立交付，并在选定提供者的调用边界读取。" <<Asset_settings>> as Asset_settings
-rectangle "==Context Quill\\n\\n拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。" <<Toolkit>> as Toolkit
+rectangle "==QuillKit\\n\\n拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。" <<Toolkit>> as Toolkit
 rectangle "==RunningHub 原生 ComfyUI\\n\\n执行已验证的原生 API graph。使用 /proxy 或 /proxy-plus 的 upload/image、prompt、history 和 view。公共模型清单仅供核对，账户收藏是独立事实。远端取消以已核实的任务级接口为准。" <<Runninghub>> as Runninghub
 rectangle "==官方 Comfy Cloud\\n\\n通过官方 Comfy API v2 执行工作流。使用 Bearer 凭据、assets 上传及下载、jobs 提交及查询。任务级取消以 job 的实际状态为准。" <<Comfy_cloud>> as Comfy_cloud
 rectangle "==工程外资产暂存\\n\\n玩家机器上由 Host Scope 独占的临时字节存储。相对工程定位和 GUID 由工程实体定义。" <<Asset_storage>> as Asset_storage
@@ -2171,7 +2171,7 @@ skinparam rectangle<<ToolkitCanvasFormatsLogic>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "Context Quill" <<Toolkit>> as Toolkit {
+rectangle "QuillKit" <<Toolkit>> as Toolkit {
   skinparam RectangleBorderColor<<Toolkit>> #3b82f6
   skinparam RectangleFontColor<<Toolkit>> #3b82f6
   skinparam RectangleBorderStyle<<Toolkit>> dashed
@@ -3026,7 +3026,7 @@ rectangle "自举检查工具" <<Tools>> as Tools {
 
   rectangle "==CLI 与进程边界\\n\\n装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。" <<ToolsCli>> as ToolsCli
 }
-rectangle "Context Quill" <<Toolkit>> as Toolkit {
+rectangle "QuillKit" <<Toolkit>> as Toolkit {
   skinparam RectangleBorderColor<<Toolkit>> #3b82f6
   skinparam RectangleFontColor<<Toolkit>> #3b82f6
   skinparam RectangleBorderStyle<<Toolkit>> dashed
