@@ -313,9 +313,13 @@ export class WorkflowRulesTest {
     const toolsActions: readonly string[] = WorkflowRulesTest.actions(toolsJob)
     assert.equal(toolsActions.includes('pnpm/action-setup@v6'), false)
     assert.equal(toolsActions.includes('jdx/mise-action@v5.5.0'), true)
-    assert.ok(toolsActions.includes('actions/upload-pages-artifact@v4'))
-    assert.deepEqual(WorkflowRulesTest.actions(WorkflowRulesTest.job(workflow, 'publish')), [
-      'actions/deploy-pages@v4',
+    assert.ok(toolsActions.includes('actions/upload-artifact@v7'))
+    const publishActions: readonly string[] = WorkflowRulesTest.actions(
+      WorkflowRulesTest.job(workflow, 'publish'),
+    )
+    assert.deepEqual(publishActions, [
+      'actions/download-artifact@v8',
+      'peaceiris/actions-gh-pages@v4.1.0',
     ])
     const extended: ParsedWorkflow = await WorkflowRulesTest.parse('extended-tests.yml')
     const suites: WorkflowJob = WorkflowRulesTest.job(extended.workflow, 'tests')
