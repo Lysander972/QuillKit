@@ -142,7 +142,7 @@
             | 开始 | map.map_/334/event_开始/list.json | map.map_/334/event_开始/初始化.code |
         场景: 视图文件位于派生根下
           当 定位派生视图 "views/布局/主界面.tsx"
-          那么 路径校验成功并返回 "temp/toolkit/views/布局/主界面.tsx"
+          那么 路径校验成功并返回 "temp/quillkit/views/布局/主界面.tsx"
         场景: 拒绝穿出派生根的相对路径
           当 定位派生视图 "../setting.json"
           那么 路径校验失败
@@ -152,7 +152,7 @@
    :status: active
    :implements: 976673c6-1d75-4617-8cda-8bf80dbbfd36
 
-   前端的工程路径边界通过 ``@toolkit/host/project-model/paths`` 校验相对路径，前端 package 与锁文件登记 Host 工作区依赖。实体模型、来源装配、编辑、转换和脚本清单写出共用 LogicalEntityPaths。MCP 视图读写使用 DerivedViewPaths.fromView。StructuralRules 的 TK042 对 ``src/toolkit`` 业务源码中的固定布局拼接和扩展名判断报告错误，规则测试覆盖违规、合法中心实现与路径合同回归。
+   前端的工程路径边界通过 ``@quillkit/host/project-model/paths`` 校验相对路径，前端 package 与锁文件登记 Host 工作区依赖。实体模型、来源装配、编辑、转换和脚本清单写出共用 LogicalEntityPaths。MCP 视图读写使用 DerivedViewPaths.fromView。StructuralRules 的 TK042 对 ``src/toolkit`` 业务源码中的固定布局拼接和扩展名判断报告错误，规则测试覆盖违规、合法中心实现与路径合同回归。
 
 .. verification:: 路径合同和旁路门禁的真实验证
    :id: 21824129-db1b-49c3-a246-51e7e34759e4

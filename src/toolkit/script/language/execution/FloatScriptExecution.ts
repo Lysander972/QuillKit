@@ -1,6 +1,6 @@
 import ts from 'typescript'
 import { Array as EffectArray, Option } from 'effect'
-import { Failure, ToolkitException } from '../../../foundation/failures/Failure.ts'
+import { Failure, QuillKitException } from '../../../foundation/failures/Failure.ts'
 import { TypeScriptSyntax } from '../../../foundation/typescript/TypeScriptSyntax.ts'
 import { TsSyntax, type TsScriptDeclaration } from '../format/ts_text/TsSyntax.ts'
 import { TsGeneratedMember } from '../format/ts_conversion/TsGeneratedMember.ts'
@@ -120,7 +120,7 @@ export class FloatScriptExecution {
    * @throws {Failure<"game-test-method", { relativePath: string; }>} 零件视图中未找到唯一的脚本方法。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
    * @throws {Failure<string, object>} 全局变量、文件初值或平台服务响应无效。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   public static run(
     file: ts.SourceFile,
@@ -136,7 +136,7 @@ export class FloatScriptExecution {
     /**
      * @anchor game-test-float-execution
      * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-     * @throws {ToolkitException} 受检失败向上传播。
+     * @throws {QuillKitException} 受检失败向上传播。
      */
     const fail: (node: ts.Node, message: string) => never = (
       node: ts.Node,
@@ -186,7 +186,7 @@ export class FloatScriptExecution {
           /**
            * @anchor game-test-float-execution
            * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-           * @throws {ToolkitException} 受检失败向上传播。
+           * @throws {QuillKitException} 受检失败向上传播。
            */
           (result: GameTestValue): number => {
             if (result.type !== 'BeFloat') return fail(returned, '需要 Float 返回值')
@@ -213,7 +213,7 @@ export class FloatScriptExecution {
           skipped,
           completed: false,
         }
-      } else if (cause instanceof ToolkitException) {
+      } else if (cause instanceof QuillKitException) {
         throw cause
       } else {
         throw cause
@@ -225,14 +225,14 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static execute(frame: ScriptFrame): ts.Node {
     try {
       FloatScriptExecution.executeStatements(frame.script.body.statements, frame)
       return frame.script.node
     } catch (cause: unknown) {
-      if (cause instanceof ToolkitException) {
+      if (cause instanceof QuillKitException) {
         throw cause
       } else if (cause instanceof Error) {
         if (!(cause instanceof ExecutionSignal)) throw cause
@@ -248,7 +248,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeStatements(statements: readonly ts.Statement[], frame: ScriptFrame): void {
     for (const statement of statements) FloatScriptExecution.executeStatement(statement, frame)
@@ -258,7 +258,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeStatement(statement: ts.Statement, frame: ScriptFrame): void {
     if (FloatScriptExecution.executeSimpleStatement(statement, frame)) return
@@ -271,7 +271,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeSimpleStatement(statement: ts.Statement, frame: ScriptFrame): boolean {
     if (ts.isBlock(statement)) {
@@ -295,7 +295,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeExpressionStatement(statement: ts.Statement, frame: ScriptFrame): boolean {
     if (ts.isExpressionStatement(statement)) {
@@ -316,7 +316,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeControlStatement(statement: ts.Statement, frame: ScriptFrame): boolean {
     if (ts.isIfStatement(statement)) {
@@ -350,7 +350,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeAlternative(
     statement: Option.Option<ts.Statement>,
@@ -362,7 +362,7 @@ export class FloatScriptExecution {
        * @anchor game-test-float-execution
        * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
        * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-       * @throws {ToolkitException} 受检失败向上传播。
+       * @throws {QuillKitException} 受检失败向上传播。
        */
       (alternative: ts.Statement): void => {
         FloatScriptExecution.executeStatement(alternative, frame)
@@ -374,7 +374,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeWhile(statement: ts.WhileStatement, frame: ScriptFrame): void {
     while (FloatScriptExecution.condition(statement.expression, frame)) {
@@ -386,7 +386,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeDo(statement: ts.DoStatement, frame: ScriptFrame): void {
     do {
@@ -398,7 +398,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeLoop(statement: ts.Statement, frame: ScriptFrame): void {
     if (ts.isWhileStatement(statement)) {
@@ -421,7 +421,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeFor(statement: ts.ForStatement, frame: ScriptFrame): void {
     Option.map(
@@ -430,7 +430,7 @@ export class FloatScriptExecution {
        * @anchor game-test-float-execution
        * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
        * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-       * @throws {ToolkitException} 受检失败向上传播。
+       * @throws {QuillKitException} 受检失败向上传播。
        */
       (initializer: ts.ForInitializer): void => {
         if (ts.isVariableDeclarationList(initializer))
@@ -444,7 +444,7 @@ export class FloatScriptExecution {
          * @anchor game-test-float-execution
          * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
          * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-         * @throws {ToolkitException} 受检失败向上传播。
+         * @throws {QuillKitException} 受检失败向上传播。
          */
         onSome: (condition: ts.Expression): boolean =>
           FloatScriptExecution.condition(condition, frame),
@@ -458,7 +458,7 @@ export class FloatScriptExecution {
          * @anchor game-test-float-execution
          * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
          * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-         * @throws {ToolkitException} 受检失败向上传播。
+         * @throws {QuillKitException} 受检失败向上传播。
          */
         (incrementor: ts.Expression): void => {
           FloatScriptExecution.value(incrementor, frame)
@@ -471,7 +471,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeForEach(statement: ts.ForInOrOfStatement, frame: ScriptFrame): void {
     const iterable: GameTestValue = FloatScriptExecution.value(statement.expression, frame)
@@ -503,7 +503,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static executeSwitch(statement: ts.SwitchStatement, frame: ScriptFrame): void {
     const start: number = FloatScriptExecution.switchStart(statement, frame)
@@ -513,7 +513,7 @@ export class FloatScriptExecution {
       for (const clause of clauses.slice(start))
         FloatScriptExecution.executeStatements(clause.statements, frame)
     } catch (cause: unknown) {
-      if (cause instanceof ToolkitException) {
+      if (cause instanceof QuillKitException) {
         throw cause
       } else if (cause instanceof Error) {
         if (!(cause instanceof ExecutionSignal) || cause.kind !== ExecutionSignalKind.Break)
@@ -524,7 +524,7 @@ export class FloatScriptExecution {
     }
   }
 
-  /** @throws {ToolkitException} 计算 switch 或 case 表达式失败。 */
+  /** @throws {QuillKitException} 计算 switch 或 case 表达式失败。 */
   private static switchStart(statement: ts.SwitchStatement, frame: ScriptFrame): number {
     const value: GameTestValue = FloatScriptExecution.value(statement.expression, frame)
     let start: number = -1
@@ -546,7 +546,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static assignLoopVariable(
     declaration: ts.VariableDeclaration,
@@ -574,7 +574,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static loopSignal(
     statement: ts.Statement,
@@ -584,7 +584,7 @@ export class FloatScriptExecution {
       FloatScriptExecution.executeStatement(statement, frame)
       return Option.none()
     } catch (cause: unknown) {
-      if (cause instanceof ToolkitException) {
+      if (cause instanceof QuillKitException) {
         throw cause
       } else if (cause instanceof Error) {
         if (!(cause instanceof ExecutionSignal)) throw cause
@@ -600,7 +600,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static loopBreaks(statement: ts.Statement, frame: ScriptFrame): boolean {
     return Option.exists(
@@ -613,7 +613,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static statementCall(call: ts.CallExpression, frame: ScriptFrame): void {
     try {
@@ -622,7 +622,7 @@ export class FloatScriptExecution {
       if (cause instanceof UnsupportedGameTestCall) {
         if (frame.strict || cause.node !== call) throw cause
         frame.skipped.push(cause.details, ...cause.blocked)
-      } else if (cause instanceof ToolkitException) {
+      } else if (cause instanceof QuillKitException) {
         throw cause
       } else {
         throw cause
@@ -634,7 +634,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static returnValue(node: ts.Node, frame: ScriptFrame): Option.Option<GameTestValue> {
     if (!ts.isReturnStatement(node)) return Option.none()
@@ -644,7 +644,7 @@ export class FloatScriptExecution {
        * @anchor game-test-float-execution
        * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
        * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-       * @throws {ToolkitException} 受检失败向上传播。
+       * @throws {QuillKitException} 受检失败向上传播。
        */
       (expression: ts.Expression): GameTestValue => FloatScriptExecution.value(expression, frame),
     )
@@ -654,7 +654,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {import('../format/ts_text/TsSyntax.ts').TsSyntaxFailure} TS 视图语法无效。
    * @throws {Failure<"game-test-method", { relativePath: string; }>} 零件视图中未找到唯一的脚本方法。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static findScript(
     file: ts.SourceFile,
@@ -707,7 +707,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static assign(statement: ts.Statement, frame: ScriptFrame): void {
     if (ts.isVariableStatement(statement)) {
@@ -728,7 +728,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static assignDeclarations(
     declarations: ts.VariableDeclarationList,
@@ -745,7 +745,7 @@ export class FloatScriptExecution {
          * @anchor game-test-float-execution
          * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
          * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-         * @throws {ToolkitException} 受检失败向上传播。
+         * @throws {QuillKitException} 受检失败向上传播。
          */
         onSome: (initializer: ts.Expression): GameTestValue =>
           FloatScriptExecution.value(initializer, frame),
@@ -779,7 +779,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static writeValue(target: ts.Expression, value: GameTestValue, frame: ScriptFrame): void {
     const global: Option.Option<string> = FloatScriptExecution.globalName(target)
@@ -815,7 +815,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {Failure<"game-test-syntax", { relativePath: string; line: number; }>} TS 源码存在语法诊断。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   public static parseSource(relativePath: string, text: string): ts.SourceFile {
     const file: ts.SourceFile = TsSyntax.syntax(text, relativePath)
@@ -863,7 +863,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static value(expression: ts.Expression, frame: ScriptFrame): GameTestValue {
     if (ts.isIdentifier(expression)) {
@@ -911,7 +911,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static primitiveValue(
     expression: ts.Expression,
@@ -944,7 +944,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static structuredValue(
     expression: ts.Expression,
@@ -968,7 +968,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static objectLiteral(
     type: string,
@@ -984,7 +984,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static condition(expression: ts.Expression, frame: ScriptFrame): boolean {
     const value: GameTestValue = FloatScriptExecution.value(expression, frame)
@@ -997,7 +997,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static prefix(expression: ts.PrefixUnaryExpression, frame: ScriptFrame): GameTestValue {
     if (expression.operator === ts.SyntaxKind.ExclamationToken) {
@@ -1026,7 +1026,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static postfix(expression: ts.PostfixUnaryExpression, frame: ScriptFrame): GameTestValue {
     const value: GameTestValue = FloatScriptExecution.value(expression.operand, frame)
@@ -1042,7 +1042,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static updateNumeric(
     target: ts.Expression,
@@ -1082,7 +1082,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static binary(expression: ts.BinaryExpression, frame: ScriptFrame): GameTestValue {
     if (expression.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
@@ -1145,7 +1145,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static numericBinary(
     left: GameTestValue,
@@ -1172,7 +1172,7 @@ export class FloatScriptExecution {
       /**
        * @anchor game-test-float-execution
        * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-       * @throws {ToolkitException} 受检失败向上传播。
+       * @throws {QuillKitException} 受检失败向上传播。
        */
       (): GameTestValue => FloatScriptExecution.compareNumbers(left, right, operator, node, frame),
     )
@@ -1187,7 +1187,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static stringBinary(
     left: GameTestScalar,
@@ -1257,7 +1257,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static compareNumbers(
     left: GameTestScalar,
@@ -1312,7 +1312,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    * @fallback TypeScript 允许无括号 new，语法树省略参数列表时按无实参处理。
    */
   private static constant(expression: ts.NewExpression, frame: ScriptFrame): GameTestValue {
@@ -1350,7 +1350,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static vectorConstant(literal: ts.Expression, frame: ScriptFrame): GameTestVector3 {
     if (!ts.isStringLiteral(literal)) return frame.fail(literal, 'Vector3 常量需要三个数值分量')
@@ -1365,7 +1365,7 @@ export class FloatScriptExecution {
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static call(expression: ts.CallExpression, frame: ScriptFrame): GameTestValue {
     const target: ts.Expression = expression.expression
@@ -1413,7 +1413,7 @@ export class FloatScriptExecution {
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static localCall(
     expression: ts.CallExpression,
@@ -1424,7 +1424,7 @@ export class FloatScriptExecution {
        * @anchor game-test-float-execution
        * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
        * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-       * @throws {ToolkitException} 受检失败向上传播。
+       * @throws {QuillKitException} 受检失败向上传播。
        */
       (argument: ts.Expression): GameTestValue => FloatScriptExecution.value(argument, frame),
     ),
@@ -1478,7 +1478,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static unsupported(
     node: ts.CallExpression,
@@ -1499,7 +1499,7 @@ export class FloatScriptExecution {
   /**
    * @anchor game-test-float-execution
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static skipAsync(
     node: ts.Node,
@@ -1597,7 +1597,7 @@ export class FloatScriptExecution {
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static memberCall(
     expression: ts.CallExpression,
@@ -1619,7 +1619,7 @@ export class FloatScriptExecution {
    * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
    * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
-   * @throws {ToolkitException} 受检失败向上传播。
+   * @throws {QuillKitException} 受检失败向上传播。
    */
   private static registeredCall(
     expression: ts.CallExpression,
@@ -1667,7 +1667,7 @@ export class FloatScriptExecution {
       /**
        * @anchor game-test-float-execution
        * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
-       * @throws {ToolkitException} 受检失败向上传播。
+       * @throws {QuillKitException} 受检失败向上传播。
        */
       (): GameTestValue => FloatScriptExecution.unsupported(expression, frame),
     )
@@ -1685,7 +1685,7 @@ export class FloatScriptExecution {
          * @anchor game-test-float-execution
          * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
          * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-         * @throws {ToolkitException} 受检失败向上传播。
+         * @throws {QuillKitException} 受检失败向上传播。
          */
         (argument: ts.Expression): GameTestValue => FloatScriptExecution.value(argument, frame),
       ),
@@ -1699,7 +1699,7 @@ export class FloatScriptExecution {
       /**
        * @anchor game-test-float-execution
        * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
-       * @throws {ToolkitException} 受检失败向上传播。
+       * @throws {QuillKitException} 受检失败向上传播。
        */
       unsupported(message: string): never {
         return FloatScriptExecution.unsupported(expression, frame, '（' + message + '）')
@@ -1715,7 +1715,7 @@ export class FloatScriptExecution {
        * @anchor game-test-float-execution
        * @throws {UnsupportedGameTestCall} 离线测试不完全支持此调用。
        * @throws {Failure<"game-test-float", { relativePath: string; line: number; }>} 脚本执行失败。
-       * @throws {ToolkitException} 受检失败向上传播。
+       * @throws {QuillKitException} 受检失败向上传播。
        */
       invoke(name: string, arguments_: readonly GameTestValue[]): GameTestValue {
         return FloatScriptExecution.localCall(expression, name, frame, arguments_)

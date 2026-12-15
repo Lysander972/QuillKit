@@ -69,7 +69,7 @@ class WorkspaceHookFixture {
     this.write(
       'package.json',
       JSON.stringify({
-        name: 'toolkit-workspace-hook-fixture',
+        name: 'quillkit-workspace-hook-fixture',
         private: true,
         type: 'module',
         packageManager: root.packageManager,

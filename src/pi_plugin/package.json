@@ -14,8 +14,8 @@
     "@earendil-works/pi-coding-agent": "1.7.0"
   },
   "dependencies": {
-    "@toolkit/host": "workspace:*",
-    "@toolkit/mcp": "workspace:*",
+    "@quillkit/host": "workspace:*",
+    "@quillkit/mcp": "workspace:*",
     "effect": "4.0.0",
     "pino": "10.4.0"
   },

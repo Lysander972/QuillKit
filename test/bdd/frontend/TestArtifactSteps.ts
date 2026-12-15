@@ -107,7 +107,7 @@ import { dirname } from 'node:path'
 const files = process.argv[2] === 'preview'
   ? [[${JSON.stringify(preview)}, 'preview']]
   : [[${JSON.stringify(worker)}, await readFile(${JSON.stringify(input)}, 'utf8')],
-     ['_build/integration/toolkit-pi.tgz', 'npm'], ['_build/integration/toolkit.vsix', 'archive']]
+     ['_build/integration/quillkit-pi.tgz', 'npm'], ['_build/integration/quillkit.vsix', 'archive']]
 for (const [file, body] of files) {
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, body)

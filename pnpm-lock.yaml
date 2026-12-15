@@ -78,7 +78,7 @@ importers:
       '@stryker-mutator/vitest-runner':
         specifier: 10.0.0
         version: 10.0.0(@stryker-mutator/core@10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1))(vitest@4.1.10)
-      '@toolkit/host':
+      '@quillkit/host':
         specifier: workspace:*
         version: link:src/toolkit
       '@types/esquery':
@@ -267,10 +267,10 @@ importers:
 
   src/frontend:
     dependencies:
-      '@toolkit/host':
+      '@quillkit/host':
         specifier: workspace:*
         version: link:../toolkit
-      '@toolkit/mcp':
+      '@quillkit/mcp':
         specifier: workspace:*
         version: link:../mcp
       '@xmldom/xmldom':
@@ -352,7 +352,7 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: 1.31.0
         version: 1.31.0(zod@4.6.4)
-      '@toolkit/host':
+      '@quillkit/host':
         specifier: workspace:*
         version: link:../toolkit
       effect:
@@ -364,10 +364,10 @@ importers:
 
   src/pi_plugin:
     dependencies:
-      '@toolkit/host':
+      '@quillkit/host':
         specifier: workspace:*
         version: link:../toolkit
-      '@toolkit/mcp':
+      '@quillkit/mcp':
         specifier: workspace:*
         version: link:../mcp
       effect:
@@ -383,7 +383,7 @@ importers:
 
   src/preview:
     dependencies:
-      '@toolkit/host':
+      '@quillkit/host':
         specifier: workspace:*
         version: link:../toolkit
       canvaskit-wasm:

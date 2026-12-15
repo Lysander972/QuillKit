@@ -508,7 +508,7 @@ new Managed(3)`,
       const cases: readonly (readonly [string, string, boolean])[] = [
         [
           'src/toolkit/workspace/delivery/presentation/language/LanguageQueries.ts',
-          "import { DerivedViewPaths as Paths } from '@toolkit/host/project-model/derived-view-paths';",
+          "import { DerivedViewPaths as Paths } from '@quillkit/host/project-model/derived-view-paths';",
           true,
         ],
         [
@@ -570,13 +570,13 @@ new Managed(3)`,
         ],
         [
           'src/frontend/plugin/CanvasPreview.ts',
-          'import { CanvasRenderer } from "@toolkit/host/canvas/render";',
+          'import { CanvasRenderer } from "@quillkit/host/canvas/render";',
           'no-restricted-imports',
           1,
         ],
         [
           'src/frontend/ui/CanvasPreviewPlayer.ts',
-          'import { CpuRenderSession } from "@toolkit/host/canvas/render/session";',
+          'import { CpuRenderSession } from "@quillkit/host/canvas/render/session";',
           'no-restricted-imports',
           0,
         ],
@@ -701,17 +701,17 @@ new Managed(3)`,
         ],
         [
           'src/toolkit/workspace/delivery/presentation/conversion/ts/TsViewConversion.ts',
-          'import { DeviceTsConverter as Convert } from "@toolkit/host/script/ts_conversion"; class Probe { public static fromTs(): unknown { return Convert["toTs"]; } }',
+          'import { DeviceTsConverter as Convert } from "@quillkit/host/script/ts_conversion"; class Probe { public static fromTs(): unknown { return Convert["toTs"]; } }',
           1,
         ],
         [
           'src/toolkit/workspace/delivery/presentation/conversion/ts/TsViewConversion.ts',
-          'import { TsViewPrinter } from "@toolkit/host/script/ts_text"; class Probe { public static fromTs(): unknown { const { render: recover } = TsViewPrinter; return recover; } }',
+          'import { TsViewPrinter } from "@quillkit/host/script/ts_text"; class Probe { public static fromTs(): unknown { const { render: recover } = TsViewPrinter; return recover; } }',
           1,
         ],
         [
           'src/toolkit/workspace/delivery/presentation/conversion/ts/TsViewConversion.ts',
-          'import { DeviceTsConverter } from "@toolkit/host/script/ts_conversion"; class Probe { public static print(): unknown { return DeviceTsConverter.toTs; } }',
+          'import { DeviceTsConverter } from "@quillkit/host/script/ts_conversion"; class Probe { public static print(): unknown { return DeviceTsConverter.toTs; } }',
           0,
         ],
         [
@@ -726,7 +726,7 @@ new Managed(3)`,
         ],
         [
           'src/toolkit/script/language/format/ts_conversion/MethodMapping.ts',
-          'import { BescriptConverter } from "@toolkit/host/script/conversion";',
+          'import { BescriptConverter } from "@quillkit/host/script/conversion";',
           1,
         ],
         [
@@ -769,7 +769,7 @@ new Managed(3)`,
     test('载体索引仅允许结构操作写入', (): void => {
       const rejected: readonly string[] = [
         'new CreateDevice(carrier.id, 3, source)',
-        "import { CarrierIndex } from '@toolkit/host/project-model/carrier-index'",
+        "import { CarrierIndex } from '@quillkit/host/project-model/carrier-index'",
         'change.write(carrier.indexRelativePath, source)',
         'change.create(LogicalEntityPaths.carrierIndex(relativePath), source)',
       ]

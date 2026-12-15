@@ -39,7 +39,7 @@ export class DerivedEntityChange {
 
   /**
    * @anchor derived-view-entity-reconciliation
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 产物超出派生目录、编码失败或写入失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 产物超出派生目录、编码失败或写入失败。
    */
   public async commit(products: ReadonlyMap<string, Promise<FormatEntity>>): Promise<void> {
     const delivered: Map<string, EncodedEntityFile> = new Map()
@@ -67,7 +67,7 @@ export class DerivedEntityChange {
         relativePath,
         /**
          * @anchor derived-view-entity-reconciliation
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 产物路径与声明不符或写入失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 产物路径与声明不符或写入失败。
          */
         async (): Promise<void> => {
           const encoded: readonly EncodedEntityFile[] = (await product).encode()
@@ -93,7 +93,7 @@ export class DerivedEntityChange {
         directory,
         /**
          * @anchor derived-view-entity-reconciliation
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 派生目录创建失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 派生目录创建失败。
          */
         (): Promise<void> => this.files.makeDirectory(directory),
       )
@@ -115,7 +115,7 @@ export class DerivedEntityChange {
           path,
           /**
            * @anchor derived-view-entity-reconciliation
-           * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 派生路径删除失败。
+           * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 派生路径删除失败。
            */
           (): Promise<void> =>
             entry.kind === EntityFileKind.Directory
@@ -161,7 +161,7 @@ export class EntityChange implements DeliveredFiles {
 
   /**
    * @anchor entity-candidates
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 候选文件正文读取失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 候选文件正文读取失败。
    */
   public deliveredBytes(file: FileMetadata): Option.Option<Uint8Array> {
     if (this.deliveredRevisions.get(file.relativePath) !== file.revision) return Option.none()
@@ -200,7 +200,7 @@ export class EntityChange implements DeliveredFiles {
 
   /**
    * @anchor entity-candidates
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 候选已冻结、脚本解析失败或语义读取失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 候选已冻结、脚本解析失败或语义读取失败。
    */
   public analyze(
     analyze: (sources: EntitySourceFiles) => SemanticReadInput,
@@ -262,7 +262,7 @@ export class EntityChange implements DeliveredFiles {
 
   /**
    * @anchor entity-candidates
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 候选范围或写入路径无效。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 候选范围或写入路径无效。
    */
   public static prepare(
     files: EntitySourceFiles,
@@ -550,7 +550,7 @@ export class EntityChange implements DeliveredFiles {
 
   /**
    * @anchor entity-candidates
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 候选目录或文件落盘失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 候选目录或文件落盘失败。
    */
   public async commit(files: ProjectFiles): Promise<readonly string[]> {
     const baseline: EntityReadBaseline = this.readBaseline
@@ -573,7 +573,7 @@ export class EntityChange implements DeliveredFiles {
         directory,
         /**
          * @anchor entity-candidates
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 候选目录创建失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 候选目录创建失败。
          */
         (): Promise<void> => files.makeDirectory(directory),
       )
@@ -582,7 +582,7 @@ export class EntityChange implements DeliveredFiles {
         directory,
         /**
          * @anchor entity-candidates
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 候选目录删除失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 候选目录删除失败。
          */
         (): Promise<void> => files.removeDirectory(directory),
       )
@@ -594,7 +594,7 @@ export class EntityChange implements DeliveredFiles {
           source,
           /**
            * @anchor entity-candidates
-           * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 候选文件删除失败。
+           * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 候选文件删除失败。
            */
           (): Promise<void> =>
             files.remove(source, Option.getOrThrow(Option.fromUndefinedOr(revisions.get(source)))),
@@ -615,7 +615,7 @@ export class EntityChange implements DeliveredFiles {
         target,
         /**
          * @anchor entity-candidates
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 候选文件写入失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 候选文件写入失败。
          */
         async (): Promise<void> => {
           const actual: string = await files.write(target, content, revision)

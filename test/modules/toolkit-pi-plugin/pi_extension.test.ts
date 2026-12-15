@@ -1,4 +1,4 @@
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { beforeAll, expect, test, vi } from 'vitest'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -123,7 +123,7 @@ export class PiExtensionTest {
       await mkdir('_build/tests', { recursive: true })
       const installFullPath: string = await mkdtemp(resolve('_build/tests/pi-install-'))
       try {
-        const archiveFullPath: string = resolve('_build/integration/toolkit-pi.tgz')
+        const archiveFullPath: string = resolve('_build/integration/quillkit-pi.tgz')
         const entries: readonly string[] = execFileSync('tar', ['-tzf', archiveFullPath], {
           encoding: 'utf8',
           windowsHide: true,
@@ -315,7 +315,7 @@ export class PiExtensionTest {
             ).trimEnd(),
             (await readFile(runFullPath, 'utf8')).trimEnd(),
           )
-          const path: string = 'temp/toolkit/views/arena.map_/1.ts'
+          const path: string = 'temp/quillkit/views/arena.map_/1.ts'
           const settingsFullPath: string = join(workspaceFullPath, 'setting.json')
           await PiExtensionTest.call(session, 'edit', {
             path: 'setting.json',
@@ -432,7 +432,7 @@ export class PiExtensionTest {
           )
           assert.ok(updatedScore === '7' || updatedScore === '8')
           assert.equal(unchangedArgument, '5')
-          const sdkPath: string = 'temp/toolkit/bescript_reference/sdk.ts'
+          const sdkPath: string = 'temp/quillkit/bescript_reference/sdk.ts'
           const sdkPage: string = await PiExtensionTest.call(session, 'read', {
             path: sdkPath,
             offset: 1,
@@ -475,7 +475,7 @@ export class PiExtensionTest {
           await expect(
             PiExtensionTest.call(session, 'write', { path: sdkPath, content: '{}' }),
           ).rejects.toThrow('只读')
-          const canvasPath: string = 'temp/toolkit/views/ui.tsx'
+          const canvasPath: string = 'temp/quillkit/views/ui.tsx'
           const layout: string = '<Canvas name="初版" />'
           expect(
             await PiExtensionTest.call(session, 'write', { path: canvasPath, content: layout }),
@@ -512,8 +512,8 @@ export class PiExtensionTest {
           })
           assert.equal(await readFile(join(workspaceFullPath, 'ordinary.txt'), 'utf8'), 'after')
           assert.ok(!(await readdir(workspaceFullPath)).includes('temp'))
-          await mkdir(join(workspaceFullPath, 'temp/toolkit/tests'), { recursive: true })
-          const testRelativePath: string = 'temp/toolkit/tests/probe.ts'
+          await mkdir(join(workspaceFullPath, 'temp/quillkit/tests'), { recursive: true })
+          const testRelativePath: string = 'temp/quillkit/tests/probe.ts'
           await PiExtensionTest.call(session, 'write', {
             path: testRelativePath,
             content: 'before',
@@ -527,10 +527,10 @@ export class PiExtensionTest {
             'after',
           )
           assert.equal(await readFile(join(workspaceFullPath, testRelativePath), 'utf8'), 'after')
-          await mkdir(join(workspaceFullPath, 'temp/toolkit/views'))
+          await mkdir(join(workspaceFullPath, 'temp/quillkit/views'))
           const shadowFullPath: string = join(workspaceFullPath, canvasPath)
           await writeFile(shadowFullPath, '磁盘上的同名文件')
-          const aliasedView: string = '@temp/toolkit/tests/../views/ui.tsx'
+          const aliasedView: string = '@temp/quillkit/tests/../views/ui.tsx'
           expect(await PiExtensionTest.call(session, 'read', { path: aliasedView })).toContain(
             '新版',
           )

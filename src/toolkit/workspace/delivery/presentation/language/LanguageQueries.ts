@@ -299,7 +299,7 @@ export class LanguageQueriesService implements LanguageQueriesPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public document(
     documentRelativePath: string,

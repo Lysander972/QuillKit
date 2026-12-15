@@ -210,13 +210,13 @@ description = "Host 交付的视图、参考声明、编译配置或首帧图像
 group = "视图"
 zh = "工程相对路径"
 en = "project-relative path"
-description = "以 setting.json 所在目录为基准，使用 / 分隔路径段，单独的点表示工程根目录。用于实体查询的 relativePath、重构的工程路径参数和 run_game_tests 的 test_path、test_paths，例如 ui/界面.canvas。按工程根访问相应视图时使用 temp/toolkit/views/ui/界面.tsx。"
+description = "以 setting.json 所在目录为基准，使用 / 分隔路径段，单独的点表示工程根目录。用于实体查询的 relativePath、重构的工程路径参数和 run_game_tests 的 test_path、test_paths，例如 ui/界面.canvas。按工程根访问相应视图时使用 temp/quillkit/views/ui/界面.tsx。"
 
 [[terms]]
 group = "视图"
 zh = "视图相对路径"
 en = "view-relative path"
-description = "以 temp/toolkit/ 为基准的路径，例如 views/ui/界面.tsx。MCP 的 view_path 和游戏脚本测试用例的 view 字段使用该基准。"
+description = "以 temp/quillkit/ 为基准的路径，例如 views/ui/界面.tsx。MCP 的 view_path 和游戏脚本测试用例的 view 字段使用该基准。"
 
 [[terms]]
 group = "视图"
@@ -312,7 +312,7 @@ description = "记录工具调用及其结果，在 VS Code 中有独立面板�
 group = "诊断"
 zh = "游戏脚本测试"
 en = "game script test"
-description = "使用 run_game_tests 执行的工程脚本用例，范围以 SDK 声明的模拟支持为准。用例源码放在 temp/toolkit/tests/，跨视图刷新和工具重启保留。"
+description = "使用 run_game_tests 执行的工程脚本用例，范围以 SDK 声明的模拟支持为准。用例源码放在 temp/quillkit/tests/，跨视图刷新和工具重启保留。"
 
 [[terms]]
 group = "需求追踪"

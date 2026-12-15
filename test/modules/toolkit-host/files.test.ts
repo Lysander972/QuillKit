@@ -81,13 +81,13 @@ export class FileCacheTests {
       try {
         const files: ProjectFiles = workspace.files
         await mkdir(join(workspace.fullPath, 'assets/nested'), { recursive: true })
-        await mkdir(join(workspace.fullPath, 'temp/toolkit'), { recursive: true })
+        await mkdir(join(workspace.fullPath, 'temp/quillkit'), { recursive: true })
         await workspace.write('assets/nested/support.code', 'support')
-        await workspace.write('temp/toolkit/generated.code', 'generated')
+        await workspace.write('temp/quillkit/generated.code', 'generated')
         await workspace.write('source.code', 'before')
         const first: ProjectFileTree = (await files.capture()).tree
         assert.equal(
-          new TextDecoder().decode(first.read('temp/toolkit/generated.code')),
+          new TextDecoder().decode(first.read('temp/quillkit/generated.code')),
           'generated',
         )
         assert.equal(new TextDecoder().decode(first.read('assets/nested/support.code')), 'support')

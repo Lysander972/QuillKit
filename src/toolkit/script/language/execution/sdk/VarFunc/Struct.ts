@@ -10,7 +10,7 @@ export class GameTestStructCalls {
   private constructor() {}
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 结构详情或浮点显示失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 结构详情或浮点显示失败。
    */
   public static run(
     this: void,

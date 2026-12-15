@@ -5,7 +5,7 @@ import { VsCodeConfigSource } from '../../../src/frontend/plugin/VsCodeConfigSou
 import { PiConfigSource } from '../../../src/toolkit/assets/remote/config/PiConfigSource.ts'
 import type {
   ConfigSource,
-  ToolkitConfig,
+  QuillKitConfig,
 } from '../../../src/toolkit/assets/remote/config/ConfigSource.ts'
 
 /**
@@ -17,15 +17,15 @@ export class ConfigSourceContractTest {
 
   static {
     test('两种实现满足同一只读合同并可互换装配', async (): Promise<void> => {
-      const values: Map<string, number> = new Map([['toolkit.mcp.port', 5050]])
+      const values: Map<string, number> = new Map([['quillkit.mcp.port', 5050]])
       const configured: VsCodeConfigSource = new VsCodeConfigSource({
         get: (section: string): unknown => values.get(section),
       })
       const pi: PiConfigSource = new PiConfigSource(Option.some('5050'))
       const sources: readonly [ConfigSource, ConfigSource] = [configured, pi]
-      const first: ToolkitConfig = await sources[0].read()
+      const first: QuillKitConfig = await sources[0].read()
       assert.deepEqual(first, { mcpPort: 5050 })
-      values.set('toolkit.mcp.port', 5060)
+      values.set('quillkit.mcp.port', 5060)
       assert.deepEqual(await sources[0].read(), { mcpPort: 5060 })
       assert.deepEqual(first, { mcpPort: 5050 })
       assert.deepEqual(await sources[1].read(), first)

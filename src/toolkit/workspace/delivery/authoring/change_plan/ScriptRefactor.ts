@@ -86,7 +86,7 @@ export class ScriptRefactor {
     const operations: LogicalEntityOperation[] = Array.from(
       scripts,
       /**
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       ([id, ast]: [string, LocalAst]): UpdateScript =>
         new UpdateScript(id, BescriptWriter.serialize(ast)),

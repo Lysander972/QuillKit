@@ -96,7 +96,7 @@ export class EntityCanvasResources {
 
   /**
    * @anchor entity-runtime
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 指定 GUID 没有对应资源或存在多个实体。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 指定 GUID 没有对应资源或存在多个实体。
    */
   public read(snapshot: LogicalEntitySnapshot, guid: string): PreviewResourceSource {
     const entity: ReturnType<LogicalEntitySnapshot['guidIndex']['find']> =
@@ -112,7 +112,7 @@ export class EntityCanvasResources {
 
   /**
    * @anchor entity-runtime
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 资源正文、GUID 伴生文件或切片解析失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 资源正文、GUID 伴生文件或切片解析失败。
    */
   public resource(asset: LogicalGuidAsset): PreviewResourceSource {
     const existing: Option.Option<PreviewResourceSource> = Option.fromUndefinedOr(
@@ -150,7 +150,7 @@ export class EntityCanvasResources {
 
   /**
    * @anchor entity-runtime
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工程设置声明缺失或调色板 GUID 解析失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工程设置声明缺失或调色板 GUID 解析失败。
    */
   public paletteSource(snapshot: LogicalEntitySnapshot): PreviewPaletteSource {
     if (Option.isSome(this.paletteDeclaration)) return this.paletteDeclaration.value

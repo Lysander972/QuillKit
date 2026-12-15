@@ -1,12 +1,10 @@
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Option, Result } from 'effect'
-import pino from 'pino'
-import type { Logger } from 'pino'
 import { expect, test } from 'vitest'
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import {
   ReplaceCanvasViewRequest,
   type EditingCandidate,
@@ -40,45 +38,55 @@ export class EditingBoundaryTest {
           backend: (): ReturnType<typeof CpuTestBackend.initialize> => CpuTestBackend.initialize(),
           fonts: [],
         })
-        const logger: Logger = pino({ enabled: false })
         const signal: AbortSignal = new AbortController().signal
-        const before: Host = await Host.open(
-          workspace.fullPath,
+        const before: Awaited<ReturnType<FileTestWorkspace['open']>> = await workspace.open(
           ViewMode.Memory,
-          logger,
-          Option.none(),
           canvas,
         )
+        const beforeService: WorkspaceModule = before.get(WorkspaceModule)
         let candidate: EditingCandidate
         try {
-          const view: CanvasViewEntity = await before.readCanvas(canvasGuid)
-          candidate = await before.replace(new ReplaceCanvasViewRequest(view, updated), signal)
-          await expect(before.commit({ ...candidate }, signal)).rejects.toThrow(
-            '候选不属于当前工作区编辑服务',
+          const view: CanvasViewEntity = beforeService.views.readCanvas(canvasGuid)
+          candidate = await beforeService.editing.replace(
+            new ReplaceCanvasViewRequest(view, updated),
           )
+          await expect(
+            beforeService.updates.commitEdit(
+              (): Promise<EditingCandidate> => Promise.resolve({ ...candidate }),
+              Option.some(signal),
+            ),
+          ).rejects.toThrow('候选不属于当前工作区编辑服务')
           assert.deepEqual(await readFile(canvasFullPath), Buffer.from(originalBytes))
         } finally {
           await before.close()
         }
-        const after: Host = await Host.open(
-          workspace.fullPath,
+        const after: Awaited<ReturnType<FileTestWorkspace['open']>> = await workspace.open(
           ViewMode.Memory,
-          logger,
-          Option.none(),
           canvas,
         )
+        const afterService: WorkspaceModule = after.get(WorkspaceModule)
         try {
-          await expect(after.commit(candidate, signal)).rejects.toThrow(
-            '候选不属于当前工作区编辑服务',
-          )
+          await expect(
+            afterService.updates.commitEdit(
+              (): Promise<EditingCandidate> => Promise.resolve(candidate),
+              Option.some(signal),
+            ),
+          ).rejects.toThrow('候选不属于当前工作区编辑服务')
           assert.deepEqual(await readFile(canvasFullPath), Buffer.from(originalBytes))
-          const view: CanvasViewEntity = await after.readCanvas(canvasGuid)
-          const current: EditingCandidate = await after.replace(
+          const view: CanvasViewEntity = afterService.views.readCanvas(canvasGuid)
+          const current: EditingCandidate = await afterService.editing.replace(
             new ReplaceCanvasViewRequest(view, updated),
-            signal,
           )
           assert.deepEqual(current.baseline, candidate.baseline)
-          assert.equal((await after.commit(current, signal)).written, true)
+          assert.equal(
+            (
+              await afterService.updates.commitEdit(
+                (): Promise<EditingCandidate> => Promise.resolve(current),
+                Option.some(signal),
+              )
+            ).written,
+            true,
+          )
           assert.deepEqual(
             await readFile(canvasFullPath),
             Buffer.from(CanvasConverter.toBinary(CanvasTsx.read(updated))),

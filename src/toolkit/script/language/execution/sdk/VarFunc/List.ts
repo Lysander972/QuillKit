@@ -19,7 +19,7 @@ export class GameTestListCalls {
   private constructor() {}
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 列表克隆、详情或浮点显示失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 列表克隆、详情或浮点显示失败。
    */
   public static run(
     this: void,

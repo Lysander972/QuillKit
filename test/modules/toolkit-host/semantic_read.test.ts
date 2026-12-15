@@ -1,3 +1,5 @@
+import { DerivedViewPaths } from '../../../src/toolkit/project/DerivedViewPaths.ts'
+import { WorkspaceModule } from '../../../src/toolkit/workspace/host/composition/WorkspaceServices.ts'
 import type { FileReference } from '../../../src/toolkit/project/FileEntities.ts'
 import { TypeStorage } from '../../../src/toolkit/script/language/format/ts_conversion/ConversionBasis.ts'
 import { VarTypeName } from '../../../src/toolkit/script/language/format/vocabulary/Vocabulary.ts'
@@ -5,7 +7,7 @@ import { ScriptOrigin } from '../../../src/toolkit/project/LogicalEntities.ts'
 import { CallKind } from '../../../src/toolkit/script/language/format/local_ast/LocalAst.ts'
 import { LogicalEntityKind } from '../../../src/toolkit/project/LogicalEntities.ts'
 import { ViewMode } from '../../../src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import {
   AwaitMode,
   ConstantKind,
@@ -28,14 +30,14 @@ import {
   ReplaceTsViewRequest,
   type EditingCandidate,
 } from '../../../src/toolkit/workspace/delivery/authoring/editing/Editing.ts'
-import type { TsViewEntity } from '../../../src/toolkit/workspace/state/entities/formats/ToolkitEntity.ts'
+import { TsViewEntity } from '../../../src/toolkit/workspace/state/entities/formats/ToolkitEntity.ts'
 import type { DeviceEntity } from '../../../src/toolkit/workspace/state/entities/formats/DeviceEntity.ts'
 import type {
   BescriptDeviceContext,
   DeviceFunction,
 } from '../../../src/toolkit/script/language/format/device_context/DeviceContext.ts'
 import { BescriptConverter } from '../../../src/toolkit/script/language/format/conversion/BescriptConverter.ts'
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import type {
   CallArgument,
   CallSignature,
@@ -52,7 +54,6 @@ import type { PlatformMethod } from '../../../src/toolkit/script/language/format
 import { ScriptEntity } from '../../../src/toolkit/workspace/state/entities/formats/ScriptEntity.ts'
 import type { EncodedEntityFile } from '../../../src/toolkit/workspace/state/entities/formats/FormatEntity.ts'
 import type { EntitySemanticSnapshot } from '../../../src/toolkit/workspace/state/entities/sources/EntityReadBaseline.ts'
-import type { EntityCommitResult } from '../../../src/toolkit/workspace/state/entities/ProjectEntities.ts'
 import type { SemanticPlatformInput } from '../../../src/toolkit/script/semantic/SdkDocument.ts'
 import { ProjectEntities } from '../../../src/toolkit/workspace/state/entities/ProjectEntities.ts'
 import { ProjectFiles } from '../../../src/toolkit/workspace/state/files/ProjectFiles.ts'
@@ -205,11 +206,8 @@ export class SemanticReadTests {
           actionOwners: new Map(),
           callbackRules: [],
         }
-        const host: Host = await Host.open(
-          workspace.fullPath,
+        const application: Awaited<ReturnType<FileTestWorkspace['open']>> = await workspace.open(
           ViewMode.Memory,
-          pino({ enabled: false }),
-          Option.some(sdk),
           Option.some({
             backend: (): ReturnType<typeof CpuTestBackend.initialize> =>
               CpuTestBackend.initialize(),
@@ -221,37 +219,50 @@ export class SemanticReadTests {
               },
             ],
           }),
+          Option.some(sdk),
         )
+        const service: WorkspaceModule = application.get(WorkspaceModule)
         try {
           const id: string = 'device:' + deviceRelativePath
-          const view: TsViewEntity = await host.readTs(id)
+          const view: TsViewEntity = service.views.readTs(id)
           const signal: AbortSignal = new AbortController().signal
           const point: string = '{ time: 0.5123456789, value: -1.234567890e-7 }'
-          const unchanged: EditingCandidate = await host.replace(
+          const unchanged: EditingCandidate = await service.editing.replace(
             new ReplaceTsViewRequest(view, view.text),
-            signal,
           )
-          assert.equal((await host.commit(unchanged, signal)).written, false)
+          assert.equal(
+            (
+              await service.updates.commitEdit(
+                (): Promise<EditingCandidate> => Promise.resolve(unchanged),
+                Option.some(signal),
+              )
+            ).written,
+            false,
+          )
           for (const broken of [
             view.text.replace(point, '{ time: 0.5, value: 1 / 3 }'),
             view.text.replace(point, '{ time: 0.5, value: 1e99 }'),
             view.text.replace(point, '{ time: 0.5, time: 1 }'),
             view.text.replace('new BeBytes.Const()', 'new BeBytes.Const("bad")'),
           ]) {
-            await assert.rejects(host.replace(new ReplaceTsViewRequest(view, broken), signal))
+            await assert.rejects(service.editing.replace(new ReplaceTsViewRequest(view, broken)))
           }
           const brokenImage: string =
             '<UIRawImage name="broken" size={[2,2,1]} fileGuid="' +
             'b'.repeat(32) +
             '"></UIRawImage>'
-          const invalidCanvas: EditingCandidate = await host.replace(
+          const invalidCanvas: EditingCandidate = await service.editing.replace(
             new ReplaceTsViewRequest(
               view,
               view.text.replace('</Canvas>', brokenImage + '</Canvas>'),
             ),
-            signal,
           )
-          await expect(host.commit(invalidCanvas, signal)).rejects.toThrow('Canvas 图片解码失败')
+          await expect(
+            service.updates.commitEdit(
+              (): Promise<EditingCandidate> => Promise.resolve(invalidCanvas),
+              Option.some(signal),
+            ),
+          ).rejects.toThrow('Canvas 图片解码失败')
           assert.equal(
             await readFile(join(workspace.fullPath, scriptRelativePath), 'utf8'),
             original,
@@ -268,15 +279,22 @@ export class SemanticReadTests {
                 'mesh: {} as BeMesh',
             )
             .replaceAll('new BeString.Const("stored")', 'new BeString.Const("updated")')
-          const candidate: EditingCandidate = await host.replace(
+          const candidate: EditingCandidate = await service.editing.replace(
             new ReplaceTsViewRequest(view, edited),
-            signal,
           )
           assert.equal(
             await readFile(join(workspace.fullPath, scriptRelativePath), 'utf8'),
             original,
           )
-          assert.equal((await host.commit(candidate, signal)).written, true)
+          assert.equal(
+            (
+              await service.updates.commitEdit(
+                (): Promise<EditingCandidate> => Promise.resolve(candidate),
+                Option.some(signal),
+              )
+            ).written,
+            true,
+          )
           const bytes: Buffer = await readFile(join(workspace.fullPath, scriptRelativePath))
           const saved: string = bytes.toString('utf8')
           assert.deepEqual(bytes, Buffer.from(saved, 'utf8'))
@@ -328,7 +346,7 @@ export class SemanticReadTests {
             [VarTypeName.Curve, VarTypeName.Bytes, VarTypeName.Icon, VarTypeName.Mesh],
           )
         } finally {
-          await host.close()
+          await application.close()
         }
       } finally {
         await workspace.close()
@@ -396,16 +414,21 @@ export class SemanticReadTests {
           Option.some(sdk),
         )
         try {
-          const view: TsViewEntity = await host.readTs('device:arena.map_/2')
+          const application: Awaited<ReturnType<FileTestWorkspace['open']>> = await workspace.open(
+            ViewMode.Memory,
+            Option.none(),
+            Option.some(sdk),
+          )
+          const service: WorkspaceModule = application.get(WorkspaceModule)
+          const view: TsViewEntity = service.views.readTs('device:arena.map_/2')
           const updated: string = view.text.replace(
             'Act.self<Device_anonymous_2>(this).OnlyHere();',
             'Act.self<Device_anonymous_2>(this).OnlySecond();',
           )
           assert.notEqual(updated, view.text)
           const before: number = workspace.writtenBytes()
-          const candidate: EditingCandidate = await host.replace(
+          const candidate: EditingCandidate = await service.editing.replace(
             new ReplaceTsViewRequest(view, updated),
-            new AbortController().signal,
           )
           expect(candidate.diagnosticChanges.added).toMatchObject([
             {
@@ -416,6 +439,7 @@ export class SemanticReadTests {
           ])
           assert.equal(workspace.writtenBytes(), before)
           assert.equal(await readFile(join(workspace.fullPath, sharedRelativePath), 'utf8'), shared)
+          await application.close()
           const client: Client = new Client({ name: 'patch-diagnostics', version: '1.0.0' })
           const server: ReturnType<typeof ToolkitMcp.create> = ToolkitMcp.create(host)
           const [outgoing, incoming]: ReturnType<typeof InMemoryTransport.createLinkedPair> =
@@ -919,8 +943,13 @@ export class SemanticReadTests {
           Option.some(sdk),
         )
         try {
-          const view: TsViewEntity = await host.readTs('device:arena.map_/1')
-          assert.equal(view.viewRelativePath, 'temp/toolkit/views/arena.map_/1.ts')
+          const view: Awaited<ReturnType<Host['readView']>> = await host.readView(
+            DerivedViewPaths.ts('arena.map_/1'),
+            new AbortController().signal,
+            Option.none(),
+          )
+          assert.ok(view instanceof TsViewEntity)
+          assert.equal(view.viewRelativePath, 'temp/quillkit/views/arena.map_/1.ts')
           assert.deepEqual(view.baseline.fixedInputs, [{ name: 'sdk', revision: 'fixture-sdk:1' }])
           assert.ok(
             view.lineMap.some(
@@ -934,7 +963,7 @@ export class SemanticReadTests {
         } finally {
           await host.close()
         }
-        const derivedRelativePath: string = 'temp/toolkit/views/arena.map_'
+        const derivedRelativePath: string = 'temp/quillkit/views/arena.map_'
         const bodyRelativePath: string = derivedRelativePath + '/1.ts'
         const indexRelativePath: string = bodyRelativePath + '.d.ts'
         const logs: string[] = []
@@ -957,22 +986,22 @@ export class SemanticReadTests {
         const carrierIndexRelativePath: string = 'arena.map_/mech.json'
         let stage: string = '初始读取'
         try {
-          const original: TsViewEntity = await filesHost.readTs('device:arena.map_/1')
+          const original: Awaited<ReturnType<Host['readView']>> = await filesHost.readView(
+            DerivedViewPaths.ts('arena.map_/1'),
+            new AbortController().signal,
+            Option.none(),
+          )
+          assert.ok(original instanceof TsViewEntity)
           const call: string = 'Act.byId<arena.Device_anonymous_2>(2).Run();'
           const scriptRelativePath: string = 'arena.map_/1/scripts/Invoke.code'
           const scriptFullPath: string = join(workspace.fullPath, scriptRelativePath)
           const sourceBefore: Buffer = await readFile(scriptFullPath)
-          const baseline: TsViewEntity['baseline'] = structuredClone(original.baseline)
-          const candidate: EditingCandidate = await filesHost.replace(
-            new ReplaceTsViewRequest(original, original.text.replace(call, call + '\n' + call)),
+          const result: WorkspaceEditResult = await filesHost.patchView(
+            bodyRelativePath,
+            (view: Awaited<ReturnType<Host['readView']>>): Promise<string> =>
+              Promise.resolve(view.text.replace(call, call + '\n' + call)),
             new AbortController().signal,
-          )
-          assert.deepEqual(await readFile(scriptFullPath), sourceBefore)
-          assert.equal(await readFile(bodyFullPath, 'utf8'), original.text)
-          assert.deepEqual(original.baseline, baseline)
-          const result: EntityCommitResult = await filesHost.commit(
-            candidate,
-            new AbortController().signal,
+            '更新磁盘模式的脚本视图',
           )
           assert.equal(result.written, true)
           assert.ok(result.reread.updatedEntityIds.includes('inline-script:' + scriptRelativePath))
@@ -981,12 +1010,14 @@ export class SemanticReadTests {
           const twice: string = originalScript.replace(command, command.repeat(2))
           const thrice: string = originalScript.replace(command, command.repeat(3))
           assert.equal(await readFile(scriptFullPath, 'utf8'), twice)
-          await expect(filesHost.commit(candidate, new AbortController().signal)).rejects.toThrow(
-            '候选所属文件代已结束',
-          )
           await vi.waitFor(
             async (): Promise<void> => {
-              const delivered: TsViewEntity = await filesHost.readTs('device:arena.map_/1')
+              const delivered: Awaited<ReturnType<Host['readView']>> = await filesHost.readView(
+                DerivedViewPaths.ts('arena.map_/1'),
+                new AbortController().signal,
+                Option.none(),
+              )
+              assert.ok(delivered instanceof TsViewEntity)
               assert.equal(await readFile(bodyFullPath, 'utf8'), delivered.text, logs.join('\n'))
             },
             { timeout: 3000 },
@@ -1013,7 +1044,16 @@ export class SemanticReadTests {
           await vi.waitFor(
             async (): Promise<void> => {
               assert.equal((await stat(bodyFullPath)).size, Buffer.byteLength(body))
-              assert.equal((await filesHost.readTs('device:arena.map_/1')).text, body)
+              assert.equal(
+                (
+                  await filesHost.readView(
+                    DerivedViewPaths.ts('arena.map_/1'),
+                    new AbortController().signal,
+                    Option.none(),
+                  )
+                ).text,
+                body,
+              )
               await assert.rejects(stat(indexFullPath), { code: 'ENOENT' })
             },
             { timeout: 15_000 },
@@ -1052,7 +1092,16 @@ export class SemanticReadTests {
             )
             assert.equal(await readFile(scriptFullPath, 'utf8'), thrice)
             assert.equal(await readFile(bodyFullPath, 'utf8'), body)
-            assert.notEqual((await filesHost.readTs('device:arena.map_/1')).text, body)
+            assert.notEqual(
+              (
+                await filesHost.readView(
+                  DerivedViewPaths.ts('arena.map_/1'),
+                  new AbortController().signal,
+                  Option.none(),
+                )
+              ).text,
+              body,
+            )
           } finally {
             publish.mockRestore()
           }
@@ -1060,7 +1109,12 @@ export class SemanticReadTests {
           await workspace.write(bodyRelativePath, '待纠偏')
           await vi.waitFor(
             async (): Promise<void> => {
-              const recovered: TsViewEntity = await filesHost.readTs('device:arena.map_/1')
+              const recovered: Awaited<ReturnType<Host['readView']>> = await filesHost.readView(
+                DerivedViewPaths.ts('arena.map_/1'),
+                new AbortController().signal,
+                Option.none(),
+              )
+              assert.ok(recovered instanceof TsViewEntity)
               assert.notEqual(recovered.text, body)
               assert.equal(await readFile(bodyFullPath, 'utf8'), recovered.text)
             },
@@ -1075,14 +1129,23 @@ export class SemanticReadTests {
           )
           assert.equal(committed.written, true)
           assert.ok(committed.reread.sourceChanged)
-          assert.equal((await filesHost.readTs('device:arena.map_/1')).text, body)
+          assert.equal(
+            (
+              await filesHost.readView(
+                DerivedViewPaths.ts('arena.map_/1'),
+                new AbortController().signal,
+                Option.none(),
+              )
+            ).text,
+            body,
+          )
           assert.equal(await readFile(scriptFullPath, 'utf8'), twice)
         } catch (cause: unknown) {
           throw new Error(stage + '\n' + logs.join('\n'), { cause })
         } finally {
           await filesHost.close()
         }
-        const supportRelativePath: string = 'temp/toolkit/support.d.ts'
+        const supportRelativePath: string = 'temp/quillkit/support.d.ts'
         await workspace.write(supportRelativePath, 'export {}')
         await workspace.write(carrierIndexRelativePath, 'invalid carrier index')
         const malformed: Host = await Host.open(

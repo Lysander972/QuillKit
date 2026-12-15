@@ -55,7 +55,7 @@ export class MethodMapping {
    * @anchor bescript-ts-methods
    * @fallback 事件方法没有返回参数时生成 void 返回类型。
    * @throws {Failure<"statement-mapping", {}>} 语句映射无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 方法转换失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 方法转换失败。
    */
   public static toTs(
     item: DeviceFunction<PrintLocalAst>,
@@ -158,7 +158,7 @@ export class MethodMapping {
    * @throws {Failure<"method-mapping", { expected: string; }>} 脚本名称不能修改。
    * @throws {Failure<"conversion-basis", {}>} 必须使用明确的平台类型。
    * @throws {Failure<"statement-mapping", {}>} 语句映射无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 方法还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 方法还原失败。
    */
   public static fromTs(
     { method, group, item }: BoundMethod,

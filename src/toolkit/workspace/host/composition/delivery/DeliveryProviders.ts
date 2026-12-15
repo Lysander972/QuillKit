@@ -79,7 +79,7 @@ export class DeliveryProviders {
         inject: [ProjectEntities],
         useFactory:
           /**
-           * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+           * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
            */
           async (entities: ProjectEntities): Promise<StaticWorkspaceResources> =>
             startup.use(
@@ -119,14 +119,14 @@ export class DeliveryProviders {
             mode === ViewMode.Files
               ? (
                   /**
-                   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+                   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
                    */
                   products: ReadonlyMap<string, Promise<FormatEntity>>,
                 ): Promise<void> =>
                   RuntimeObservation.measure(
                     RuntimeStage.ViewDelivery,
                     /**
-                     * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+                     * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
                      */
                     (): Promise<void> => entities.commitDerived(products),
                   )
@@ -205,7 +205,7 @@ export class DeliveryProviders {
        */
       ({ backend, fonts }: CanvasPreviewResources): EditCanvasValidation =>
         /**
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (
           view: EditCanvasInput,
@@ -214,7 +214,7 @@ export class DeliveryProviders {
         ): Promise<ValidatedEditCanvas> =>
           compute.render(
             /**
-             * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+             * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
              */
             async (): Promise<ValidatedEditCanvas> =>
               preview.render(

@@ -1728,7 +1728,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
         场景: 拒绝从原始夹具路径启动自愈
           当 用根 ESLint 的 "toolkit-test-files/isolation" 检查以下 "test/modules/tools/style_rules.test.ts" 内容
             """
-            import { Host as Runtime } from '@toolkit/host'
+            import { Host as Runtime } from '@quillkit/host'
             import { resolve } from 'node:path'
             await Runtime.open(resolve('test/data/projects', name), mode, logger)
             """
@@ -2647,14 +2647,14 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
    :status: active
    :implements: 23174907-4e41-4085-bf99-8480ef55051c, 8fde2825-52e3-4dc8-a3ee-f9d5ea70acc3
 
-   数值下标表示列表的位置。普通数据通过具名字段访问，动态键使用字典。对象枚举、属性探测和 undefined 比较由静态门禁定位。unknown 只在外部数据进入系统和原生异常捕获处保留，越过边界前须收窄。静态豁免标签集中登记。异常处理以项目 ToolkitException 为受检异常共同父类，通过 JSDoc 契约和类型继承静态追踪传播。异常分派必须区分已处理并消除的类型与继续上抛的类型。
+   数值下标表示列表的位置。普通数据通过具名字段访问，动态键使用字典。对象枚举、属性探测和 undefined 比较由静态门禁定位。unknown 只在外部数据进入系统和原生异常捕获处保留，越过边界前须收窄。静态豁免标签集中登记。异常处理以项目 QuillKitException 为受检异常共同父类，通过 JSDoc 契约和类型继承静态追踪传播。异常分派必须区分已处理并消除的类型与继续上抛的类型。
 
 .. decision:: 复用声明级棘轮和正式 ESLint 的类型信息
    :id: 45308121-d68d-4370-8942-bd3ca6c29bfa
    :status: active
    :implements: 9a8ddb99-070c-47dd-b8b3-3172495f155a, 525bd3b9-6409-4465-89b2-9b028c6dc05e
 
-   现有 TK047 已支持声明级棘轮，复用同一机制检查对象枚举、undefined 探测和 unknown。受检异常规则在项目内实现，正式类型化检查直接消费本次 TypeScript Program 和 TypeChecker，不增加外部异常分析依赖。ToolkitException 作为共同父类，Failure 与 FailureGroup 保留结构化字段并纳入该继承链。捕获链只使用异常类型分派；现有按 code 字符串选择异常分支的实现改为具名子类。
+   现有 TK047 已支持声明级棘轮，复用同一机制检查对象枚举、undefined 探测和 unknown。受检异常规则在项目内实现，正式类型化检查直接消费本次 TypeScript Program 和 TypeChecker，不增加外部异常分析依赖。QuillKitException 作为共同父类，Failure 与 FailureGroup 保留结构化字段并纳入该继承链。捕获链只使用异常类型分派；现有按 code 字符串选择异常分支的实现改为具名子类。
 
 .. design:: 静态访问和 catch 分派门禁
    :id: e23e5b0b-11aa-41e5-80af-6a714dba8e1b
@@ -2663,8 +2663,8 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
 
    TK047 拒绝对象枚举、in 和对 undefined 的相等或不等探测。根检查的 ``--strict-style`` 模式对受管实现执行无基线扫描，检出 TK047、TK048 或 TK050 的任一存量违规即失败。类型化门禁检查数值下标的接收者必须是数组、只读数组、元组或标准二进制数组。普通对象使用具名字段，动态字典使用 Map 或 ReadonlyMap。
    TK048 拒绝新增内部显式 unknown。catch 绑定和带来源说明的输入边界保留。TK049 拒绝未登记的豁免标签。TK050 检查显式 unknown catch 及分派链末尾的原样重抛。
-   受检异常以 ToolkitException 为共同根类型。每个传播受检异常的函数、方法及回调使用具名 JSDoc ``@throws {异常类型}`` 声明契约。调用点将被调用声明的异常类型纳入当前函数契约；直接抛出的受检异常类型也纳入。已有捕获分支按 TypeChecker 类型关系消除已处理的类型，其他类型继续沿调用声明传播。声明类型必须能覆盖实际未处理类型，``@throws`` 类型本身必须继承 ToolkitException。
-   捕获受检异常时使用 ``catch (cause: unknown)``，随后以单一 if、else if、else 链按派生类型到父类型排列。分支类型覆盖 try 体调用声明的受检异常。末尾 else 必须只执行 ``throw cause``，用于原样传播未声明或意外异常，即使此前已有分支匹配 ToolkitException 根类型也必须保留。
+   受检异常以 QuillKitException 为共同根类型。每个传播受检异常的函数、方法及回调使用具名 JSDoc ``@throws {异常类型}`` 声明契约。调用点将被调用声明的异常类型纳入当前函数契约；直接抛出的受检异常类型也纳入。已有捕获分支按 TypeChecker 类型关系消除已处理的类型，其他类型继续沿调用声明传播。声明类型必须能覆盖实际未处理类型，``@throws`` 类型本身必须继承 QuillKitException。
+   捕获受检异常时使用 ``catch (cause: unknown)``，随后以单一 if、else if、else 链按派生类型到父类型排列。分支类型覆盖 try 体调用声明的受检异常。末尾 else 必须只执行 ``throw cause``，用于原样传播未声明或意外异常，即使此前已有分支匹配 QuillKitException 根类型也必须保留。
    以具名异常类型分支替代以 ``Failure.code`` 字符串识别异常的 catch 特判。FailureGroup 继承 Failure，并继续承载分组中的原始错误。
 
    .. code-block:: gherkin
@@ -2685,8 +2685,8 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
         场景: 调用传播、继承顺序、分支覆盖与最终重抛按真实 TypeScript 类型检查
         当 对下列同一 TypeScript Program 执行受检异常检查
           """
-          import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-          export class DataFailure extends ToolkitException {}
+          import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+          export class DataFailure extends QuillKitException {}
           export class DetailedDataFailure extends DataFailure {}
           /** @throws {DetailedDataFailure} */
           export function readData(): void { throw new DetailedDataFailure() }
@@ -2708,7 +2708,7 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
           }
           export function missingElse(): void {
             try { forwardData() } catch (cause: unknown) {
-              if (cause instanceof ToolkitException) { return }
+              if (cause instanceof QuillKitException) { return }
               throw cause
             }
           }
@@ -2720,7 +2720,7 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
    :status: active
    :implements: e23e5b0b-11aa-41e5-80af-6a714dba8e1b
 
-   UnionTypeRules 管理声明级棘轮和语法级结构规则。CheckedExceptionRules 使用正式类型化检查的同一 TypeScript Program 检查 JSDoc 契约传播、异常继承范围、if 链顺序、声明类型覆盖和末尾原样重抛。ToolkitException 是共同异常根，Failure 与 FailureGroup 承载结构化字段和分组错误，业务异常按需声明具名子类。ComputeWorker 在返回传输结果前收窄 Failure。一键配置的目标及文档 schema 使用 ReadonlyMap。
+   UnionTypeRules 管理声明级棘轮和语法级结构规则。CheckedExceptionRules 使用正式类型化检查的同一 TypeScript Program 检查 JSDoc 契约传播、异常继承范围、if 链顺序、声明类型覆盖和末尾原样重抛。QuillKitException 是共同异常根，Failure 与 FailureGroup 承载结构化字段和分组错误，业务异常按需声明具名子类。ComputeWorker 在返回传输结果前收窄 Failure。一键配置的目标及文档 schema 使用 ReadonlyMap。
 
 .. verification:: 验证新增结构诊断
    :id: 7040ecc8-e804-4566-a5a6-243bc397e8c8

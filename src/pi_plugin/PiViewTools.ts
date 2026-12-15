@@ -7,11 +7,11 @@ import {
   type ReadOperations,
   type ToolDefinition,
 } from '@earendil-works/pi-coding-agent'
-import type { Host } from '@toolkit/host'
-import { DerivedViewPaths } from '@toolkit/host/project-model/derived-view-paths'
-import { WorkspacePaths } from '@toolkit/host/project-model/paths'
-import { FileTool, ToolDistribution } from '@toolkit/mcp/tool-audience'
-import { Failure } from '@toolkit/host/failures'
+import type { Host } from '@quillkit/host'
+import { DerivedViewPaths } from '@quillkit/host/project-model/derived-view-paths'
+import { WorkspacePaths } from '@quillkit/host/project-model/paths'
+import { FileTool, ToolDistribution } from '@quillkit/mcp/tool-audience'
+import { Failure } from '@quillkit/host/failures'
 import type { PiWorkspace } from './PiWorkspace.ts'
 
 interface PiViewTarget {
@@ -86,7 +86,7 @@ export class PiViewTools {
       execute:
         /**
          * @anchor pi-native-view-tools
-         * @throws {import('@toolkit/host/failures').ToolkitException} 工作区路径或视图读写失败。
+         * @throws {import('@quillkit/host/failures').QuillKitException} 工作区路径或视图读写失败。
          */
         async (...args: Parameters<typeof native.execute>): ReturnType<typeof native.execute> => {
           const workspace: Option.Option<PiWorkspace> = current()

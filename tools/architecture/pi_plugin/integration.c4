@@ -29,7 +29,7 @@ model {
         files ['src/pi_plugin/*.ts']
       }
       registration = container '扩展工厂与 flags' {
-        description '默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。'
+        description '默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 quillkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。'
         metadata { classes ['src/pi_plugin/PiExtension.ts#PiExtension'] }
       }
       lifecycle = container '会话拥有的工作区资源' {
@@ -58,7 +58,7 @@ model {
   }
   extend toolkit.assets.remote.config.logic {
     pi = container 'Pi 只读参数归一化' {
-      description 'PiConfigSource 将 Pi 的显式端口标志归一为 ToolkitConfig，0 表示系统分配。'
+      description 'PiConfigSource 将 Pi 的显式端口标志归一为 QuillKitConfig，0 表示系统分配。'
       metadata { methods ['src/toolkit/assets/remote/config/PiConfigSource.ts#PiConfigSource.read'] }
     }
   }

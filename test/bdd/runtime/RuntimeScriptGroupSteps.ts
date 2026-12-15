@@ -45,7 +45,7 @@ export class RuntimeScriptGroupSteps {
       async function (expected: DataTable): Promise<void> {
         await using workspace: Awaited<ReturnType<typeof RuntimeWorkspace.create>> =
           await RuntimeWorkspace.create('support-references')
-        const toolkitFullPath: string = join(workspace.path, 'temp/toolkit')
+        const toolkitFullPath: string = join(workspace.path, 'temp/quillkit')
         await mkdir(join(toolkitFullPath, 'canvas_render'), { recursive: true })
         await writeFile(join(toolkitFullPath, 'canvas_render/CanvasRenderer.ts'), '旧参考')
         await writeFile(
@@ -86,7 +86,7 @@ export class RuntimeScriptGroupSteps {
             assert.equal(
               (
                 await host.readView(
-                  'temp/toolkit/' + relativePath,
+                  'temp/quillkit/' + relativePath,
                   AbortSignal.timeout(10_000),
                   Option.none(),
                 )
@@ -126,8 +126,10 @@ export class RuntimeScriptGroupSteps {
         )
         try {
           const signal: AbortSignal = AbortSignal.timeout(12_000)
-          const original: Awaited<ReturnType<Host['readTs']>> = await host.readTs(
-            'device:' + deviceRelativePath,
+          const original: Awaited<ReturnType<Host['readView']>> = await host.readView(
+            'temp/quillkit/views/' + deviceRelativePath + '.ts',
+            signal,
+            Option.none(),
           )
           const scope: ReturnType<typeof TsSyntax.namespace> = TsSyntax.namespace(
             TsSyntax.parse(original.text),
@@ -153,7 +155,7 @@ export class RuntimeScriptGroupSteps {
           })
           this.entries = manifest.entries
           this.source = await readFile(join(groupFullPath, name + '.code'), 'utf8')
-          const indexRelativePath: string = 'temp/toolkit/bescript_reference/custom-logic.d.ts'
+          const indexRelativePath: string = 'temp/quillkit/bescript_reference/custom-logic.d.ts'
           this.methodIndexAfterCreate = TsSyntax.parse(
             (await host.readView(indexRelativePath, signal, Option.none())).text,
           )
@@ -266,7 +268,7 @@ export class RuntimeScriptGroupSteps {
         try {
           this.logic = TsSyntax.parse(
             await readFile(
-              join(workspace.path, 'temp/toolkit/bescript_reference/custom-logic.d.ts'),
+              join(workspace.path, 'temp/quillkit/bescript_reference/custom-logic.d.ts'),
               'utf8',
             ),
           )

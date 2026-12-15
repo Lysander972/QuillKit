@@ -267,7 +267,7 @@ export class ProjectViewsService implements ProjectViewsPort {
     return Result.try({
       try:
         /**
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (): Option.Option<EntitySemanticSnapshot> =>
           this.staticResources.hasSdkDeclaration ||
@@ -281,7 +281,7 @@ export class ProjectViewsService implements ProjectViewsPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private declareFailedDevices(
     snapshot: LogicalEntitySnapshot,
@@ -298,7 +298,7 @@ export class ProjectViewsService implements ProjectViewsPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private definitions(snapshot: LogicalEntitySnapshot): PublishedDeclaration {
     const semantic: Result.Result<
@@ -331,7 +331,7 @@ export class ProjectViewsService implements ProjectViewsPort {
           kind: ViewKind.Device,
           content:
             /**
-             * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+             * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
              */
             (): Promise<TsViewEntity> =>
               this.ts.toTs(
@@ -352,7 +352,7 @@ export class ProjectViewsService implements ProjectViewsPort {
           kind: ViewKind.Reference,
           content:
             /**
-             * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+             * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
              */
             (): Promise<ReferenceViewEntity> =>
               Promise.resolve(
@@ -368,7 +368,7 @@ export class ProjectViewsService implements ProjectViewsPort {
         kind: ViewKind.Carrier,
         content:
           /**
-           * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+           * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
            */
           (): Promise<FormatEntity> => Promise.resolve(this.entities.carrierView(snapshot, entity)),
       })
@@ -377,7 +377,7 @@ export class ProjectViewsService implements ProjectViewsPort {
       kind: ViewKind.Reference,
       content:
         /**
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (): Promise<RepositoryViewEntity> =>
           Promise.resolve(
@@ -413,7 +413,7 @@ export class ProjectViewsService implements ProjectViewsPort {
     const declaration: PublishedDeclaration = await RuntimeObservation.measure(
       RuntimeStage.ViewDeclaration,
       /**
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (): Promise<PublishedDeclaration> => Promise.resolve(this.definitions(input.snapshot)),
     )
@@ -466,7 +466,7 @@ export class ProjectViewsService implements ProjectViewsPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static async createStaticReferences(
     entities: ProjectEntities,

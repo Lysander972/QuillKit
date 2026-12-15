@@ -26,14 +26,14 @@ QuillKit 让 AI 通过 TypeScript 编辑 BeScript 脚本，通过 TSX 调整 Can
 ### VS Code
 
 ```powershell
-code --install-extension .\_build\integration\toolkit.vsix --force
+code --install-extension .\_build\integration\quillkit.vsix --force
 code --list-extensions --show-versions | Select-String '^quillkit\.quillkit@'
 ```
 
 ### Cursor
 
 ```powershell
-cursor --install-extension .\_build\integration\toolkit.vsix --force
+cursor --install-extension .\_build\integration\quillkit.vsix --force
 cursor --list-extensions --show-versions | Select-String '^quillkit\.quillkit@'
 ```
 
@@ -43,7 +43,7 @@ cursor --list-extensions --show-versions | Select-String '^quillkit\.quillkit@'
 
 ```powershell
 & {
-    npm.cmd install --global .\_build\integration\toolkit-pi.tgz
+    npm.cmd install --global .\_build\integration\quillkit-pi.tgz
     if ($LASTEXITCODE -ne 0) { throw 'Pi 扩展安装失败' }
     $npmRoot = npm.cmd root --global
     if ($LASTEXITCODE -ne 0) { throw '无法定位 npm 全局目录' }

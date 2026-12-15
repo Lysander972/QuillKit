@@ -1,4 +1,4 @@
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { mkdir, readFile, stat, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -7,7 +7,7 @@ import { test, vi } from 'vitest'
 import { Option } from 'effect'
 import type { CanvasKit } from 'canvaskit-wasm'
 import pino from 'pino'
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import ts from 'typescript'
 
 import { Host } from '../../../src/toolkit/workspace/host/composition/Host.ts'
@@ -46,13 +46,13 @@ export class WorkspaceUpdatesTest {
         Buffer.from(mapGuid),
         Buffer.from([2, 118, 49]),
       ])
-      const repositoryRelativePath: string = 'temp/toolkit/bescript_reference/CodeRepo.ts'
-      const testRelativePath: string = 'temp/toolkit/tests/smoke.test.ts'
+      const repositoryRelativePath: string = 'temp/quillkit/bescript_reference/CodeRepo.ts'
+      const testRelativePath: string = 'temp/quillkit/tests/smoke.test.ts'
       const code: string = 'begincodeV2\nname:Library\nguid:' + guid + '\nlines:\nendcode'
       const binary: Buffer = Buffer.from([0xff, 0, 13, 10])
       try {
         await mkdir(join(workspace.fullPath, 'Arena.map_/1'), { recursive: true })
-        await mkdir(join(workspace.fullPath, 'temp/toolkit/tests'), { recursive: true })
+        await mkdir(join(workspace.fullPath, 'temp/quillkit/tests'), { recursive: true })
         await workspace.write('setting.json', '\uFEFFguid: watch\r\nname: 监听\r\nmainMap: ""')
         await workspace.write('Library.code', '\uFEFF' + code.replaceAll('\n', '\r\n') + '\r\n')
         await workspace.write('Arena.map_/1/device.json', '\uFEFF{}\r')

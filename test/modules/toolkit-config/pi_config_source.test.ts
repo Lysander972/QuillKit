@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import assert from 'node:assert/strict'
 import { Option } from 'effect'
 import { PiConfigSource } from '../../../src/toolkit/assets/remote/config/PiConfigSource.ts'
-import type { ToolkitConfig } from '../../../src/toolkit/assets/remote/config/ConfigSource.ts'
+import type { QuillKitConfig } from '../../../src/toolkit/assets/remote/config/ConfigSource.ts'
 
 /** @anchor config-pi-source-placeholder */
 export class PiConfigSourceTest {
@@ -19,9 +19,9 @@ export class PiConfigSourceTest {
         Option.some('1.5'),
         Option.some('65536'),
       ]) {
-        await expect((): Promise<ToolkitConfig> => new PiConfigSource(flag).read()).rejects.toThrow(
-          '0..65535',
-        )
+        await expect((): Promise<QuillKitConfig> =>
+          new PiConfigSource(flag).read(),
+        ).rejects.toThrow('0..65535')
       }
     })
   }

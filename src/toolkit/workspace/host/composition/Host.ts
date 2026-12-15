@@ -1,4 +1,4 @@
-import { Failure, ToolkitException } from '../../../foundation/failures/Failure.ts'
+import { Failure, QuillKitException } from '../../../foundation/failures/Failure.ts'
 import type { INestApplicationContext } from '@nestjs/common'
 import { Option } from 'effect'
 import type { Observable } from 'rxjs'
@@ -52,7 +52,6 @@ import type {
 } from '../../delivery/inspection/diagnostics/Diagnostics.ts'
 import type { TsCompilerDiagnostic } from '../../delivery/inspection/diagnostics/TsCompilerDiagnostics.ts'
 import {
-  type EditingRequest,
   type EditingPort,
   type EditingCandidate,
   type ViewTextEdit,
@@ -97,7 +96,7 @@ export class Host {
    * @anchor workspace-cold-start
    * @fallback 启动可不携带 SDK，依赖零件语义的请求由实体服务报告缺失输入。
    * @throws {Failure<string, object>} 打开工作区、启动资产或交付视图失败。
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public static async open(
     workspaceFullPath: string,
@@ -145,14 +144,14 @@ export class Host {
         timing,
         /**
          * @throws {import('../../../foundation/failures/Failure.ts').FailureGroup<"view-refresh">} 派生视图刷新失败。
-         * @throws {ToolkitException} 工作区失败。
+         * @throws {QuillKitException} 工作区失败。
          */
         (): Promise<void> =>
           RuntimeObservation.measure(
             RuntimeStage.ViewStartup,
             /**
              * @throws {import('../../../foundation/failures/Failure.ts').FailureGroup<"view-refresh">} 派生视图刷新失败。
-             * @throws {ToolkitException} 工作区失败。
+             * @throws {QuillKitException} 工作区失败。
              */
             (): Promise<void> =>
               host.workspace.updates.start(
@@ -172,7 +171,7 @@ export class Host {
       )
       return host
     } catch (cause: unknown) {
-      if (cause instanceof ToolkitException) {
+      if (cause instanceof QuillKitException) {
         hostLogger.error(
           { event: 'host-startup', viewMode, performance: timing.snapshot(), err: cause },
           'Host 打开失败',
@@ -186,29 +185,13 @@ export class Host {
   }
 
   /**
-   * @anchor host-view-access
-   * @throws {Failure<string, object>} Host 已关闭、零件身份无效或视图不是零件 TS。
-   */
-  // jscpd:ignore-start — TS 和 Canvas 是独立公开方法；工作区调度统一由 execute 提供。
-  public readTs(deviceId: string): Promise<ReturnType<ProjectViewsPort['readTs']>> {
-    return this.execute(
-      /**
-       * @throws {Failure<string, object>} 零件身份无效或视图不是零件 TS。
-       */
-      (workspace: WorkspaceModule): ReturnType<ProjectViewsPort['readTs']> =>
-        workspace.views.readTs(deviceId),
-    )
-  }
-  // jscpd:ignore-end
-
-  /**
    * @anchor host-preview-display
    * @throws {Failure<string, object>} Host 已关闭或 Canvas 身份无效。
    */
   public canvasId(canvasRelativePath: string): Promise<string> {
     return this.execute(
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): string => workspace.entities.canvasId(canvasRelativePath),
     )
@@ -245,7 +228,7 @@ export class Host {
         RuntimeObservation.measure(
           RuntimeStage.ViewRead,
           /**
-           * @throws {ToolkitException} 工作区失败。
+           * @throws {QuillKitException} 工作区失败。
            */
           (): Promise<ReturnType<ProjectViewsPort['read']>> =>
             workspace.updates.readView(viewRelativePath),
@@ -290,7 +273,7 @@ export class Host {
       signal,
       operation,
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): readonly string[] => workspace.entities.gameTestSources(),
       (paths: readonly string[]): InvocationDetails => Host.querySummary([], paths, paths.length),
@@ -303,7 +286,7 @@ export class Host {
   public managesSource(relativePath: string): Promise<boolean> {
     return this.execute(
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): boolean => workspace.entities.managedSource(relativePath),
     )
@@ -342,12 +325,12 @@ export class Host {
   ): Promise<boolean> {
     return this.execute(
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule, current: AbortSignal): Promise<boolean> =>
         workspace.updates.patchGameTestSource(
           /**
-           * @throws {ToolkitException} 工作区失败。
+           * @throws {QuillKitException} 工作区失败。
            */
           (): Promise<boolean> => {
             current.throwIfAborted()
@@ -482,12 +465,12 @@ export class Host {
     return this.execute(
       /**
        * @throws {Failure<string, object>} 编辑提交失败。
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule, current: AbortSignal): Promise<WorkspaceEditResult> =>
         workspace.updates.commitEdit(
           /**
-           * @throws {ToolkitException} 工作区失败。
+           * @throws {QuillKitException} 工作区失败。
            */
           (): Promise<EditingCandidate> => prepare(workspace.editing),
           Option.some(current),
@@ -508,7 +491,7 @@ export class Host {
   public readWorkspaceStatus(signal: AbortSignal = this.lifetime.signal): Promise<WorkspaceStatus> {
     return this.execute(
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): WorkspaceStatus => workspace.status(),
       Option.some(signal),
@@ -554,7 +537,7 @@ export class Host {
   ): Promise<ReturnType<LanguageQueriesPort['document']>> {
     return this.execute(
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): ReturnType<LanguageQueriesPort['document']> =>
         workspace.language.document(documentRelativePath, text, textVersion),
@@ -574,7 +557,7 @@ export class Host {
       signal,
       operation,
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): ReturnType<LanguageQueriesPort['graph']> =>
         workspace.language.graph(request),
@@ -613,7 +596,7 @@ export class Host {
       signal,
       operation,
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule, request: AbortSignal): Promise<WorkspaceLintResult> =>
         Host.waitFor(workspace.updates.readDiagnostics(), request),
@@ -658,7 +641,7 @@ export class Host {
       signal,
       operation,
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): ReturnType<ProjectEntities['find']> =>
         workspace.entities.find(request),
@@ -683,7 +666,7 @@ export class Host {
       signal,
       operation,
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): ReturnType<ProjectEntities['outline']> =>
         workspace.entities.outline(deviceRelativePath),
@@ -702,25 +685,10 @@ export class Host {
   ): Promise<ReturnType<DiagnosticsPort['inspect']>> {
     return this.execute(
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (workspace: WorkspaceModule): ReturnType<DiagnosticsPort['inspect']> =>
         workspace.diagnostics.inspect(request),
-      Option.some(signal),
-    )
-  }
-
-  /**
-   * @anchor host-editing-dispatch
-   * @throws {Failure<string, object>} Host 已关闭或视图编辑请求未知。
-   */
-  public replace(request: EditingRequest, signal: AbortSignal): Promise<EditingCandidate> {
-    return this.execute(
-      /**
-       * @throws {Failure<"editing", {}>} 未知视图编辑请求。
-       * @throws {ToolkitException} 工作区失败。
-       */
-      (workspace: WorkspaceModule): Promise<EditingCandidate> => workspace.editing.replace(request),
       Option.some(signal),
     )
   }
@@ -942,12 +910,12 @@ export class Host {
           request,
           /**
            * @throws {Failure<string, object>} 导入目标路径或素材无效。
-           * @throws {ToolkitException} 工作区失败。
+           * @throws {QuillKitException} 工作区失败。
            */
           (input: Parameters<EditingPort['importAsset']>[0]): Promise<WorkspaceEditResult> =>
             workspace.updates.commitEdit(
               /**
-               * @throws {ToolkitException} 工作区失败。
+               * @throws {QuillKitException} 工作区失败。
                */
               (): Promise<EditingCandidate> => workspace.editing.importAsset(input),
               Option.none(),
@@ -985,39 +953,6 @@ export class Host {
     } finally {
       signal.removeEventListener('abort', abort)
     }
-  }
-
-  /**
-   * @anchor host-editing-dispatch
-   * @throws {Failure<string, object>} Host 已关闭或改名目标无效。
-   */
-  // jscpd:ignore-start — 重命名返回待提交候选，预览打开返回展示订阅，生命周期统一由 execute 管理。
-  public prepareRefactor(
-    request: Parameters<EditingPort['rename']>[0],
-    signal: AbortSignal,
-  ): Promise<EditingCandidate> {
-    return this.execute(
-      /**
-       * @throws {Failure<string, object>} 改名目标或变更计划无效。
-       */
-      (workspace: WorkspaceModule): Promise<EditingCandidate> => workspace.editing.rename(request),
-      Option.some(signal),
-    )
-  }
-
-  // jscpd:ignore-end
-
-  /**
-   * @anchor host-editing-dispatch
-   * @throws {Failure<string, object>} Host 已关闭或提交失败。
-   */
-  public commit(candidate: EditingCandidate, signal: AbortSignal): Promise<WorkspaceEditResult> {
-    return this.applyEdit(
-      signal,
-      Option.none(),
-      (_editing: WorkspaceModule['editing']): Promise<EditingCandidate> =>
-        Promise.resolve(candidate),
-    )
   }
 
   /** @anchor host-lifecycle */

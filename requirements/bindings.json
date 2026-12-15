@@ -1808,12 +1808,12 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "src/frontend/plugin/FrontendProcess.ts",
-            "selector": "FrontendProcess"
+            "relativePath": "src/frontend/plugin/FrontendContainer.ts",
+            "selector": "FrontendContainer"
           },
           {
             "kind": "typescript",
-            "relativePath": "src/frontend/plugin/FrontendProcess.ts",
+            "relativePath": "src/frontend/plugin/FrontendContainer.ts",
             "selector": "FrontendComponent"
           },
           {
@@ -4810,7 +4810,7 @@
           {
             "kind": "typescript",
             "relativePath": "src/toolkit/assets/remote/config/ConfigSource.ts",
-            "selector": "ToolkitConfig"
+            "selector": "QuillKitConfig"
           },
           {
             "kind": "typescript",
@@ -6953,13 +6953,13 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "src/frontend/plugin/FrontendProcess.ts",
+            "relativePath": "src/frontend/plugin/FrontendContainer.ts",
             "selector": "FrontendComponent/readWorkspaceStatus"
           },
           {
             "kind": "typescript",
             "relativePath": "test/modules/vscode-frontend/container.test.ts",
-            "selector": "FrontendProcessTest"
+            "selector": "FrontendContainerTest"
           },
           {
             "kind": "architecture",

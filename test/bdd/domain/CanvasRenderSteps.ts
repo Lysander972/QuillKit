@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import type { CanvasKit, Image, ImageInfo } from 'canvaskit-wasm'
 import { Array as EffectArray, Option } from 'effect'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { CanvasRenderer } from '../../../src/toolkit/canvas/render/CanvasRenderer.ts'
 import type {
   CanvasFont,

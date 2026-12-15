@@ -92,7 +92,7 @@ export class TestFileIsolation {
       'fs/promises': native,
       'node:fs/promises': native,
       'write-file-atomic': { [CALL]: [0], sync: { [CALL]: [0] } },
-      '@toolkit/host': { Host: { open: { [CALL]: [0] } } },
+      '@quillkit/host': { Host: { open: { [CALL]: [0] } } },
       ...Object.fromEntries(TestFileIsolation.projectCalls(context)),
     }
     const tracker: ReferenceTracker = new ReferenceTracker(

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import type { Dirent } from 'node:fs'
 import { mkdir, readdir, readFile, stat } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import { Option } from 'effect'
 import pino from 'pino'
 import ts from 'typescript'
@@ -148,7 +148,7 @@ export class LegacyViewArtifactsTest {
           }),
         )
         try {
-          const toolkitFullPath: string = join(workspace.fullPath, 'temp/toolkit')
+          const toolkitFullPath: string = join(workspace.fullPath, 'temp/quillkit')
           const actual: Set<string> = new Set(
             (await readdir(toolkitFullPath, { recursive: true, withFileTypes: true })).map(
               (entry: Dirent): string =>
@@ -272,7 +272,7 @@ export class LegacyViewArtifactsTest {
             [
               [
                 'TS2454',
-                'temp/toolkit/' + LegacyViewArtifactsTest.deviceRelativePath,
+                'temp/quillkit/' + LegacyViewArtifactsTest.deviceRelativePath,
                 "Variable 'branchValue' is used before being assigned.",
               ],
             ],
@@ -297,11 +297,11 @@ export class LegacyViewArtifactsTest {
         const texture: Buffer = await readFile('res/preview/canvas-demo.png')
         await workspace.write('background.png', texture)
         await workspace.write('background.png.guid', '0529a38c5b04477e84e4d1e4d9251e2d')
-        await mkdir(join(workspace.fullPath, 'temp/toolkit/views'), { recursive: true })
-        await mkdir(join(workspace.fullPath, 'temp/toolkit/canvas_render'), { recursive: true })
-        await workspace.write('temp/toolkit/stale.txt', 'stale')
-        await workspace.write('temp/toolkit/views/stale.js', 'window.STALE = true;')
-        await workspace.write('temp/toolkit/canvas_render/stale.js', 'window.STALE = true;')
+        await mkdir(join(workspace.fullPath, 'temp/quillkit/views'), { recursive: true })
+        await mkdir(join(workspace.fullPath, 'temp/quillkit/canvas_render'), { recursive: true })
+        await workspace.write('temp/quillkit/stale.txt', 'stale')
+        await workspace.write('temp/quillkit/views/stale.js', 'window.STALE = true;')
+        await workspace.write('temp/quillkit/canvas_render/stale.js', 'window.STALE = true;')
         const host: Host = await Host.open(
           workspace.fullPath,
           ViewMode.Files,
@@ -314,15 +314,15 @@ export class LegacyViewArtifactsTest {
           }),
         )
         try {
-          const viewsFullPath: string = join(workspace.fullPath, 'temp/toolkit/views')
+          const viewsFullPath: string = join(workspace.fullPath, 'temp/quillkit/views')
           const canvasArtifacts: readonly string[] = (await readdir(viewsFullPath)).sort()
-          await assert.rejects(stat(join(workspace.fullPath, 'temp/toolkit/stale.txt')), {
+          await assert.rejects(stat(join(workspace.fullPath, 'temp/quillkit/stale.txt')), {
             code: 'ENOENT',
           })
-          await assert.rejects(stat(join(workspace.fullPath, 'temp/toolkit/views/stale.js')), {
+          await assert.rejects(stat(join(workspace.fullPath, 'temp/quillkit/views/stale.js')), {
             code: 'ENOENT',
           })
-          await assert.rejects(stat(join(workspace.fullPath, 'temp/toolkit/canvas_render')), {
+          await assert.rejects(stat(join(workspace.fullPath, 'temp/quillkit/canvas_render')), {
             code: 'ENOENT',
           })
           const htmlFullPath: string = join(viewsFullPath, 'panel.tsx')
@@ -340,7 +340,7 @@ export class LegacyViewArtifactsTest {
           assert.ok(
             (await readFile(join(viewsFullPath, '../bescript_reference/canvas.ts'))).length > 0,
           )
-          const configFullPath: string = join(workspace.fullPath, 'temp/toolkit/tsconfig.json')
+          const configFullPath: string = join(workspace.fullPath, 'temp/quillkit/tsconfig.json')
           const parsed: ts.ParsedCommandLine = Option.getOrThrow(
             Option.fromUndefinedOr(
               ts.getParsedCommandLineOfConfigFile(
@@ -394,7 +394,7 @@ export class LegacyViewArtifactsTest {
           )
           assert.equal(
             source.getSourceFile().fileName,
-            join(workspace.fullPath, 'temp/toolkit/bescript_reference/canvas.ts').replaceAll(
+            join(workspace.fullPath, 'temp/quillkit/bescript_reference/canvas.ts').replaceAll(
               '\\',
               '/',
             ),
@@ -408,7 +408,7 @@ export class LegacyViewArtifactsTest {
                   item.name === 'TextAnchor' && (item.flags & ts.SymbolFlags.Enum) !== 0,
               ),
           )
-          const rogueRelativePath: string = 'temp/toolkit/views/rogue.js'
+          const rogueRelativePath: string = 'temp/quillkit/views/rogue.js'
           await workspace.write(rogueRelativePath, 'window.ROGUE = true;')
           await vi.waitFor(
             async (): Promise<void> => {

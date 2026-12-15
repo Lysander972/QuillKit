@@ -20,7 +20,7 @@ interface ExtensionViewContainers {
   readonly activitybar: readonly ExtensionView[]
 }
 interface ExtensionViews {
-  readonly 'toolkit-sidebar': readonly ExtensionView[]
+  readonly 'quillkit-sidebar': readonly ExtensionView[]
 }
 interface ExtensionContributions {
   readonly viewsContainers: ExtensionViewContainers
@@ -70,7 +70,7 @@ export class ExtensionPackage {
     contributes: z.looseObject({
       viewsContainers: z.object({ activitybar: ExtensionPackage.views }),
       views: z.object({
-        'toolkit-sidebar': ExtensionPackage.views,
+        'quillkit-sidebar': ExtensionPackage.views,
       }),
       languages: z.array(z.looseObject({ configuration: z.string() })),
       grammars: z.array(z.looseObject({ path: z.string() })),
@@ -87,7 +87,7 @@ export class ExtensionPackage {
    * @throws {Failure<"canvas-renderer-reference", { className: string; method: string; }>} 缺少渲染类或方法。
    * @throws {Failure<"conversion-basis", {}>} 平台名称映射重复。
    * @throws {Failure<"compression-table", {}>} 压缩表无效。
-   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} 扩展装配失败。
+   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} 扩展装配失败。
    */
   public static async build(
     repositoryFullPath: string,
@@ -133,14 +133,14 @@ export class ExtensionPackage {
         ...view,
         icon: installPath(view.icon),
       })
-      const { 'toolkit-sidebar': sidebarViews }: ExtensionViews = manifest.contributes.views
+      const { 'quillkit-sidebar': sidebarViews }: ExtensionViews = manifest.contributes.views
       const contributes: typeof manifest.contributes = {
         ...manifest.contributes,
         viewsContainers: {
           activitybar: manifest.contributes.viewsContainers.activitybar.map(installView),
         },
         views: {
-          'toolkit-sidebar': sidebarViews.map(installView),
+          'quillkit-sidebar': sidebarViews.map(installView),
         },
         languages: manifest.contributes.languages.map(
           (language: (typeof manifest.contributes.languages)[number]): typeof language => ({

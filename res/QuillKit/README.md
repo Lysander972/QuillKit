@@ -4,7 +4,7 @@
 
 ## VS Code 和 Cursor
 
-1. 在扩展视图中选择「从 VSIX 安装」，选择 `toolkit.vsix`。在 IDE 中打开 **CreatAI 游戏工程（插件通过 `setting.json` 进行定位和识别）**。
+1. 在扩展视图中选择「从 VSIX 安装」，选择 `quillkit.vsix`。在 IDE 中打开 **CreatAI 游戏工程（插件通过 `setting.json` 进行定位和识别）**。
 2. 打开 **QuillKit** 侧栏。工作区卡配置工程指引和 Git 文件；Claude Code、Codex 或 Cursor 卡安装用户级 `quillkit` Skill，并登记同名 HTTP MCP 服务。
 3. 在对应的 Agent 会话里尝试：
 

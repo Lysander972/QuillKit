@@ -174,8 +174,8 @@ export class ScriptBatchSteps {
         const outputs: readonly [string, string][] = z
           .array(z.tuple([z.string(), z.string()]))
           .parse(declaration.rows())
-        const modifiedRelativePath: string = 'temp/toolkit/bescript_reference/custom-logic.d.ts'
-        const obsoleteRelativePath: string = 'temp/toolkit/views/obsolete'
+        const modifiedRelativePath: string = 'temp/quillkit/bescript_reference/custom-logic.d.ts'
+        const obsoleteRelativePath: string = 'temp/quillkit/views/obsolete'
         const sourceRelativePath: string = 'source.code'
         const original: Uint8Array = FileText.encode('工程源文件')
         const observation: ViewDeliveryWorld = await ScriptBatchSteps.inProject(

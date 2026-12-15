@@ -65,7 +65,7 @@ export class EntityOperations {
 
   /**
    * @anchor logical-entity-operations
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 实体操作准备失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 实体操作准备失败。
    */
   public static prepare(
     files: EntitySourceFiles,
@@ -77,7 +77,7 @@ export class EntityOperations {
     const declarations: readonly EntityOperationScope[] = operations.map(
       /**
        * @anchor logical-entity-operations
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 操作对象非法或实体禁止独立删除。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 操作对象非法或实体禁止独立删除。
        */
       (operation: LogicalEntityOperation): EntityOperationScope => snapshot.scope(operation),
     )
@@ -127,7 +127,7 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", {}>} 已分析的候选不可修改。
    * @throws {Failure<string, object>} 工程相对路径或文本格式无效。
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private apply(operation: LogicalEntityOperation, subject: LogicalEntity): void {
     if (operation instanceof CreateContainer) this.createContainer(operation, subject)
@@ -157,7 +157,7 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", {}>} 已分析的候选不可修改。
    * @throws {Failure<string, object>} 工程相对路径或文本格式无效。
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private updateCarrier(operation: UpdateCarrierStructure, carrier: LogicalCarrier): void {
     const output: UpdateCarrierStructure['output'] = operation.output
@@ -552,7 +552,7 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", {}>} 已分析的候选不可修改。
    * @throws {Failure<string, object>} 工程相对路径或文本格式无效。
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private remove(subject: LogicalEntity): void {
     if (subject instanceof LogicalCarrier) {
@@ -586,7 +586,7 @@ export class EntityOperations {
 
   /**
    * @anchor logical-entity-operations
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 入口地图仍在使用或机械仍被零件引用。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 入口地图仍在使用或机械仍被零件引用。
    */
   private assertCarrierUnreferenced(carrier: LogicalCarrier): void {
     const root: LogicalRoot = this.snapshot.entity(LogicalEntityKind.Root).require(LogicalRoot)

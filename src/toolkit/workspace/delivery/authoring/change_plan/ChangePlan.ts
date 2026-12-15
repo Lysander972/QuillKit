@@ -162,7 +162,7 @@ export class ChangePlan {
    * @anchor change-plan-contract
    * @throws {Failure<string, object>} 变更主体、引用或路径无效。
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 图片 GUID 指向多个实体。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static plan(input: ChangePlanInput): ChangePlanResult {
     if (input.request instanceof DeviceChangePlanRequest)
@@ -229,7 +229,7 @@ export class ChangePlan {
 
   /**
    * @throws {Failure<string, object>} 改名主体、绑定或脚本无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static rename(
     { snapshot, analysis }: ChangePlanInput,
@@ -295,7 +295,7 @@ export class ChangePlan {
 
   /**
    * @throws {Failure<string, object>} 脚本身份或正文来源无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static script(
     input: ChangePlanInput,
@@ -343,7 +343,7 @@ export class ChangePlan {
   /**
    * @throws {Failure<string, object>} 工作区重构目标、引用或路径无效。
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 图片 GUID 指向多个实体。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static workspace(
     { snapshot, analysis }: ChangePlanInput,
@@ -384,7 +384,7 @@ export class ChangePlan {
       .filter((entity: LogicalEntity): boolean => entity instanceof LogicalScriptGroup)
       .map(
         /**
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (entity: LogicalEntity): LogicalScriptGroup => entity.require(LogicalScriptGroup),
       )
@@ -465,7 +465,7 @@ export class ChangePlan {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static repositoryScript(snapshot: LogicalEntitySnapshot, guid: string): LogicalEntity {
     return Option.getOrThrowWith(
@@ -511,7 +511,7 @@ export class ChangePlan {
   /**
    * @throws {Failure<string, object>} Canvas 目标路径或目录无效。
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 图片 GUID 指向多个实体。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static createCanvas(
     snapshot: LogicalEntitySnapshot,
@@ -548,7 +548,7 @@ export class ChangePlan {
 
   /**
    * @throws {Failure<"change-plan", { scriptName: string; }>} 零件脚本不存在。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static removeDeviceScript(
     analysis: CallGraph,
@@ -586,7 +586,7 @@ export class ChangePlan {
 
   /**
    * @throws {Failure<"change-plan", { scriptName: string; }>} 脚本不存在或已绑定仓库。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static exportRepository(
     snapshot: LogicalEntitySnapshot,
@@ -651,7 +651,7 @@ export class ChangePlan {
 
   /**
    * @throws {Failure<"change-plan", {}>} 大纲必须完整、唯一地列出原有成员。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static reorder(input: ChangePlanInput, request: ReorderDeviceRequest): ChangePlanResult {
     const device: LogicalDevice = input.snapshot.entity(request.subjectId).require(LogicalDevice)
@@ -662,7 +662,7 @@ export class ChangePlan {
       )
       .map(
         /**
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (entity: LogicalEntity): LogicalScriptGroup => entity.require(LogicalScriptGroup),
       )
@@ -737,7 +737,7 @@ export class ChangePlan {
    * @anchor change-plan-contract
    * @throws {Failure<"change-plan", { entityId: string; updatedEntityId: string; }>} Canvas 身份不一致。
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 图片 GUID 指向多个实体。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static canvas(
     snapshot: LogicalEntitySnapshot,
@@ -778,7 +778,7 @@ export class ChangePlan {
   /**
    * @throws {Failure<"change-plan", { guid: string; }>} 同一图片的九宫格修改互相冲突。
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 图片 GUID 指向多个实体。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static imageSlices(
     snapshot: LogicalEntitySnapshot,
@@ -841,7 +841,7 @@ export class ChangePlan {
   /**
    * @throws {Failure<"change-plan", { entityId: string; updatedEntityId: string; }>} 零件身份不一致。
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 图片 GUID 指向多个实体。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static device(
     input: ChangePlanInput,
@@ -908,7 +908,7 @@ export class ChangePlan {
       }).entries
       const bindings: readonly LogicalScriptEntry[] = entries.map(
         /**
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (entry: ScriptEntry): LogicalScriptEntry => {
           const relativePath: Option.Option<string> =

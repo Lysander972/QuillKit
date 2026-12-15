@@ -1,8 +1,8 @@
 import * as vscode from 'vscode'
 import { randomUUID } from 'node:crypto'
 import { Option } from 'effect'
-import type { Host } from '@toolkit/host'
-import type { CanvasPreviewDisplay, CanvasPreviewSnapshot } from '@toolkit/host/displays'
+import type { Host } from '@quillkit/host'
+import type { CanvasPreviewDisplay, CanvasPreviewSnapshot } from '@quillkit/host/displays'
 import type { VsCodeHost } from './VsCodeHost.ts'
 import { FrontendWebview } from './FrontendWebview.ts'
 
@@ -41,7 +41,7 @@ export class CanvasPreviewProvider {
       }),
       resolveCustomEditor: preview.resolveCustomEditor.bind(preview),
     }
-    return vscode.window.registerCustomEditorProvider('toolkit.canvasPreview', editor)
+    return vscode.window.registerCustomEditorProvider('quillkit.canvasPreview', editor)
   }
 
   /** @anchor vscode-canvas-display-boundary */
@@ -134,8 +134,8 @@ export class CanvasPreviewProvider {
     if (token.isCancellationRequested) controller.abort()
     try {
       const session: VsCodeHost = await this.session()
-      const { CanvasPreviewInputs }: typeof import('@toolkit/host/preview-inputs') =
-        await import('@toolkit/host/preview-inputs')
+      const { CanvasPreviewInputs }: typeof import('@quillkit/host/preview-inputs') =
+        await import('@quillkit/host/preview-inputs')
       controller.signal.throwIfAborted()
       if (document.uri.scheme === 'git') {
         const bytes: Uint8Array = await vscode.workspace.fs.readFile(document.uri)

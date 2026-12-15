@@ -1,7 +1,7 @@
 import { DOMImplementation, XMLSerializer } from '@xmldom/xmldom'
 import type { Document, Element } from '@xmldom/xmldom'
 import { Option } from 'effect'
-import { CanvasEnums } from '@toolkit/host/canvas/enums'
+import { CanvasEnums } from '@quillkit/host/canvas/enums'
 import { FloatText } from '../../../src/toolkit/canvas/FloatText.ts'
 import {
   BoolVar,
@@ -11,8 +11,8 @@ import {
   LongVar,
   StringVar,
   Vector3Var,
-} from '@toolkit/host/canvas/model'
-import type { CanvasDocument, CanvasNode, Var } from '@toolkit/host/canvas/model'
+} from '@quillkit/host/canvas/model'
+import type { CanvasDocument, CanvasNode, Var } from '@quillkit/host/canvas/model'
 import { Failure } from '../../../src/toolkit/foundation/failures/Failure.ts'
 import type { CanvasViewport } from '../../../src/toolkit/canvas/render/RenderContracts.ts'
 

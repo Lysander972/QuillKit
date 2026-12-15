@@ -1,12 +1,12 @@
-import { Host } from '@toolkit/host'
-import { StartupPhase, type StartupReport } from '@toolkit/host/startup'
-import type { AssetProvider } from '@toolkit/host/generation-contracts'
-import { HostResources } from '@toolkit/host/resources'
-import { FrontendProcess, FrontendComponent } from './FrontendProcess.ts'
-import { HttpMcp } from '@toolkit/mcp/http'
+import { Host } from '@quillkit/host'
+import { StartupPhase, type StartupReport } from '@quillkit/host/startup'
+import type { AssetProvider } from '@quillkit/host/generation-contracts'
+import { HostResources } from '@quillkit/host/resources'
+import { FrontendContainer, FrontendComponent } from './FrontendContainer.ts'
+import { HttpMcp } from '@quillkit/mcp/http'
 import { Option } from 'effect'
 import type { Logger } from 'pino'
-import { ViewMode } from '@toolkit/host/views'
+import { ViewMode } from '@quillkit/host/views'
 import { WorkspacePathBoundary } from '../host/workspacePath.ts'
 
 /** @anchor vscode-host-bootstrap */
@@ -16,7 +16,7 @@ export class VsCodeHost {
   public constructor(
     public readonly paths: WorkspacePathBoundary,
     public readonly host: Host,
-    private readonly frontend: FrontendProcess,
+    private readonly frontend: FrontendContainer,
     public readonly component: FrontendComponent,
     public readonly mcp: HttpMcp,
     public readonly endpoint: URL,
@@ -53,7 +53,7 @@ export class VsCodeHostStartup {
    * @anchor vscode-host-bootstrap
    * @anchor backend-log-injection
    * @anchor deployment-lifecycle-contract
-   * @throws {import('@toolkit/host/failures').ToolkitException} 工作区、资源或 MCP 服务打开失败。
+   * @throws {import('@quillkit/host/failures').QuillKitException} 工作区、资源或 MCP 服务打开失败。
    */
   public static async open(
     workspaceFullPath: string,
@@ -70,7 +70,7 @@ export class VsCodeHostStartup {
       fontFullPath,
       wasmFullPath: Option.none(),
     })
-    const frontend: FrontendProcess = new FrontendProcess()
+    const frontend: FrontendContainer = new FrontendContainer()
     let opened: boolean = false
     try {
       const host: Host = await Host.open(

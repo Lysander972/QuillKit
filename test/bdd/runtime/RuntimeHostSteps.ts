@@ -1,11 +1,17 @@
+import { RuntimePerformance } from '../../../src/toolkit/workspace/compute/performance/RuntimePerformance.ts'
+import {
+  WorkspaceModule,
+  WorkspaceService,
+} from '../../../src/toolkit/workspace/host/composition/WorkspaceServices.ts'
+import { WorkspaceCompute } from '../../../src/toolkit/workspace/compute/WorkspaceCompute.ts'
 import { availableParallelism } from 'node:os'
 import assert from 'node:assert/strict'
 import { mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout } from 'node:timers/promises'
 
-import { CanvasConverter } from '@toolkit/host/canvas'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasConverter } from '@quillkit/host/canvas'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import type { CanvasKit, Image } from 'canvaskit-wasm'
 import { Option } from 'effect'
 import pino from 'pino'
@@ -94,7 +100,7 @@ export class RuntimeHostSteps {
           'README',
           'temp/unmanaged.txt',
           'demo.mech_/1/device.json',
-          'temp/toolkit/tests/user.ts',
+          'temp/quillkit/tests/user.ts',
         ]
         this.originalGuid = 'b'.repeat(32)
         const redundant: readonly string[] = [
@@ -103,13 +109,13 @@ export class RuntimeHostSteps {
           'README.guid',
           'temp/unmanaged.txt.guid',
           'demo.mech_/1/device.json.guid',
-          'temp/toolkit/tests/user.ts.guid',
+          'temp/quillkit/tests/user.ts.guid',
         ]
         await writeFile(
           join(workspace.path, 'setting.json'),
           '{"guid":"maintenance","name":"GUID 自愈","mainMap":""}',
         )
-        for (const relativePath of ['demo.mech_/1', 'temp/toolkit/tests'])
+        for (const relativePath of ['demo.mech_/1', 'temp/quillkit/tests'])
           await mkdir(join(workspace.path, relativePath), { recursive: true })
         for (const relativePath of paths)
           await writeFile(join(workspace.path, relativePath), '正文\n')
@@ -256,30 +262,51 @@ export class RuntimeHostSteps {
         await using workspace: Awaited<ReturnType<typeof RuntimeWorkspace.create>> =
           await RuntimeHostSteps.workspace(original)
         const canvasFullPath: string = join(workspace.path, RuntimeHostSteps.canvasRelativePath)
-        const host: Host = await RuntimeHostSteps.openWithCanvas(
-          workspace.path,
-          await CanvasPreviewBackend.initialize(),
-        )
+        const backend: CanvasKit = await CanvasPreviewBackend.initialize()
+        const application: Awaited<ReturnType<typeof WorkspaceService.open>> =
+          await WorkspaceService.open({
+            initialTree: Option.none(),
+            workspaceFullPath: workspace.path,
+            mode: ViewMode.Memory,
+            logger: pino({ enabled: false }),
+            sdk: Option.none(),
+            canvasPublish: Option.some({
+              backend: (): Promise<CanvasKit> => Promise.resolve(backend),
+              fonts: [],
+            }),
+            computeWorker: WorkspaceCompute.entry,
+            timing: new RuntimePerformance(),
+          })
+        const service: WorkspaceModule = application.get(WorkspaceModule)
         try {
           const signal: AbortSignal = new AbortController().signal
-          const view: Awaited<ReturnType<Host['readCanvas']>> = await host.readCanvas(
+          await service.updates.start(Option.none())
+          const view: ReturnType<WorkspaceModule['views']['readCanvas']> = service.views.readCanvas(
             RuntimeHostSteps.canvasGuid,
           )
           this.bytesBefore = await readFile(canvasFullPath)
-          const candidate: EditingCandidate = await host.replace(
+          const candidate: EditingCandidate = await service.editing.replace(
             new ReplaceCanvasViewRequest(view, RuntimeHostSteps.canvasText(updated)),
-            signal,
           )
           this.bytesAfterPrepare = await readFile(canvasFullPath)
           await assert.rejects(
-            (): ReturnType<Host['commit']> => host.commit({ ...candidate }, signal),
+            (): ReturnType<typeof service.updates.commitEdit> =>
+              service.updates.commitEdit(
+                (): Promise<EditingCandidate> => Promise.resolve({ ...candidate }),
+                Option.some(signal),
+              ),
             { message: '候选不属于当前工作区编辑服务' },
           )
           this.bytesAfterRejections = await readFile(canvasFullPath)
-          this.written = (await host.commit(candidate, signal)).written
+          this.written = (
+            await service.updates.commitEdit(
+              (): Promise<EditingCandidate> => Promise.resolve(candidate),
+              Option.some(signal),
+            )
+          ).written
           this.bytesAfterCommit = await readFile(canvasFullPath)
         } finally {
-          await host.close()
+          await application.close()
         }
       },
     )

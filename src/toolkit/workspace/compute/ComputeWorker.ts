@@ -8,7 +8,7 @@ import { CanvasConverter } from '../../canvas/CanvasConverter.ts'
 import { ImageSlice, type ImageSliceReference } from '../../canvas/ImageSlice.ts'
 import type { CanvasDocument } from '../../canvas/CanvasValues.ts'
 import { CanvasInlineFormat } from '../../canvas/CanvasText.ts'
-import { Failure, ToolkitException } from '../../foundation/failures/Failure.ts'
+import { Failure, QuillKitException } from '../../foundation/failures/Failure.ts'
 import type { TsTextEdit, TsViewOutput } from '../../script/language/format/ts_text/TsViewText.ts'
 import { TsViewDiff } from '../../script/language/format/ts_text/TsViewDiff.ts'
 import { CanvasPreviewBackend } from './CanvasPreviewBackend.ts'
@@ -62,7 +62,7 @@ class ComputeWorker {
   // jscpd:ignore-end
 
   /**
-   * @throws {ToolkitException} Canvas 首帧渲染失败。
+   * @throws {QuillKitException} Canvas 首帧渲染失败。
    */
   private static async renderFirstFrame(
     this: void,
@@ -104,7 +104,7 @@ class ComputeWorker {
   // jscpd:ignore-end
 
   /**
-   * @throws {ToolkitException} Canvas 转换失败。
+   * @throws {QuillKitException} Canvas 转换失败。
    */
   private static async convertCanvas(
     this: void,
@@ -135,7 +135,7 @@ class ComputeWorker {
     return ComputeWorker.run(
       request,
       /**
-       * @throws {ToolkitException} 文本差异计算失败。
+       * @throws {QuillKitException} 文本差异计算失败。
        */
       ({ original, updated }: TsDiffInput): Promise<readonly TsTextEdit[]> =>
         Promise.resolve(TsViewDiff.replace(original, updated)),
@@ -160,7 +160,7 @@ class ComputeWorker {
 
   /**
    * @external-input-exempt 跨线程打印消息进入 schema 前只有 wire 数据。
-   * @throws {ToolkitException} 视图打印失败。
+   * @throws {QuillKitException} 视图打印失败。
    */
   private static async print(this: void, payload: string): Promise<TsPrintResult> {
     const { TsViewPrinter }: typeof import('../../script/language/format/ts_text/TsViewText.ts') =
@@ -256,7 +256,7 @@ class ComputeWorker {
 
   /**
    * @external-input-exempt 工作区发送的视图与转换依据经统一 Option wire 解码。
-   * @throws {ToolkitException} 视图修订失败。
+   * @throws {QuillKitException} 视图修订失败。
    */
   private static async revise(this: void, payload: TsRevisionMessage): Promise<string> {
     const { TsViewText }: typeof import('../../script/language/format/ts_text/TsViewText.ts') =
@@ -301,7 +301,7 @@ class ComputeWorker {
     return JSON.stringify({ context, imageSliceEdits })
   }
 
-  private static computeFailure(this: void, cause: ToolkitException): ComputeFailure {
+  private static computeFailure(this: void, cause: QuillKitException): ComputeFailure {
     return cause instanceof Failure
       ? ComputePayload.failure.parse(cause)
       : { code: cause.name, message: cause.message, details: {} }
@@ -325,7 +325,7 @@ class ComputeWorker {
         runMs: performance.now() - started,
       }
     } catch (cause: unknown) {
-      if (cause instanceof ToolkitException) {
+      if (cause instanceof QuillKitException) {
         return {
           result: Result.fail(ComputeWorker.computeFailure(cause)),
           queueMs: started - request.submittedAt,

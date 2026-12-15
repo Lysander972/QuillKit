@@ -59,7 +59,7 @@ export class ConstantMapping {
    * @anchor bescript-ts-constants
    * @throws {Failure<"constant-mapping", {}>} 常量映射不能接收变量或类型不一致。
    * @throws {Failure<"ts-syntax", {}>} 不支持的调用属主或成员表达式。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 常量还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 常量还原失败。
    */
   public fromTs(
     expression: TsViewExpression,

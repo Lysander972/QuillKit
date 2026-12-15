@@ -1,8 +1,8 @@
 # 视图目录与路径
 
-工程根目录是 `setting.json` 所在目录。VS Code 中的 Host 将可编辑的派生视图交付到磁盘上的 `temp/toolkit/views/`。Pi 中的 Host 按需生成内存视图，用 Pi 原生工具访问时从工程根传入完整相对路径，如 `temp/toolkit/views/arena.map_/1.ts`。
+工程根目录是 `setting.json` 所在目录。VS Code 中的 Host 将可编辑的派生视图交付到磁盘上的 `temp/quillkit/views/`。Pi 中的 Host 按需生成内存视图，用 Pi 原生工具访问时从工程根传入完整相对路径，如 `temp/quillkit/views/arena.map_/1.ts`。
 
-MCP 补丁工具使用相对于 `temp/toolkit/` 的 `view_path`。实体查询返回的 `relativePath` 和重构工具的工程路径参数使用工程相对路径。两种路径都使用 `/`。
+MCP 补丁工具使用相对于 `temp/quillkit/` 的 `view_path`。实体查询返回的 `relativePath` 和重构工具的工程路径参数使用工程相对路径。两种路径都使用 `/`。
 
 | 目标 | 工程相对路径或来源 | MCP `view_path` |
 | --- | --- | --- |
@@ -20,11 +20,11 @@ MCP 补丁工具使用相对于 `temp/toolkit/` 的 `view_path`。实体查询�
 
 在 VS Code 打开一份仓库脚本后，用命令面板的「QuillKit: 在代码仓库中定位当前脚本」跳转到它在 `CodeRepo.ts` 中的位置。
 
-VS Code 的磁盘视图交付包含 `temp/toolkit/tsconfig.json`。用 `read_lint` 的 `tsc` 区段查看 TypeScript 编译诊断。Pi 可用 `temp/toolkit/bescript_reference/` 下的路径读取参考视图。
+VS Code 的磁盘视图交付包含 `temp/quillkit/tsconfig.json`。用 `read_lint` 的 `tsc` 区段查看 TypeScript 编译诊断。Pi 可用 `temp/quillkit/bescript_reference/` 下的路径读取参考视图。
 
 每个独立 Canvas 对应一个 Canvas TSX 视图，直接导入原生节点和字段声明。Host 生成首帧 PNG。在 VS Code 打开 `.canvas` 可查看自动刷新的 Canvas 预览和连续播放的 Spine。顶部可开关节点树，宽面板默认展开。指向或选中节点时，绿色准星标出父级锚点，黄色圆点标出节点原点。编辑布局时读取对应的 Canvas TSX 视图。内联 Canvas 编辑所属零件 TS 视图中的 TSX 布局文本，VS Code 可从原始脚本位置打开预览。
 
-工程中的 `temp/toolkit/bescript_reference/canvas.ts` 提供 TSX 节点、属性和枚举的类型声明。相同目录的 `CanvasRenderer.ts` 提供接口声明、渲染规则及关键实现的注释摘录，两者参与工程的 TypeScript 检查。
+工程中的 `temp/quillkit/bescript_reference/canvas.ts` 提供 TSX 节点、属性和枚举的类型声明。相同目录的 `CanvasRenderer.ts` 提供接口声明、渲染规则及关键实现的注释摘录，两者参与工程的 TypeScript 检查。
 
 用 [Canvas 组件与布局](canvas-component-guide.md) 处理布局的创建、提取和引用。
 

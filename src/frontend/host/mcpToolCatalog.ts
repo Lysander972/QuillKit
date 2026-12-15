@@ -1,5 +1,5 @@
-import type {} from '@toolkit/host/failures'
-import { ToolkitMcp } from '@toolkit/mcp'
+import type {} from '@quillkit/host/failures'
+import { ToolkitMcp } from '@quillkit/mcp'
 import { Option } from 'effect'
 import type { SidebarTool, ToolGroup } from '../host_client/SidebarMessages.ts'
 
@@ -9,7 +9,7 @@ import type { SidebarTool, ToolGroup } from '../host_client/SidebarMessages.ts'
  */
 export class McpToolCatalog {
   /**
-   * @throws {import('@toolkit/host/failures').Failure<"host", {}>} Host 已关闭。
+   * @throws {import('@quillkit/host/failures').Failure<"host", {}>} Host 已关闭。
    * @fallback 工具未发布可选标题时，目录显示协议名。
    * @fallback 工具未发布可选说明时，目录留空。
    */

@@ -1,4 +1,4 @@
-import { Failure } from '@toolkit/host/failures'
+import { Failure } from '@quillkit/host/failures'
 import { once } from 'node:events'
 import { promisify } from 'node:util'
 import { AsyncLocalStorage } from 'node:async_hooks'
@@ -22,7 +22,7 @@ import { ToolkitMcp } from './ToolkitMcp.ts'
 import { McpToolProtocol } from './McpToolProtocol.ts'
 import { ToolAudience } from './ToolAudience.ts'
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
-import type { Host } from '@toolkit/host'
+import type { Host } from '@quillkit/host'
 
 /** @anchor mcp-http-lifecycle */
 export interface HttpMcpSessionSummary {

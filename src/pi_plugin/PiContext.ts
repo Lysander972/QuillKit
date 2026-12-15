@@ -7,7 +7,7 @@ import type {
   ExtensionHandler,
   ResourcesDiscoverResult,
 } from '@earendil-works/pi-coding-agent'
-import { DerivedViewPaths } from '@toolkit/host/project-model/derived-view-paths'
+import { DerivedViewPaths } from '@quillkit/host/project-model/derived-view-paths'
 import type { PiWorkspace } from './PiWorkspace.ts'
 
 /** @anchor pi-context-boundary */

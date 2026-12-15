@@ -411,7 +411,7 @@ export class CodebaseConfiguration {
           'no-restricted-imports': [
             'error',
             {
-              paths: [{ name: '@toolkit/host/canvas/render', message: pngRenderBoundary }],
+              paths: [{ name: '@quillkit/host/canvas/render', message: pngRenderBoundary }],
               patterns: [
                 {
                   group: ['**/CanvasRenderer', '**/CanvasRenderer.ts'],
@@ -468,7 +468,7 @@ export class CodebaseConfiguration {
                     'typescript/**',
                     '**/TsViewStrings',
                     '**/TsViewStrings.ts',
-                    '@toolkit/host/script/ts_strings',
+                    '@quillkit/host/script/ts_strings',
                     'node:*',
                   ],
                   message: '语义层只能消费 DTO，禁止官方 AST、文本适配器和外部数据来源。',
@@ -477,11 +477,11 @@ export class CodebaseConfiguration {
                   group: [
                     '../conversion/**',
                     '**/script/conversion/**',
-                    '@toolkit/host/script/conversion',
+                    '@quillkit/host/script/conversion',
                     '**/ts_text',
                     '**/ts_text.ts',
                     '**/ts_text/**',
-                    '@toolkit/host/script/ts_text',
+                    '@quillkit/host/script/ts_text',
                   ],
                   message:
                     '第二层只交付语义和来源引用；正文恢复由第一层写出，TS 文本由第三层装配。',
@@ -502,11 +502,11 @@ export class CodebaseConfiguration {
                   group: [
                     '**/ts_conversion/**',
                     '**/ts_text/**',
-                    '@toolkit/host/script/ts_conversion',
-                    '@toolkit/host/script/conversion_basis',
-                    '@toolkit/host/script/ts_names',
-                    '@toolkit/host/script/ts_strings',
-                    '@toolkit/host/script/ts_text',
+                    '@quillkit/host/script/ts_conversion',
+                    '@quillkit/host/script/conversion_basis',
+                    '@quillkit/host/script/ts_names',
+                    '@quillkit/host/script/ts_strings',
+                    '@quillkit/host/script/ts_text',
                   ],
                   message: 'BES 文件与正文转换层不得依赖 TS 转换和打印。',
                 },
@@ -798,10 +798,10 @@ export class CodebaseConfiguration {
               {
                 group: [
                   '**/ts_conversion/**',
-                  '@toolkit/host/script/ts_conversion',
-                  '@toolkit/host/script/device_context',
-                  '@toolkit/host/script/local_ast',
-                  '@toolkit/host/script/conversion_basis',
+                  '@quillkit/host/script/ts_conversion',
+                  '@quillkit/host/script/device_context',
+                  '@quillkit/host/script/local_ast',
+                  '@quillkit/host/script/conversion_basis',
                   '!**/ts_conversion/TsViewAst',
                   '!**/ts_conversion/TsViewAst.ts',
                   '!**/ts_conversion/TsViewStrings',
@@ -855,14 +855,17 @@ export class CodebaseConfiguration {
           {
             patterns: [
               {
-                group: ['@toolkit/host/project-model/derived-view-paths', '**/DerivedViewPaths.ts'],
+                group: [
+                  '@quillkit/host/project-model/derived-view-paths',
+                  '**/DerivedViewPaths.ts',
+                ],
                 message: '视图消费者必须从已交付的视图读取实体身份，禁止用路径规则重建归属。',
               },
               {
                 group: [
                   '**/conversion/ts/**',
                   '**/conversion/tsx/**',
-                  '@toolkit/host/script/ts_conversion',
+                  '@quillkit/host/script/ts_conversion',
                 ],
                 message:
                   '视图消费者不得接入生成器。使用已交付视图；写回只通过 Host 注入的反向接口。',

@@ -1,6 +1,7 @@
+import { WorkspaceModule } from '../../../src/toolkit/workspace/host/composition/WorkspaceServices.ts'
 import type { CanvasFrameDefinition } from '../../../src/toolkit/assets/delivery/image_processing/processing/CanvasAssetPlacement.ts'
 import { CanvasAssetRequestKind } from '../../../src/toolkit/assets/delivery/candidate_lifecycle/tasks/AssetTaskContracts.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { GuidMetadataParser } from '../../../src/toolkit/project/FileEntities.ts'
 import { HjsonDocument } from '../../../src/toolkit/foundation/hjson/HjsonDocument.ts'
 import { ImageSlice } from '../../../src/toolkit/canvas/ImageSlice.ts'
@@ -23,7 +24,7 @@ import {
 import { CpuTestBackend } from '../canvas-render-support/CpuTestBackend.ts'
 import { FileTestWorkspace } from '../toolkit-file-support/FileTestWorkspace.ts'
 import type { CanvasEntity } from '../../../src/toolkit/workspace/state/entities/formats/CanvasEntity.ts'
-import { StringVar, Vector3Var, type CanvasNode } from '@toolkit/host/canvas/model'
+import { StringVar, Vector3Var, type CanvasNode } from '@quillkit/host/canvas/model'
 import {
   CanvasEntityFixture,
   CanvasTestWorkspace,
@@ -54,14 +55,11 @@ export class CanvasViewConversionTests {
           'frame.png.guid',
           `guid: ${imageGuid}\nquality: 82\nmaxSize: 64\nslice: "1,2,3,4,0,0,0,0"\nslice2: "0.1,0.2,0.3,0.4,0,0,0,0"`,
         )
-        const host: Host = await Host.open(
-          workspace.fullPath,
-          ViewMode.Memory,
-          pino({ enabled: false }),
-        )
+        const application: Awaited<ReturnType<FileTestWorkspace['open']>> = await workspace.open()
+        const service: WorkspaceModule = application.get(WorkspaceModule)
         try {
           const signal: AbortSignal = new AbortController().signal
-          const original: CanvasViewEntity = await host.readCanvas(guid)
+          const original: CanvasViewEntity = service.views.readCanvas(guid)
           assert.deepEqual(
             original.document.root
               .children()
@@ -74,12 +72,11 @@ export class CanvasViewConversionTests {
             ],
           )
           await assert.rejects(
-            host.replace(
+            service.editing.replace(
               new ReplaceCanvasViewRequest(
                 original,
                 original.text.replace('legacySlice={[1, 2, 3, 4', 'legacySlice={[2, 2, 3, 4'),
               ),
-              signal,
             ),
             { message: 'legacySlice 只允许原样保留或移除' },
           )
@@ -87,15 +84,16 @@ export class CanvasViewConversionTests {
             'slice={[0.1, 0.2, 0.3, 0.4',
             'slice={[0.2, 0.2, 0.3, 0.4',
           )
-          const candidate: EditingCandidate = await host.replace(
+          const candidate: EditingCandidate = await service.editing.replace(
             new ReplaceCanvasViewRequest(original, edited),
-            signal,
           )
-          const stale: EditingCandidate = await host.replace(
+          const stale: EditingCandidate = await service.editing.replace(
             new ReplaceCanvasViewRequest(original, edited),
-            signal,
           )
-          await host.commit(candidate, signal)
+          await service.updates.commitEdit(
+            (): Promise<EditingCandidate> => Promise.resolve(candidate),
+            Option.some(signal),
+          )
           assert.deepEqual(
             new Uint8Array(await readFile(join(workspace.fullPath, 'ui.canvas'))),
             bytes,
@@ -111,16 +109,23 @@ export class CanvasViewConversionTests {
           assert.equal(Option.getOrThrow(GuidMetadataParser.textureMaxSize(metadata)), 64)
           assert.equal(HjsonDocument.read(metadata).fields.get('quality'), 82)
           assert.deepEqual(
-            (await host.readCanvas(guid)).document.root
-              .children()
+            service.views
+              .readCanvas(guid)
+              .document.root.children()
               .map(
                 (node: CanvasNode): CanvasNode['imageSlices']['slice'] => node.imageSlices.slice,
               ),
             [Option.some([0.2, 0.2, 0.3, 0.4, 0, 0, 0, 0])],
           )
-          await assert.rejects(host.commit(stale, signal), BaselineConflict)
+          await assert.rejects(
+            service.updates.commitEdit(
+              (): Promise<EditingCandidate> => Promise.resolve(stale),
+              Option.some(signal),
+            ),
+            BaselineConflict,
+          )
         } finally {
-          await host.close()
+          await application.close()
         }
       } finally {
         await workspace.close()
@@ -364,40 +369,44 @@ export class CanvasViewConversionTests {
         await mkdir(join(workspace.fullPath, 'ui'))
         await workspace.write(canvasRelativePath, originalBytes)
         await workspace.write(canvasRelativePath + '.guid', metadata)
-        const host: Host = await Host.open(
-          workspace.fullPath,
+        const application: Awaited<ReturnType<FileTestWorkspace['open']>> = await workspace.open(
           ViewMode.Memory,
-          pino({ enabled: false }),
-          Option.none(),
           Option.some({
             backend: (): ReturnType<typeof CpuTestBackend.initialize> =>
               CpuTestBackend.initialize(),
             fonts: [await CanvasPreviewFont.load('res/fonts/Alibaba-Puhui_Medium.ttf')],
           }),
         )
+        const service: WorkspaceModule = application.get(WorkspaceModule)
         try {
           const normalizedMetadata: string = `// 保留注释\nguid: ${guid}\nquality: 80\n`
           assert.equal(await readFile(canvasFullPath + '.guid', 'utf8'), normalizedMetadata)
           const metadataBeforeEdit: Buffer = await readFile(canvasFullPath + '.guid')
-          const original: CanvasViewEntity = await host.readCanvas(guid)
-          assert.equal(original.viewRelativePath, 'temp/toolkit/views/ui/界面.tsx')
+          const original: CanvasViewEntity = service.views.readCanvas(guid)
+          assert.equal(original.viewRelativePath, 'temp/quillkit/views/ui/界面.tsx')
           assert.deepEqual(CanvasConverter.toBinary(CanvasTsx.read(original.text)), originalBytes)
           const signal: AbortSignal = new AbortController().signal
-          const unchanged: EditingCandidate = await host.replace(
+          const unchanged: EditingCandidate = await service.editing.replace(
             new ReplaceCanvasViewRequest(original, original.text),
-            signal,
           )
-          assert.equal((await host.commit(unchanged, signal)).written, false)
+          assert.equal(
+            (
+              await service.updates.commitEdit(
+                (): Promise<EditingCandidate> => Promise.resolve(unchanged),
+                Option.some(signal),
+              )
+            ).written,
+            false,
+          )
           await expect(
-            host.replace(new ReplaceCanvasViewRequest(original, '<html/>'), signal),
+            service.editing.replace(new ReplaceCanvasViewRequest(original, '<html/>')),
           ).rejects.toThrow('当前位置不支持节点 html')
           await assert.rejects(
-            host.replace(
+            service.editing.replace(
               new ReplaceCanvasViewRequest(
                 original,
                 original.text.replace('legacyPos={[10, 20, 0]}', 'legacyPos={[11, 20, 0]}'),
               ),
-              signal,
             ),
             // eslint-disable-next-line toolkit-test-regex/usage -- 核对旧位置只读诊断，字段名与说明间含实际位置。
             /旧位置.*只读/u,
@@ -409,22 +418,22 @@ export class CanvasViewConversionTests {
             original.text.replace('legacyPos={[10, 20, 0]}', 'anchor={29}'),
           ]) {
             await assert.rejects(
-              host.replace(new ReplaceCanvasViewRequest(original, malformed), signal),
+              service.editing.replace(new ReplaceCanvasViewRequest(original, malformed)),
             )
             assert.deepEqual(new Uint8Array(await readFile(canvasFullPath)), originalBytes)
           }
           const updatedText: string = original.text
             .replace('旧值', '新值 & 中文')
             .replace('legacyPos={[10, 20, 0]}', 'pos={[11, 20, 0]} anchor={4}')
-          const candidate: EditingCandidate = await host.replace(
+          const candidate: EditingCandidate = await service.editing.replace(
             new ReplaceCanvasViewRequest(original, updatedText),
-            signal,
           )
           assert.deepEqual(new Uint8Array(await readFile(canvasFullPath)), originalBytes)
-          const committed: Awaited<ReturnType<Host['commit']>> = await host.commit(
-            candidate,
-            signal,
-          )
+          const committed: Awaited<ReturnType<typeof service.updates.commitEdit>> =
+            await service.updates.commitEdit(
+              (): Promise<EditingCandidate> => Promise.resolve(candidate),
+              Option.some(signal),
+            )
           assert.equal(committed.written, true)
           assert.ok(committed.reread.updatedEntityIds.includes('canvas:' + canvasRelativePath))
           const actual: Uint8Array = new Uint8Array(await readFile(canvasFullPath))
@@ -442,20 +451,24 @@ export class CanvasViewConversionTests {
             ),
           )
           assert.deepEqual(await readFile(canvasFullPath + '.guid'), metadataBeforeEdit)
-          const reread: CanvasViewEntity = await host.readCanvas(guid)
+          const reread: CanvasViewEntity = service.views.readCanvas(guid)
           assert.deepEqual(CanvasConverter.toBinary(CanvasTsx.read(reread.text)), actual)
           assert.equal(CanvasTsx.read(reread.text).name, original.document.name)
           assert.notDeepEqual(reread.baseline, original.baseline)
-          await expect(host.commit(candidate, signal)).rejects.toMatchObject({
+          await expect(
+            service.updates.commitEdit(
+              (): Promise<EditingCandidate> => Promise.resolve(candidate),
+              Option.some(signal),
+            ),
+          ).rejects.toMatchObject({
             code: 'baseline-conflict',
           })
-          const preparedAgain: Awaited<ReturnType<Host['replace']>> = await host.replace(
+          const preparedAgain: EditingCandidate = await service.editing.replace(
             new ReplaceCanvasViewRequest(reread, updatedText),
-            signal,
           )
           assert.deepEqual(preparedAgain.baseline, reread.baseline)
         } finally {
-          await host.close()
+          await application.close()
         }
       } finally {
         await workspace.close()

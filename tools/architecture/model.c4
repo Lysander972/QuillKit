@@ -36,7 +36,7 @@ model {
   }
   creat_ai_project = system 'CreatAI 工程目录' {
     #external
-    description '用户打开的本地工程。源文件是实体的权威，temp/toolkit 保存 Toolkit 发布的派生视图。'
+    description '用户打开的本地工程。源文件是实体的权威，temp/quillkit 保存 Toolkit 发布的派生视图。'
   }
   vscode -> frontend.plugin '打开工程、浏览视图与预览'
   mcp_client -> mcp.logic '发送查询与编辑请求'

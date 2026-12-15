@@ -1,4 +1,4 @@
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { Option } from 'effect'
 import assert from 'node:assert/strict'
 import { test } from 'vitest'

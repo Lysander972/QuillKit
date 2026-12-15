@@ -1,28 +1,28 @@
-import { FileText } from '@toolkit/host/text'
-import { GuidMetadataParser } from '@toolkit/host/project-model/entities'
-import { GuidIndex } from '@toolkit/host/project-model/guid'
-import { Failure } from '@toolkit/host/failures'
+import { FileText } from '@quillkit/host/text'
+import { GuidMetadataParser } from '@quillkit/host/project-model/entities'
+import { GuidIndex } from '@quillkit/host/project-model/guid'
+import { Failure } from '@quillkit/host/failures'
 import { readFile, readdir } from 'node:fs/promises'
 import { join, extname } from 'node:path'
 import type { CanvasKit } from 'canvaskit-wasm'
-import { CanvasRenderer } from '@toolkit/host/canvas/render'
+import { CanvasRenderer } from '@quillkit/host/canvas/render'
 import type { SiteFiles } from './SiteFiles.ts'
 import { Option } from 'effect'
-import { ProjectSettingsParser } from '@toolkit/host/project-model'
-import { LogicalEntityPaths } from '@toolkit/host/project-model/logical-entity-paths'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
-import { CanvasConverter } from '@toolkit/host/canvas'
-import type { CanvasDocument } from '@toolkit/host/canvas/model'
+import { ProjectSettingsParser } from '@quillkit/host/project-model'
+import { LogicalEntityPaths } from '@quillkit/host/project-model/logical-entity-paths'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
+import { CanvasConverter } from '@quillkit/host/canvas'
+import type { CanvasDocument } from '@quillkit/host/canvas/model'
 import {
   CanvasResourceFormats,
   type CanvasFont,
   type CanvasRenderInput,
   type CanvasResource,
   type CanvasResourceKind,
-} from '@toolkit/host/canvas/render-contracts'
-import type { CanvasColor } from '@toolkit/host/canvas/render/types'
-import { CanvasPaletteReader } from '@toolkit/host/canvas/render/palette'
-import { CanvasPreviewFont } from '@toolkit/host/preview-inputs'
+} from '@quillkit/host/canvas/render-contracts'
+import type { CanvasColor } from '@quillkit/host/canvas/render/types'
+import { CanvasPaletteReader } from '@quillkit/host/canvas/render/palette'
+import { CanvasPreviewFont } from '@quillkit/host/preview-inputs'
 
 interface PreviewResource {
   readonly guid: string
@@ -76,7 +76,7 @@ export class CanvasAssets {
 
   /**
    * @anchor preview-assets
-   * @throws {import('@toolkit/host/project-model/guid').GuidConflictFailure} 工程中存在重复 GUID。
+   * @throws {import('@quillkit/host/project-model/guid').GuidConflictFailure} 工程中存在重复 GUID。
    * @throws {Failure<string, object>} Canvas 或其资源无效。
    */
   public async build(output: SiteFiles, backend: CanvasKit): Promise<void> {
@@ -90,7 +90,7 @@ export class CanvasAssets {
 
   /**
    * @anchor preview-assets
-   * @throws {import('@toolkit/host/project-model/guid').GuidConflictFailure} 工程中存在重复 GUID。
+   * @throws {import('@quillkit/host/project-model/guid').GuidConflictFailure} 工程中存在重复 GUID。
    * @throws {PreviewResourceMissingFailure} 引用的资源不存在。
    * @throws {PreviewResourceFormatFailure} 资源格式不受支持。
    * @throws {PreviewPaletteMissingFailure} 工程未配置调色板。
@@ -171,7 +171,7 @@ export class CanvasAssets {
   }
 
   /**
-   * @throws {import('@toolkit/host/project-model/guid').GuidConflictFailure} 调色板 GUID 指向多个实体。
+   * @throws {import('@quillkit/host/project-model/guid').GuidConflictFailure} 调色板 GUID 指向多个实体。
    * @throws {PreviewPaletteMissingFailure} 工程未配置调色板。
    * @throws {Failure<string, object>} 调色板数据无效。
    */

@@ -51,7 +51,7 @@ export class CheckedExceptionRules {
         .filter(ts.isClassDeclaration)
         .find(
           (declaration: ts.ClassDeclaration): boolean =>
-            declaration.name?.text === 'ToolkitException',
+            declaration.name?.text === 'QuillKitException',
         ),
     )
     const rootName: ts.Identifier = Option.getOrThrow(
@@ -171,7 +171,7 @@ export class CheckedExceptionRules {
         if (Option.isNone(CheckedExceptionRules.checkedType(member, root, checker))) {
           findings.entries.push({
             position: tag.getStart(),
-            message: 'TK051 @throws 类型必须继承 ToolkitException。',
+            message: 'TK051 @throws 类型必须继承 QuillKitException。',
           })
         }
       }

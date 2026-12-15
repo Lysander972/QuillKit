@@ -84,7 +84,7 @@ export class StatementMapping {
    * @anchor bescript-ts-statements
    * @throws {Failure<"statement-mapping", {}>} 语句映射无效。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 语句转换失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 语句转换失败。
    */
   public toTs(ast: LocalAstBody, positions: ReadonlyMap<number, NodePositions>): TsViewBlock {
     this.variables.collect(ast)
@@ -115,7 +115,7 @@ export class StatementMapping {
    * @throws {Failure<"statement-mapping", {}>} 局部变量声明必须带初始化式。
    * @throws {Failure<"variable-mapping", {}>} 局部绑定类型冲突或重复声明。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 语句还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 语句还原失败。
    */
   public fromTs(block: TsViewBlock, baseline: LocalAst): readonly LocalAstNode[] {
     for (const node of LocalAstNodes.byLevel(baseline.nodes))
@@ -129,7 +129,7 @@ export class StatementMapping {
    * @throws {Failure<"call-mapping", {}>} 调用参数数量不匹配。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
    * @throws {Failure<"conversion-basis", {}>} 必须使用明确的平台类型。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 语句树写出失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 语句树写出失败。
    */
   private emitNodes(
     nodes: readonly LocalAstNode[],
@@ -244,7 +244,7 @@ export class StatementMapping {
    * @throws {Failure<"conversion-basis", {}>} 必须使用明确的平台类型。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
    * @throws {Failure<"variable-mapping", {}>} 变量没有声明来源。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 语句写出失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 语句写出失败。
    */
   private emit(node: LocalAstNode, loopDepth: number, body: TsViewBlock): TsViewInstruction {
     if (node.kind === StatementKind.Break)
@@ -336,7 +336,7 @@ export class StatementMapping {
    * @throws {Failure<"variable-mapping", {}>} 局部绑定类型冲突或重复声明。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
    * @throws {Failure<"conversion-basis", {}>} 必须使用明确的平台类型。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 局部绑定读取失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 局部绑定读取失败。
    */
   private readBindings(block: TsViewBlock, depth: number): void {
     for (const statement of block.statements) {
@@ -371,7 +371,7 @@ export class StatementMapping {
    * @throws {Failure<"statement-mapping", {}>} 语句映射无效。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
    * @throws {Failure<"variable-mapping", {}>} 变量没有声明来源。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 语句树读取失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 语句树读取失败。
    */
   private readNodes(block: TsViewBlock, depth: number, loopDepth: number): readonly LocalAstNode[] {
     const nodes: LocalAstNode[] = []
@@ -410,7 +410,7 @@ export class StatementMapping {
    * @anchor bescript-ts-statements
    * @throws {Failure<"statement-mapping", {}>} 未知的视图语句。
    * @throws {Failure<"conversion-basis", {}>} 必须使用明确的平台类型。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 语句还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 语句还原失败。
    */
   private readStatement(
     statement: TsViewStatement,
@@ -462,7 +462,7 @@ export class StatementMapping {
    * @throws {Failure<"statement-mapping", {}>} 未知的视图指令。
    * @throws {Failure<"conversion-basis", {}>} 必须使用明确的平台类型。
    * @throws {Failure<"call-mapping", {}>} 调用参数数量不匹配。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 指令还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 指令还原失败。
    */
   private readInstruction(
     statement: InstructionStatement,
@@ -507,7 +507,7 @@ export class StatementMapping {
   /**
    * @anchor bescript-ts-statements
    * @throws {Failure<"statement-mapping", {}>} 循环跳转或 return 位置无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 跳转还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 跳转还原失败。
    */
   private readJump(
     statement: InstructionStatement,
@@ -544,7 +544,7 @@ export class StatementMapping {
    * @throws {Failure<"conversion-basis", {}>} 必须使用明确的平台类型。
    * @throws {Failure<"call-mapping", {}>} 调用参数数量不匹配。
    * @throws {Failure<"ts-syntax", {}>} 此位置必须是调用。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 表达式还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 表达式还原失败。
    */
   private readExpression(
     expression: TsViewExpression,
@@ -646,7 +646,7 @@ export class StatementMapping {
   /**
    * @anchor bescript-ts-statements
    * @throws {Failure<"statement-mapping", {}>} 返回表达式与脚本头不一致。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 返回变量还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 返回变量还原失败。
    */
   private checkReturn(expression: Option.Option<TsViewExpression>): void {
     if (Option.isSome(this.returned) !== Option.isSome(expression))

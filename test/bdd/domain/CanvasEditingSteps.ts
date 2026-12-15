@@ -144,7 +144,11 @@ export class CanvasEditingSteps {
             const view: ToolkitEntity =
               kind === CanvasEditingMode.Standalone
                 ? await host.readCanvas(canvasGuid)
-                : await host.readTs('device:' + deviceRelativePath)
+                : await host.readView(
+                    DerivedViewPaths.ts(deviceRelativePath),
+                    new AbortController().signal,
+                    Option.none(),
+                  )
             const sourceBefore: Buffer = await readFile(
               join(
                 workspace.path,

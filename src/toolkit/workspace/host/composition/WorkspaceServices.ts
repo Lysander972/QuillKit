@@ -96,7 +96,7 @@ export class WorkspaceModule {
 
   /**
    * @anchor workspace-service-stack
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public status(): WorkspaceStatus {
     return { viewMode: this.views.mode, settings: this.entities.settings() }
@@ -196,7 +196,7 @@ export class WorkspaceService {
             const entities: ProjectEntities = await RuntimeObservation.capture(
               timing,
               /**
-               * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+               * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
                */
               (): Promise<ProjectEntities> => ProjectEntities.make(files, sdk),
             )

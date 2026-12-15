@@ -57,7 +57,7 @@ import {
   type SignatureInformation,
   type SemanticTokens,
 } from 'vscode-languageserver/node.js'
-import type { Host } from '@toolkit/host'
+import type { Host } from '@quillkit/host'
 import {
   LanguageNavigationKind,
   DocumentDiagnosticsRequest,
@@ -68,9 +68,9 @@ import {
   type LanguageDocument,
   type LanguageQueryResult,
   LanguageQueryStatus,
-} from '@toolkit/host/language'
-import { LintSeverity } from '@toolkit/host/lint-contracts'
-import { ToolkitException } from '@toolkit/host/failures'
+} from '@quillkit/host/language'
+import { LintSeverity } from '@quillkit/host/lint-contracts'
+import { QuillKitException } from '@quillkit/host/failures'
 
 interface MakeQuery {
   (document: LanguageDocument, signal: AbortSignal): Parameters<Host['query']>[0]
@@ -124,7 +124,7 @@ export class LanguageClient {
       workspaceFullPath,
     )
     const client: StandardLanguageClient = new clientModule.LanguageClient(
-      'toolkit',
+      'quillkit',
       'QuillKit',
       (): Promise<MessageTransports> =>
         Promise.resolve({
@@ -170,7 +170,7 @@ export class LanguageClient {
     const run: RunDocumentQuery =
       /**
        * @anchor frontend-language-contract
-       * @throws {import('@toolkit/host/failures').Failure<string, object>} 语言查询失败。
+       * @throws {import('@quillkit/host/failures').Failure<string, object>} 语言查询失败。
        */
       (
         uri: string,
@@ -220,7 +220,7 @@ export class LanguageClient {
           try {
             await LanguageClient.prepareDocument(host, workspaceFullPath, textDocument)
           } catch (cause: unknown) {
-            if (cause instanceof ToolkitException) {
+            if (cause instanceof QuillKitException) {
               await server.sendNotification(LogMessageNotification.type, {
                 type: MessageType.Error,
                 message: '打开 BeScript 文档时准备语言语义失败: ' + cause.message,
@@ -260,7 +260,7 @@ export class LanguageClient {
 
   /**
    * @anchor frontend-language-contract
-   * @throws {import('@toolkit/host/failures').Failure<string, object>} 文档路径或语言查询失败。
+   * @throws {import('@quillkit/host/failures').Failure<string, object>} 文档路径或语言查询失败。
    */
   private static async prepareDocument(
     host: Host,
@@ -270,7 +270,7 @@ export class LanguageClient {
     const documentRelativePath: Option.Option<string> = Option.liftThrowable(
       /**
        * @anchor frontend-language-contract
-       * @throws {import('@toolkit/host/failures').Failure<string, object>} 文档 URI 不是工程相对路径。
+       * @throws {import('@quillkit/host/failures').Failure<string, object>} 文档 URI 不是工程相对路径。
        */
       (): string =>
         new WorkspacePathBoundary(workspaceFullPath).toRelative(fileURLToPath(textDocument.uri)),
@@ -286,7 +286,7 @@ export class LanguageClient {
 
   /**
    * @anchor frontend-language-contract
-   * @throws {import('@toolkit/host/failures').Failure<string, object>} 语言查询失败。
+   * @throws {import('@quillkit/host/failures').Failure<string, object>} 语言查询失败。
    */
   private static async queryDocument(
     host: Host,
@@ -302,7 +302,7 @@ export class LanguageClient {
     const documentRelativePath: Option.Option<string> = Option.liftThrowable(
       /**
        * @anchor frontend-language-contract
-       * @throws {import('@toolkit/host/failures').Failure<string, object>} 文档 URI 不是工程相对路径。
+       * @throws {import('@quillkit/host/failures').Failure<string, object>} 文档 URI 不是工程相对路径。
        */
       (): string => new WorkspacePathBoundary(workspaceFullPath).toRelative(fileURLToPath(uri)),
     )()

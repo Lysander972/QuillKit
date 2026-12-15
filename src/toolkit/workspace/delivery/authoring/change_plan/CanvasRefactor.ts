@@ -81,7 +81,7 @@ export class CanvasRefactor {
   /**
    * @fallback 工程没有 ui 目录时，提取的独立 Canvas 放在工程根目录。
    * @throws {Failure<string, object>} 内联布局、独立 Canvas 或工程路径无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static plan(
     snapshot: LogicalEntitySnapshot,
@@ -116,7 +116,7 @@ export class CanvasRefactor {
         Option.fromUndefinedOr(
           snapshot.entities.find(
             /**
-             * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+             * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
              */
             (item: LogicalEntity): boolean =>
               item instanceof LogicalGuidAsset &&
@@ -198,7 +198,7 @@ export class CanvasRefactor {
     const parent: LogicalEntity = Option.getOrElse(
       directory,
       /**
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (): LogicalEntity => snapshot.entity('root'),
     )

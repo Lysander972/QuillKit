@@ -3,7 +3,7 @@ import {
   type PreviewFrame,
 } from '../../../src/toolkit/workspace/delivery/inspection/preview/CanvasPreview.ts'
 import { CompressionTable } from '../../../src/toolkit/script/language/format/ts_conversion/ConversionBasis.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { expect, test } from 'vitest'
 
@@ -144,10 +144,14 @@ export class WorkspaceServicesTest {
           const host: Host = await Host.open(workspace.fullPath, mode, pino({ enabled: false }))
           try {
             assert.equal((await host.readWorkspaceStatus()).viewMode, mode)
-            await assert.rejects(host.readTs('device'), {
-              code: 'project-views',
-              details: { deviceId: 'device' },
-            })
+            await assert.rejects(
+              host.readView(
+                'temp/quillkit/views/device.ts',
+                new AbortController().signal,
+                Option.none(),
+              ),
+              { code: 'view-not-found' },
+            )
             await expect(host.readCanvas('canvas')).rejects.toThrow(
               'GUID 未指向独立 Canvas: canvas',
             )

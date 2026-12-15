@@ -92,7 +92,7 @@ export class CommitCheck {
    * @throws {Failure<"commit-check", {}>} 检查期间受检 index 已变化。
    * @throws {Failure<string, object>} 门禁检查失败。
    * @throws {CommandDiagnosticsFailure} 门禁诊断失败。
-   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} 门禁检查失败。
+   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} 门禁检查失败。
    */
   public static async gate(
     repositoryFullPath: string,
@@ -213,7 +213,7 @@ export class CommitCheck {
    * @fallback 单独的 index 入口没有前置模型时再加载工作树模型；门禁已加载时复用。
    * @throws {CommandDiagnosticsFailure} index 文件归属检查失败。
    * @throws {Failure<string, object>} index 检查失败。
-   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} index 检查失败。
+   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} index 检查失败。
    */
   public static async index(
     repositoryFullPath: string,

@@ -1,5 +1,5 @@
 import { Failure } from '../../../foundation/failures/Failure.ts'
-import type { ToolkitConfig, ConfigSource } from './ConfigSource.ts'
+import type { QuillKitConfig, ConfigSource } from './ConfigSource.ts'
 import { Option } from 'effect'
 
 /**
@@ -18,7 +18,7 @@ export class PiConfigSource implements ConfigSource {
    * @anchor config-pi-source-placeholder
    * @anchor config-schema-convergence
    */
-  public read(): Promise<ToolkitConfig> {
+  public read(): Promise<QuillKitConfig> {
     const port: number = Number(Option.getOrUndefined(this.flag))
     if (
       Option.isNone(this.flag) ||
@@ -28,7 +28,7 @@ export class PiConfigSource implements ConfigSource {
       port > 65535
     )
       return Promise.reject(
-        new Failure('pi-config-source', 'toolkit-mcp-port 必须是 0..65535 的整数', {
+        new Failure('pi-config-source', 'quillkit-mcp-port 必须是 0..65535 的整数', {
           port: this.flag,
         }),
       )

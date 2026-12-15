@@ -1,6 +1,6 @@
 {
   "$schema": "res/schemas/package.json",
-  "name": "toolkit-workspace",
+  "name": "quillkit-workspace",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.1.2",
@@ -8,7 +8,7 @@
     "node": "24.23.0",
     "pnpm": "11.1.2"
   },
-  "description": "Toolkit 产品与治理工具",
+  "description": "QuillKit 产品与治理工具",
   "prettier": {
     "tabWidth": 2,
     "singleQuote": true,
@@ -36,7 +36,7 @@
     "@stryker-mutator/core": "10.0.0",
     "@stryker-mutator/typescript-checker": "10.0.0",
     "@stryker-mutator/vitest-runner": "10.0.0",
-    "@toolkit/host": "workspace:*",
+    "@quillkit/host": "workspace:*",
     "@types/esquery": "1.5.4",
     "@types/hjson": "2.4.6",
     "@types/istanbul-lib-coverage": "2.0.6",
@@ -139,7 +139,7 @@
     "check:metrics": "TSX_DISABLE_CACHE=1 node --import=tsx tools/cli/main.ts metrics",
     "report:maintainability": "TSX_DISABLE_CACHE=1 node --import=tsx tools/cli/main.ts maintainability",
     "build:preview": "node tools/workspace.mjs run build:preview",
-    "build:preview:site": "node node_modules/vite/bin/vite.js build --configLoader native --config src/preview/site/vite.config.mjs && TSX_DISABLE_CACHE=1 node --import=tsx src/preview/build/main.ts && node node_modules/likec4/bin/likec4.mjs build tools/architecture --base /QuillKit/architecture/ --use-hash-history --build-webcomponent=false --title \"Toolkit 架构\" -o _build/preview/site/architecture",
+    "build:preview:site": "node node_modules/vite/bin/vite.js build --configLoader native --config src/preview/site/vite.config.mjs && TSX_DISABLE_CACHE=1 node --import=tsx src/preview/build/main.ts && node node_modules/likec4/bin/likec4.mjs build tools/architecture --base /QuillKit/architecture/ --use-hash-history --build-webcomponent=false --title \"QuillKit 架构\" -o _build/preview/site/architecture",
     "build:preview:storybook": "CACHE_DIR=_build node node_modules/storybook/dist/bin/dispatcher.js build --config-dir src/preview/storybook --output-dir _build/preview/storybook --disable-telemetry",
     "build:preview:assets": "TSX_DISABLE_CACHE=1 node --import=tsx src/preview/build/assets.ts",
     "serve:preview": "node node_modules/vite/bin/vite.js preview --configLoader native --config src/preview/site/vite.config.mjs",

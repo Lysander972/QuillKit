@@ -142,7 +142,7 @@ export class FrontendConfigurationSteps {
       function (this: WorkspaceCardWorld): void {
         assert.equal(this.agents, '# 项目指引\n\n' + this.guide)
         assert.equal(this.claude, '# Claude 指引\n')
-        assert.ok(this.gitignore.startsWith('temp/*\n!temp/toolkit/\n!temp/toolkit/**\n'))
+        assert.ok(this.gitignore.startsWith('temp/*\n!temp/quillkit/\n!temp/quillkit/**\n'))
         assert.equal(this.attributes, '* text=auto\n* eol=lf\n')
         assert.deepEqual(this.workspaceEntries, [
           '.gitattributes',

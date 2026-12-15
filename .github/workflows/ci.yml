@@ -107,7 +107,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         with:
           name: pi-npm-package
-          path: _build/integration/toolkit-pi.tgz
+          path: _build/integration/quillkit-pi.tgz
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         if: failure()
@@ -179,7 +179,7 @@ jobs:
           path: _build/integration/
       - run: |
           printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
-          node tools/workspace.mjs exec -- pnpm publish _build/integration/toolkit-pi.tgz --access public --ignore-scripts --registry https://registry.npmjs.org/
+          node tools/workspace.mjs exec -- pnpm publish _build/integration/quillkit-pi.tgz --access public --ignore-scripts --registry https://registry.npmjs.org/
         env:
           NPM_CONFIG_USERCONFIG: ${{ github.workspace }}/_build/integration/npmrc
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

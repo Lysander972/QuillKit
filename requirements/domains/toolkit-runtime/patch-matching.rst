@@ -119,7 +119,7 @@ patch 文本匹配
    :status: active
    :implements: 04e5ecd4-cc76-43a5-b4a8-8344b5c15d66
 
-   ``@toolkit/mcp`` 的 PatchMatcher 调用 PatchRanges，视图补丁按精确、换行、缩进和转义阶段定位范围，测试区源码只使用精确匹配并由工程文件服务写入。投影索引映射到本步原文，Unicode 转义逐个处理 UTF-16 单元。错误携带步骤序号和可确定的精确命中位置，替换直接拼接原文区间和 newText。ToolkitMcp.patch 让单条和批量 MCP 编辑共用 PatchMatcher.apply，并把视图中已经应用的编辑区间交回 Host 写回链。
+   ``@quillkit/mcp`` 的 PatchMatcher 调用 PatchRanges，视图补丁按精确、换行、缩进和转义阶段定位范围，测试区源码只使用精确匹配并由工程文件服务写入。投影索引映射到本步原文，Unicode 转义逐个处理 UTF-16 单元。错误携带步骤序号和可确定的精确命中位置，替换直接拼接原文区间和 newText。ToolkitMcp.patch 让单条和批量 MCP 编辑共用 PatchMatcher.apply，并把视图中已经应用的编辑区间交回 Host 写回链。
 
 .. verification:: 迁移案例与文本边界行为验证
    :id: f322f03d-1096-41b9-bf41-f55fc9324cab

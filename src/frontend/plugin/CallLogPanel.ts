@@ -1,15 +1,15 @@
-import type {} from '@toolkit/host/failures'
+import type {} from '@quillkit/host/failures'
 import * as vscode from 'vscode'
 import { Option } from 'effect'
 import type { Logger } from 'pino'
-import type { Host } from '@toolkit/host'
-import type { InvocationRecord } from '@toolkit/host/invocations'
+import type { Host } from '@quillkit/host'
+import type { InvocationRecord } from '@quillkit/host/invocations'
 import { SidebarMessages, CallLogAction } from '../host_client/SidebarMessages.ts'
 import type { CallDisplayRecord } from '../host_client/SidebarMessages.ts'
 import { FrontendWebview } from './FrontendWebview.ts'
 import { FrontendPage } from './FrontendWebview.ts'
 import { CallDisplayStatus } from '../host_client/SidebarMessages.ts'
-import { InvocationOutcome } from '@toolkit/host/invocations'
+import { InvocationOutcome } from '@quillkit/host/invocations'
 import { InvocationSubscription } from './InvocationSubscription.ts'
 
 /** @anchor frontend-logging */
@@ -43,7 +43,7 @@ export class CallLogPanel {
       return
     }
     const panel: vscode.WebviewPanel = vscode.window.createWebviewPanel(
-      'toolkit.callLog',
+      'quillkit.callLog',
       'QuillKit 调用记录',
       vscode.ViewColumn.Active,
     )
@@ -93,7 +93,7 @@ export class CallLogPanel {
     this.subscription.start(
       /**
        * @anchor frontend-logging
-       * @throws {import('@toolkit/host/failures').Failure<"host", {}>} Host 已关闭。
+       * @throws {import('@quillkit/host/failures').Failure<"host", {}>} Host 已关闭。
        */
       (): ReturnType<Host['invocationChanges']> => host.invocationChanges(),
       (records: readonly InvocationRecord[]): Promise<void> =>

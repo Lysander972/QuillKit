@@ -1,5 +1,5 @@
 import { Option } from 'effect'
-import { TextNormalization } from '@toolkit/host/text-normalization'
+import { TextNormalization } from '@quillkit/host/text-normalization'
 
 export class PatchRange {
   private readonly first: number

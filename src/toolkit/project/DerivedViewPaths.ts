@@ -47,7 +47,7 @@ export class DerivedViewPaths {
     )
   }
 
-  public static readonly rootRelativePath: string = 'temp/toolkit'
+  public static readonly rootRelativePath: string = 'temp/quillkit'
   public static readonly testSourcesRelativePath: string = DerivedViewPaths.fromView('tests')
   /**
    * @anchor derived-view-entity-reconciliation

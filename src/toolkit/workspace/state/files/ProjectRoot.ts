@@ -11,7 +11,7 @@ export class ProjectRoot {
   private constructor() {}
   /**
    * @anchor project-root-preflight
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工程根、设置文件或路径校验失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工程根、设置文件或路径校验失败。
    */
   public static async validate(workspaceFullPath: string): Promise<Option.Option<ProjectFileTree>> {
     const platform: PlatformFiles = await PlatformFiles.open(

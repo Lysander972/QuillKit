@@ -1,6 +1,6 @@
 {
   "$schema": "../../res/schemas/package.json",
-  "name": "@toolkit/host",
+  "name": "@quillkit/host",
   "version": "0.1.0",
   "private": true,
   "type": "module",

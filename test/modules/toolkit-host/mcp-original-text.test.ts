@@ -5,8 +5,8 @@ import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { CallToolResultSchema, type CallToolResult } from '@modelcontextprotocol/sdk/types.js'
-import { CanvasConverter } from '@toolkit/host/canvas'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasConverter } from '@quillkit/host/canvas'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { Option } from 'effect'
 import pino from 'pino'
 import { test } from 'vitest'
@@ -93,7 +93,7 @@ export class McpOriginalTextTest {
               arguments: { view_path, old_string: '', new_string: initial },
             })
             assert.ok(Array.isArray(created.structuredContent?.changed_relative_paths))
-            const viewFullPath: string = join(workspace.fullPath, 'temp/toolkit', view_path)
+            const viewFullPath: string = join(workspace.fullPath, 'temp/quillkit', view_path)
             const original: string = await readFile(viewFullPath, 'utf8')
             assert.equal(CanvasTsx.read(original).name, CanvasTsx.read(initial).name)
             const replacement: string =

@@ -3,10 +3,10 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { z } from 'zod'
 import { Option } from 'effect'
-import { LogicalEntityKind } from '@toolkit/host/project-model/logical-entities'
-import { Host } from '@toolkit/host'
-import { Failure } from '@toolkit/host/failures'
-import { DerivedViewPaths } from '@toolkit/host/project-model/derived-view-paths'
+import { LogicalEntityKind } from '@quillkit/host/project-model/logical-entities'
+import { Host } from '@quillkit/host'
+import { Failure } from '@quillkit/host/failures'
+import { DerivedViewPaths } from '@quillkit/host/project-model/derived-view-paths'
 import { McpAssets } from './McpAssets.ts'
 import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import type { ServerRequest, ServerNotification, Tool } from '@modelcontextprotocol/sdk/types.js'
@@ -16,13 +16,13 @@ import type { OutlineQuery } from './McpToolProtocol.ts'
 import { McpRefactors } from './McpRefactors.ts'
 import manifest from './package.json' with { type: 'json' }
 import { ToolAudience, ToolName } from './ToolAudience.ts'
-import { GraphDeviceKind, LanguageCallGraph } from '@toolkit/host/language-call-graph'
-import { LintSeverity } from '@toolkit/host/lint-contracts'
+import { GraphDeviceKind, LanguageCallGraph } from '@quillkit/host/language-call-graph'
+import { LintSeverity } from '@quillkit/host/lint-contracts'
 import {
   CompilerSeverity,
   CompilerStatus,
   type TsCompilerDiagnostic,
-} from '@toolkit/host/compiler-diagnostics'
+} from '@quillkit/host/compiler-diagnostics'
 
 interface GameTestFileAssertion {
   readonly name: string
@@ -324,7 +324,7 @@ export class ToolkitMcp {
       { name: 'quillkit', version: manifest.version },
       {
         instructions:
-          '路径相对工程根目录（.）并使用 /。view_path 相对 temp/toolkit/，例如 views/界面.tsx 或 bescript_reference/sdk.ts。零件目录示例：主地图.map_/123。字符串按原文传入，无需额外转义。',
+          '路径相对工程根目录（.）并使用 /。view_path 相对 temp/quillkit/，例如 views/界面.tsx 或 bescript_reference/sdk.ts。零件目录示例：主地图.map_/123。字符串按原文传入，无需额外转义。',
       },
     )
     server.server.onerror = host.logMcpError.bind(host)
@@ -385,7 +385,7 @@ export class ToolkitMcp {
       /**
        * @anchor game-test-mcp
        * @throws {Failure<"game-test-missing", {}>} 找不到测试文件。
-       * @throws {import('@toolkit/host/failures').ToolkitException} 测试执行失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 测试执行失败。
        */
       async (
         { test_path, test_paths }: GameTestInput,
@@ -450,7 +450,7 @@ export class ToolkitMcp {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 视图补丁失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 视图补丁失败。
        */
       (
         input: z.output<typeof patchInput>,
@@ -471,7 +471,7 @@ export class ToolkitMcp {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 视图补丁失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 视图补丁失败。
        */
       (
         input: z.output<typeof multieditInput>,
@@ -525,7 +525,7 @@ export class ToolkitMcp {
       true,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 读取零件大纲失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 读取零件大纲失败。
        */
       async (
         { device_relative_path }: OutlineQuery,
@@ -582,7 +582,7 @@ export class ToolkitMcp {
       true,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 查找工程实体失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 查找工程实体失败。
        */
       async (
         input: Input,
@@ -619,7 +619,7 @@ export class ToolkitMcp {
       true,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 读取诊断失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 读取诊断失败。
        */
       async (
         input: z.output<typeof lintInput>,
@@ -694,7 +694,7 @@ export class ToolkitMcp {
       true,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 读取调用图失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 读取调用图失败。
        */
       (
         input: MethodQuery,
@@ -717,7 +717,7 @@ export class ToolkitMcp {
       true,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 读取调用图失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 读取调用图失败。
        */
       async (
         _input: Record<string, never>,
@@ -757,7 +757,7 @@ export class ToolkitMcp {
       true,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 读取调用图失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 读取调用图失败。
        */
       async (
         input: z.output<typeof schema>,
@@ -802,7 +802,7 @@ export class ToolkitMcp {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 调整零件顺序失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 调整零件顺序失败。
        */
       async (
         input: z.output<typeof reorderInput>,

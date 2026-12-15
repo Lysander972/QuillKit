@@ -102,7 +102,7 @@ run = "node tools/workspace.mjs exec -- pnpm run build:preview:site"
 
 [tasks."build:integration"]
 depends = ["prepare"]
-lock = "{{ config_root }}/_build/integration/toolkit.vsix"
+lock = "{{ config_root }}/_build/integration/quillkit.vsix"
 sources = [
   "src/**",
   "tools/cli/**",
@@ -117,12 +117,12 @@ sources = [
   "patches/**",
   "!**/node_modules/**",
 ]
-outputs = ["_build/frontend/development", "_build/integration/toolkit-pi.tgz", "_build/integration/toolkit.vsix"]
+outputs = ["_build/frontend/development", "_build/integration/quillkit-pi.tgz", "_build/integration/quillkit.vsix"]
 cache = { enabled = true }
 run = [
   "node tools/workspace.mjs exec -- pnpm run build:frontend",
   "node tools/workspace.mjs exec -- pnpm run build:pi",
-  "node tools/workspace.mjs exec -- pnpm run package:frontend:release _build/integration/toolkit.vsix",
+  "node tools/workspace.mjs exec -- pnpm run package:frontend:release _build/integration/quillkit.vsix",
 ]
 
 [tasks."build:test-artifacts"]

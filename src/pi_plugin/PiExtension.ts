@@ -6,13 +6,13 @@ import type {
   ExtensionFactory,
   SessionStartEvent,
 } from '@earendil-works/pi-coding-agent'
-import { PiConfigSource } from '@toolkit/host/config/pi'
-import { ProjectRoot } from '@toolkit/host/project-root'
-import type { ToolkitConfig } from '@toolkit/host/config'
+import { PiConfigSource } from '@quillkit/host/config/pi'
+import { ProjectRoot } from '@quillkit/host/project-root'
+import type { QuillKitConfig } from '@quillkit/host/config'
 import { PiWorkspaceStartup, PiWorkspace } from './PiWorkspace.ts'
 import { PiContext } from './PiContext.ts'
 import { PiViewTools } from './PiViewTools.ts'
-import { ToolkitException } from '@toolkit/host/failures'
+import { QuillKitException } from '@quillkit/host/failures'
 
 /**
  * @anchor pi-host-bootstrap
@@ -26,7 +26,7 @@ export class PiExtension {
    * @fallback 未提供测试日志级别覆盖时，Pi 扩展使用 trace。
    */
   public static register(this: void, pi: ExtensionAPI): void {
-    const portFlag: string = 'toolkit-mcp-port'
+    const portFlag: string = 'quillkit-mcp-port'
     pi.registerFlag(portFlag, {
       type: 'string',
       description: 'QuillKit 回环 MCP 端口。0 由系统为会话分配端口。',
@@ -40,7 +40,7 @@ export class PiExtension {
       'session_start',
       /**
        * @anchor pi-host-bootstrap
-       * @throws {ToolkitException} 打开 Pi 工程会话失败且无法就地消化。
+       * @throws {QuillKitException} 打开 Pi 工程会话失败且无法就地消化。
        */
       async (_event: SessionStartEvent, context: ExtensionContext): Promise<void> => {
         const logger: Logger = pino(
@@ -57,7 +57,7 @@ export class PiExtension {
             await ProjectRoot.validate(context.cwd)
           if (Option.isNone(initialTree)) return
           const flag: ReturnType<ExtensionAPI['getFlag']> = pi.getFlag(portFlag)
-          const config: ToolkitConfig = await new PiConfigSource(
+          const config: QuillKitConfig = await new PiConfigSource(
             typeof flag === 'string' ? Option.some(flag) : Option.none(),
           ).read()
           const workspace: PiWorkspace = await PiWorkspaceStartup.open(
@@ -75,7 +75,7 @@ export class PiExtension {
             if (!registered) await workspace.close()
           }
         } catch (cause: unknown) {
-          if (cause instanceof ToolkitException) {
+          if (cause instanceof QuillKitException) {
             logger.error({ component: 'pi-extension', err: cause }, 'Pi 工程会话打开失败')
             throw cause
           } else {

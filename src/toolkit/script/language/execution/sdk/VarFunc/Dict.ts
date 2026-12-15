@@ -17,7 +17,7 @@ export class GameTestDictCalls {
   private constructor() {}
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 容器克隆、详情或序列化失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 容器克隆、详情或序列化失败。
    */
   public static run(
     this: void,

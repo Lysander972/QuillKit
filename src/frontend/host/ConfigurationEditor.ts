@@ -1,4 +1,4 @@
-import { Failure, WorkspaceFailure } from '@toolkit/host/failures'
+import { Failure, WorkspaceFailure } from '@quillkit/host/failures'
 import fs from 'node:fs'
 import { chmod, mkdir, mkdtemp, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'

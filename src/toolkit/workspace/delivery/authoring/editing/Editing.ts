@@ -223,7 +223,7 @@ export interface EditingPort {
   /**
    * @anchor editing-service-contract
    * @throws {Failure<"editing", {}>} 未知视图编辑请求。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   replace(request: EditingRequest): Promise<EditingCandidate>
   /**
@@ -244,7 +244,7 @@ export interface EditingPort {
   ): Promise<EditingCandidate>
   /**
    * @anchor editing-service-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   commit(
     candidate: EditingCandidate,
@@ -304,7 +304,7 @@ export class EditingService implements EditingPort {
   /**
    * @anchor editing-service-contract
    * @throws {Failure<string, object>} 视图路径、只读视图或载体创建无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public changeView(
     viewRelativePath: string,
@@ -329,7 +329,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<string, object>} 来源路径或变更计划无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public async changeSource(
     relativePath: string,
@@ -354,7 +354,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<"editing", {}>} 该视图为只读资源。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private async transformView(
     viewRelativePath: string,
@@ -387,7 +387,7 @@ export class EditingService implements EditingPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private editCarrier(view: CarrierViewEntity, text: string): Promise<EditingCandidate> {
     const snapshot: LogicalEntitySnapshot = this.entities.logicalSnapshot()
@@ -414,7 +414,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<"carrier-view", { relativePath: string; }>} 新建视图文件名与 name/kind 不一致。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private createCarrier(relativePath: string, text: string): Promise<EditingCandidate> {
     const snapshot: LogicalEntitySnapshot = this.entities.logicalSnapshot()
@@ -456,7 +456,7 @@ export class EditingService implements EditingPort {
   /**
    * @anchor editing-service-contract
    * @throws {Failure<"editing", {}>} 未知视图编辑请求。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public async replace(request: EditingRequest): Promise<EditingCandidate> {
     if (request instanceof ReplaceCanvasViewRequest) return this.replaceCanvas(request)
@@ -465,7 +465,7 @@ export class EditingService implements EditingPort {
     const source: DeviceEditSource = await RuntimeObservation.measure(
       RuntimeStage.EditEntityRead,
       /**
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (): Promise<DeviceEditSource> =>
         Promise.resolve(this.entities.readDeviceEdit(request.view.sourceEntityId)),
@@ -487,7 +487,7 @@ export class EditingService implements EditingPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private async replaceCanvas(request: ReplaceCanvasViewRequest): Promise<EditingCandidate> {
     const view: CanvasViewEntity = request.view
@@ -507,7 +507,7 @@ export class EditingService implements EditingPort {
     return RuntimeObservation.measure(
       RuntimeStage.EditChangePlan,
       /**
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (): Promise<EditingCandidate> =>
         this.prepareCanvas(snapshot, original, updated, original.baseline),
@@ -515,7 +515,7 @@ export class EditingService implements EditingPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private prepareCanvas(
     snapshot: LogicalEntitySnapshot,
@@ -538,7 +538,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @anchor editing-service-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public async commit(
     candidate: EditingCandidate,
@@ -605,7 +605,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<string, object>} 改名目标或变更计划无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public rename(request: RenameRefactorRequest): Promise<EditingCandidate> {
     const source: EntitySemanticSnapshot = this.entities.publishedSemanticSnapshot()
@@ -619,7 +619,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<string, object>} 零件路径或变更计划无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public reorderDevice(
     deviceRelativePath: string,
@@ -641,7 +641,7 @@ export class EditingService implements EditingPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private async readWorkspaceRefactor(
     source: EntitySemanticSnapshot,
@@ -696,7 +696,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<string, object>} 脚本来源路径无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private refactorScripts(
     source: EntitySemanticSnapshot,
@@ -737,7 +737,7 @@ export class EditingService implements EditingPort {
   ): readonly CanvasReferenceUsage[] {
     return source.entities.entities.flatMap(
       /**
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (entity: LogicalEntity): readonly CanvasReferenceUsage[] => {
         if (
@@ -759,7 +759,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<string, object>} 重构目标或变更计划无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public async refactor(request: WorkspaceRefactorRequest['action']): Promise<EditingCandidate> {
     const source: EntitySemanticSnapshot = this.entities.publishedSemanticSnapshot()
@@ -775,7 +775,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<string, object>} 变更计划或候选分析无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private prepareSemantic(
     source: DiagnosticInput,
@@ -795,7 +795,7 @@ export class EditingService implements EditingPort {
       plan,
       Option.some(
         /**
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (change: EntityCandidate): CandidateAnalysis =>
           EditingCandidateAnalysis.compare(source, this.entities.analyzeCandidate(change), request),
@@ -804,7 +804,7 @@ export class EditingService implements EditingPort {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private async prepareCandidate(
     snapshot: LogicalEntitySnapshot,
@@ -837,7 +837,7 @@ export class EditingService implements EditingPort {
   /**
    * @anchor asset-import-contract
    * @throws {Failure<string, object>} 已确认素材或 Canvas 资产无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public applyCanvasAssets(request: ApplyConfirmedAssetsRequest): Promise<EditingCandidate> {
     const original: CanvasEntity = this.entities.canvas(request.canvasGuid)
@@ -848,7 +848,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<string, object>} Canvas 资产 GUID 或放置无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public applySelection(request: ApplyCanvasAssetsRequest): Promise<EditingCandidate> {
     return this.placeAssets(this.entities.canvas(request.canvasGuid), request, request.baseline, [
@@ -871,7 +871,7 @@ export class EditingService implements EditingPort {
     const definitions: readonly ConfirmedCanvasAsset[] = Array.from(
       new Set(request.resourceGuids),
       /**
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (guid: string): ConfirmedCanvasAsset => this.confirmedAsset(guid, byPath, files),
     )
@@ -889,7 +889,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<"asset-import", { relativePath: string; guid: string; }>} 已确认素材缺少定义或 GUID 不一致。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private confirmedAsset(
     guid: string,
@@ -919,7 +919,7 @@ export class EditingService implements EditingPort {
 
   /**
    * @throws {Failure<"editing", { guid: string; }>} Canvas 资产 GUID 未指向工程 PNG。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private placeAssets(
     original: CanvasEntity,
@@ -959,7 +959,7 @@ export class EditingService implements EditingPort {
   /**
    * @anchor asset-import-contract
    * @throws {Failure<string, object>} 导入目标路径或素材无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public importAsset(request: AssetImportRequest): Promise<EditingCandidate> {
     return this.prepareCandidate(

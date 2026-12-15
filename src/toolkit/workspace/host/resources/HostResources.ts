@@ -18,7 +18,7 @@ export class HostResources {
   ) {}
 
   /**
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static async load(paths: HostResourcePaths): Promise<HostResources> {
     const font: CanvasFont = await CanvasPreviewFont.load(paths.fontFullPath)

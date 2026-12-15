@@ -1,4 +1,4 @@
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { ImageSlice } from '../../../src/toolkit/canvas/ImageSlice.ts'
 import assert from 'node:assert/strict'
 import { test, vi, type MockInstance } from 'vitest'

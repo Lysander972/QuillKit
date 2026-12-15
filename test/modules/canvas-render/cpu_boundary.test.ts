@@ -1,4 +1,4 @@
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { expect, beforeAll, test, vi, type MockInstance } from 'vitest'
@@ -8,14 +8,14 @@ import type { CanvasKit, Surface, Canvas, Image, Paint, ImageInfo } from 'canvas
 import { TextureAtlas } from '@pixi-spine/base'
 import { AtlasAttachmentLoader, Skeleton, SkeletonJson } from '@pixi-spine/runtime-3.8'
 import type { Bone, SkeletonData } from '@pixi-spine/runtime-3.8'
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import {
   CanvasDocument,
   CanvasNode,
   LongVar,
   StringVar,
   Vector3Var,
-} from '@toolkit/host/canvas/model'
+} from '@quillkit/host/canvas/model'
 import { CanvasRenderer } from '../../../src/toolkit/canvas/render/CanvasRenderer.ts'
 import { CpuRenderSession } from '../../../src/toolkit/canvas/render/CpuRenderSession.ts'
 import { Failure } from '../../../src/toolkit/foundation/failures/Failure.ts'

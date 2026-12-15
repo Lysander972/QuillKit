@@ -1,19 +1,19 @@
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Option } from 'effect'
-import { Host } from '@toolkit/host'
-import { ToolkitException } from '@toolkit/host/failures'
-import { HostResources } from '@toolkit/host/resources'
-import { HttpMcp } from '@toolkit/mcp/http'
-import { ToolAudience } from '@toolkit/mcp/tool-audience'
+import { Host } from '@quillkit/host'
+import { QuillKitException } from '@quillkit/host/failures'
+import { HostResources } from '@quillkit/host/resources'
+import { HttpMcp } from '@quillkit/mcp/http'
+import { ToolAudience } from '@quillkit/mcp/tool-audience'
 import type {
   ExtensionAPI,
   ExtensionContext,
   ExtensionToolContext,
 } from '@earendil-works/pi-coding-agent'
-import type { ToolkitConfig } from '@toolkit/host/config'
+import type { QuillKitConfig } from '@quillkit/host/config'
 import type { Logger } from 'pino'
-import { ViewMode } from '@toolkit/host/views'
+import { ViewMode } from '@quillkit/host/views'
 
 /** @anchor pi-workspace-boundary */
 export class PiWorkspace {
@@ -32,7 +32,7 @@ export class PiWorkspace {
 
   /**
    * @anchor pi-workspace-boundary
-   * @throws {ToolkitException} MCP HTTP 服务未监听 TCP 端口。
+   * @throws {QuillKitException} MCP HTTP 服务未监听 TCP 端口。
    */
   public register(pi: ExtensionAPI): void {
     pi.registerMcpServer(PiWorkspace.serverName, {
@@ -66,11 +66,11 @@ export class PiWorkspaceStartup {
 
   /**
    * @anchor pi-workspace-boundary
-   * @throws {ToolkitException} 工作区或 MCP 服务打开失败。
+   * @throws {QuillKitException} 工作区或 MCP 服务打开失败。
    */
   public static async open(
     context: ExtensionContext,
-    config: ToolkitConfig,
+    config: QuillKitConfig,
     logger: Logger,
     initialTree: NonNullable<Parameters<typeof Host.open>[8]>,
   ): Promise<PiWorkspace> {
@@ -96,7 +96,7 @@ export class PiWorkspaceStartup {
         await HttpMcp.listen(host, config.mcpPort, ToolAudience.Pi),
       )
     } catch (cause: unknown) {
-      if (cause instanceof ToolkitException) {
+      if (cause instanceof QuillKitException) {
         await host.close()
         throw cause
       } else {

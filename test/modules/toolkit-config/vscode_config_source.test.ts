@@ -10,14 +10,14 @@ export class VsCodeConfigSourceTest {
   static {
     test('已配置的 mcp.port 经校验返回原值', async (): Promise<void> => {
       const source: VsCodeConfigSource = new VsCodeConfigSource(
-        new MemoryConfiguration({ 'toolkit.mcp.port': 5060 }),
+        new MemoryConfiguration({ 'quillkit.mcp.port': 5060 }),
       )
       assert.equal((await source.read()).mcpPort, 5060)
     })
 
     test('类型错误的条目读取直接失败', (): void => {
       const source: VsCodeConfigSource = new VsCodeConfigSource(
-        new MemoryConfiguration({ 'toolkit.mcp.port': 'not-a-number' }),
+        new MemoryConfiguration({ 'quillkit.mcp.port': 'not-a-number' }),
       )
       assert.throws((): Promise<{ readonly mcpPort: number }> => source.read())
     })

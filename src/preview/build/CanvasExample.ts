@@ -1,11 +1,11 @@
-import type {} from '@toolkit/host/failures'
+import type {} from '@quillkit/host/failures'
 import { readFile } from 'node:fs/promises'
 import type { CanvasKit } from 'canvaskit-wasm'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
-import { CanvasRenderer } from '@toolkit/host/canvas/render'
-import { FileText } from '@toolkit/host/text'
-import { CanvasPreviewBackend } from '@toolkit/host/preview-backend'
-import { CanvasPreviewFont } from '@toolkit/host/preview-inputs'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
+import { CanvasRenderer } from '@quillkit/host/canvas/render'
+import { FileText } from '@quillkit/host/text'
+import { CanvasPreviewBackend } from '@quillkit/host/preview-backend'
+import { CanvasPreviewFont } from '@quillkit/host/preview-inputs'
 
 /** @anchor preview-assets */
 export class CanvasExample {
@@ -13,7 +13,7 @@ export class CanvasExample {
 
   /**
    * @anchor preview-assets
-   * @throws {import('@toolkit/host/failures').Failure<string, object>} Canvas 示例数据无效。
+   * @throws {import('@quillkit/host/failures').Failure<string, object>} Canvas 示例数据无效。
    */
   public static async render(): Promise<Uint8Array> {
     const [source, font, backend]: [

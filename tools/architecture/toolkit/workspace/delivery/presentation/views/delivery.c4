@@ -5,7 +5,7 @@ model {
       metadata { staticMethods ['src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts#ProjectViewsService.create'] }
     }
     refresh = container '唯一派生刷新' {
-      description 'temp/toolkit 全树以同次实体快照及发行输入声明目录及产物，声明键是交付和清理共同使用的产物路径。启动、提交、监听与恢复均重建完整期望树，经实体递归对照并交付。files 将 Canvas 首帧、编辑视图和可编译的节点声明一起交付，再切换可读批次。memory 交付同批已计算的只读视图。展示消费本次依赖影响。'
+      description 'temp/quillkit 全树以同次实体快照及发行输入声明目录及产物，声明键是交付和清理共同使用的产物路径。启动、提交、监听与恢复均重建完整期望树，经实体递归对照并交付。files 将 Canvas 首帧、编辑视图和可编译的节点声明一起交付，再切换可读批次。memory 交付同批已计算的只读视图。展示消费本次依赖影响。'
       metadata { signatures ['src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts#ProjectViewsPort.refresh'] }
     }
   }

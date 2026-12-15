@@ -18,7 +18,7 @@ export class CanvasTypesReference {
 
   /**
    * @throws {import('../../../../../foundation/failures/Failure.ts').Failure<string, object>} 派生视图路径无效。
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static declare(): ReferenceViewEntity {
     const paletteRelativePath: string = posix.relative(
@@ -40,7 +40,7 @@ export class ProjectPaletteReference {
   private constructor() {}
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static declare(this: void, { colors, files }: PaletteReferenceInput): ReferenceViewEntity {
     const declarations: string[] = ['declare namespace ColorPalette {', '  interface Entries {']

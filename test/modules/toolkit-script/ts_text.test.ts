@@ -2,7 +2,7 @@ import { TypeStorage } from '../../../src/toolkit/script/language/format/ts_conv
 import { ScriptOrigin } from '../../../src/toolkit/project/LogicalEntities.ts'
 import { CallKind } from '../../../src/toolkit/script/language/format/local_ast/LocalAst.ts'
 import { ScriptGroupKind } from '../../../src/toolkit/script/language/format/device_context/ScriptList.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import {
   AwaitMode,
   ConstantKind,

@@ -62,7 +62,7 @@ Toolkit 运行时
    :status: active
    :implements: 91871847-fd97-4ad1-ada0-992682f04cd1
 
-   现有实现已经提供实体串行事务、Editing 候选提交、Views 批次交付、AssetTasks 候选生命周期、CanvasPreview 渲染和 Host 工作区编排。选择沿这些已有所有者收敛，不增加第二状态树、第二提交入口或新的总调度器。已经移出的职责包括：Canvas 编辑校验从 WorkspaceUpdates 移入 Editing；资产候选确认从 Host 业务代码移入 AssetTasks；Canvas 派生产物声明从 ProjectViews 的大函数移入 CanvasViewArtifacts；编辑候选内部变更不再暴露给调用方。FrontendProcess/FrontendComponent 保留，因为组件 Scope 的取消与释放是 VS Code 合同本身，不是无增值转发。
+   现有实现已经提供实体串行事务、Editing 候选提交、Views 批次交付、AssetTasks 候选生命周期、CanvasPreview 渲染和 Host 工作区编排。选择沿这些已有所有者收敛，不增加第二状态树、第二提交入口或新的总调度器。已经移出的职责包括：Canvas 编辑校验从 WorkspaceUpdates 移入 Editing；资产候选确认从 Host 业务代码移入 AssetTasks；Canvas 派生产物声明从 ProjectViews 的大函数移入 CanvasViewArtifacts；编辑候选内部变更不再暴露给调用方。FrontendContainer/FrontendComponent 保留，因为组件 Scope 的取消与释放是 VS Code 合同本身，不是无增值转发。
 
 .. design:: 逐组件分层与删减审计
    :id: 8232ccd1-7cde-4d62-858d-184de5a5cdc8
@@ -71,7 +71,7 @@ Toolkit 运行时
 
    逐一审计结论如下。Host 保留唯一运行时装配和工作区编排；内部职责分为调用生命周期、变更调度、展示登记，禁止执行编辑规则。Files 保留宿主文件事实、工程文件版本缓存和监听批次三者的单向输入。Entities 继续拥有工程快照、查询和提交恢复，内部可按来源装配、只读查询、事务执行分组，不能拆成多个状态所有者。Editing 分为请求转换、候选语义验证、Canvas 资源校验和唯一提交入口，调用方只持有不透明候选。Views 保留一个发布所有者，CanvasViewArtifacts 单独声明 Canvas 文档、页面资源和首帧，TS/仓库参考继续由同一批次发布。Semantic 分为 SDK 解码、平台规范化、工作区语义绑定；Analysis 保留符号表到调用图的单向流水。Diagnostics 只聚合诊断，TsCompilerDiagnostics 保有编译器生命周期；Language 分为查询上下文、来源/坐标解析和结果投影。Preview 分为渲染输入装配、资源读取和渲染缓存；CanvasRenderer 保留校验、布局、节点绘制和会话结算的明确流水。
 
-   BeScript 维持词汇、文件包络、局部 AST、Context、三层转换的现有层次；TS 转换内部按 DTO、语义映射、官方 AST/打印和定位分组。Canvas 格式按模型合同与二进制/Hjson/TSX 编解码分组。AssetTasks 分为生成调度、候选消费、工程导入回执；AssetProcessing 分为检查测量、九宫格合成和预览切片；ComfyExecution 分为供应商请求、轮询取消和下载。MCP 分为传输、协议结果和业务注册，ToolkitMcp 不重新实现业务。VS Code 插件保留 ExtensionLifecycle、VsCodeHost、面板桥接三层；FrontendProcess/Component 仅承担父子 Scope 和请求取消。Pi 保留 Host 会话、视图工具注册和上下文注入。InvocationRecords 分为事件合同、纯状态折叠和工作区服务。Preview 构建保留资源计算与文件写出两个职责。
+   BeScript 维持词汇、文件包络、局部 AST、Context、三层转换的现有层次；TS 转换内部按 DTO、语义映射、官方 AST/打印和定位分组。Canvas 格式按模型合同与二进制/Hjson/TSX 编解码分组。AssetTasks 分为生成调度、候选消费、工程导入回执；AssetProcessing 分为检查测量、九宫格合成和预览切片；ComfyExecution 分为供应商请求、轮询取消和下载。MCP 分为传输、协议结果和业务注册，ToolkitMcp 不重新实现业务。VS Code 插件保留 ExtensionLifecycle、VsCodeHost、面板桥接三层；FrontendContainer/Component 仅承担父子 Scope 和请求取消。Pi 保留 Host 会话、视图工具注册和上下文注入。InvocationRecords 分为事件合同、纯状态折叠和工作区服务。Preview 构建保留资源计算与文件写出两个职责。
 
    Host 将调用记录与工作区装配归入组合层，发行输入独立。工作区交付分为编辑与变更准备、诊断与预览、视图与语言呈现。资产分为远端生成与候选交付，后者区分候选生命周期和图像处理。脚本语言内的格式转换和离线执行各有独立边界。
 
@@ -282,7 +282,7 @@ Toolkit 运行时
    .. code-block:: gherkin
 
       # language: zh-CN
-      功能: Host 编辑候选的准备与提交
+      功能: 工作区编辑候选的准备与提交
         场景: 复制候选无法提交，签发的候选写入真实 Canvas
           当 为画布 "旧菜单" 准备改名候选 "新菜单"，依次提交复制件和原候选
           那么 准备和拒绝复制件后源字节不变，原候选提交新版画布 "新菜单"
@@ -498,7 +498,7 @@ Toolkit 运行时
 
    Pi 在含 setting.json 的工作目录启动一个独占 memory Host 和回环 HTTP MCP。不指定端口时由系统为会话分配。扩展从 npm 安装，其归档交付版本一致的 SDK、字体和 Skill，清单由 npm 解析 CanvasKit 等运行依赖。会话结束时注销 MCP、取消所属视图调用、关闭 HTTP 和 Host。工作区之外的普通文件保持 Pi 原生行为。
 
-   ``read``、``edit``、``write`` 按 Pi 原生路径语义解析输入，以会话工程根转换 [工程相对路径]。派生路径从 [Host] 读取内存视图，复用 Pi 的分页、截断及批量匹配。受管文本原文由所属实体与基准确定，脚本和结构文本经候选校验后提交。脚本解析失败，或结构文本产生目标文件诊断或新增结构诊断时，保留原始字节。二进制正文通过其对应视图编辑。``temp/toolkit/tests/`` 中的 TS 文件通过测试源码事务准备目录与文件基准。SDK 参考视图只读。普通文件、工程外路径和无会话请求透传原生工具。resources_discover 交付 Skill，before_agent_start 写入独立系统提示区段。Pi 回环 MCP 只注册工具发布表允许的业务入口，由官方 MCP 客户端交付。
+   ``read``、``edit``、``write`` 按 Pi 原生路径语义解析输入，以会话工程根转换 [工程相对路径]。派生路径从 [Host] 读取内存视图，复用 Pi 的分页、截断及批量匹配。受管文本原文由所属实体与基准确定，脚本和结构文本经候选校验后提交。脚本解析失败，或结构文本产生目标文件诊断或新增结构诊断时，保留原始字节。二进制正文通过其对应视图编辑。``temp/quillkit/tests/`` 中的 TS 文件通过测试源码事务准备目录与文件基准。SDK 参考视图只读。普通文件、工程外路径和无会话请求透传原生工具。resources_discover 交付 Skill，before_agent_start 写入独立系统提示区段。Pi 回环 MCP 只注册工具发布表允许的业务入口，由官方 MCP 客户端交付。
 
    .. code-block:: gherkin
 

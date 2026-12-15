@@ -7,7 +7,7 @@ import { CompressionTable } from '../../../src/toolkit/script/language/format/ts
 import { TypeStorage } from '../../../src/toolkit/script/language/format/ts_conversion/ConversionBasis.ts'
 import { ScriptOrigin } from '../../../src/toolkit/project/LogicalEntities.ts'
 import { CallKind } from '../../../src/toolkit/script/language/format/local_ast/LocalAst.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { AwaitMode } from '../../../src/toolkit/script/language/format/ts_conversion/ConversionBasis.ts'
 import assert from 'node:assert/strict'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -37,7 +37,7 @@ import pino from 'pino'
 import { Option, Result } from 'effect'
 import type { InvocationRecord } from '../../../src/toolkit/workspace/host/composition/invocations/InvocationRecords.ts'
 
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import { StringVar, Vector3Var, type CanvasNode } from '../../../src/toolkit/canvas/CanvasValues.ts'
 import type {
   EditingRequest,
@@ -146,23 +146,22 @@ export class EditingTest {
           pino({ enabled: false }),
         )
         try {
-          const request: RenameRefactorRequest = new RenameRefactorRequest(
-            'script:取消',
-            baseline,
-            RenameScope.LocalVariable,
-            [{ oldName: '取消前', newName: '取消后' }],
+          await assert.rejects(
+            host.applyRefactor(
+              { kind: 'rename-local-variable', scriptRelativePath: 'missing.code', renames: [] },
+              AbortSignal.abort('重构取消'),
+              'refactor-test',
+            ),
           )
-          await assert.rejects(host.prepareRefactor(request, AbortSignal.abort('重构取消')))
           assert.equal((await host.readWorkspaceStatus()).settings.name, '原始')
         } finally {
           await host.close()
         }
         await expect(
-          host.prepareRefactor(
-            new RenameRefactorRequest('script:关闭', baseline, RenameScope.Script, [
-              { oldName: '关闭前', newName: '关闭后' },
-            ]),
+          host.applyRefactor(
+            { kind: 'rename-script', scriptRelativePath: 'missing.code', newName: '关闭后' },
             new AbortController().signal,
+            'refactor-test',
           ),
         ).rejects.toThrow('Host 已关闭')
         assert.equal(tsView.text, tsText)
@@ -258,15 +257,15 @@ export class EditingTest {
           actionOwners: new Map(),
           callbackRules: [],
         }
-        const host: Host = await Host.open(
-          workspace.fullPath,
+        const application: Awaited<ReturnType<FileTestWorkspace['open']>> = await workspace.open(
           ViewMode.Memory,
-          pino({ enabled: false }),
+          Option.none(),
           Option.some(sdk),
         )
+        const service: WorkspaceModule = application.get(WorkspaceModule)
         try {
           const signal: AbortSignal = new AbortController().signal
-          const view: TsViewEntity = await host.readTs(firstId)
+          const view: TsViewEntity = service.views.readTs(firstId)
           const renameLocal: RenameRefactorRequest = new RenameRefactorRequest(
             'inline-script:' + runRelativePath,
             view.baseline,
@@ -274,38 +273,51 @@ export class EditingTest {
             [{ oldName: 'local', newName: 'message' }],
           )
           const before: RenameRefactorRequest = structuredClone(renameLocal)
-          const candidate: EditingCandidate = await host.prepareRefactor(renameLocal, signal)
-          const stale: EditingCandidate = await host.prepareRefactor(renameLocal, signal)
+          const candidate: EditingCandidate = await service.editing.rename(renameLocal)
+          const stale: EditingCandidate = await service.editing.rename(renameLocal)
           assert.deepEqual(structuredClone(renameLocal), before)
           assert.equal(await readFile(join(workspace.fullPath, runRelativePath), 'utf8'), run)
-          assert.equal((await host.commit(candidate, signal)).written, true)
+          assert.equal(
+            (
+              await service.updates.commitEdit(
+                (): Promise<EditingCandidate> => Promise.resolve(candidate),
+                Option.some(signal),
+              )
+            ).written,
+            true,
+          )
           assert.equal(
             await readFile(join(workspace.fullPath, runRelativePath), 'utf8'),
             run.replace('Long local=', 'Long message='),
           )
-          await assert.rejects(host.commit(stale, signal), { code: 'baseline-conflict' })
-          await expect(host.prepareRefactor(renameLocal, signal)).rejects.toThrow(
+          await assert.rejects(
+            service.updates.commitEdit(
+              (): Promise<EditingCandidate> => Promise.resolve(stale),
+              Option.some(signal),
+            ),
+            { code: 'baseline-conflict' },
+          )
+          expect((): Promise<EditingCandidate> => service.editing.rename(renameLocal)).toThrow(
             '变量不存在或重复改名: local',
           )
 
-          const current: TsViewEntity = await host.readTs(firstId)
+          const current: TsViewEntity = service.views.readTs(firstId)
           const globalConflict: RenameRefactorRequest = new RenameRefactorRequest(
             firstId,
             current.baseline,
             RenameScope.GlobalVariable,
             [{ oldName: 'state', newName: 'nextState' }],
           )
-          await assert.rejects(
-            host.prepareRefactor(globalConflict, signal),
+          assert.throws(
+            (): Promise<EditingCandidate> => service.editing.rename(globalConflict),
             // eslint-disable-next-line toolkit-test-regex/usage -- 核对共享脚本冲突给出的实际文件名和诊断。
             /共享脚本在其他零件中的引用: shared.code/u,
           )
 
-          const graph: Awaited<ReturnType<Host['readCallGraph']>> = await host.readCallGraph(
-            { kind: 'calls', name: 'Alias' },
-            signal,
-            'refactor-test',
-          )
+          const graph: ReturnType<typeof service.language.graph> = service.language.graph({
+            kind: 'calls',
+            name: 'Alias',
+          })
           const binding: (typeof graph.methods)[number] = Option.getOrThrow(
             Option.fromUndefinedOr(
               graph.methods.find(
@@ -319,11 +331,16 @@ export class EditingTest {
             RenameScope.Script,
             [{ oldName: 'Alias', newName: 'Next' }],
           )
-          const bindingCandidate: EditingCandidate = await host.prepareRefactor(
-            renameBinding,
-            signal,
+          const bindingCandidate: EditingCandidate = await service.editing.rename(renameBinding)
+          assert.equal(
+            (
+              await service.updates.commitEdit(
+                (): Promise<EditingCandidate> => Promise.resolve(bindingCandidate),
+                Option.some(signal),
+              )
+            ).written,
+            true,
           )
-          assert.equal((await host.commit(bindingCandidate, signal)).written, true)
           assert.equal(
             await readFile(join(workspace.fullPath, runRelativePath), 'utf8'),
             run
@@ -351,7 +368,7 @@ export class EditingTest {
             JSON.stringify([{ name: 'Alias', guid }]),
           )
         } finally {
-          await host.close()
+          await application.close()
         }
       } finally {
         await workspace.close()

@@ -103,7 +103,7 @@ export class CallMapping {
    * @throws {Failure<"call-mapping", { functionName: string; }>} 调用参数数量不匹配。
    * @throws {Failure<"conversion-basis", {}>} 平台类型不兼容。
    * @throws {Failure<"variable-mapping", {}>} 变量没有声明来源。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 调用转换失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 调用转换失败。
    */
   public toTs(call: CallSignature, method: PlatformMethod): TsViewCall {
     if (call.arguments.length !== method.parameters.length)
@@ -147,7 +147,7 @@ export class CallMapping {
    * @throws {Failure<"conversion-basis", {}>} 必须使用明确的平台类型。
    * @throws {Failure<"constant-mapping", {}>} 常量映射不能接收变量或类型不一致。
    * @throws {Failure<"ts-view-names", {}>} 名称无法往返编码。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 调用还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 调用还原失败。
    */
   public fromTs(expression: TsViewExpression, origin: Option.Option<CallSignature>): ResolvedCall {
     const call: TsViewCall = TsViewExpressions.call(expression)

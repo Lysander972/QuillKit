@@ -1,5 +1,5 @@
 /** @anchor config-source-readonly */
-export interface ToolkitConfig {
+export interface QuillKitConfig {
   readonly mcpPort: number
 }
 
@@ -9,5 +9,5 @@ export interface ToolkitConfig {
  */
 export interface ConfigSource {
   /** @anchor config-source-readonly */
-  read(): Promise<ToolkitConfig>
+  read(): Promise<QuillKitConfig>
 }

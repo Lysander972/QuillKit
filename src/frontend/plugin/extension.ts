@@ -1,13 +1,13 @@
-import { Failure } from '@toolkit/host/failures'
+import { Failure } from '@quillkit/host/failures'
 import * as vscode from 'vscode'
 import type { LanguageClient } from '../language/LanguageClient.ts'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { setImmediate } from 'node:timers/promises'
 import { Option } from 'effect'
-import { AssetWorkflowSettings, type AssetGenerationConfig } from '@toolkit/host/config/assets'
-import { ProjectRoot } from '@toolkit/host/project-root'
-import type { AssetProvider } from '@toolkit/host/generation-contracts'
+import { AssetWorkflowSettings, type AssetGenerationConfig } from '@quillkit/host/config/assets'
+import { ProjectRoot } from '@quillkit/host/project-root'
+import type { AssetProvider } from '@quillkit/host/generation-contracts'
 import type { Logger } from 'pino'
 import { FrontendLog } from './FrontendLog.ts'
 import type { VsCodeHost } from './VsCodeHost.ts'
@@ -16,9 +16,9 @@ import { SidebarProvider } from './SidebarProvider.ts'
 import { CallLogPanel } from './CallLogPanel.ts'
 import { CanvasPreviewProvider } from './CanvasPreview.ts'
 import { OneClickSetup } from '../host/OneClickSetup.ts'
-import type { ToolkitConfig } from '@toolkit/host/config'
+import type { QuillKitConfig } from '@quillkit/host/config'
 import { WorkspacePathBoundary } from '../host/workspacePath.ts'
-import { StartupPhase } from '@toolkit/host/startup'
+import { StartupPhase } from '@quillkit/host/startup'
 
 /** @anchor vscode-host-bootstrap */
 export class ExtensionLifecycle {
@@ -55,21 +55,21 @@ export class ExtensionLifecycle {
       output,
       lifecycle.sidebar,
       lifecycle.callLog,
-      vscode.window.registerWebviewViewProvider('toolkit.mcpLog', lifecycle.sidebar, {
+      vscode.window.registerWebviewViewProvider('quillkit.mcpLog', lifecycle.sidebar, {
         webviewOptions: { retainContextWhenHidden: true },
       }),
       CanvasPreviewProvider.register(context, lifecycle.requireSession.bind(lifecycle)),
-      vscode.commands.registerCommand('toolkit.showCallLog', (): void => {
+      vscode.commands.registerCommand('quillkit.showCallLog', (): void => {
         lifecycle.callLog.open()
       }),
-      vscode.commands.registerCommand('toolkit.showLogs', (): void => {
+      vscode.commands.registerCommand('quillkit.showLogs', (): void => {
         output.show(true)
       }),
-      vscode.commands.registerCommand('toolkit.restartHost', (): void => {
+      vscode.commands.registerCommand('quillkit.restartHost', (): void => {
         lifecycle.start()
       }),
       vscode.commands.registerCommand(
-        'toolkit.openCodeRepository',
+        'quillkit.openCodeRepository',
         /**
          * @anchor vscode-host-bootstrap
          * @throws {Failure<string, object>} 代码仓库视图无效或 Host 已关闭。
@@ -98,7 +98,7 @@ export class ExtensionLifecycle {
           })
         },
       ),
-      vscode.commands.registerCommand('toolkit.setComfyCloudKey', async (): Promise<void> => {
+      vscode.commands.registerCommand('quillkit.setComfyCloudKey', async (): Promise<void> => {
         const key: Option.Option<string> = Option.fromUndefinedOr(
           await vscode.window.showInputBox({
             prompt: 'Comfy Cloud API Key',
@@ -107,8 +107,8 @@ export class ExtensionLifecycle {
           }),
         )
         if (Option.isNone(key)) return
-        if (key.value === '') await context.secrets.delete('toolkit.comfyCloud.apiKey')
-        else await context.secrets.store('toolkit.comfyCloud.apiKey', key.value)
+        if (key.value === '') await context.secrets.delete('quillkit.comfyCloud.apiKey')
+        else await context.secrets.store('quillkit.comfyCloud.apiKey', key.value)
       }),
     )
     ExtensionLifecycle.active = Option.some(lifecycle)
@@ -118,7 +118,7 @@ export class ExtensionLifecycle {
   /** @anchor vscode-host-bootstrap */
   private start(): void {
     if (Option.isSome(this.pending)) return
-    void vscode.commands.executeCommand('setContext', 'toolkit.hostStarting', true)
+    void vscode.commands.executeCommand('setContext', 'quillkit.hostStarting', true)
     this.sidebar.beginStartup(
       Option.isSome(this.session) ? StartupPhase.Stopping : StartupPhase.Checking,
     )
@@ -144,7 +144,7 @@ export class ExtensionLifecycle {
           }
         } finally {
           this.pending = Option.none()
-          void vscode.commands.executeCommand('setContext', 'toolkit.hostStarting', false)
+          void vscode.commands.executeCommand('setContext', 'quillkit.hostStarting', false)
         }
       })(),
     )
@@ -153,7 +153,7 @@ export class ExtensionLifecycle {
   /**
    * @anchor vscode-host-bootstrap
    * @throws {Failure<"extension", {}>} QuillKit 只接受单个 CreatAI 工程。
-   * @throws {import('@toolkit/host/failures').ToolkitException} 工作区或 Host 打开失败。
+   * @throws {import('@quillkit/host/failures').QuillKitException} 工作区或 Host 打开失败。
    */
   private async open(): Promise<void> {
     await setImmediate()
@@ -183,15 +183,15 @@ export class ExtensionLifecycle {
       AssetWorkflowSettings.schema
         .optional()
         .transform(Option.fromUndefinedOr)
-        .parse(vscode.workspace.getConfiguration().get('toolkit.assets.comfyCloud.workflows'))
-    const config: ToolkitConfig = await new VsCodeConfigSource(
+        .parse(vscode.workspace.getConfiguration().get('quillkit.assets.comfyCloud.workflows'))
+    const config: QuillKitConfig = await new VsCodeConfigSource(
       vscode.workspace.getConfiguration(),
     ).read()
     this.sidebar.phase(StartupPhase.Loading)
     const [{ VsCodeHostStartup }, { ComfyExecution }]: [
       typeof import('./VsCodeHost.ts'),
-      typeof import('@toolkit/host/comfy'),
-    ] = await Promise.all([import('./VsCodeHost.ts'), import('@toolkit/host/comfy')])
+      typeof import('@quillkit/host/comfy'),
+    ] = await Promise.all([import('./VsCodeHost.ts'), import('@quillkit/host/comfy')])
     const assets: Option.Option<AssetProvider> = Option.filter(
       Option.map(
         workflows,
@@ -200,7 +200,9 @@ export class ExtensionLifecycle {
             { provider: 'comfy-cloud', workflows: setting },
             {
               read: async (): Promise<Option.Option<string>> =>
-                Option.fromUndefinedOr(await this.context.secrets.get('toolkit.comfyCloud.apiKey')),
+                Option.fromUndefinedOr(
+                  await this.context.secrets.get('quillkit.comfyCloud.apiKey'),
+                ),
             },
           ),
       ),
@@ -248,7 +250,7 @@ export class ExtensionLifecycle {
             {
               scheme: 'file',
               language: 'typescript',
-              pattern: '**/temp/toolkit/views/**/*.ts',
+              pattern: '**/temp/quillkit/views/**/*.ts',
             },
           ],
         },

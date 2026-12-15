@@ -29,7 +29,7 @@
    :status: active
    :source: 当前会话用户消息
 
-   1. [Canvas 渲染] 参考统一交付到 temp/toolkit/bescript_reference/CanvasRenderer.ts，独立声明输入输出与类型，关键源码注释说明布局、绘制和动画规则。
+   1. [Canvas 渲染] 参考统一交付到 temp/quillkit/bescript_reference/CanvasRenderer.ts，独立声明输入输出与类型，关键源码注释说明布局、绘制和动画规则。
    2. 参考与其他支持文件在实际工程配置下编译通过，按真实依赖交付必要支持资源。
    3. [BeScript Lint] 无错误的 TS 与 TSX 视图只产生实际脚本生命周期对应的标准诊断。
    4. 参考摘录由真实实现生成，完整产物树核对文件存在性、结构及编译结果，发行运行代码继续压缩混淆。
@@ -124,7 +124,7 @@
    :status: active
    :implements: 4b561764-2c2d-4bcb-b000-965330db5fb0, d2d1093b-4481-42fe-8985-94fee6b62c66, 4b3652d7-028a-45c9-859c-fb371844991e
 
-   files 模式以 ``c199b0e8ee7dfc055b5c55d582e2fcab34ab7526`` 的 ``McpViewWorkspace`` 为基准发布 ``temp/toolkit/``。零件 TS、独立 Canvas TSX 和预览 PNG 位于 ``views/``。内联 Canvas 预览按脚本及出现序号命名。参考文件统一位于 ``bescript_reference/``，包含 ``sdk.ts``、``custom-logic.d.ts``、``CodeRepo.ts``、``palette.d.ts``、TSX 导入的 ``canvas.ts`` 和渲染参考 ``CanvasRenderer.ts``。原 ``canvas_render/`` 通过同一整树对照清理。编译配置位于 ``temp/toolkit/tsconfig.json``。仓库方法位置由同次生成记录，不另发布位置索引文件。
+   files 模式以 ``c199b0e8ee7dfc055b5c55d582e2fcab34ab7526`` 的 ``McpViewWorkspace`` 为基准发布 ``temp/quillkit/``。零件 TS、独立 Canvas TSX 和预览 PNG 位于 ``views/``。内联 Canvas 预览按脚本及出现序号命名。参考文件统一位于 ``bescript_reference/``，包含 ``sdk.ts``、``custom-logic.d.ts``、``CodeRepo.ts``、``palette.d.ts``、TSX 导入的 ``canvas.ts`` 和渲染参考 ``CanvasRenderer.ts``。原 ``canvas_render/`` 通过同一整树对照清理。编译配置位于 ``temp/quillkit/tsconfig.json``。仓库方法位置由同次生成记录，不另发布位置索引文件。
 
    * ``sdk.ts`` 保留旧版的全局声明、noLib 基础类型、签名及说明；调用签名使用 :doc:`../toolkit-runtime/sdk-document` 的同一张压缩双射。
    * ``custom-logic.d.ts`` 与零件视图共用载体相对路径的逐级标识符及 ``Device_<逻辑名>_<零件编号>``。无逻辑名使用 ``anonymous``。同一作用域合并该层零件与 Canvas 声明。只声明公开脚本。同步方法返回值或 ``void``，异步方法返回 ``Promise<T>`` 或 ``FireAndForget``。跨零件调用使用同一限定名。
@@ -137,7 +137,7 @@
 
    ``CanvasRenderer.ts`` 自包含地声明渲染入口和输入输出，规则说明与关键源码行注释覆盖布局、锚点、节点变换、文本、遮罩、图片合成、GUID 九宫格及 Spine。摘录使用 TypeScript AST 选取真实类方法，指定方法消失时生成失败。files 和 memory 经同一声明交付该参考；删除或外部修改后恢复相同正文。固定支持文件各自具有明确行数区间，实际产物树逐项检查存在性与额外文件，全部支持文件通过真实 TypeScript 编译。
 
-   **Toolkit 派生区域必须声明式全量重建。** 每个产物必须由同一份工作区声明指定来源、依赖、归属路径和生成方式。Host 为首次装配、提交、文件监听和恢复提供同次源快照。Views 声明 ``temp/toolkit/`` 下的整棵派生树，实体层递归对照实际派生树，在一个批次完成生成、复用和删除。两种模式都读取已发布批次，只有 files 模式提交派生文件。
+   **Toolkit 派生区域必须声明式全量重建。** 每个产物必须由同一份工作区声明指定来源、依赖、归属路径和生成方式。Host 为首次装配、提交、文件监听和恢复提供同次源快照。Views 声明 ``temp/quillkit/`` 下的整棵派生树，实体层递归对照实际派生树，在一个批次完成生成、复用和删除。两种模式都读取已发布批次，只有 files 模式提交派生文件。
 
    数据从同次源快照经整区声明单向流入并发交付，完成后切换供消费方读取的批次。声明的计算只消费其已绑定的来源与基准。启动、提交、监听和纠偏共用同一个发布入口。产物算完即可核验和发布，独立路径无需等待同批剩余计算及写入。目标字节相同的项在写入前短路，缺失、变化和失去来源的条目由整区对照纠正。路径依赖用于保证父目录存在及同路径旧类型已清除，源基准用于阻止过期产物写入。读取或生成错误保留实际原因。读取只消费已交付批次。
 
@@ -147,7 +147,7 @@
 
    每个独立 Canvas 交付一个可编辑 TSX 和一个首帧 PNG。VS Code 面板持续播放选定皮肤和动画。
 
-   ``temp/toolkit/tests/`` 及其后代由用户维护，派生发布和清理跳过该区。其余路径归专用生成区。``views/``、``bescript_reference/`` 即使为空也由声明交付。文件以工程相对路径为唯一声明键，同一键同时用于生成、对照和清理。派生区中完整源快照未声明的文件及目录由整区对照强制清除；源解析或生成失败只交付诊断，不保留失去声明的旧产物。支持文件路径使用固定白名单，``views/`` 下禁止任何 JavaScript 文件；固定支持文件和绘制首帧 PNG 的生成任务纳入同一份声明。
+   ``temp/quillkit/tests/`` 及其后代由用户维护，派生发布和清理跳过该区。其余路径归专用生成区。``views/``、``bescript_reference/`` 即使为空也由声明交付。文件以工程相对路径为唯一声明键，同一键同时用于生成、对照和清理。派生区中完整源快照未声明的文件及目录由整区对照强制清除；源解析或生成失败只交付诊断，不保留失去声明的旧产物。支持文件路径使用固定白名单，``views/`` 下禁止任何 JavaScript 文件；固定支持文件和绘制首帧 PNG 的生成任务纳入同一份声明。
 
    .. code-block:: gherkin
 
@@ -171,8 +171,8 @@
         场景: 一次交付修复参考文件、补齐视图和清理失效目录
           当 发布下列 Toolkit 派生文件，工程已存在被修改的参考文件和失效目录
             | 派生路径                                      | 内容       |
-            | temp/toolkit/bescript_reference/custom-logic.d.ts | 正式声明   |
-            | temp/toolkit/views/main.ts                    | 已生成视图 |
+            | temp/quillkit/bescript_reference/custom-logic.d.ts | 正式声明   |
+            | temp/quillkit/views/main.ts                    | 已生成视图 |
           那么 交付的文件与声明一致，失效目录被清除且源文件保持原字节
 
 .. implementation:: 参考视图与编译配置接入 Host
@@ -268,7 +268,7 @@
         场景: 语言服务不能以别名取得路径推导能力
           当 用根 ESLint 的 "no-restricted-imports" 检查以下 "src/toolkit/workspace/delivery/presentation/language/LanguageQueries.ts" 内容
             """
-            import { DerivedViewPaths as Paths } from '@toolkit/host/project-model/derived-view-paths'
+            import { DerivedViewPaths as Paths } from '@quillkit/host/project-model/derived-view-paths'
             """
           那么 该 ESLint 规则仅在第 1 行报告错误
 

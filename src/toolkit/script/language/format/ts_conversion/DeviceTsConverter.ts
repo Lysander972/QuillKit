@@ -164,7 +164,7 @@ export class DeviceTsConverter {
    * @fallback 有机械核心时使用核心身份生成实现 class 名。
    * @fallback 没有机械核心时使用零件身份生成实现 class 名。
    * @throws {Failure<"device-context", {}>} 零件上下文结构无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 零件 TS 视图生成失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 零件 TS 视图生成失败。
    */
   public static toTs(context: BescriptDeviceContext, basis: ConversionBasisData): TsViewAst {
     DeviceContextSchema.parse(context)
@@ -172,7 +172,7 @@ export class DeviceTsConverter {
   }
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 零件 TS 视图生成失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 零件 TS 视图生成失败。
    */
   public static print(
     context: BescriptDeviceContext<PrintLocalAst>,
@@ -233,7 +233,7 @@ export class DeviceTsConverter {
    * @fallback 没有机械核心时从零件身份读取 class 名和基类名。
    * @throws {Failure<"device-ts-converter", {}>} 零件视图结构或成员无效。
    * @throws {Failure<string, object>} 零件相对路径无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 零件视图还原失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 零件视图还原失败。
    */
   public static fromTs(
     sourceFile: TsViewAst,

@@ -4,7 +4,7 @@ model {
       description '定义只读配置来源合同；默认值由前端原生配置声明。'
       logic = container '只读配置来源' {
         #common
-        description '提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。'
+        description '提供统一只读 ConfigSource、QuillKitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。'
         metadata {
           sourcePath 'src/toolkit/assets/remote/config'
           boundedContext 'assets'

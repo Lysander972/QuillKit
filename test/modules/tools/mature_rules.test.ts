@@ -307,7 +307,7 @@ export class MatureRulesTest {
       }
       assert.deepEqual(
         MatureRulesTest.diagnostics(
-          'import { HjsonDocument } from "@toolkit/host/hjson"; export class Sample { public static read(source: string): unknown { return HjsonDocument.parse(source) } }',
+          'import { HjsonDocument } from "@quillkit/host/hjson"; export class Sample { public static read(source: string): unknown { return HjsonDocument.parse(source) } }',
           'src/toolkit/workspace/state/entities/transactions/EntityOperations.ts',
         ),
         [],

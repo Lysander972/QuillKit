@@ -7,9 +7,9 @@ import type {
 import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import { z } from 'zod'
 import { Option } from 'effect'
-import { Failure, FailureGroup } from '@toolkit/host/failures'
+import { Failure, FailureGroup } from '@quillkit/host/failures'
 import { PatchMatchFailure } from './PatchMatcher.ts'
-import type { Host } from '@toolkit/host'
+import type { Host } from '@quillkit/host'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { ToolName, ToolDistribution, type ToolAudience } from './ToolAudience.ts'
 
@@ -231,13 +231,13 @@ export class McpToolProtocol {
   private static readonly failureAdvice: ReadonlyMap<string, string> = new Map([
     ['baseline-conflict', '工程内容已变化。请重新读取目标，核对后再提交修改。'],
     ['canvas-draw-node', 'Canvas 候选渲染失败，本次未写入。请检查图片资源、字体和节点配置后重试。'],
-    ['view-not-found', '找不到视图。请核对 view_path 是否为相对于 temp/toolkit/ 的视图路径。'],
+    ['view-not-found', '找不到视图。请核对 view_path 是否为相对于 temp/quillkit/ 的视图路径。'],
     ['target-exists', '目标已存在。请修改现有目标，或指定其他位置。'],
     [
       'game-test-missing',
-      '找不到测试文件。请在 temp/toolkit/tests/ 新建 TS 文件，默认导出包含 view、method、inputs 和断言的对象，参见 Skill 的测试、调试与日志。',
+      '找不到测试文件。请在 temp/quillkit/tests/ 新建 TS 文件，默认导出包含 view、method、inputs 和断言的对象，参见 Skill 的测试、调试与日志。',
     ],
-    ['game-test-source', '测试用例必须是 temp/toolkit/tests/ 内的 TS 文件。'],
+    ['game-test-source', '测试用例必须是 temp/quillkit/tests/ 内的 TS 文件。'],
   ])
   private static readonly failureLocation: z.ZodType<FailureLocation> = z.object({
     relativePath: z.string(),

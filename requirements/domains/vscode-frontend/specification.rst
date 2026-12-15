@@ -134,7 +134,7 @@ VS Code 前端
 
    扩展名、侧栏、命令分类和输出通道显示 [QuillKit]。配置卡安装同名产品的 ``quillkit`` [技能] 并注册同键 [MCP] 服务。[Pi 扩展] 从 ``quillkit-pi`` 包交付同名技能和工具。入口说明展示一次从定位事件到核对布局的任务，详细操作由专题索引承接。
 
-   FrontendProcess 持有进程取消信号，FrontendComponent 持有组件取消信号和同一个 Host。工程状态读取合并组件、进程和请求的取消信号，调用取消、组件关闭或进程关闭都会中断该次请求。CanvasPreviewProvider 从 Host 取得同次首帧、节点四角、父级锚点、节点原点和可选播放数据。Webview 在快照有效期内持有共享绘制会话，复用布局和已解码资源；页面时钟推进姿态，显示帧直接交给 Canvas。面板按索引链区分同名节点并保持父子顺序，画布按可用宽高等比适配。宽面板默认展开树，顶部允许切换。覆盖层与画布共享变换，绿色准星标出父级锚点，黄色圆点标出节点原点。刷新替换快照，源删除时清空展示，关闭时释放登记和会话。
+   FrontendContainer 持有容器取消信号，FrontendComponent 持有组件取消信号和同一个 Host。工程状态读取合并组件、容器和请求的取消信号，调用取消、组件关闭或容器关闭都会中断该次请求。CanvasPreviewProvider 从 Host 取得同次首帧、节点四角、父级锚点、节点原点和可选播放数据。Webview 在快照有效期内持有共享绘制会话，复用布局和已解码资源；页面时钟推进姿态，显示帧直接交给 Canvas。面板按索引链区分同名节点并保持父子顺序，画布按可用宽高等比适配。宽面板默认展开树，顶部允许切换。覆盖层与画布共享变换，绿色准星标出父级锚点，黄色圆点标出节点原点。刷新替换快照，源删除时清空展示，关闭时释放登记和会话。
 
    Git 对比的每个面板以原始 Git URI 对应的字节生成一次独立快照，使用与工作区预览相同的消息和 Webview。工作区 Canvas 在当前 Host 会话的路径边界转换文档路径，再通过实体身份进入可刷新的订阅。播放快照在浏览器环境使用共享二进制读取器恢复布局和资源字节。回归验收经真实 VSIX 入口核对各修订的节点与图像，以及播放画面随时间变化和循环复位。
 
@@ -548,11 +548,11 @@ VS Code 前端
 
    ``pnpm package:frontend:release <_build 内的 VSIX 路径>`` 在独占的装包目录构建扩展 Host、计算 Worker 和 Webview。Host 与 Worker 启用语法压缩、词法标识符缩短和空白压缩，保留对外导出和属性键，包中不附加源码映射。Webview 沿用既有生产构建。两种命令复用原生 VSIX 装配和包内资源合同，正式构建不覆盖开发构建产物。
 
-   VSIX 包含 SDK、字体、CanvasKit WASM、TypeScript API 及标准库、Piscina 运行文件和 Skill。``pnpm build:pi`` 在独占装包目录压缩 Pi 扩展和计算 Worker，共用 ESM 分块，再用 ``pnpm pack`` 交付 ``_build/integration/toolkit-pi.tgz``。Pi npm 清单声明扩展入口及运行依赖，包内保留 SDK、字体、Skill 和许可证。VSIX 和 npm tarball 均排除独立 Canvas 渲染源码和源码映射。VSIX 的 Pi 配置卡只写入工程的 npm 包来源。
+   VSIX 包含 SDK、字体、CanvasKit WASM、TypeScript API 及标准库、Piscina 运行文件和 Skill。``pnpm build:pi`` 在独占装包目录压缩 Pi 扩展和计算 Worker，共用 ESM 分块，再用 ``pnpm pack`` 交付 ``_build/integration/quillkit-pi.tgz``。Pi npm 清单声明扩展入口及运行依赖，包内保留 SDK、字体、Skill 和许可证。VSIX 和 npm tarball 均排除独立 Canvas 渲染源码和源码映射。VSIX 的 Pi 配置卡只写入工程的 npm 包来源。
 
    日常与正式构建复用同一 Host 和 Worker。发布构建二次链接共享 ESM 模块，保留独立 Worker 入口和相对资源路径，把可合并的小块合入共享模块。发布的 VSIX Node 代码最多 32 个模块，Pi 扩展最多 18 个模块。分支折叠、词法名称和空白的缩减发生在构建期间，包内程序直接执行。
 
-   构建期从真实渲染方法生成自包含参考，将参考正文编入运行模块。实际发行 Host 将 ``CanvasRenderer.ts`` 和 ``canvas.ts`` 交付到 ``temp/toolkit/bescript_reference/``。VSIX 的 ``src`` 区域排除源码，自有 Node 模块逐文件最多 160 行。发行宿主生成的参考正文须与开发生成器完整一致，支持文件逐个核对存在性和行数区间。
+   构建期从真实渲染方法生成自包含参考，将参考正文编入运行模块。实际发行 Host 将 ``CanvasRenderer.ts`` 和 ``canvas.ts`` 交付到 ``temp/quillkit/bescript_reference/``。VSIX 的 ``src`` 区域排除源码，自有 Node 模块逐文件最多 160 行。发行宿主生成的参考正文须与开发生成器完整一致，支持文件逐个核对存在性和行数区间。
 
    GitHub Actions 在 ``main`` 手动触发 npm 发布。手动事件没有推送前的提交，因此源码与查重检查以检出提交的第一父提交为基线。推送沿用推送前的提交，PR 沿用目标分支基线。tools 作业检查代码，安装并测试本次 npm tarball，成功后上传它。发布作业依赖 tools 和同提交的 audit，下载该 tarball 并用 npm 环境凭据发布至公共 registry。主分支推送继续交付预览站。
 

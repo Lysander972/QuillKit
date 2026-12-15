@@ -1,10 +1,10 @@
-import type {} from '@toolkit/host/failures'
+import type {} from '@quillkit/host/failures'
 import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import type { ServerRequest, ServerNotification } from '@modelcontextprotocol/sdk/types.js'
 import { z } from 'zod'
 import { Option } from 'effect'
-import type { Host } from '@toolkit/host'
-import { AssetTaskState, CanvasAssetRequestKind } from '@toolkit/host/asset-contracts'
+import type { Host } from '@quillkit/host'
+import { AssetTaskState, CanvasAssetRequestKind } from '@quillkit/host/asset-contracts'
 import { McpToolProtocol } from './McpToolProtocol.ts'
 import { ToolName } from './ToolAudience.ts'
 
@@ -50,7 +50,7 @@ export class McpAssets {
 
   /**
    * @anchor mcp-workspace-query
-   * @throws {import('@toolkit/host/failures').Failure<"host", {}>} Host 已关闭。
+   * @throws {import('@quillkit/host/failures').Failure<"host", {}>} Host 已关闭。
    */
   public static register(protocol: McpToolProtocol, host: Host): void {
     const configured: ReturnType<Host['assetCapabilities']> = host.assetCapabilities()
@@ -130,7 +130,7 @@ export class McpAssets {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 资产生成失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 资产生成失败。
        */
       async (
         input: z.output<typeof submit>,
@@ -147,7 +147,7 @@ export class McpAssets {
       true,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 读取资产任务失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 读取资产任务失败。
        */
       async (
         { taskId: id }: TaskRequest,
@@ -163,7 +163,7 @@ export class McpAssets {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 取消资产任务失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 取消资产任务失败。
        */
       async (
         input: z.output<typeof task>,
@@ -183,7 +183,7 @@ export class McpAssets {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 丢弃资产任务失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 丢弃资产任务失败。
        */
       async (
         input: z.output<typeof task>,
@@ -219,7 +219,7 @@ export class McpAssets {
       true,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 预览资产候选失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 预览资产候选失败。
        */
       async (
         input: z.output<typeof preview>,
@@ -264,7 +264,7 @@ export class McpAssets {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 确认资产候选失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 确认资产候选失败。
        */
       async (
         input: z.output<typeof confirm>,
@@ -304,7 +304,7 @@ export class McpAssets {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 将资产应用到 Canvas 失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 将资产应用到 Canvas 失败。
        */
       async (
         input: z.output<typeof apply>,

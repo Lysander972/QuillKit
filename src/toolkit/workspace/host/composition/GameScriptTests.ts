@@ -86,7 +86,7 @@ export class GameScriptTests {
   /**
    * @throws {Failure<"game-test-declaration", { relativePath: string; line: number; }>} 用例声明无效。
    * @throws {Failure<"game-test-view", { relativePath: string; }>} 测试目标必须为零件 TS 视图。
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static async run(
     testRelativePath: string,
@@ -106,7 +106,7 @@ export class GameScriptTests {
 
   /**
    * @throws {Failure<"game-test-declaration", { relativePath: string; line: number; }>} 用例声明无效。
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static parse(relativePath: string, text: string): FloatTestDeclaration {
     const file: ts.SourceFile = FloatScriptExecution.parseSource(relativePath, text)
@@ -223,7 +223,7 @@ export class GameScriptTests {
   }
 
   /**
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static result(
     testRelativePath: string,

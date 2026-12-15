@@ -119,7 +119,7 @@ export class OneClickSetupTest {
         const gitignoreFullPath: string = join(workspaceFullPath, '.gitignore')
         const attributesFullPath: string = join(workspaceFullPath, '.gitattributes')
         const agentsFullPath: string = join(workspaceFullPath, 'AGENTS.md')
-        const ignoreRules: string = 'temp/\r\ntemp/toolkit/mcp.log\r\nprivate/\r\n.vscode/\r\n'
+        const ignoreRules: string = 'temp/\r\ntemp/quillkit/mcp.log\r\nprivate/\r\n.vscode/\r\n'
         await writeFile(gitignoreFullPath, ignoreRules)
         await writeFile(attributesFullPath, '*.png -text\r\n*.code eol=crlf\r\n')
         await writeFile(agentsFullPath, '# 项目自己的指引\n')
@@ -139,9 +139,9 @@ export class OneClickSetupTest {
           [
             'private/',
             'temp/*',
-            '!temp/toolkit/',
-            '!temp/toolkit/**',
-            'temp/toolkit/views/**/*.draft',
+            '!temp/quillkit/',
+            '!temp/quillkit/**',
+            'temp/quillkit/views/**/*.draft',
             '.claude/',
             '.cursor/',
             '.gemini/',

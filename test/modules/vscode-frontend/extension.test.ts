@@ -1,5 +1,5 @@
 import { sdk } from '../../../src/toolkit/sdk_registry/sdk.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { expect, test, type TestContext } from 'vitest'
 import {
@@ -18,7 +18,7 @@ import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { once } from 'node:events'
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import { unzipSync, zipSync } from 'fflate'
 import type { UnzipFileInfo, Unzipped } from 'fflate'
 import { CarrierStructure } from '../../../src/toolkit/project/CarrierStructure.ts'
@@ -81,7 +81,7 @@ export class ExtensionBundleTest {
       const workspaceFullPath: string = join(fixtureFullPath, 'project')
       const homeFullPath: string = join(fixtureFullPath, 'home')
       const settings: string = 'guid: extension\nname: 扩展验证\nmainMap: ""'
-      const archiveFullPath: string = resolve('_build/integration/toolkit.vsix')
+      const archiveFullPath: string = resolve('_build/integration/quillkit.vsix')
       const integrationFullPath: string = join(fixtureFullPath, 'integration.mjs')
       const extensionFullPath: string = join(fixtureFullPath, 'extension')
       const developmentFullPath: string = join(fixtureFullPath, 'src/frontend')
@@ -333,7 +333,7 @@ export class ExtensionBundleTest {
               onDidChangeActiveTextEditor() { return disposable; },
               showErrorMessage(message) { process.stderr.write(String(message)); return Promise.resolve(); },
               createWebviewPanel(kind, title, column) {
-                assert.equal(kind, 'toolkit.callLog');
+                assert.equal(kind, 'quillkit.callLog');
                 assert.equal(title, 'QuillKit 调用记录');
                 assert.equal(column, -1);
                 openedCallPages++;
@@ -376,7 +376,7 @@ export class ExtensionBundleTest {
                   return readFile(gitCanvasRevisions.get(value.toString()));
                 },
               },
-              getConfiguration(section) { workspaceConfigReads++; return { get(key, defaultValue) { if (key === 'toolkit.assets.comfyCloud.workflows') return assetWorkflows; return section === 'toolkit' ? defaultValue : port; } }; }
+              getConfiguration(section) { workspaceConfigReads++; return { get(key, defaultValue) { if (key === 'quillkit.assets.comfyCloud.workflows') return assetWorkflows; return section === 'quillkit' ? defaultValue : port; } }; }
             },
             languages: {
               createDiagnosticCollection() { return { clear() {}, dispose() {} }; },
@@ -411,10 +411,10 @@ export class ExtensionBundleTest {
           assert.deepEqual(await iconBytes(manifest.contributes.views[container.id][0].icon), sidebarIcon);
           assert.equal(manifest.files.some(file => /^ToolkitKernel[.](mjs|wasm)$/.test(file)), false);
           assert.equal((await readdir(${JSON.stringify(extensionFullPath)})).some(file => file.startsWith('ToolkitKernel')), false);
-          const titleActions = manifest.contributes.menus['view/title'].filter(action => action.when === 'view == toolkit.mcpLog' && action.group.startsWith('navigation@')).sort((left, right) => left.group.localeCompare(right.group));
-          assert.deepEqual(titleActions.map(action => action.command), ['toolkit.showCallLog', 'toolkit.showLogs', 'toolkit.restartHost']);
+          const titleActions = manifest.contributes.menus['view/title'].filter(action => action.when === 'view == quillkit.mcpLog' && action.group.startsWith('navigation@')).sort((left, right) => left.group.localeCompare(right.group));
+          assert.deepEqual(titleActions.map(action => action.command), ['quillkit.showCallLog', 'quillkit.showLogs', 'quillkit.restartHost']);
           for (const action of titleActions) assert.match(manifest.contributes.commands.find(entry => entry.command === action.command).icon, /^[$][(][a-z-]+[)]$/);
-          assert.equal(manifest.contributes.commands.find(entry => entry.command === 'toolkit.restartHost').enablement, '!toolkit.hostStarting');
+          assert.equal(manifest.contributes.commands.find(entry => entry.command === 'quillkit.restartHost').enablement, '!quillkit.hostStarting');
           const extension = await import(new URL(manifest.main, ${JSON.stringify(pathToFileURL(join(extensionFullPath, 'package.json')).href)}));
           assert.equal(typeof extension.activate, 'function');
           assert.equal(typeof extension.deactivate, 'function');
@@ -525,7 +525,7 @@ export class ExtensionBundleTest {
           };
           syncBuiltinESMExports();
           const rejected = async (status, error) => {
-            const state = await waitFor(state => state?.status === status && !contexts.get('toolkit.hostStarting'));
+            const state = await waitFor(state => state?.status === status && !contexts.get('quillkit.hostStarting'));
             assert.equal(state.endpoint, '');
             if (error) assert.match(state.error, error);
             assert.deepEqual(workspaceActivity, []);
@@ -533,30 +533,30 @@ export class ExtensionBundleTest {
           };
           extension.activate(context);
           process.send('启动与重试');
-          assert.deepEqual(registrations, ['toolkit.mcpLog','toolkit.canvasPreview','toolkit.showCallLog','toolkit.showLogs','toolkit.restartHost','toolkit.openCodeRepository','toolkit.setComfyCloudKey']);
+          assert.deepEqual(registrations, ['quillkit.mcpLog','quillkit.canvasPreview','quillkit.showCallLog','quillkit.showLogs','quillkit.restartHost','quillkit.openCodeRepository','quillkit.setComfyCloudKey']);
           const changeSidebarVisibility = mountSidebar();
-          assert.equal(contexts.get('toolkit.hostStarting'), true);
+          assert.equal(contexts.get('quillkit.hostStarting'), true);
           assert.equal(states[0].status, '正在检查工程设置…');
           assert.equal(states[0].starting, true);
           assert.deepEqual(workspaceActivity, []);
           await rejected('请打开包含 setting.json 的 CreatAI 工程');
           await mkdir(setting);
-          commands.get('toolkit.restartHost')();
+          commands.get('quillkit.restartHost')();
           await rejected('请打开包含 setting.json 的 CreatAI 工程');
           await rmdir(setting);
           await writeFile(setting, '{');
-          commands.get('toolkit.restartHost')();
+          commands.get('quillkit.restartHost')();
           await rejected('Host 启动失败', /Hjson|line|column|position/i);
           await writeFile(setting, JSON.stringify({ guid: 'other', name: 'Other' }));
-          commands.get('toolkit.restartHost')();
+          commands.get('quillkit.restartHost')();
           await rejected('Host 启动失败', /mainMap/);
           await unlink(nestedSetting);
           await writeFile(setting, originalSettings);
-          commands.get('toolkit.showLogs')();
+          commands.get('quillkit.showLogs')();
           assert.equal(shownOutput, 1);
           try {
             await new Promise(resolve => reservation.listen(port, '127.0.0.1', resolve));
-            commands.get('toolkit.restartHost')();
+            commands.get('quillkit.restartHost')();
             assert.match((await waitFor(state => state?.status === 'Host 启动失败')).error, /EADDRINUSE/);
             await new Promise(resolve => reservation.close(resolve));
             const scan = Promise.withResolvers();
@@ -568,7 +568,7 @@ export class ExtensionBundleTest {
             syncBuiltinESMExports();
             states.length = 0;
             workspaceActivity.length = 0;
-            commands.get('toolkit.restartHost')();
+            commands.get('quillkit.restartHost')();
             try {
               const scanning = await waitFor(state => state?.status === '正在扫描工程…');
               const elapsed = scanning.startupStages.at(-1).elapsedMs;
@@ -623,7 +623,7 @@ export class ExtensionBundleTest {
             assert.ok(states.some(state => state.starting && state.status.startsWith('正在扫描工程')));
             assert.ok(states.some(state => state.starting && state.status.startsWith('正在生成工程视图')));
             assert.equal((await waitFor(state => state?.update.status === 'current')).update.label, '已是最新');
-            const toolkitRoot = join(project, 'temp/toolkit');
+            const toolkitRoot = join(project, 'temp/quillkit');
             const expectedFiles = [
               'tsconfig.json',
               'bescript_reference/CodeRepo.ts',
@@ -664,7 +664,7 @@ export class ExtensionBundleTest {
             };
             const liveHost = (await canvas.session()).host;
             for (const viewPath of ['views/test.map.ts', 'views/mec.mech.ts']) {
-              const view = await liveHost.readView('temp/toolkit/' + viewPath, new AbortController().signal);
+              const view = await liveHost.readView('temp/quillkit/' + viewPath, new AbortController().signal);
               assert.equal(view.text, await readFile(join(toolkitRoot, viewPath), 'utf8'));
             }
             await assertViewFiles(expectedFiles);
@@ -681,9 +681,9 @@ export class ExtensionBundleTest {
               const text = await readFile(join(toolkitRoot, file), 'utf8');
               const lines = text.split('\\n').length;
               assert.ok(lines >= minimum && lines <= maximum, file + ' 实际行数 ' + lines);
-              assert.equal((await liveHost.readView('temp/toolkit/' + file, new AbortController().signal)).text, text);
+              assert.equal((await liveHost.readView('temp/quillkit/' + file, new AbortController().signal)).text, text);
             }
-            const typesFile = 'temp/toolkit/bescript_reference/canvas.ts';
+            const typesFile = 'temp/quillkit/bescript_reference/canvas.ts';
             const types = await liveHost.readView(typesFile, new AbortController().signal);
             assert.equal(types.text, await readFile(join(project, typesFile), 'utf8'));
             const previewRequest = new AsyncLocalStorage();
@@ -873,7 +873,7 @@ export class ExtensionBundleTest {
             }
             await assertViewFiles(expectedFiles);
             const activeHost = (await canvas.session()).host;
-            const view = await activeHost.readTs('device:arena.map_/1');
+            const view = await activeHost.readView('temp/quillkit/views/arena.map_/1.ts', new AbortController().signal, (await import('effect')).Option.none());
             assert.equal(JSON.parse(view.baseline.fixedInputs[0].revision)[1], ${JSON.stringify(sdk.sourceRevision)});
             const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
             const { StreamableHTTPClientTransport } = await import('@modelcontextprotocol/sdk/client/streamableHttp.js');
@@ -973,9 +973,9 @@ export class ExtensionBundleTest {
             const target_guid = await readFile(source + repositoryPath + '.guid', 'utf8');
             const editorApi = globalThis.extensionTestApi.window;
             editorApi.activeTextEditor = { document: { uri: uri(join(project, repositoryPath)) } };
-            await commands.get('toolkit.openCodeRepository')();
+            await commands.get('quillkit.openCodeRepository')();
             const opened = editorApi.opened;
-              assert.equal(opened.value.fsPath, join(project, 'temp/toolkit/bescript_reference/CodeRepo.ts'));
+              assert.equal(opened.value.fsPath, join(project, 'temp/quillkit/bescript_reference/CodeRepo.ts'));
             assert.equal(opened.options.selection.start.line, (await activeHost.readRepositoryLocation(repositoryPath, new AbortController().signal)).line);
             await assert.rejects(readFile(source + device_relative_path + '/scripts/' + repositoryPath), {code: 'ENOENT'});
             assert.equal((await mcp('refactor_script_delete_repository', { target_guid })).isError, true);
@@ -1017,7 +1017,7 @@ export class ExtensionBundleTest {
             const otherInline = 'views/arena.map_/2/scripts/otherLayout_inline_0.png';
             const layoutInline = 'views/arena.map_/2/scripts/layout_inline_0.png';
             const failedView = 'views/arena.map_/1.ts';
-            await assert.rejects(liveHost.readView('temp/toolkit/' + failedView, new AbortController().signal), {message: '缺少平台方法映射: act 10.下一步'});
+            await assert.rejects(liveHost.readView('temp/quillkit/' + failedView, new AbortController().signal), {message: '缺少平台方法映射: act 10.下一步'});
             const published = expectedFiles.filter(file => file !== failedView);
             await assertViewFiles([...published, otherInline]);
             const inlined = await mcp('refactor_canvas_inline', canvasSite);
@@ -1110,9 +1110,9 @@ export class ExtensionBundleTest {
             assert.deepEqual(JSON.parse(detail.outputSchema), declaration.outputSchema);
             const toolStats = (state, name) => state?.toolStatistics.find(item => item.name === name);
             assert.equal(toolStats(states.at(-1), 'read_entities_by_guid'), undefined);
-            commands.get('toolkit.showCallLog')();
+            commands.get('quillkit.showCallLog')();
             assert.match(callPage.webview.html, /data-view="calls"/);
-            commands.get('toolkit.showCallLog')();
+            commands.get('quillkit.showCallLog')();
             assert.equal(openedCallPages, 1);
             assert.equal(revealedCallPages, 1);
             requestCalls({ action: 'ready' });
@@ -1139,7 +1139,7 @@ export class ExtensionBundleTest {
             assert.equal(beforeFailedRead.successRate, 1);
             await waitFor(state => toolStats(state, 'read_device_script_outline')?.calls === beforeFailedRead.calls + 2 && toolStats(state, 'read_device_script_outline')?.successRate === (beforeFailedRead.calls + 1) / (beforeFailedRead.calls + 2));
             assert.equal(callFrames.length, previousCallFrames);
-            commands.get('toolkit.showCallLog')();
+            commands.get('quillkit.showCallLog')();
             assert.equal(openedCallPages, 2);
             callPage.dispose();
             await transport.terminateSession();
@@ -1152,7 +1152,7 @@ export class ExtensionBundleTest {
               'workspaceFiles', 'pi', 'claudeCode', 'codex', 'cursor'
             ]);
             assert.equal(globalThis.configuredState.payload.targets.find(card => card.id === 'pi').status, 'pending');
-            const removedPreviewFiles = new Set(['preview.canvas', 'preview.canvas.guid', ...${JSON.stringify(['preview.tsx', 'preview.png'].map((name: string): string => join('temp', 'toolkit', 'views', name)))}]);
+            const removedPreviewFiles = new Set(['preview.canvas', 'preview.canvas.guid', ...${JSON.stringify(['preview.tsx', 'preview.png'].map((name: string): string => join('temp', 'quillkit', 'views', name)))}]);
             await assertViewFiles(filesWithNewCanvas.filter(file => !['views/preview.tsx', 'views/preview.png'].includes(file)));
             assert.deepEqual(await readdir(${JSON.stringify(workspaceFullPath)}, { recursive: true }), originalFiles.filter(file => !removedPreviewFiles.has(file)));
             assert.deepEqual(await readdir(${JSON.stringify(homeFullPath)}, { recursive: true }), []);
@@ -1184,7 +1184,7 @@ export class ExtensionBundleTest {
             };
             changeSidebarVisibility(false);
             const beforeHiddenRestart = states.length;
-            commands.get('toolkit.restartHost')();
+            commands.get('quillkit.restartHost')();
             const nextHost = (await canvas.session()).host;
             assert.equal(states.length, beforeHiddenRestart);
             changeSidebarVisibility(true);
@@ -1225,7 +1225,7 @@ export class ExtensionBundleTest {
             extension.activate(development);
             mountSidebar();
             await waitFor(state => !!state?.endpoint && !state.starting);
-            assert.match((await (await canvas.session()).host.readView('temp/toolkit/bescript_reference/sdk.ts',new AbortController().signal)).text, /创建引用变量，不是创建新画布/);
+            assert.match((await (await canvas.session()).host.readView('temp/quillkit/bescript_reference/sdk.ts',new AbortController().signal)).text, /创建引用变量，不是创建新画布/);
           } finally {
             await extension.deactivate();
             for (const resource of context.subscriptions) resource.dispose();
@@ -1258,7 +1258,7 @@ export class ExtensionBundleTest {
         assert.equal(integration.exitCode, 0, 'VSIX 集成进程在“' + phase + '”失败')
         assert.equal(
           await readFile(
-            join(workspaceFullPath, 'temp/toolkit/bescript_reference/CanvasRenderer.ts'),
+            join(workspaceFullPath, 'temp/quillkit/bescript_reference/CanvasRenderer.ts'),
             'utf8',
           ),
           await CanvasRendererReference.read(),

@@ -40,7 +40,7 @@ export class ProjectFiles {
 
   /**
    * @anchor workspace-file-cache
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 路径不在工程维护范围或工程相对路径无效。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 路径不在工程维护范围或工程相对路径无效。
    */
   private requireDirectory(relativePath: string): void {
     if (
@@ -60,7 +60,7 @@ export class ProjectFiles {
 
   /**
    * @anchor workspace-file-cache
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工程扫描或路径校验失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工程扫描或路径校验失败。
    */
   public async capture(
     changed: Option.Option<readonly string[]> = Option.none(),
@@ -83,7 +83,7 @@ export class ProjectFiles {
   /**
    * @anchor workspace-file-writes
    * @passthrough-exempt 事务按声明基准发布并接收落盘修订。
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 路径不在工程维护范围或写入失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 路径不在工程维护范围或写入失败。
    */
   public async write(
     relativePath: string,
@@ -95,7 +95,7 @@ export class ProjectFiles {
       revision,
       /**
        * @anchor workspace-file-writes
-       * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 目标文件元数据不存在或路径无效。
+       * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 目标文件元数据不存在或路径无效。
        */
       (value: string): Pick<FileMetadata, 'revision' | 'mode'> => ({
         revision: value,
@@ -107,7 +107,7 @@ export class ProjectFiles {
 
   /**
    * @anchor workspace-file-writes
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 不能删除工程根目录或路径无效。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 不能删除工程根目录或路径无效。
    */
   public async remove(relativePath: string, expectedRevision: string): Promise<void> {
     if (relativePath === '.') throw new Failure('project-files', '不能删除工程根目录', {})
@@ -117,7 +117,7 @@ export class ProjectFiles {
 
   /**
    * @anchor workspace-file-writes
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 不能重复创建工程根目录或路径无效。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 不能重复创建工程根目录或路径无效。
    */
   public async makeDirectory(relativePath: string): Promise<void> {
     if (relativePath === '.') throw new Failure('project-files', '不能重复创建工程根目录', {})
@@ -128,7 +128,7 @@ export class ProjectFiles {
 
   /**
    * @anchor workspace-file-writes
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 不能删除工程根目录或路径无效。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 不能删除工程根目录或路径无效。
    */
   public async removeDirectory(relativePath: string): Promise<void> {
     if (relativePath === '.') throw new Failure('project-files', '不能删除工程根目录', {})

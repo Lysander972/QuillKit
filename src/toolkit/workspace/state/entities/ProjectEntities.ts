@@ -3,7 +3,7 @@ import { RuntimeObservation, RuntimeStage } from '../../compute/performance/Runt
 import {
   Failure,
   FailureGroup,
-  ToolkitException,
+  QuillKitException,
   WorkspaceFailure,
 } from '../../../foundation/failures/Failure.ts'
 import type { EntityReadBaseline } from '../../../project/LogicalEntities.ts'
@@ -96,7 +96,7 @@ class EntityGeneration {
 
   /**
    * @anchor semantic-read-input
-   * @throws {ToolkitException} 已发布语义装载失败。
+   * @throws {QuillKitException} 已发布语义装载失败。
    */
   public semantics(load: () => PublishedSemantic): PublishedSemantic {
     if (Option.isSome(this.semanticResult)) return this.semanticResult.value
@@ -107,7 +107,7 @@ class EntityGeneration {
 
   /**
    * @anchor entity-candidates
-   * @throws {ToolkitException} 候选画布或基线读取失败。
+   * @throws {QuillKitException} 候选画布或基线读取失败。
    */
   public issue(change: EntityChange): EntityCandidate {
     const candidate: EntityCandidate = Object.freeze({
@@ -288,7 +288,7 @@ export class ProjectEntities {
    * @anchor entity-runtime
    * @anchor workspace-entity-refresh-phases
    * @fallback 未注入 SDK 的工作区仍可读取结构与非脚本实体，零件语义读取报告缺失输入。
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public static async make(
     files: ProjectFiles,
@@ -336,7 +336,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-format-contract
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public device(id: string): DeviceEntity {
     return Option.getOrThrow(Option.fromUndefinedOr(this.devices(this.logicalSnapshot(), [id])[0]))
@@ -344,7 +344,7 @@ export class ProjectEntities {
 
   /**
    * @anchor semantic-read-input
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public devices(snapshot: LogicalEntitySnapshot, ids: readonly string[]): readonly DeviceEntity[] {
     if (ids.length === 0) return []
@@ -353,7 +353,7 @@ export class ProjectEntities {
 
   /**
    * @anchor semantic-read-input
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public readDeviceEdit(id: string): DeviceEditSource {
     const published: PublishedSemantic = this.cachedPublishedSemantic(this.logicalSnapshot())
@@ -378,7 +378,7 @@ export class ProjectEntities {
     return ids.map(
       /**
        * @anchor semantic-read-input
-       * @throws {ToolkitException} 零件声明、脚本文件或转换依据读取失败。
+       * @throws {QuillKitException} 零件声明、脚本文件或转换依据读取失败。
        */
       (id: string): DeviceEntity => {
         const declaration: LogicalDevice = snapshot.entity(id).require(LogicalDevice)
@@ -397,7 +397,7 @@ export class ProjectEntities {
             sourceRelativePaths,
             /**
              * @anchor semantic-read-input
-             * @throws {ToolkitException} 脚本来源文件声明缺失。
+             * @throws {QuillKitException} 脚本来源文件声明缺失。
              */
             (relativePath: string): readonly EntityFileDeclaration[] =>
               Option.getOrThrow(Option.fromUndefinedOr(scriptFiles.get(relativePath))),
@@ -405,7 +405,7 @@ export class ProjectEntities {
         ].map(
           /**
            * @anchor semantic-read-input
-           * @throws {ToolkitException} 零件文件正文不存在。
+           * @throws {QuillKitException} 零件文件正文不存在。
            */
           (file: EntityFileDeclaration): FileReference => tree.content(file.relativePath),
         )
@@ -422,7 +422,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-format-contract
-   * @throws {ToolkitException} GUID 未指向独立 Canvas 或指向多个实体。
+   * @throws {QuillKitException} GUID 未指向独立 Canvas 或指向多个实体。
    */
   public canvas(guid: string): CanvasEntity {
     const snapshot: LogicalEntitySnapshot = this.logicalSnapshot()
@@ -475,7 +475,7 @@ export class ProjectEntities {
 
   /**
    * @anchor carrier-structure-read
-   * @throws {ToolkitException} 载体结构、索引或零件元数据读取失败。
+   * @throws {QuillKitException} 载体结构、索引或零件元数据读取失败。
    */
   public carrierView(snapshot: LogicalEntitySnapshot, carrier: LogicalCarrier): CarrierViewEntity {
     const tree: ProjectFileTree = this.generationFor(snapshot).files
@@ -533,7 +533,7 @@ export class ProjectEntities {
 
   /**
    * @anchor carrier-structure-read
-   * @throws {ToolkitException} 载体视图链接路径无效。
+   * @throws {QuillKitException} 载体视图链接路径无效。
    */
   private carrierLinks(
     carrier: LogicalCarrier,
@@ -553,7 +553,7 @@ export class ProjectEntities {
     return devices.map(
       /**
        * @anchor carrier-structure-read
-       * @throws {ToolkitException} 零件视图路径无效。
+       * @throws {QuillKitException} 零件视图路径无效。
        */
       (device: LogicalDevice): CarrierTsLink => ({
         id: device.deviceId,
@@ -591,7 +591,7 @@ export class ProjectEntities {
       const dependencies: readonly EntityFileDeclaration[] = document.resourceGuids().flatMap(
         /**
          * @anchor entity-format-contract
-         * @throws {ToolkitException} 资源 GUID 指向多个实体。
+         * @throws {QuillKitException} 资源 GUID 指向多个实体。
          */
         (guid: string): readonly EntityFileDeclaration[] => {
           const asset: Option.Option<LogicalEntity> = snapshot.guidIndex.find(guid)
@@ -610,7 +610,7 @@ export class ProjectEntities {
         }),
       )
     } catch (cause: unknown) {
-      if (cause instanceof ToolkitException) {
+      if (cause instanceof QuillKitException) {
         return Result.fail(cause)
       } else if (cause instanceof Error) {
         return Result.fail(cause)
@@ -622,7 +622,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-format-contract
-   * @throws {ToolkitException} 实体不是脚本来源或脚本正文读取失败。
+   * @throws {QuillKitException} 实体不是脚本来源或脚本正文读取失败。
    */
   public scripts(snapshot: LogicalEntitySnapshot, ids: readonly string[]): readonly ScriptEntity[] {
     const generation: EntityGeneration = this.generationFor(snapshot)
@@ -631,7 +631,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-format-contract
-   * @throws {ToolkitException} 仓库脚本 GUID 解析失败或脚本正文读取失败。
+   * @throws {QuillKitException} 仓库脚本 GUID 解析失败或脚本正文读取失败。
    */
   public repositoryScripts(snapshot: LogicalEntitySnapshot): ReadonlyMap<string, ScriptEntity> {
     snapshot.guidIndex.requireUnique()
@@ -646,7 +646,7 @@ export class ProjectEntities {
       this.scripts(snapshot, ids).map(
         /**
          * @anchor entity-format-contract
-         * @throws {ToolkitException} 仓库脚本 GUID 解析失败。
+         * @throws {QuillKitException} 仓库脚本 GUID 解析失败。
          */
         (script: ScriptEntity): [string, ScriptEntity] => [
           snapshot.entity(script.id).require(LogicalGuidAsset).guid,
@@ -777,7 +777,7 @@ export class ProjectEntities {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public lintSnapshot(
     snapshot: LogicalEntitySnapshot = this.state.logicalSnapshot(),
@@ -810,7 +810,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} 逻辑快照属主查询失败。
+   * @throws {QuillKitException} 逻辑快照属主查询失败。
    */
   public managedSource(relativePath: string): boolean {
     return Option.exists(
@@ -890,7 +890,7 @@ export class ProjectEntities {
        * @anchor game-test-source-read
        * @throws {Failure<string, object>} 工程相对路径不符合路径规范。
        * @throws {Failure<"game-test-source", { relativePath: string; }>} 测试用例必须是保留区内的 TS 文件。
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       async (): Promise<boolean> => {
         const sourceRelativePath: string = ProjectEntities.gameTestFile(relativePath)
@@ -939,7 +939,7 @@ export class ProjectEntities {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public readPublishedSemantics(snapshot: LogicalEntitySnapshot): EntitySemanticSnapshot {
     const result: Result.Result<EntitySemanticSnapshot, Error> =
@@ -950,7 +950,7 @@ export class ProjectEntities {
 
   /**
    * @anchor semantic-read-input
-   * @throws {ToolkitException} 工作区缺少 SDK 或已发布语义装载失败。
+   * @throws {QuillKitException} 工作区缺少 SDK 或已发布语义装载失败。
    */
   private cachedPublishedSemantic(snapshot: LogicalEntitySnapshot): PublishedSemantic {
     const sdk: SemanticPlatformInput = Option.getOrThrowWith(
@@ -961,7 +961,7 @@ export class ProjectEntities {
     return generation.semantics(
       /**
        * @anchor semantic-read-input
-       * @throws {ToolkitException} 已发布语义快照装配失败。
+       * @throws {QuillKitException} 已发布语义快照装配失败。
        */
       (): PublishedSemantic =>
         ProjectEntities.readPublishedSemantic(
@@ -972,7 +972,7 @@ export class ProjectEntities {
 
   /**
    * @anchor semantic-read-input
-   * @throws {ToolkitException} 已发布语义快照装配失败。
+   * @throws {QuillKitException} 已发布语义快照装配失败。
    */
   private static readPublishedSemantic(input: SemanticReadInput): PublishedSemantic {
     const lint: EntityLintSnapshot = {
@@ -990,7 +990,7 @@ export class ProjectEntities {
         try:
           /**
            * @anchor semantic-read-input
-           * @throws {ToolkitException} 脚本解析失败或语义解析失败。
+           * @throws {QuillKitException} 脚本解析失败或语义解析失败。
            */
           (): IndexedSemanticSnapshot => {
             const failure: Option.Option<ScriptParseFailure> = Option.fromUndefinedOr(
@@ -1028,7 +1028,7 @@ export class ProjectEntities {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public publishedSemanticSnapshot(): EntitySemanticSnapshot {
     return this.readPublishedSemantics(this.logicalSnapshot())
@@ -1043,7 +1043,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} GUID 指向多个实体。
+   * @throws {QuillKitException} GUID 指向多个实体。
    */
   public query(query: LogicalEntityQuery): readonly LogicalEntity[] {
     return this.logicalSnapshot().query(query)
@@ -1051,7 +1051,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} 实体操作准备失败。
+   * @throws {QuillKitException} 实体操作准备失败。
    */
   public prepareOperation(
     baseline: LogicalEntitySnapshot,
@@ -1071,7 +1071,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} 实体操作准备失败。
+   * @throws {QuillKitException} 实体操作准备失败。
    */
   public prepareOperations(
     snapshot: LogicalEntitySnapshot,
@@ -1087,7 +1087,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-candidates
-   * @throws {ToolkitException} 候选分析或语义读取失败。
+   * @throws {QuillKitException} 候选分析或语义读取失败。
    */
   public analyzeCandidate(candidate: EntityCandidate): SemanticAssemblyInput {
     const generation: EntityGeneration = this.generation
@@ -1099,7 +1099,7 @@ export class ProjectEntities {
     return change.analyze(
       /**
        * @anchor entity-candidates
-       * @throws {ToolkitException} 候选语义输入装配失败。
+       * @throws {QuillKitException} 候选语义输入装配失败。
        */
       (files: EntitySourceFiles): SemanticReadInput =>
         this.candidateInput(files, generation.raw, change.affectedDirectories(), sdk),
@@ -1108,7 +1108,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-candidates
-   * @throws {ToolkitException} 候选逻辑快照或语义输入装配失败。
+   * @throws {QuillKitException} 候选逻辑快照或语义输入装配失败。
    */
   private candidateInput(
     files: EntitySourceFiles,
@@ -1125,7 +1125,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} 实体状态未就绪。
+   * @throws {QuillKitException} 实体状态未就绪。
    */
   public resolve(guid: string): Option.Option<FileEntity> {
     this.snapshot()
@@ -1134,7 +1134,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} 实体正文读取失败。
+   * @throws {QuillKitException} 实体正文读取失败。
    */
   public read(entity: FileEntity): Uint8Array {
     return Option.getOrThrow(Option.fromUndefinedOr(this.origins.get(entity))).files.read(
@@ -1149,7 +1149,7 @@ export class ProjectEntities {
 
   /**
    * @anchor host-preview-display
-   * @throws {ToolkitException} Canvas 实体未命中。
+   * @throws {QuillKitException} Canvas 实体未命中。
    */
   public canvasId(canvasRelativePath: string): string {
     return Option.getOrThrowWith(
@@ -1163,7 +1163,7 @@ export class ProjectEntities {
 
   /**
    * @anchor host-preview-display
-   * @throws {ToolkitException} 视图来源路径无效。
+   * @throws {QuillKitException} 视图来源路径无效。
    */
   public viewCreationTarget(viewRelativePath: string): Option.Option<ViewCreationTarget> {
     const carrier: Option.Option<string> = DerivedViewPaths.carrierSource(viewRelativePath)
@@ -1200,7 +1200,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} 候选范围或写入路径无效。
+   * @throws {QuillKitException} 候选范围或写入路径无效。
    */
   public prepare(entity: FileEntity, bytes: Uint8Array): EntityCandidate {
     const generation: EntityGeneration = Option.getOrThrow(
@@ -1211,7 +1211,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} 实体写入、刷新或提交组合失败。
+   * @throws {QuillKitException} 实体写入、刷新或提交组合失败。
    */
   public async commit(
     candidate: EntityCandidate,
@@ -1222,7 +1222,7 @@ export class ProjectEntities {
       return await this.stateSerial(
         /**
          * @anchor entity-runtime
-         * @throws {ToolkitException} 实体写入、刷新或提交组合失败。
+         * @throws {QuillKitException} 实体写入、刷新或提交组合失败。
          */
         async (): Promise<EntityCommitResult> => {
           const change: EntityChange = this.generation.claim(candidate)
@@ -1231,7 +1231,7 @@ export class ProjectEntities {
             RuntimeStage.SourceWrite,
             /**
              * @anchor entity-runtime
-             * @throws {ToolkitException} 候选提交写入失败。
+             * @throws {QuillKitException} 候选提交写入失败。
              */
             (): Promise<readonly string[]> => change.commit(this.disk),
           ).then(Result.succeed, (error: unknown): Result.Result<never, Error> =>
@@ -1242,7 +1242,7 @@ export class ProjectEntities {
               RuntimeStage.EntityRefresh,
               /**
                * @anchor entity-runtime
-               * @throws {ToolkitException} 提交后刷新失败。
+               * @throws {QuillKitException} 提交后刷新失败。
                */
               async (): Promise<void> => {
                 const sourceChanged: boolean = await this.publish(
@@ -1291,13 +1291,13 @@ export class ProjectEntities {
 
   /**
    * @anchor derived-view-entity-reconciliation
-   * @throws {ToolkitException} 产物超出派生目录、编码失败或写入失败。
+   * @throws {QuillKitException} 产物超出派生目录、编码失败或写入失败。
    */
   public commitDerived(products: ReadonlyMap<string, Promise<FormatEntity>>): Promise<void> {
     return this.stateSerial(
       /**
        * @anchor derived-view-entity-reconciliation
-       * @throws {ToolkitException} 产物超出派生目录、编码失败或写入失败。
+       * @throws {QuillKitException} 产物超出派生目录、编码失败或写入失败。
        */
       (): Promise<void> => new DerivedEntityChange(this.disk).commit(products),
     )
@@ -1306,7 +1306,7 @@ export class ProjectEntities {
   /**
    * @anchor entity-runtime
    * @anchor workspace-entity-refresh-phases
-   * @throws {ToolkitException} 工程扫描、自愈或路径校验失败。
+   * @throws {QuillKitException} 工程扫描、自愈或路径校验失败。
    */
   public refresh(
     changedRelativePaths: readonly string[],
@@ -1315,7 +1315,7 @@ export class ProjectEntities {
     return this.stateSerial(
       /**
        * @anchor workspace-entity-refresh-phases
-       * @throws {ToolkitException} 工程扫描、自愈或路径校验失败。
+       * @throws {QuillKitException} 工程扫描、自愈或路径校验失败。
        */
       async (): Promise<EntityRefreshResult> => {
         const changes: EntityFileChanges = this.classifyChanges(changedRelativePaths)
@@ -1419,7 +1419,7 @@ export class ProjectEntities {
 
   /**
    * @anchor entity-runtime
-   * @throws {ToolkitException} 工程扫描、自愈或路径校验失败。
+   * @throws {QuillKitException} 工程扫描、自愈或路径校验失败。
    */
   private async publish(
     directoryRelativePaths: readonly string[],
@@ -1450,7 +1450,7 @@ export class ProjectEntities {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private publishTree(tree: ProjectFileTree, directories: readonly string[]): void {
     const raw: EntitySnapshot = new EntitySources(tree).refreshMany(

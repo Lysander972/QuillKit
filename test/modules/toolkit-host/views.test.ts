@@ -1,4 +1,4 @@
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { unlink, lstat, mkdir, readFile, stat, symlink } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -33,16 +33,16 @@ export class ProjectViewsTests {
     test('挂起慢项时就绪产物先落盘，同内容保留原文件', async (): Promise<void> => {
       await (async (): Promise<void> => {
         await using fixture: CanvasTestWorkspace = await CanvasTestWorkspace.make()
-        const fastRelativePath: string = 'temp/toolkit/fast.ts'
-        const slowRelativePath: string = 'temp/toolkit/slow.ts'
-        const sameRelativePath: string = 'temp/toolkit/same.ts'
-        const obsoleteDirectoryRelativePath: string = 'temp/toolkit/stale'
+        const fastRelativePath: string = 'temp/quillkit/fast.ts'
+        const slowRelativePath: string = 'temp/quillkit/slow.ts'
+        const sameRelativePath: string = 'temp/quillkit/same.ts'
+        const obsoleteDirectoryRelativePath: string = 'temp/quillkit/stale'
         const staleRelativePath: string = obsoleteDirectoryRelativePath + '/old.ts'
         const sourceFullPath: string = join(fixture.workspace.fullPath, 'source')
-        const aliasFullPath: string = join(fixture.workspace.fullPath, 'temp/toolkit/alias')
-        const hiddenRelativePath: string = 'temp/toolkit/.toolkit-write-noise/content'
+        const aliasFullPath: string = join(fixture.workspace.fullPath, 'temp/quillkit/alias')
+        const hiddenRelativePath: string = 'temp/quillkit/.toolkit-write-noise/content'
         const original: bigint = await (async (): Promise<bigint> => {
-          await mkdir(join(fixture.workspace.fullPath, 'temp/toolkit/stale'), {
+          await mkdir(join(fixture.workspace.fullPath, 'temp/quillkit/stale'), {
             recursive: true,
           })
           await fixture.workspace.write(staleRelativePath, 'old\n')
@@ -50,7 +50,7 @@ export class ProjectViewsTests {
           await mkdir(sourceFullPath)
           await fixture.workspace.write('source/keep.txt', 'source')
           await symlink(sourceFullPath, aliasFullPath, 'junction')
-          await mkdir(join(fixture.workspace.fullPath, 'temp/toolkit/.toolkit-write-noise'))
+          await mkdir(join(fixture.workspace.fullPath, 'temp/quillkit/.toolkit-write-noise'))
           await fixture.workspace.write(hiddenRelativePath, 'writing')
           return (await stat(join(fixture.workspace.fullPath, sameRelativePath), { bigint: true }))
             .ino
@@ -94,7 +94,7 @@ export class ProjectViewsTests {
             (await stat(join(fixture.workspace.fullPath, sameRelativePath), { bigint: true })).ino,
             original,
           )
-          await assert.rejects(stat(join(fixture.workspace.fullPath, 'temp/toolkit/stale')), {
+          await assert.rejects(stat(join(fixture.workspace.fullPath, 'temp/quillkit/stale')), {
             code: 'ENOENT',
           })
           assert.ok((await lstat(aliasFullPath)).isSymbolicLink())
@@ -116,7 +116,7 @@ export class ProjectViewsTests {
           await fixture.workspace.write('source/keep.txt', 'source\n')
           await symlink(
             sourceFullPath,
-            join(fixture.workspace.fullPath, 'temp/toolkit'),
+            join(fixture.workspace.fullPath, 'temp/quillkit'),
             'junction',
           )
         })()
@@ -126,9 +126,9 @@ export class ProjectViewsTests {
             fixture.entities.commitDerived(
               new Map([
                 [
-                  'temp/toolkit/next.ts',
+                  'temp/quillkit/next.ts',
                   Promise.resolve(
-                    new ReferenceViewEntity('temp/toolkit/next.ts', baseline, 'next'),
+                    new ReferenceViewEntity('temp/quillkit/next.ts', baseline, 'next'),
                   ),
                 ],
               ]),
@@ -150,12 +150,12 @@ export class ProjectViewsTests {
       async (target: (typeof invalidTargets)[number]): Promise<void> => {
         await (async (): Promise<void> => {
           await using fixture: CanvasTestWorkspace = await CanvasTestWorkspace.make()
-          const sourceRelativePath: string = 'temp/toolkit-source.txt'
-          const staleRelativePath: string = 'temp/toolkit/stale.ts'
-          const outputRelativePath: string = 'temp/toolkit/next.ts'
-          const outsideDirectoryRelativePath: string = 'temp/toolkit-source'
+          const sourceRelativePath: string = 'temp/quillkit-source.txt'
+          const staleRelativePath: string = 'temp/quillkit/stale.ts'
+          const outputRelativePath: string = 'temp/quillkit/next.ts'
+          const outsideDirectoryRelativePath: string = 'temp/quillkit-source'
           await (async (): Promise<void> => {
-            await mkdir(join(fixture.workspace.fullPath, 'temp/toolkit'), { recursive: true })
+            await mkdir(join(fixture.workspace.fullPath, 'temp/quillkit'), { recursive: true })
             await fixture.workspace.write(sourceRelativePath, 'source\n')
             await fixture.workspace.write(staleRelativePath, 'published\n')
           })()

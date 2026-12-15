@@ -25,7 +25,7 @@ export class ScriptEntity extends FormatEntity {
 
   /**
    * @anchor entity-format-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本实体缺少正文来源或文本编码失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本实体缺少正文来源或文本编码失败。
    */
   public override encode(): readonly EncodedEntityFile[] {
     const source: FileReference = Option.getOrThrowWith(
@@ -43,7 +43,7 @@ export class ScriptEntity extends FormatEntity {
     return this.originals.map(
       /**
        * @anchor entity-format-contract
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 文本编码失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 文本编码失败。
        */
       (file: FileReference): EncodedEntityFile => ({
         fileRelativePath: file.fileRelativePath,

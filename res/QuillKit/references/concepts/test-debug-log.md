@@ -2,7 +2,7 @@
 
 ## Float 离线测试
 
-在 `temp/toolkit/tests/` 中以普通 TS 文件保存用例。视图刷新会保留该目录。
+在 `temp/quillkit/tests/` 中以普通 TS 文件保存用例。视图刷新会保留该目录。
 
 ```ts
 export default {
@@ -13,9 +13,9 @@ export default {
 }
 ```
 
-用例的 `view` 是相对于 `temp/toolkit/` 的零件 TS 视图路径，`method` 是该视图中的方法名。调用 MCP 的 `run_game_tests` 时，`test_paths` 接收工程相对路径列表，例如 `['temp/toolkit/tests/float.ts']`。传入空列表或省略参数会递归运行 `temp/toolkit/tests/` 下的全部 TS 文件。批量结果用 `passed` 汇总状态，用 `results` 返回各用例的结果。使用单文件参数 `test_path` 时直接返回该用例结果。各用例结果包含 `passed`、`expected`、`actual`、用例行及返回语句所在的视图行。
+用例的 `view` 是相对于 `temp/quillkit/` 的零件 TS 视图路径，`method` 是该视图中的方法名。调用 MCP 的 `run_game_tests` 时，`test_paths` 接收工程相对路径列表，例如 `['temp/quillkit/tests/float.ts']`。传入空列表或省略参数会递归运行 `temp/quillkit/tests/` 下的全部 TS 文件。批量结果用 `passed` 汇总状态，用 `results` 返回各用例的结果。使用单文件参数 `test_path` 时直接返回该用例结果。各用例结果包含 `passed`、`expected`、`actual`、用例行及返回语句所在的视图行。
 
-用原生文件工具读取、创建或编辑 `temp/toolkit/tests/float.ts`。测试文件是普通 TS 文件。
+用原生文件工具读取、创建或编辑 `temp/quillkit/tests/float.ts`。测试文件是普通 TS 文件。
 
 用例使用字面量填写有限 Float 输入和期望结果。支持 Float 常量、局部变量、`G.create.float` 和 SDK 声明中标出支持的运算。超出执行范围的语句会返回错误与位置。
 
@@ -50,7 +50,7 @@ export default {
 
 ### 查询类型和 SDK 方法覆盖
 
-用原生文件工具读取 `temp/toolkit/bescript_reference/sdk.ts`，查看 BeScript 类型、`G` 全局函数、类型 SDK 方法及零件原生 Act 方法自身的 `@mockSupport`。类型说明可模拟的状态，方法说明该操作的支持等级及参数限制。
+用原生文件工具读取 `temp/quillkit/bescript_reference/sdk.ts`，查看 BeScript 类型、`G` 全局函数、类型 SDK 方法及零件原生 Act 方法自身的 `@mockSupport`。类型说明可模拟的状态，方法说明该操作的支持等级及参数限制。
 
 用例默认严格。离线测试在单帧内执行。`delay` 和其他跨帧等待不受支持。严格模式递归进入同一零件的同步脚本，遇到未模拟的操作时报告方法、视图行和调用链。
 

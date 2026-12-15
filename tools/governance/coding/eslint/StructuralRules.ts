@@ -369,7 +369,7 @@ export class StructuralRules {
       if (
         ts.isImportDeclaration(node) &&
         ts.isStringLiteral(node.moduleSpecifier) &&
-        (node.moduleSpecifier.text === '@toolkit/host/project-model/carrier-index' ||
+        (node.moduleSpecifier.text === '@quillkit/host/project-model/carrier-index' ||
           node.moduleSpecifier.text.endsWith('/CarrierIndex.ts')) &&
         !indexReaders.has(relativePath)
       )

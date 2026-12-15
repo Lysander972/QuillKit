@@ -83,7 +83,7 @@ export class TsViewConversionAdapter implements TsViewConversionPort {
   }
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public async print(
     context: BescriptDeviceContext,
@@ -94,7 +94,7 @@ export class TsViewConversionAdapter implements TsViewConversionPort {
     const { text, mappings }: TsPrintResult = await this.compute.run(
       ComputePayload.tsPrint,
       /**
-       * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (): string => {
         const input: TsPrintInput = {
@@ -117,7 +117,7 @@ export class TsViewConversionAdapter implements TsViewConversionPort {
   /**
    * @anchor ts-service-contract
    * @throws {import('../../../../../foundation/failures/Failure.ts').Failure<string, object>} 视图路径不符合工程相对路径规范。
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public async toTs(
     device: TsViewSource,
@@ -154,7 +154,7 @@ export class TsViewConversionAdapter implements TsViewConversionPort {
 
   /**
    * @anchor ts-service-contract
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public async fromTs(
     view: TsViewEntity,

@@ -36,7 +36,7 @@ export class BescriptConverter {
 
   /**
    * @anchor bescript-converter
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} BEScript 文件、正文或本地 AST 无效。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} BEScript 文件、正文或本地 AST 无效。
    */
   public static parse(source: string): LocalAst {
     const document: CodeFileDocument = CodeFileReader.read(source)
@@ -78,7 +78,7 @@ export class BescriptWriter {
   /**
    * @anchor bescript-converter
    * @fallback source=None 是用户明确要求的显式新建 AST 模式，按固定格式生成而非丢失来源的降级。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 本地 AST 或正文写出无效。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 本地 AST 或正文写出无效。
    */
   public static serialize(input: LocalAst): string {
     if (

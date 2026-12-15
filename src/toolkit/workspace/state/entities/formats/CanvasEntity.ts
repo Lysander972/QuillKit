@@ -22,13 +22,13 @@ export class CanvasEntity extends FormatEntity {
 
   /**
    * @anchor entity-format-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} Canvas 节点无效。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} Canvas 节点无效。
    */
   public override encode(): readonly EncodedEntityFile[] {
     return this.originals.map(
       /**
        * @anchor entity-format-contract
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} Canvas 节点无效。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} Canvas 节点无效。
        */
       (file: FileReference): EncodedEntityFile => ({
         fileRelativePath: file.fileRelativePath,

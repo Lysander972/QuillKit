@@ -1,5 +1,5 @@
 import { Result } from 'effect'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { LogicalDiagnosticKind } from '../../../src/toolkit/project/LogicalEntities.ts'
 import assert from 'node:assert/strict'
 import { test } from 'vitest'

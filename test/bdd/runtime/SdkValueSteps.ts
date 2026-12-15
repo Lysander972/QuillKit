@@ -52,7 +52,7 @@ export class SdkValueSteps {
   }
 
   public static async verify(mode: ViewMode): Promise<void> {
-    const testRelativePath: string = 'temp/toolkit/tests/sdk-values.ts'
+    const testRelativePath: string = 'temp/quillkit/tests/sdk-values.ts'
     await RuntimeMcpSteps.session(
       async (
         client: Client,

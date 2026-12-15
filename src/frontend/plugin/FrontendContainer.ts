@@ -1,6 +1,6 @@
-import { Failure } from '@toolkit/host/failures'
-import type { Host } from '@toolkit/host'
-import type { WorkspaceStatus } from '@toolkit/host/workspace'
+import { Failure } from '@quillkit/host/failures'
+import type { Host } from '@quillkit/host'
+import type { WorkspaceStatus } from '@quillkit/host/workspace'
 
 /** @anchor frontend-component-layer */
 export class FrontendComponent {
@@ -30,25 +30,25 @@ export class FrontendComponent {
 
   /** @anchor frontend-component-layer */
   public close(): Promise<void> {
-    this.controller.abort(new Failure('frontend-process', '前端组件已关闭', {}))
+    this.controller.abort(new Failure('frontend-container', '前端组件已关闭', {}))
     return Promise.resolve()
   }
 }
 
-/** @anchor frontend-process-layer */
-export class FrontendProcess {
+/** @anchor frontend-container-layer */
+export class FrontendContainer {
   private readonly controller: AbortController = new AbortController()
 
-  /** @anchor frontend-process-layer */
+  /** @anchor frontend-container-layer */
   public openComponent(host: Host): Promise<FrontendComponent> {
     if (this.controller.signal.aborted)
-      return Promise.reject(new Failure('frontend-process', '前端容器已关闭', {}))
+      return Promise.reject(new Failure('frontend-container', '前端容器已关闭', {}))
     return Promise.resolve(new FrontendComponent(host, this.controller.signal))
   }
 
-  /** @anchor frontend-process-layer */
+  /** @anchor frontend-container-layer */
   public close(): Promise<void> {
-    this.controller.abort(new Failure('frontend-process', '前端容器已关闭', {}))
+    this.controller.abort(new Failure('frontend-container', '前端容器已关闭', {}))
     return Promise.resolve()
   }
 }

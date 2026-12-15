@@ -1610,7 +1610,7 @@ export class TsSyntax {
   /**
    * @throws {TsSyntaxFailure} TS 视图语句无效。
    * @throws {Failure<"ts-view-ast", {}>} 语句块或指令无法投影。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 语句降低失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 语句降低失败。
    */
   private static lowerStatement(this: void, node: TsViewStatement): readonly ts.Statement[] {
     if (node instanceof TerminalStatement)

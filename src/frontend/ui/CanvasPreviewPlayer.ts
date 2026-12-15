@@ -1,10 +1,10 @@
 import CanvasKitInit, { type CanvasKit, type CanvasKitInitOptions } from 'canvaskit-wasm'
 import { Option } from 'effect'
-import { CanvasKitInitialization } from '@toolkit/host/canvas/render-contracts'
-import { CpuRenderSession } from '@toolkit/host/canvas/render/session'
-import { CpuRasterSurface } from '@toolkit/host/canvas/render/surface'
-import { CanvasPlayback, type CanvasPlaybackData } from '@toolkit/host/canvas/render/playback'
-import type { CanvasRenderInput } from '@toolkit/host/canvas/render-contracts'
+import { CanvasKitInitialization } from '@quillkit/host/canvas/render-contracts'
+import { CpuRenderSession } from '@quillkit/host/canvas/render/session'
+import { CpuRasterSurface } from '@quillkit/host/canvas/render/surface'
+import { CanvasPlayback, type CanvasPlaybackData } from '@quillkit/host/canvas/render/playback'
+import type { CanvasRenderInput } from '@quillkit/host/canvas/render-contracts'
 
 enum PreviewMessageKind {
   Clear = 'clear',

@@ -74,7 +74,7 @@ export class WorkspaceUpdates {
     return this.refreshSerial(
       /**
        * @throws {FailureGroup<"view-refresh">} 派生视图刷新失败。
-       * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       async (): Promise<void> => {
         await this.refresh(this.entities.initialViewChanges(), observer)
@@ -110,7 +110,7 @@ export class WorkspaceUpdates {
       /**
        * @throws {import('../../../foundation/failures/Failure.ts').Failure<"game-test-declaration", { relativePath: string; line: number; }>} 用例声明无效。
        * @throws {import('../../../foundation/failures/Failure.ts').Failure<"game-test-view", { relativePath: string; }>} 测试目标必须为零件 TS 视图。
-       * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (): Promise<GameScriptTestResult> =>
         GameScriptTests.run(
@@ -130,7 +130,7 @@ export class WorkspaceUpdates {
     return batch.result
   }
   /**
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public listen(): void {
     this.listening = Option.some(this.watch())
@@ -155,7 +155,7 @@ export class WorkspaceUpdates {
         await this.refreshSerial(
           /**
            * @throws {FailureGroup<"view-refresh">} 派生视图刷新失败。
-           * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+           * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
            */
           async (): Promise<void> =>
             this.refresh(
@@ -193,13 +193,13 @@ export class WorkspaceUpdates {
     }
     const errors: readonly Error[] = await this.displaySerial(
       /**
-       * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (): Promise<readonly Error[]> =>
         RuntimeObservation.measure(
           RuntimeStage.DisplayReconcile,
           /**
-           * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+           * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
            */
           (): Promise<readonly Error[]> => this.displays.reconcile(reread),
         ),
@@ -211,7 +211,7 @@ export class WorkspaceUpdates {
 
   /**
    * @anchor host-editing-dispatch
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public commitEdit(
     prepare: () => Promise<EditingCandidate>,
@@ -221,7 +221,7 @@ export class WorkspaceUpdates {
       RuntimeStage.EditQueue,
       this.refreshSerial,
       /**
-       * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       async (): Promise<WorkspaceEditResult> => {
         if (Option.isSome(signal)) signal.value.throwIfAborted()
@@ -235,7 +235,7 @@ export class WorkspaceUpdates {
   }
 
   /**
-   * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private async commitPrepared(
     candidate: EditingCandidate,
@@ -245,7 +245,7 @@ export class WorkspaceUpdates {
       candidate,
       Option.some(
         /**
-         * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (reread: EntityRefreshResult): Promise<void> => this.refresh(reread, Option.none()),
       ),

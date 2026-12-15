@@ -11,23 +11,23 @@ import { Host } from '../../../src/toolkit/workspace/host/composition/Host.ts'
 import type { WorkspaceStatus } from '../../../src/toolkit/workspace/host/composition/WorkspaceStatus.ts'
 
 import {
-  FrontendProcess,
+  FrontendContainer,
   type FrontendComponent,
-} from '../../../src/frontend/plugin/FrontendProcess.ts'
+} from '../../../src/frontend/plugin/FrontendContainer.ts'
 import { ViewMode } from '../../../src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts'
 
 /** @anchor frontend-component-layer */
 enum CloseSource {
   Request = 'request',
   Component = 'component',
-  Process = 'process',
+  Container = 'container',
 }
 
 /**
- * @anchor frontend-process-layer
+ * @anchor frontend-container-layer
  * @anchor frontend-component-layer
  */
-export class FrontendProcessTest {
+export class FrontendContainerTest {
   private constructor() {}
 
   static {
@@ -37,15 +37,15 @@ export class FrontendProcessTest {
       try {
         const settingFullPath: string = join(workspaceFullPath, 'setting.json')
         await writeFile(settingFullPath, 'guid: first\nname: 工程\nmainMap: ""', 'utf8')
-        const frontendProcess: FrontendProcess = new FrontendProcess()
+        const frontendContainer: FrontendContainer = new FrontendContainer()
         const host: Host = await Host.open(
           workspaceFullPath,
           ViewMode.Files,
           pino({ enabled: false }),
         )
         try {
-          const first: FrontendComponent = await frontendProcess.openComponent(host)
-          const second: FrontendComponent = await frontendProcess.openComponent(host)
+          const first: FrontendComponent = await frontendContainer.openComponent(host)
+          const second: FrontendComponent = await frontendContainer.openComponent(host)
           try {
             assert.equal(first.host(), host)
             assert.equal(second.host(), host)
@@ -70,8 +70,8 @@ export class FrontendProcessTest {
             expect((): Host => first.host()).toThrow('前端组件已关闭')
             await expect(first.readWorkspaceStatus(signal)).rejects.toThrow('前端组件已关闭')
             assert.deepEqual(await second.readWorkspaceStatus(signal), after)
-            await frontendProcess.close()
-            await expect(frontendProcess.openComponent(host)).rejects.toThrow('前端容器已关闭')
+            await frontendContainer.close()
+            await expect(frontendContainer.openComponent(host)).rejects.toThrow('前端容器已关闭')
             expect((): Host => second.host()).toThrow('前端容器已关闭')
             assert.deepEqual(await host.readWorkspaceStatus(), after)
             assert.deepEqual(await Promise.all([firstValueFrom(host.invocationChanges())]), [[]])
@@ -80,7 +80,7 @@ export class FrontendProcessTest {
             await second.close()
           }
         } finally {
-          await frontendProcess.close()
+          await frontendContainer.close()
           await host.close()
         }
       } finally {
@@ -95,7 +95,7 @@ export class FrontendRequestScopeTest {
   private constructor() {}
 
   static {
-    test.each<CloseSource>([CloseSource.Request, CloseSource.Component, CloseSource.Process])(
+    test.each<CloseSource>([CloseSource.Request, CloseSource.Component, CloseSource.Container])(
       '%s 取消传到实际 Host 读取操作，并释放正在运行的前端请求',
       async (closeSource: CloseSource): Promise<void> => {
         await mkdir('_build/tests', { recursive: true })
@@ -106,14 +106,14 @@ export class FrontendRequestScopeTest {
             'guid: scope\nname: 取消验证\nmainMap: ""',
             'utf8',
           )
-          const frontendProcess: FrontendProcess = new FrontendProcess()
+          const frontendContainer: FrontendContainer = new FrontendContainer()
           const host: Host = await Host.open(
             workspaceFullPath,
             ViewMode.Memory,
             pino({ enabled: false }),
           )
           try {
-            const component: FrontendComponent = await frontendProcess.openComponent(host)
+            const component: FrontendComponent = await frontendContainer.openComponent(host)
             const started: PromiseWithResolvers<void> = Promise.withResolvers()
             let aborted: boolean = false
             const reading: MockInstance<typeof host.readWorkspaceStatus> = vi
@@ -152,8 +152,8 @@ export class FrontendRequestScopeTest {
                 case CloseSource.Component:
                   await component.close()
                   break
-                case CloseSource.Process:
-                  await frontendProcess.close()
+                case CloseSource.Container:
+                  await frontendContainer.close()
                   break
               }
               await rejected
@@ -175,7 +175,7 @@ export class FrontendRequestScopeTest {
                 await expect(
                   component.readWorkspaceStatus(new AbortController().signal),
                 ).rejects.toThrow(
-                  closeSource === CloseSource.Process ? '前端容器已关闭' : '前端组件已关闭',
+                  closeSource === CloseSource.Container ? '前端容器已关闭' : '前端组件已关闭',
                 )
               }
             } finally {
@@ -183,7 +183,7 @@ export class FrontendRequestScopeTest {
               await component.close()
             }
           } finally {
-            await frontendProcess.close()
+            await frontendContainer.close()
             await host.close()
           }
         } finally {

@@ -1,12 +1,12 @@
 import type { ServerRequest, ServerNotification } from '@modelcontextprotocol/sdk/types.js'
 import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import { z } from 'zod'
-import type { Host } from '@toolkit/host'
+import type { Host } from '@quillkit/host'
 import { McpToolProtocol, McpPatchResult, McpPatchScope } from './McpToolProtocol.ts'
 import { ToolName } from './ToolAudience.ts'
 import type { OutlineQuery } from './McpToolProtocol.ts'
-import { CanvasTargetKind, VariableRefactorKind } from '@toolkit/host/refactors'
-import type { RefactorActions } from '@toolkit/host/refactors'
+import { CanvasTargetKind, VariableRefactorKind } from '@quillkit/host/refactors'
+import type { RefactorActions } from '@quillkit/host/refactors'
 
 interface ScriptTargetFields {
   readonly device_relative_path: z.ZodString
@@ -362,7 +362,7 @@ export class McpRefactors {
       false,
       /**
        * @anchor mcp-workspace-query
-       * @throws {import('@toolkit/host/failures').ToolkitException} 工作区重构失败。
+       * @throws {import('@quillkit/host/failures').QuillKitException} 工作区重构失败。
        */
       async (
         input: z.output<z.ZodObject<Fields>>,

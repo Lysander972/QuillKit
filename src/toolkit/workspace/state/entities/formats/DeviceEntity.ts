@@ -50,7 +50,7 @@ export class DeviceEntity extends FormatEntity {
 
   /**
    * @anchor entity-format-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 文本编码失败或同一脚本来源有不同编辑结果。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 文本编码失败或同一脚本来源有不同编辑结果。
    */
   public override encode(): readonly EncodedEntityFile[] {
     const originals: ReadonlyMap<string, string> = new Map(
@@ -95,7 +95,7 @@ export class DeviceEntity extends FormatEntity {
       outputs,
       /**
        * @anchor entity-format-contract
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 文本编码失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 文本编码失败。
        */
       ([fileRelativePath, text]: [string, string]): EncodedEntityFile => ({
         fileRelativePath,
@@ -106,7 +106,7 @@ export class DeviceEntity extends FormatEntity {
 
   /**
    * @anchor entity-format-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本路径或清单校验失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本路径或清单校验失败。
    */
   private removeOriginalScriptFiles(
     originals: ReadonlyMap<string, string>,
@@ -127,7 +127,7 @@ export class DeviceEntity extends FormatEntity {
 
   /**
    * @anchor entity-format-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 同一脚本来源有不同编辑结果或脚本序列化失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 同一脚本来源有不同编辑结果或脚本序列化失败。
    */
   private encodeGroup(
     group: ScriptGroup<DeviceFunction>,
@@ -178,7 +178,7 @@ export class DeviceEntity extends FormatEntity {
 
   /**
    * @anchor entity-format-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 零件类型与载体索引不一致或身份与转换依据不一致。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 零件类型与载体索引不一致或身份与转换依据不一致。
    */
   public withContext(
     context: BescriptDeviceContext,

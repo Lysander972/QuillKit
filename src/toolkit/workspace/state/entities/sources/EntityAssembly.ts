@@ -89,7 +89,7 @@ export class EntityAssembly {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 逻辑快照装配失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 逻辑快照装配失败。
    */
   public finish(diagnostics: readonly LogicalDiagnostic[]): LogicalEntitySnapshot {
     return new LogicalEntitySnapshot(this.entities, [...diagnostics, ...this.diagnostics])

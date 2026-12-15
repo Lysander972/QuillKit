@@ -107,7 +107,7 @@ export class RequirementsCli {
    * @throws {Failure<"requirements-cli", {}>} 命令参数不符合合同或受检 Git tree 已变化。
    * @throws {Failure<string, object>} 需求命令失败。
    * @throws {import('../CommandDiagnosticsFailure.ts').CommandDiagnosticsFailure} 需求命令诊断失败。
-   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} 需求命令失败。
+   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} 需求命令失败。
    */
   public static async run(
     repositoryFullPath: string,
@@ -276,7 +276,7 @@ export class RequirementsCli {
    * @throws {Failure<"requirements-cli", {}>} slices 需要工程相对文件路径。
    * @throws {Failure<"requirements-cli", { relativePath: string; }>} slices 仅接受工程相对路径。
    * @throws {Failure<"architecture-model", {}>} LikeC4 项目必须包含唯一的 model.c4。
-   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} slices 扫描失败。
+   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} slices 扫描失败。
    */
   private static async slices(
     repositoryFullPath: string,

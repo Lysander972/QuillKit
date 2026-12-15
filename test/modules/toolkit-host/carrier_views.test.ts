@@ -192,7 +192,7 @@ export class CarrierViewsTest {
         )
         try {
           const signal: AbortSignal = new AbortController().signal
-          const mapViewRelativePath: string = 'temp/toolkit/views/arena.map.ts'
+          const mapViewRelativePath: string = 'temp/quillkit/views/arena.map.ts'
           await host.patchView(
             mapViewRelativePath,
             (view: ToolkitEntity): Promise<string> =>
@@ -203,25 +203,25 @@ export class CarrierViewsTest {
           const mapFullPath: string = join(workspace.fullPath, mapViewRelativePath)
           const mapCoreFullPath: string = join(
             workspace.fullPath,
-            'temp/toolkit/views/arena.map_/0.ts',
+            'temp/quillkit/views/arena.map_/0.ts',
           )
           const mechFullPath: string = join(
             workspace.fullPath,
-            'temp/toolkit/views/units/ship.mech.ts',
+            'temp/quillkit/views/units/ship.mech.ts',
           )
-          const generatorRelativePath: string = 'temp/toolkit/views/arena.map_/1.ts'
+          const generatorRelativePath: string = 'temp/quillkit/views/arena.map_/1.ts'
           const generatorFullPath: string = join(workspace.fullPath, generatorRelativePath)
           const virtualFullPath: string = join(
             workspace.fullPath,
-            'temp/toolkit/views/arena.map_/2.ts',
+            'temp/quillkit/views/arena.map_/2.ts',
           )
           const coreFullPath: string = join(
             workspace.fullPath,
-            'temp/toolkit/views/units/ship.mech_/0.ts',
+            'temp/quillkit/views/units/ship.mech_/0.ts',
           )
           const rotorFullPath: string = join(
             workspace.fullPath,
-            'temp/toolkit/views/units/ship.mech_/2.ts',
+            'temp/quillkit/views/units/ship.mech_/2.ts',
           )
           const rotorAct: string = 'Act.byId<units.ship.Device_anonymous_2>(2)'
           const driveRelativePath: string = 'arena.map_/1/scripts/Drive.code'
@@ -268,9 +268,9 @@ export class CarrierViewsTest {
           expect(await readFile(join(workspace.fullPath, driveRelativePath), 'utf8')).toBe(drive)
           const logicFullPath: string = join(
             workspace.fullPath,
-            'temp/toolkit/bescript_reference/custom-logic.d.ts',
+            'temp/quillkit/bescript_reference/custom-logic.d.ts',
           )
-          const probeRelativePath: string = 'temp/toolkit/views/method-index.ts'
+          const probeRelativePath: string = 'temp/quillkit/views/method-index.ts'
           const probeFullPath: string = join(workspace.fullPath, probeRelativePath)
           const probe: string = [
             'declare const mapKind: arena.Kind;',
@@ -323,7 +323,7 @@ export class CarrierViewsTest {
               { id: 2, type: 54 },
             ],
           })
-          const configFullPath: string = join(workspace.fullPath, 'temp/toolkit/tsconfig.json')
+          const configFullPath: string = join(workspace.fullPath, 'temp/quillkit/tsconfig.json')
           const config: ts.ParsedCommandLine = Option.getOrThrow(
             Option.fromUndefinedOr(
               ts.getParsedCommandLineOfConfigFile(
@@ -338,7 +338,7 @@ export class CarrierViewsTest {
               ),
             ),
           )
-          const canvasTypesRelativePath: string = 'temp/toolkit/bescript_reference/canvas.ts'
+          const canvasTypesRelativePath: string = 'temp/quillkit/bescript_reference/canvas.ts'
           const indexProgram: ts.Program = ts.createProgram(
             [logicFullPath, join(workspace.fullPath, canvasTypesRelativePath), probeFullPath],
             config.options,
@@ -350,9 +350,9 @@ export class CarrierViewsTest {
                 relative(workspace.fullPath, file.fileName).replaceAll('\\', '/'),
               ),
           ).toEqual([
-            'temp/toolkit/bescript_reference/palette.d.ts',
-            'temp/toolkit/bescript_reference/sdk.ts',
-            'temp/toolkit/bescript_reference/custom-logic.d.ts',
+            'temp/quillkit/bescript_reference/palette.d.ts',
+            'temp/quillkit/bescript_reference/sdk.ts',
+            'temp/quillkit/bescript_reference/custom-logic.d.ts',
             canvasTypesRelativePath,
             probeRelativePath,
           ])
@@ -511,13 +511,13 @@ export class CarrierViewsTest {
         try {
           const signal: AbortSignal = new AbortController().signal
           await host.writeView(
-            'temp/toolkit/views/ship.mech.ts',
+            'temp/quillkit/views/ship.mech.ts',
             'export default {kind:"mech",name:"ship",children:[{kind:"device",id:0,type:1,fields:{pos:[0,0,0]}}]}',
             signal,
             'patch_mech_view',
           )
           const guid: Buffer = await readFile(join(workspace.fullPath, 'ship.mech.guid'))
-          const mapViewRelativePath: string = 'temp/toolkit/views/arena.map.ts'
+          const mapViewRelativePath: string = 'temp/quillkit/views/arena.map.ts'
           await host.writeView(
             mapViewRelativePath,
             `export default {kind:"map",name:"arena",settings:{groundType:4},children:[
@@ -527,7 +527,7 @@ export class CarrierViewsTest {
             'patch_mech_view',
           )
           await host.patchView(
-            'temp/toolkit/views/ship.mech.ts',
+            'temp/quillkit/views/ship.mech.ts',
             (view: ToolkitEntity): Promise<string> =>
               Promise.resolve(view.text.replace('"name": "ship"', '"name": "boat"')),
             signal,
@@ -545,7 +545,7 @@ export class CarrierViewsTest {
           await expect(readFile(join(workspace.fullPath, 'ship.mech'))).rejects.toMatchObject({
             code: 'ENOENT',
           })
-          const mechViewRelativePath: string = 'temp/toolkit/views/boat.mech.ts'
+          const mechViewRelativePath: string = 'temp/quillkit/views/boat.mech.ts'
           await expect(
             host.patchView(
               mechViewRelativePath,
@@ -565,7 +565,7 @@ export class CarrierViewsTest {
           for (const [suffix, bytes] of sidecars)
             expect(await readFile(join(workspace.fullPath, 'scene.' + suffix))).toEqual(bytes)
           await host.patchView(
-            'temp/toolkit/views/scene.map.ts',
+            'temp/quillkit/views/scene.map.ts',
             (): Promise<string> => Promise.resolve(''),
             signal,
             'patch_mech_view',
@@ -621,7 +621,7 @@ export class CarrierViewsTest {
         try {
           await expect(
             host.patchView(
-              'temp/toolkit/views/arena.map.ts',
+              'temp/quillkit/views/arena.map.ts',
               (): Promise<string> => Promise.resolve(''),
               new AbortController().signal,
               'patch_mech_view',
@@ -649,7 +649,7 @@ export class CarrierViewsTest {
         )
         try {
           const signal: AbortSignal = new AbortController().signal
-          const relativePath: string = 'temp/toolkit/views/arena.map.ts'
+          const relativePath: string = 'temp/quillkit/views/arena.map.ts'
           const source: string = `export default {
         kind: "map", name: "arena", settings: { groundType: 4 }, children: [
           { kind: "device", id: 0, type: 0, fields: { pos: [0, 0, 0] } }

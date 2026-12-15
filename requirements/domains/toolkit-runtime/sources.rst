@@ -178,7 +178,7 @@ Toolkit 运行时需求来源
    :status: active
    :source: 2026-12-08 用户消息
 
-   1. 在 ``temp/toolkit/`` 中保留用户维护的 TypeScript 测试源码区域，供 [游戏脚本测试] 使用。
+   1. 在 ``temp/quillkit/`` 中保留用户维护的 TypeScript 测试源码区域，供 [游戏脚本测试] 使用。
    2. [派生产物] 刷新保留该区域。测试文件使用工程临时目录，避免游戏本体为其生成资源 GUID。
 
 .. source:: Toolkit 承载测试执行与固定依赖

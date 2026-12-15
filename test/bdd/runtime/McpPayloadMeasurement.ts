@@ -8,7 +8,7 @@ import {
   type ContentBlock,
   type Tool,
 } from '@modelcontextprotocol/sdk/types.js'
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import { Option } from 'effect'
 
 interface PayloadMeasurement {

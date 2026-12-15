@@ -1,4 +1,4 @@
-import { ToolkitException } from '../../../../foundation/failures/Failure.ts'
+import { QuillKitException } from '../../../../foundation/failures/Failure.ts'
 import { LogicalDiagnosticKind } from '../../../../project/LogicalEntities.ts'
 import { posix } from 'node:path'
 import { Option } from 'effect'
@@ -178,7 +178,7 @@ export class EntitySources {
         diagnostic: Option.none(),
       }
     } catch (cause: unknown) {
-      if (cause instanceof ToolkitException) {
+      if (cause instanceof QuillKitException) {
         return {
           entity: Option.none(),
           diagnostic: Option.some({

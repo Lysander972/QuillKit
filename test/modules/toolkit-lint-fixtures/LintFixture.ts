@@ -62,7 +62,7 @@ export class LintScriptFixture {
   private constructor() {}
 
   /**
-   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} BEScript 文件、正文或本地 AST 无效。
+   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} BEScript 文件、正文或本地 AST 无效。
    */
   public static parse(name: string, body: string = '', header: string = ''): LocalAst {
     return BescriptConverter.parse(

@@ -44,7 +44,7 @@ export class EditingCandidateAnalysis {
 
   /**
    * @throws {Failure<"editing", { relativePath: string; }>} 候选引入了新的逻辑诊断。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static compare(
     source: DiagnosticInput,
@@ -103,7 +103,7 @@ export class EditingCandidateAnalysis {
       })),
       ...input.analysis.table.diagnostics.map(
         /**
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         (item: SymbolDiagnostic): EditDiagnostic => {
           const method: SymbolMethod = Option.getOrThrow(

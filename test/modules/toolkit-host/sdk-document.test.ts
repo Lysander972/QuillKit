@@ -1,3 +1,4 @@
+import { DerivedViewPaths } from '../../../src/toolkit/project/DerivedViewPaths.ts'
 import { SdkMockRegistry } from '../../../src/toolkit/script/language/execution/sdk/SdkMockRegistry.ts'
 import { sdk as registeredSdk } from '../../../src/toolkit/sdk_registry/sdk.ts'
 import { TsSyntax } from '../../../src/toolkit/script/language/format/ts_text/TsSyntax.ts'
@@ -11,8 +12,8 @@ import type { Dirent } from 'node:fs'
 import { mkdir, readdir, readFile, unlink } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
 import { Option } from 'effect'
-import { CanvasConverter } from '@toolkit/host/canvas'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasConverter } from '@quillkit/host/canvas'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import pino from 'pino'
 import ts from 'typescript'
 import { expect, test, vi } from 'vitest'
@@ -93,8 +94,8 @@ export class SdkDocumentTests {
         )
         await workspace.write(
           'palette-check.tsx',
-          '/// <reference path="./temp/toolkit/bescript_reference/sdk.ts" />\n' +
-            'import { UIRect } from "./temp/toolkit/bescript_reference/canvas.ts"\n' +
+          '/// <reference path="./temp/quillkit/bescript_reference/sdk.ts" />\n' +
+            'import { UIRect } from "./temp/quillkit/bescript_reference/canvas.ts"\n' +
             'new BeColor.Const("UI-蓝色")\n' +
             'export default <UIRect name="边框" color={"UI-蓝色"} />\n',
         )
@@ -120,7 +121,7 @@ export class SdkDocumentTests {
         try {
           const paletteFullPath: string = join(
             workspace.fullPath,
-            'temp/toolkit/bescript_reference/palette.d.ts',
+            'temp/quillkit/bescript_reference/palette.d.ts',
           )
           const palette: string = await readFile(paletteFullPath, 'utf8')
           const check: () => ReturnType<Host['readDiagnostics']> = (): ReturnType<
@@ -137,8 +138,8 @@ export class SdkDocumentTests {
               for (const entry of (await check()).tsc.diagnostics)
                 broken.push([entry.code, Option.getOrThrow(entry.sourceRelativePath)])
               assert.deepEqual(broken, [
-                ['TS2345', 'temp/toolkit/views/arena.map_/0.ts'],
-                ['TS2345', 'temp/toolkit/views/ui.tsx'],
+                ['TS2345', 'temp/quillkit/views/arena.map_/0.ts'],
+                ['TS2345', 'temp/quillkit/views/ui.tsx'],
               ])
             },
             { timeout: 10_000 },
@@ -173,7 +174,7 @@ export class SdkDocumentTests {
           Option.some(SdkDocument.prepare(SdkMockRegistry.support)),
         )
         try {
-          const toolkitFullPath: string = join(workspace.fullPath, 'temp/toolkit')
+          const toolkitFullPath: string = join(workspace.fullPath, 'temp/quillkit')
           const delivered: readonly string[] = [
             'bescript_reference/CanvasRenderer.ts',
             'bescript_reference/CodeRepo.ts',
@@ -217,7 +218,7 @@ export class SdkDocumentTests {
             assert.equal(
               (
                 await host.readView(
-                  'temp/toolkit/' + relativePath,
+                  'temp/quillkit/' + relativePath,
                   new AbortController().signal,
                   Option.none(),
                 )
@@ -590,8 +591,8 @@ export class SdkDocumentTests {
           'ui/world/arena.map_/54/event_clientStart',
           'library',
           'temp',
-          'temp/toolkit',
-          'temp/toolkit/views',
+          'temp/quillkit',
+          'temp/quillkit/views',
           'ui/world/arena',
         ])
           await workspace.files.makeDirectory(directory)
@@ -643,10 +644,10 @@ export class SdkDocumentTests {
             'begincodeV2\nname:Unbound\nparams:Long value\nreturn:Long value\nlines:\nendcode\n',
           ],
           ['library/unbound.code.guid', 'd'.repeat(32)],
-          ['temp/toolkit/views/removed.tsx', '<html></html>'],
-          ['temp/toolkit/views/removed.html.png', 'old preview'],
-          ['temp/toolkit/views/removed.html.js', 'old playback'],
-          ['temp/toolkit/views/sdk.json', '{}'],
+          ['temp/quillkit/views/removed.tsx', '<html></html>'],
+          ['temp/quillkit/views/removed.html.png', 'old preview'],
+          ['temp/quillkit/views/removed.html.js', 'old playback'],
+          ['temp/quillkit/views/sdk.json', '{}'],
         ]
         for (const [relativePath, content] of files) await workspace.write(relativePath, content)
         await workspace.write(
@@ -675,12 +676,12 @@ export class SdkDocumentTests {
         )
         try {
           const signal: AbortSignal = new AbortController().signal
-          const reference: string = join(workspace.fullPath, 'temp/toolkit/bescript_reference')
-          const views: string = join(workspace.fullPath, 'temp/toolkit/views')
+          const reference: string = join(workspace.fullPath, 'temp/quillkit/bescript_reference')
+          const views: string = join(workspace.fullPath, 'temp/quillkit/views')
           for (const file of ['removed.tsx', 'removed.html.png', 'removed.html.js', 'sdk.json'])
             await assert.rejects(readFile(join(views, file)), { code: 'ENOENT' })
           const repository: Awaited<ReturnType<Host['readView']>> = await host.readView(
-            'temp/toolkit/bescript_reference/CodeRepo.ts',
+            'temp/quillkit/bescript_reference/CodeRepo.ts',
             signal,
             Option.some('repo-reference'),
           )
@@ -691,7 +692,7 @@ export class SdkDocumentTests {
           const mapFullPath: string = join(views, 'ui/world/arena.map_/0.ts')
           const probeFullPath: string = join(workspace.fullPath, 'reference-probe.ts')
           const probe: string =
-            '/// <reference path="./temp/toolkit/bescript_reference/CodeRepo.ts" />\n' +
+            '/// <reference path="./temp/quillkit/bescript_reference/CodeRepo.ts" />\n' +
             'CodeRepo.library.unbound();\n' +
             'const viaGuid: BrandedRepo<"' +
             'd'.repeat(32) +
@@ -748,8 +749,10 @@ export class SdkDocumentTests {
             [],
           )
           assert.deepEqual(lint.tsc.diagnostics, [])
-          const mech: Awaited<ReturnType<Host['readTs']>> = await host.readTs(
-            'device:ui/world/mec.mech_/0',
+          const mech: Awaited<ReturnType<Host['readView']>> = await host.readView(
+            DerivedViewPaths.ts('ui/world/mec.mech_/0'),
+            new AbortController().signal,
+            Option.none(),
           )
           const generated: ts.SourceFile = TsSyntax.parse(mech.text)
           const canvasCalls: string[][] = []
@@ -901,7 +904,11 @@ export class SdkDocumentTests {
               host.writeView(mech.viewRelativePath, invalidView, signal, 'reject-old-canvas'),
             ).rejects.toThrow(diagnostic)
           }
-          const map: typeof mech = await host.readTs('device:ui/world/arena.map_/0')
+          const map: typeof mech = await host.readView(
+            DerivedViewPaths.ts('ui/world/arena.map_/0'),
+            new AbortController().signal,
+            Option.none(),
+          )
           await expect(
             host.writeView(
               map.viewRelativePath,
@@ -918,7 +925,11 @@ export class SdkDocumentTests {
               'reject-old-mech-namespace',
             ),
           ).rejects.toThrow('零件 namespace 与转换依据不一致')
-          const client: typeof mech = await host.readTs('device:ui/world/arena.map_/54')
+          const client: typeof mech = await host.readView(
+            DerivedViewPaths.ts('ui/world/arena.map_/54'),
+            new AbortController().signal,
+            Option.none(),
+          )
           const logic: ts.SourceFile = TsSyntax.parse(
             await readFile(join(reference, 'custom-logic.d.ts'), 'utf8'),
           )
@@ -1204,7 +1215,7 @@ export class SdkDocumentTests {
           for (const end of argumentEnds.reverse())
             edited = edited.slice(0, end) + ', new BeAny.Const()' + edited.slice(end)
           const changed: Awaited<ReturnType<Host['writeView']>> = await host.writeView(
-            'temp/toolkit/views/ui/world/mec.mech_/0.ts',
+            'temp/quillkit/views/ui/world/mec.mech_/0.ts',
             edited,
             signal,
             'sdk-write',
@@ -1236,7 +1247,11 @@ export class SdkDocumentTests {
             secondList,
           )
           const printer: ts.Printer = ts.createPrinter({ removeComments: true })
-          const reread: typeof map = await host.readTs('device:ui/world/arena.map_/0')
+          const reread: typeof map = await host.readView(
+            DerivedViewPaths.ts('ui/world/arena.map_/0'),
+            new AbortController().signal,
+            Option.none(),
+          )
           assert.notEqual(
             printer.printFile(TsSyntax.parse(reread.text)),
             printer.printFile(TsSyntax.parse(map.text)),
@@ -1253,10 +1268,14 @@ export class SdkDocumentTests {
               timeout: 5000,
             })
             .toBe(updatedRepository)
-          const current: typeof mech = await host.readTs('device:ui/world/mec.mech_/0')
+          const current: typeof mech = await host.readView(
+            DerivedViewPaths.ts('ui/world/mec.mech_/0'),
+            new AbortController().signal,
+            Option.none(),
+          )
           await expect(
             host.writeView(
-              'temp/toolkit/views/ui/world/mec.mech_/0.ts',
+              'temp/quillkit/views/ui/world/mec.mech_/0.ts',
               current.text.replace('"Tick"', '"Missing"'),
               signal,
               'sdk-reject-callback',
@@ -1264,18 +1283,21 @@ export class SdkDocumentTests {
           ).rejects.toThrow('脚本名称不能修改')
           await assert.rejects(
             host.writeView(
-              'temp/toolkit/views/ui/world/arena.map_/0.ts',
-              (await host.readTs('device:ui/world/arena.map_/0')).text.replace(
-                'addForce',
-                'fixedLoopAct',
-              ),
+              'temp/quillkit/views/ui/world/arena.map_/0.ts',
+              (
+                await host.readView(
+                  DerivedViewPaths.ts('ui/world/arena.map_/0'),
+                  new AbortController().signal,
+                  Option.none(),
+                )
+              ).text.replace('addForce', 'fixedLoopAct'),
               signal,
               'sdk-reject-action',
             ),
           )
           await expect(
             host.writeView(
-              'temp/toolkit/views/ui/world/arena.map_/54.ts',
+              'temp/quillkit/views/ui/world/arena.map_/54.ts',
               client.text.replace('$mapIndex: BeFloat', '$mapIndex: BeString'),
               signal,
               'sdk-reject-event',
@@ -1292,7 +1314,16 @@ export class SdkDocumentTests {
             ),
             expectedStart,
           )
-          assert.equal((await host.readTs('device:ui/world/arena.map_/54')).text, client.text)
+          assert.equal(
+            (
+              await host.readView(
+                DerivedViewPaths.ts('ui/world/arena.map_/54'),
+                new AbortController().signal,
+                Option.none(),
+              )
+            ).text,
+            client.text,
+          )
         } finally {
           await host.close()
         }

@@ -30,7 +30,7 @@ export abstract class ToolkitEntity extends FormatEntity {
 
   /**
    * @anchor view-entity-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 文件文本不符合对应格式策略。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 文件文本不符合对应格式策略。
    */
   public override encode(): readonly EncodedEntityFile[] {
     FileText.require(this.text, this.viewRelativePath)
@@ -65,7 +65,7 @@ export class CarrierViewEntity extends ToolkitEntity {
   declare private readonly carrierNominal: never
   /**
    * @anchor view-entity-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 载体结构文本格式化失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 载体结构文本格式化失败。
    */
   public constructor(
     sourceEntityId: string,
@@ -127,7 +127,7 @@ export class ReferenceViewEntity extends ToolkitEntity {
 
   /**
    * @anchor view-entity-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 参考视图文本格式化失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 参考视图文本格式化失败。
    */
   public constructor(relativePath: string, baseline: EntityReadBaseline, text: string) {
     super(
@@ -143,7 +143,7 @@ export class RepositoryViewEntity extends ReferenceViewEntity {
   declare private readonly repositoryNominal: never
 
   /**
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 参考视图文本格式化失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 参考视图文本格式化失败。
    */
   public constructor(
     baseline: EntityReadBaseline,

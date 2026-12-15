@@ -12,7 +12,7 @@ export class GameTestGlobalStringCalls {
   private constructor() {}
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 参数类型、浮点显示或平台调用失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 参数类型、浮点显示或平台调用失败。
    */
   public static run(
     this: void,
@@ -26,7 +26,7 @@ export class GameTestGlobalStringCalls {
           call.arguments
             .map(
               /**
-               * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 浮点无法按位往返。
+               * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 浮点无法按位往返。
                */
               (value: GameTestValue): string => GameTestGlobalStringCalls.formatValue(value),
             )
@@ -76,7 +76,7 @@ export class GameTestGlobalStringCalls {
           [...list.fields.values()]
             .map(
               /**
-               * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 浮点无法按位往返。
+               * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 浮点无法按位往返。
                */
               (value: GameTestValue): string => GameTestText.display(value),
             )
@@ -89,7 +89,7 @@ export class GameTestGlobalStringCalls {
   }
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 参数类型或平台调用失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 参数类型或平台调用失败。
    */
   private static platform(name: string, call: GameTestMemberCall): Option.Option<GameTestValue> {
     if (name === 'popNotify') {
@@ -159,7 +159,7 @@ export class GameTestGlobalStringCalls {
       text = text.replaceAll(
         '%' + String(index + 1),
         /**
-         * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 浮点无法按位往返。
+         * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 浮点无法按位往返。
          */
         (): string => GameTestGlobalStringCalls.formatValue(value),
       )
@@ -177,7 +177,7 @@ export class GameTestGlobalStringCalls {
   }
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 浮点无法按位往返。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 浮点无法按位往返。
    */
   private static formatValue(value: GameTestValue): string {
     return value instanceof GameTestScalar && value.type === 'BeString'

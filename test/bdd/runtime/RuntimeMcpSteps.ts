@@ -13,8 +13,8 @@ import { Option } from 'effect'
 import pino from 'pino'
 import ts from 'typescript'
 import { z } from 'zod'
-import { CanvasConverter } from '@toolkit/host/canvas'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasConverter } from '@quillkit/host/canvas'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { HttpMcp } from '../../../src/mcp/HttpMcp.ts'
 import { Failure } from '../../../src/toolkit/foundation/failures/Failure.ts'
 import { Host } from '../../../src/toolkit/workspace/host/composition/Host.ts'
@@ -320,7 +320,7 @@ export class RuntimeMcpSteps {
                 }),
               )
               const saved: string = await readFile(
-                join(workspaceFullPath, 'temp/toolkit/tests/float.ts'),
+                join(workspaceFullPath, 'temp/quillkit/tests/float.ts'),
                 'utf8',
               )
               const result: CallToolResult = CallToolResultSchema.parse(
@@ -566,7 +566,7 @@ export class RuntimeMcpSteps {
       '在 {string} 模式验证异步脚本的离线测试反馈',
       { timeout: 30_000 },
       async function (this: McpGameTestWorld, mode: string): Promise<void> {
-        const testRelativePath: string = 'temp/toolkit/tests/async.ts'
+        const testRelativePath: string = 'temp/quillkit/tests/async.ts'
         const source: string =
           'export default { view: "views/arena.map_/1.ts", method: "Start", inputs: [], initialGlobals: { score: 2 }, expectedGlobals: { score: 5 } }'
         await RuntimeMcpSteps.session(
@@ -723,7 +723,7 @@ export class RuntimeMcpSteps {
       { timeout: 30_000 },
       async function (this: McpGameTestWorld, mode: string): Promise<void> {
         const deviceRelativePath: string = 'views/arena.map_/1.ts'
-        const testRelativePath: string = 'temp/toolkit/tests/float.ts'
+        const testRelativePath: string = 'temp/quillkit/tests/float.ts'
         const testSource: string =
           'export default { view: "views/arena.map_/1.ts", method: "Calculate", inputs: [2.5, -4], expected: -1.5 }\n'
         this.floatRun = await RuntimeMcpSteps.session(
@@ -812,11 +812,11 @@ export class RuntimeMcpSteps {
         returnLine,
         unsupportedLine,
       }: McpGameTestWorld['floatRun'] = this.floatRun
-      const viewRelativePath: string = 'temp/toolkit/views/arena.map_/1.ts'
+      const viewRelativePath: string = 'temp/quillkit/views/arena.map_/1.ts'
       assert.notEqual(passed.isError, true, JSON.stringify(passed.content))
       assert.deepEqual(passed.structuredContent, {
         passed: true,
-        test_path: 'temp/toolkit/tests/float.ts',
+        test_path: 'temp/quillkit/tests/float.ts',
         test_line: 1,
         view_path: viewRelativePath,
         view_line: returnLine,
@@ -849,8 +849,8 @@ export class RuntimeMcpSteps {
       '在 {string} 模式以两种严格度运行三层原生脚本',
       { timeout: 30_000 },
       async function (this: McpGameTestWorld, mode: string): Promise<void> {
-        const testRelativePath: string = 'temp/toolkit/tests/strict.ts'
-        const relaxedRelativePath: string = 'temp/toolkit/tests/relaxed.ts'
+        const testRelativePath: string = 'temp/quillkit/tests/strict.ts'
+        const relaxedRelativePath: string = 'temp/quillkit/tests/relaxed.ts'
         const testSource: string =
           'export default { view: "views/arena.map_/1.ts", method: "Start", inputs: [], initialGlobals: { score: 2 }, expectedGlobals: { score: 5 } }'
         await RuntimeMcpSteps.session(
@@ -893,7 +893,7 @@ export class RuntimeMcpSteps {
     Then(
       '严格用例报告底层缺失模拟，非严格用例跳过并断言后续状态',
       function (this: McpGameTestWorld): void {
-        const viewRelativePath: string = 'temp/toolkit/views/arena.map_/1.ts'
+        const viewRelativePath: string = 'temp/quillkit/views/arena.map_/1.ts'
         const call: string = 'G.time.setMaxDeltaTime'
         const stack: readonly string[] = ['Start', 'Middle', 'Leaf']
         assert.ok(this.skippedLine > 0)
@@ -1270,7 +1270,7 @@ export class RuntimeMcpSteps {
             host: Host,
           ): Promise<string> => {
             const viewRelativePath: string = 'views/new.tsx'
-            const derivedRelativePath: string = 'temp/toolkit/' + viewRelativePath
+            const derivedRelativePath: string = 'temp/quillkit/' + viewRelativePath
             await assert.rejects(RuntimeMcpSteps.view(host, viewRelativePath), {
               message: '找不到视图：' + derivedRelativePath,
             })
@@ -1385,7 +1385,7 @@ export class RuntimeMcpSteps {
             this.complete = await RuntimeMcpSteps.compiler(client, 1, 100)
             const offset: number = this.complete.diagnostics.findIndex(
               (issue: McpDiagnosticPosition): boolean =>
-                Option.contains(issue.sourceRelativePath, 'temp/toolkit/views/arena.map.ts'),
+                Option.contains(issue.sourceRelativePath, 'temp/quillkit/views/arena.map.ts'),
             )
             assert.ok(offset >= 0, JSON.stringify(this.complete))
             this.page = await RuntimeMcpSteps.compiler(client, offset + 1, 1)
@@ -1407,7 +1407,7 @@ export class RuntimeMcpSteps {
           diagnostics: [
             {
               code,
-              sourceRelativePath: Option.some('temp/toolkit/views/arena.map.ts'),
+              sourceRelativePath: Option.some('temp/quillkit/views/arena.map.ts'),
               line: Option.some(line),
               column: Option.some(column),
             },
@@ -1418,7 +1418,7 @@ export class RuntimeMcpSteps {
   }
 
   private static globalState(mode: ViewMode): Promise<readonly GameStateAssertion[]> {
-    const testRelativePath: string = 'temp/toolkit/tests/globals.ts'
+    const testRelativePath: string = 'temp/quillkit/tests/globals.ts'
     const source: string = [
       'export default { view: "views/arena.map_/1.ts", method: "UpdateState", inputs: [2.5],',
       '  initialGlobals: { score: 4, original: { ref: "menu" }, alias: { ref: "previous" }, other: { ref: "other" }, total: 9223372036854775807n },',
@@ -1513,7 +1513,7 @@ export class RuntimeMcpSteps {
   }
 
   private static extendedGlobalState(mode: ViewMode): Promise<readonly GameStateAssertion[]> {
-    const testRelativePath: string = 'temp/toolkit/tests/extended-globals.ts'
+    const testRelativePath: string = 'temp/quillkit/tests/extended-globals.ts'
     const source: string = `export default { view: "views/arena.map_/1.ts", method: "UpdateValues", inputs: [],
   initialGlobals: { tint: [255, 0, 0, 255], clock: "2026-12-31T23:59:59Z", items: [2],
     lookup: { old: 5 }, record: { label: "old", nested: { type: "BeList", value: [7] } },
@@ -1882,7 +1882,7 @@ endcode`
         lines.some(
           (sourceLine: string, index: number): boolean =>
             sourceLine.includes(boundary.projection) &&
-            text.startsWith(`temp/toolkit/views/arena.map_/1.ts:${String(index + 1)} `),
+            text.startsWith(`temp/quillkit/views/arena.map_/1.ts:${String(index + 1)} `),
         ),
         text,
       )
@@ -2151,7 +2151,7 @@ endcode`
     scripts: readonly (readonly [string, string])[],
     files: readonly (readonly [string, string])[],
   ): Promise<void> {
-    await mkdir(join(workspaceFullPath, 'temp/toolkit/tests'), { recursive: true })
+    await mkdir(join(workspaceFullPath, 'temp/quillkit/tests'), { recursive: true })
     await mkdir(join(workspaceFullPath, 'arena.map_/1/scripts'), { recursive: true })
     await writeFile(
       join(workspaceFullPath, 'arena.map'),
@@ -2288,7 +2288,7 @@ endcode`
 
   private static async view(host: Host, viewRelativePath: string): Promise<McpView> {
     const { text }: Awaited<ReturnType<Host['readView']>> = await host.readView(
-      'temp/toolkit/' + viewRelativePath,
+      'temp/quillkit/' + viewRelativePath,
       new AbortController().signal,
       Option.none(),
     )

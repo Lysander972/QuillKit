@@ -1,5 +1,5 @@
 {
-  "toolkit.assets.comfyCloud.workflows": {
+  "quillkit.assets.comfyCloud.workflows": {
     "image-generation": {
       "workflowId": "z-image-turbo-birefnet",
       "prompt": ["57:27", "text"],

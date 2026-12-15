@@ -3,7 +3,7 @@ import {
   type PreviewFrame,
 } from '../../../src/toolkit/workspace/delivery/inspection/preview/CanvasPreview.ts'
 import pino from 'pino'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
 import { test } from 'vitest'

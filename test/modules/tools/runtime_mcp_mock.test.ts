@@ -33,9 +33,9 @@ export class RuntimeMcpMockTest {
               CallToolResultSchema.parse(await client.callTool({ name, arguments: args }))
             const empty: CallToolResult = await call('run_game_tests', { test_paths: [] })
             assert.equal(empty.isError, true)
-            assert.ok(JSON.stringify(empty.content).includes('temp/toolkit/tests'))
+            assert.ok(JSON.stringify(empty.content).includes('temp/quillkit/tests'))
             const missing: CallToolResult = await call('run_game_tests', {
-              test_paths: ['temp/toolkit/tests/missing.ts'],
+              test_paths: ['temp/quillkit/tests/missing.ts'],
             })
             assert.equal(missing.isError, true)
             assert.ok(JSON.stringify(missing.content).includes('新建'))
@@ -54,7 +54,7 @@ export class RuntimeMcpMockTest {
             })
             assert.equal(mismatch.isError, true)
             assert.equal(
-              await readFile(join(workspaceFullPath, 'temp/toolkit/tests/float.ts'), 'utf8'),
+              await readFile(join(workspaceFullPath, 'temp/quillkit/tests/float.ts'), 'utf8'),
               original,
             )
             const multiple: CallToolResult = await call('patch_mech_view', {
@@ -65,7 +65,7 @@ export class RuntimeMcpMockTest {
             })
             assert.notEqual(multiple.isError, true, JSON.stringify(multiple.content))
             assert.equal(
-              await readFile(join(workspaceFullPath, 'temp/toolkit/tests/float.ts'), 'utf8'),
+              await readFile(join(workspaceFullPath, 'temp/quillkit/tests/float.ts'), 'utf8'),
               original.replaceAll('3', '4'),
             )
             const edit: CallToolResult = await call('patch_mech_view_multiedit', {
@@ -77,7 +77,7 @@ export class RuntimeMcpMockTest {
             })
             assert.notEqual(edit.isError, true, JSON.stringify(edit.content))
             assert.equal(
-              await readFile(join(workspaceFullPath, 'temp/toolkit/tests/float.ts'), 'utf8'),
+              await readFile(join(workspaceFullPath, 'temp/quillkit/tests/float.ts'), 'utf8'),
               original,
             )
             const all: CallToolResult = await call('run_game_tests', { test_paths: [] })
@@ -85,7 +85,7 @@ export class RuntimeMcpMockTest {
             assert.equal(all.structuredContent?.passed, true)
             assert.equal(z.array(z.unknown()).parse(all.structuredContent.results).length, 1)
             const selected: CallToolResult = await call('run_game_tests', {
-              test_paths: ['temp/toolkit/tests/float.ts'],
+              test_paths: ['temp/quillkit/tests/float.ts'],
             })
             assert.deepEqual(selected.structuredContent, all.structuredContent)
             const changed: CallToolResult = await call('patch_mech_view', {
@@ -95,7 +95,7 @@ export class RuntimeMcpMockTest {
             })
             assert.notEqual(changed.isError, true, JSON.stringify(changed.content))
             const rerun: CallToolResult = await call('run_game_tests', {
-              test_paths: ['temp/toolkit/tests/float.ts'],
+              test_paths: ['temp/quillkit/tests/float.ts'],
             })
             assert.notEqual(rerun.isError, true, JSON.stringify(rerun.content))
             assert.deepEqual(
@@ -120,7 +120,7 @@ export class RuntimeMcpMockTest {
       }
     }, 120_000)
     test('MCP 执行原生条件分支与循环跳转', async (): Promise<void> => {
-      const testRelativePath: string = 'temp/toolkit/tests/control-flow.ts'
+      const testRelativePath: string = 'temp/quillkit/tests/control-flow.ts'
       const branchCases: readonly (readonly [number, number])[] = [
         [2, 15],
         [-2, 1],

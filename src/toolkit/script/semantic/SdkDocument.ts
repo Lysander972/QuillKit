@@ -441,7 +441,7 @@ export class SdkDocument {
    * @throws {Failure<"conversion-basis", { label: string; }>} 平台名称映射重复。
    * @throws {Failure<"conversion-basis", { besName: string; }>} 平台参数映射必须是完整的双向排列。
    * @throws {Failure<"compression-table", { original: string; compressed: string; }>} SDK 调用映射不是双射。
-   * @throws {import('../../foundation/failures/Failure.ts').ToolkitException} SDK 文档装配失败。
+   * @throws {import('../../foundation/failures/Failure.ts').QuillKitException} SDK 文档装配失败。
    */
   public static prepare(support: SdkSupportLookup, source: unknown = sdk): SemanticPlatformInput {
     const document: SdkDocumentData = SdkDocument.schema.parse(source)

@@ -1,5 +1,5 @@
 import { CanvasEntityFixture } from '../toolkit-file-support/CanvasTestWorkspace.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { CallKind } from '../../../src/toolkit/script/language/format/local_ast/LocalAst.ts'
 import {
   AwaitMode,

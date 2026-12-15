@@ -1,5 +1,5 @@
 import type { CellValue, Row } from 'read-excel-file/node'
-import { ToolkitException, WorkspaceFailure } from '../../../../foundation/failures/Failure.ts'
+import { QuillKitException, WorkspaceFailure } from '../../../../foundation/failures/Failure.ts'
 import { type EntityReadBaseline, LogicalEntityKind } from '../../../../project/LogicalEntities.ts'
 import { LogicalRawFile, LogicalScriptGroup } from '../../../../project/LogicalEntities.ts'
 import {
@@ -182,7 +182,7 @@ export class DiagnosticsService implements DiagnosticsPort {
 
   /**
    * @anchor diagnostics-service-contract
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public inspect(request: DiagnosticRequest): DiagnosticResult {
     return this.evaluateSnapshot(this.entities.lintSnapshot(), new Set(request.entityIds))
@@ -207,7 +207,7 @@ export class DiagnosticsService implements DiagnosticsPort {
       new DiagnosticWork(
         this.current,
         /**
-         * @throws {ToolkitException} 工作区失败。
+         * @throws {QuillKitException} 工作区失败。
          */
         async (signal: AbortSignal): Promise<WorkspaceLintResult> => {
           const input: EntityLintSnapshot = this.entities.lintSnapshot(snapshot)
@@ -222,7 +222,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private async scriptLint(
     snapshot: EntityLintSnapshot,
@@ -274,7 +274,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private async workbookIssues(
     snapshot: EntityLintSnapshot,
@@ -298,7 +298,7 @@ export class DiagnosticsService implements DiagnosticsPort {
     const reports: readonly (readonly WorkspaceLintDiagnostic[])[] = await Promise.all(
       assets.map(
         /**
-         * @throws {ToolkitException} 工作区失败。
+         * @throws {QuillKitException} 工作区失败。
          */
         async (entity: LogicalGuidAsset): Promise<readonly WorkspaceLintDiagnostic[]> => {
           const { content }: ReturnType<typeof resources.resource> = resources.resource(entity)
@@ -306,7 +306,7 @@ export class DiagnosticsService implements DiagnosticsPort {
           try {
             rows = Result.succeed(await resources.workbook(content))
           } catch (cause: unknown) {
-            if (cause instanceof ToolkitException) {
+            if (cause instanceof QuillKitException) {
               rows = Result.fail(String(cause))
             } else {
               throw cause
@@ -337,7 +337,7 @@ export class DiagnosticsService implements DiagnosticsPort {
             try {
               await resources.palette(content)
             } catch (cause: unknown) {
-              if (cause instanceof ToolkitException) {
+              if (cause instanceof QuillKitException) {
                 report('LINT-STRUCT-COLOR-PALETTE-FORMAT', 1, String(cause))
               } else {
                 throw cause
@@ -372,7 +372,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   private listText(snapshot: EntityLintSnapshot): readonly WorkspaceLintDiagnostic[] {
     return snapshot.entities.entities.flatMap(
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (entity: LogicalEntity): readonly WorkspaceLintDiagnostic[] =>
         entity instanceof LogicalScriptGroup
@@ -388,7 +388,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private static carrierStructure(
     items: readonly LogicalDiagnostic[],
@@ -451,7 +451,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private static globalClashes(snapshot: EntityLintSnapshot): readonly WorkspaceLintDiagnostic[] {
     const { analysis, platform }: EntityLintSnapshot = snapshot
@@ -503,7 +503,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private static duplicateLogicNames(analysis: CallGraph): readonly WorkspaceLintDiagnostic[] {
     const diagnostics: WorkspaceLintDiagnostic[] = []
@@ -644,7 +644,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private static deviceText(snapshot: EntityLintSnapshot): readonly WorkspaceLintDiagnostic[] {
     const diagnostics: WorkspaceLintDiagnostic[] = []
@@ -712,7 +712,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private static unusedGlobals(snapshot: EntityLintSnapshot): readonly WorkspaceLintDiagnostic[] {
     const methods: ReadonlyMap<string, readonly SymbolMethod[]> = Map.groupBy(
@@ -762,7 +762,7 @@ export class DiagnosticsService implements DiagnosticsPort {
   }
 
   /**
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private static unlistedScripts(snapshot: EntityLintSnapshot): readonly WorkspaceLintDiagnostic[] {
     const diagnostics: WorkspaceLintDiagnostic[] = []
@@ -796,7 +796,7 @@ export class DiagnosticsService implements DiagnosticsPort {
       .filter((missing: SymbolDiagnostic): boolean => missing.candidates.length === 0)
       .map(
         /**
-         * @throws {ToolkitException} 工作区失败。
+         * @throws {QuillKitException} 工作区失败。
          */
         (missing: SymbolDiagnostic): WorkspaceLintDiagnostic => {
           const { groupId, bindingName }: SymbolMethod = Option.getOrThrow(
@@ -1059,7 +1059,7 @@ export class DiagnosticsService implements DiagnosticsPort {
     )
     const scriptDiagnostics: readonly LintDiagnostic[] = selected.flatMap(
       /**
-       * @throws {ToolkitException} 工作区失败。
+       * @throws {QuillKitException} 工作区失败。
        */
       (method: SymbolMethod): readonly LintDiagnostic[] => {
         if (Option.isNone(method.analysis) || method.analysis.value.ast.header.skip) return []

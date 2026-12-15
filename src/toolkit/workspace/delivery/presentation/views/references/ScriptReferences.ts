@@ -41,7 +41,7 @@ export class ScriptReferences {
   private constructor() {}
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static repository(
     scripts: ReadonlyMap<string, ScriptEntity>,
@@ -144,7 +144,7 @@ export class ScriptReferences {
   }
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static logic(
     snapshot: EntitySemanticSnapshot,

@@ -1,4 +1,4 @@
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import { expect, test, vi, type MockInstance } from 'vitest'
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
@@ -104,15 +104,15 @@ export class HostTest {
     test('首次写出视图的文件事件继续触发整区收敛', async (): Promise<void> => {
       await mkdir('_build/tests', { recursive: true })
       const workspaceFullPath: string = await mkdtemp(resolve('_build/tests/host-view-events-'))
-      const viewRelativePath: string = 'temp/toolkit/views/ui.tsx'
+      const viewRelativePath: string = 'temp/quillkit/views/ui.tsx'
       const viewFullPath: string = join(workspaceFullPath, viewRelativePath)
-      const staleFullPath: string = join(workspaceFullPath, 'temp/toolkit/views/stale.tsx')
+      const staleFullPath: string = join(workspaceFullPath, 'temp/quillkit/views/stale.tsx')
       const events: MockInstance<ProjectWatcher['drain']> = vi.spyOn(
         ProjectWatcher.prototype,
         'drain',
       )
       try {
-        await mkdir(join(workspaceFullPath, 'temp/toolkit/views'), { recursive: true })
+        await mkdir(join(workspaceFullPath, 'temp/quillkit/views'), { recursive: true })
         await writeFile(
           join(workspaceFullPath, 'setting.json'),
           'guid: test\nname: 收敛\nmainMap: ""',
@@ -175,7 +175,7 @@ export class HostTest {
           } catch (error: unknown) {
             if (
               typeof target === 'string' &&
-              target.startsWith(join(workspaceFullPath, 'temp/toolkit/views') + sep) &&
+              target.startsWith(join(workspaceFullPath, 'temp/quillkit/views') + sep) &&
               target.endsWith('.tsx') &&
               error instanceof Error &&
               'code' in error &&
@@ -213,7 +213,7 @@ export class HostTest {
         for (const name of names)
           assert.equal(
             CanvasTsx.read(
-              await readFile(join(workspaceFullPath, `temp/toolkit/views/${name}.tsx`), 'utf8'),
+              await readFile(join(workspaceFullPath, `temp/quillkit/views/${name}.tsx`), 'utf8'),
             ).name,
             '启动',
           )

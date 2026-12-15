@@ -1,3 +1,4 @@
+import { DerivedViewPaths } from '../../../src/toolkit/project/DerivedViewPaths.ts'
 import { TypeStorage } from '../../../src/toolkit/script/language/format/ts_conversion/ConversionBasis.ts'
 import assert from 'node:assert/strict'
 import { CallKind } from '../../../src/toolkit/script/language/format/local_ast/LocalAst.ts'
@@ -510,7 +511,11 @@ export class LanguageClientTest {
               },
             },
           )
-          const view: Awaited<ReturnType<Host['readTs']>> = await host.readTs('device:arena.map_/1')
+          const view: Awaited<ReturnType<Host['readView']>> = await host.readView(
+            DerivedViewPaths.ts('arena.map_/1'),
+            new AbortController().signal,
+            Option.none(),
+          )
           const viewUri: string = pathToFileURL(
             join(workspace.fullPath, view.viewRelativePath),
           ).href

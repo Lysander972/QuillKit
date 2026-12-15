@@ -1,5 +1,5 @@
 import type { FileReference } from '../../../src/toolkit/project/FileEntities.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { Option } from 'effect'
 import { test } from 'vitest'

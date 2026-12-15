@@ -20,9 +20,9 @@ import {
 } from '../../../src/toolkit/script/semantic/SdkDocument.ts'
 import { FileTestWorkspace } from '../toolkit-file-support/FileTestWorkspace.ts'
 import { ViewMode } from '../../../src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts'
-import { CanvasConverter } from '@toolkit/host/canvas'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
-import { CanvasRenderer } from '@toolkit/host/canvas/render'
+import { CanvasConverter } from '@quillkit/host/canvas'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
+import { CanvasRenderer } from '@quillkit/host/canvas/render'
 import { CpuTestBackend } from '../canvas-render-support/CpuTestBackend.ts'
 import { PlatformFiles } from '../../../src/toolkit/workspace/state/files/PlatformFiles.ts'
 import type { InvocationRecord } from '../../../src/toolkit/workspace/host/composition/invocations/InvocationRecords.ts'
@@ -100,7 +100,7 @@ export class McpScriptLifecycleTest {
           await client.connect(outgoing)
           const viewPath: string = 'views/' + deviceRelativePath + '.ts'
           await host.readView(
-            'temp/toolkit/' + viewPath,
+            'temp/quillkit/' + viewPath,
             new AbortController().signal,
             Option.none(),
           )
@@ -119,7 +119,7 @@ export class McpScriptLifecycleTest {
             join(workspace.fullPath, scriptsRelativePath, 'bulk.code'),
           )
           const { text: writtenText }: Awaited<ReturnType<Host['readView']>> = await host.readView(
-            'temp/toolkit/' + viewPath,
+            'temp/quillkit/' + viewPath,
             new AbortController().signal,
             Option.none(),
           )
@@ -299,11 +299,11 @@ export class McpScriptLifecycleTest {
           )
           try {
             const view: Awaited<ReturnType<Host['readView']>> = await host.readView(
-              'temp/toolkit/' + view_path,
+              'temp/quillkit/' + view_path,
               new AbortController().signal,
               Option.none(),
             )
-            assert.equal(view.viewRelativePath, 'temp/toolkit/' + view_path)
+            assert.equal(view.viewRelativePath, 'temp/quillkit/' + view_path)
             assert.equal(
               viewRead.mock.calls.filter(
                 ([relativePath]: Parameters<PlatformFiles['read']>): boolean =>
@@ -599,7 +599,7 @@ export class McpScriptLifecycleTest {
             transform: (text: string) => string,
           ): Promise<void> => {
             const view: Awaited<ReturnType<Host['readView']>> = await host.readView(
-              'temp/toolkit/' + view_path,
+              'temp/quillkit/' + view_path,
               new AbortController().signal,
               Option.none(),
             )

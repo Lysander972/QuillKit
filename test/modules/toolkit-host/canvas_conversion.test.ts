@@ -1,5 +1,5 @@
 import { Result } from 'effect'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { stat } from 'node:fs/promises'
 import { expect, test } from 'vitest'

@@ -20,17 +20,17 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "toolkit-sidebar",
+          "id": "quillkit-sidebar",
           "title": "QuillKit",
           "icon": "../../res/frontend/icons/quillkit-sidebar.svg"
         }
       ]
     },
     "views": {
-      "toolkit-sidebar": [
+      "quillkit-sidebar": [
         {
           "type": "webview",
-          "id": "toolkit.mcpLog",
+          "id": "quillkit.mcpLog",
           "name": "QuillKit",
           "icon": "../../res/frontend/icons/quillkit-sidebar.svg"
         }
@@ -38,30 +38,30 @@
     },
     "commands": [
       {
-        "command": "toolkit.showCallLog",
+        "command": "quillkit.showCallLog",
         "title": "调用记录",
         "category": "QuillKit",
         "icon": "$(list-unordered)"
       },
       {
-        "command": "toolkit.showLogs",
+        "command": "quillkit.showLogs",
         "title": "展开运行日志",
         "category": "QuillKit",
         "icon": "$(output)"
       },
       {
-        "command": "toolkit.restartHost",
+        "command": "quillkit.restartHost",
         "title": "重启 Host",
         "category": "QuillKit",
         "icon": "$(debug-restart)",
-        "enablement": "!toolkit.hostStarting"
+        "enablement": "!quillkit.hostStarting"
       },
       {
-        "command": "toolkit.setComfyCloudKey",
+        "command": "quillkit.setComfyCloudKey",
         "title": "QuillKit: 设置 Comfy Cloud API Key"
       },
       {
-        "command": "toolkit.openCodeRepository",
+        "command": "quillkit.openCodeRepository",
         "title": "在代码仓库中定位当前脚本",
         "category": "QuillKit",
         "enablement": "resourceExtname == .code"
@@ -70,18 +70,18 @@
     "menus": {
       "view/title": [
         {
-          "command": "toolkit.showCallLog",
-          "when": "view == toolkit.mcpLog",
+          "command": "quillkit.showCallLog",
+          "when": "view == quillkit.mcpLog",
           "group": "navigation@1"
         },
         {
-          "command": "toolkit.showLogs",
-          "when": "view == toolkit.mcpLog",
+          "command": "quillkit.showLogs",
+          "when": "view == quillkit.mcpLog",
           "group": "navigation@2"
         },
         {
-          "command": "toolkit.restartHost",
-          "when": "view == toolkit.mcpLog",
+          "command": "quillkit.restartHost",
+          "when": "view == quillkit.mcpLog",
           "group": "navigation@3"
         }
       ]
@@ -89,14 +89,14 @@
     "configuration": {
       "title": "QuillKit",
       "properties": {
-        "toolkit.mcp.port": {
+        "quillkit.mcp.port": {
           "type": "integer",
           "default": 5050,
           "minimum": 1,
           "maximum": 65535,
           "description": "本机 HTTP MCP 端口"
         },
-        "toolkit.assets.comfyCloud.workflows": {
+        "quillkit.assets.comfyCloud.workflows": {
           "type": "object",
           "default": {},
           "scope": "machine",
@@ -246,7 +246,7 @@
     ],
     "customEditors": [
       {
-        "viewType": "toolkit.canvasPreview",
+        "viewType": "quillkit.canvasPreview",
         "displayName": "Canvas 布局预览",
         "selector": [
           {
@@ -297,8 +297,8 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@toolkit/host": "workspace:*",
-    "@toolkit/mcp": "workspace:*",
+    "@quillkit/host": "workspace:*",
+    "@quillkit/mcp": "workspace:*",
     "@xmldom/xmldom": "0.9.12",
     "canvaskit-wasm": "0.42.0",
     "diff": "8.0.4",
@@ -327,7 +327,7 @@
   },
   "exports": {
     "./host": "./plugin/VsCodeHost.ts",
-    "./container": "./plugin/FrontendProcess.ts",
+    "./container": "./plugin/FrontendContainer.ts",
     "./sidebar": "./ui/Sidebar.tsx",
     "./sidebar/messages": "./host_client/SidebarMessages.ts",
     "./sidebar/bridge": "./host_client/BrowserHostBridge.ts",

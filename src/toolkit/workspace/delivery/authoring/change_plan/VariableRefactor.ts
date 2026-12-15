@@ -31,7 +31,7 @@ export class VariableRefactor {
 
   /**
    * @throws {Failure<string, object>} 变量、脚本组或工程路径无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public static plan(
     snapshot: LogicalEntitySnapshot,
@@ -149,7 +149,7 @@ export class VariableRefactor {
 
   /**
    * @throws {Failure<string, object>} 局部变量或脚本路径无效。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private static renameLocal(
     analysis: CallGraph,

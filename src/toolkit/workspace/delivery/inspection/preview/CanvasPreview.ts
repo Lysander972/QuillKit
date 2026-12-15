@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { RuntimeObservation } from '../../../compute/performance/RuntimePerformance.ts'
-import { Failure, ToolkitException } from '../../../../foundation/failures/Failure.ts'
+import { Failure, QuillKitException } from '../../../../foundation/failures/Failure.ts'
 import {
   type EntityFileDeclaration,
   type EntityReadBaseline,
@@ -259,7 +259,7 @@ export class CanvasPreviewService implements CanvasPreviewPort {
    * @anchor preview-render-dependencies
    * @throws {Failure<string, object>} 预览资源格式不受支持。
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 资源 GUID 指向多个实体。
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public async prepare(
     request: CanvasPreviewRequest,
@@ -334,7 +334,7 @@ export class CanvasPreviewService implements CanvasPreviewPort {
 
   /**
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 资源 GUID 指向多个实体。
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public async render(
     request: CanvasPreviewRequest,
@@ -387,7 +387,7 @@ export class CanvasPreviewService implements CanvasPreviewPort {
    * @anchor preview-render-dependencies
    * @throws {CanvasResourceMissingFailure} 调色板资源缺失。
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 资源 GUID 指向多个实体。
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   public async palette(
     snapshot: LogicalEntitySnapshot,
@@ -409,7 +409,7 @@ export class CanvasPreviewService implements CanvasPreviewPort {
 
   /**
    * @throws {import('../../../../project/GuidFormat.ts').GuidConflictFailure} 资源 GUID 指向多个实体。
-   * @throws {ToolkitException} 工作区失败。
+   * @throws {QuillKitException} 工作区失败。
    */
   private static layoutResource(
     sources: EntityCanvasResources,
@@ -422,7 +422,7 @@ export class CanvasPreviewService implements CanvasPreviewPort {
       // 布局允许资源缺失，渲染器负责交付对应资源诊断。
       if (error instanceof CanvasResourceMissingFailure) {
         return Option.none()
-      } else if (error instanceof ToolkitException) {
+      } else if (error instanceof QuillKitException) {
         throw error
       } else {
         throw error

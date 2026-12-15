@@ -5,8 +5,8 @@ import { Option } from 'effect'
 import writeFileAtomic from 'write-file-atomic'
 import { execa } from 'execa'
 import { z } from 'zod'
-import { Failure, WorkspaceFailure } from '@toolkit/host/failures'
-import { TextNormalization } from '@toolkit/host/text-normalization'
+import { Failure, WorkspaceFailure } from '@quillkit/host/failures'
+import { TextNormalization } from '@quillkit/host/text-normalization'
 import { ConfigurationEditor, ConfigurationFile } from './ConfigurationEditor.ts'
 import type { ConfigurationPlan } from './ConfigurationEditor.ts'
 import { SetupTargets, SetupCommand } from '../host_client/SetupTargets.ts'
@@ -68,9 +68,9 @@ interface PiSettings {
 export class OneClickSetup {
   private static readonly ignoreEntries: readonly string[] = [
     'temp/*',
-    '!temp/toolkit/',
-    '!temp/toolkit/**',
-    'temp/toolkit/views/**/*.draft',
+    '!temp/quillkit/',
+    '!temp/quillkit/**',
+    'temp/quillkit/views/**/*.draft',
     '.claude/',
     '.cursor/',
     '.gemini/',
@@ -295,7 +295,7 @@ export class OneClickSetup {
       ...OneClickSetup.ignoreEntries,
       'temp',
       'temp/',
-      'temp/toolkit/mcp.log',
+      'temp/quillkit/mcp.log',
     ])
     const retained: string[] = text
       .split('\n')

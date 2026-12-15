@@ -25,7 +25,7 @@
 
 ## 使用 Comfy Cloud 生成
 
-在 VS Code 命令面板运行 **QuillKit: 设置 Comfy Cloud API Key**。在用户设置 `toolkit.assets.comfyCloud.workflows` 中按 `image-generation`、`ui-texture` 或 `spine` 登记已经在该账户运行的工作流，再重载窗口。每个条目填写：
+在 VS Code 命令面板运行 **QuillKit: 设置 Comfy Cloud API Key**。在用户设置 `quillkit.assets.comfyCloud.workflows` 中按 `image-generation`、`ui-texture` 或 `spine` 登记已经在该账户运行的工作流，再重载窗口。每个条目填写：
 
 - `workflowId` 为工作流名称或版本标识。
 - `graph` 为 ComfyUI 导出的 API 格式 JSON。

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ToolkitConfig, ConfigSource } from '@toolkit/host/config'
+import type { QuillKitConfig, ConfigSource } from '@quillkit/host/config'
 
 /** @anchor config-vscode-source */
 export interface VsCodeWorkspaceConfiguration {
@@ -27,9 +27,9 @@ export class VsCodeConfigSource implements ConfigSource {
    * @anchor config-vscode-source
    * @anchor config-schema-convergence
    */
-  public read(): Promise<ToolkitConfig> {
+  public read(): Promise<QuillKitConfig> {
     return Promise.resolve({
-      mcpPort: VsCodeConfigSource.portSchema.parse(this.configuration.get('toolkit.mcp.port')),
+      mcpPort: VsCodeConfigSource.portSchema.parse(this.configuration.get('quillkit.mcp.port')),
     })
   }
 }

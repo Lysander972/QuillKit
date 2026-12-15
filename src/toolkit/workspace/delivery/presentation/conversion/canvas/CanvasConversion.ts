@@ -65,7 +65,7 @@ export class CanvasConversionService implements CanvasConversionPort {
 
   /**
    * @anchor canvas-service-contract
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public base64ToTsx(source: string): Promise<string> {
     return this.convertText(CanvasDirection.Base64ToTsx, source)
@@ -73,7 +73,7 @@ export class CanvasConversionService implements CanvasConversionPort {
 
   /**
    * @anchor canvas-service-contract
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public hjsonToTsx(source: string): Promise<string> {
     return this.convertText(CanvasDirection.HjsonToTsx, source)
@@ -112,7 +112,7 @@ export class CanvasConversionService implements CanvasConversionPort {
 
   /**
    * @anchor canvas-service-contract
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public tsxToBase64(tsx: string): Promise<string> {
     return this.convertText(CanvasDirection.TsxToBase64, tsx)
@@ -120,20 +120,20 @@ export class CanvasConversionService implements CanvasConversionPort {
 
   /**
    * @anchor canvas-service-contract
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   public tsxToHjson(tsx: string): Promise<string> {
     return this.convertText(CanvasDirection.TsxToHjson, tsx)
   }
 
   /**
-   * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+   * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private async convertText(direction: CanvasDirection, content: string): Promise<string> {
     const result: CanvasComputeResult = await this.compute.run(
       ComputePayload.canvasConversion,
       /**
-       * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+       * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
        */
       (): CanvasComputeInput => ({
         direction,

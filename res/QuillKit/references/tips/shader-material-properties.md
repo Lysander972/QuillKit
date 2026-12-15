@@ -16,7 +16,7 @@
 
 ## 使用方式
 
-通过 `G.effect.*` / `G.material.*` 系列 API 设置，具体调用签名可用原生文件工具读取 `temp/toolkit/bescript_reference/sdk.ts` 查找。
+通过 `G.effect.*` / `G.material.*` 系列 API 设置，具体调用签名可用原生文件工具读取 `temp/quillkit/bescript_reference/sdk.ts` 查找。
 
 ## 常用属性速查
 

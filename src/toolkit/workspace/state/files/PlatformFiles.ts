@@ -66,7 +66,7 @@ export class PlatformFiles {
       .map(
         /**
          * @anchor workspace-file-paths
-         * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 工程相对路径不符合路径规范。
+         * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 工程相对路径不符合路径规范。
          */
         (entry: Dirent): string => WorkspacePaths.require(posix.join(relativePath, entry.name)),
       )
@@ -76,7 +76,7 @@ export class PlatformFiles {
       children.map(
         /**
          * @anchor workspace-file-paths
-         * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 子路径校验失败或不受支持。
+         * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 子路径校验失败或不受支持。
          */
         async (childRelativePath: string): Promise<Option.Option<FileMetadata>> => {
           try {
@@ -85,7 +85,7 @@ export class PlatformFiles {
                 childRelativePath,
                 /**
                  * @anchor workspace-file-paths
-                 * @throws {import('../../../foundation/failures/Failure.ts').ToolkitException} 路径是符号链接或不支持的工程文件类型。
+                 * @throws {import('../../../foundation/failures/Failure.ts').QuillKitException} 路径是符号链接或不支持的工程文件类型。
                  */
                 (fullPath: string): Promise<FileMetadata> =>
                   PlatformFiles.metadataAt(fullPath, childRelativePath),

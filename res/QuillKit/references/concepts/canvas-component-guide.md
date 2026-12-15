@@ -211,7 +211,7 @@ layerB.addSon(t) // t 重新挂到 layerB
 
 ## 9. 创建和转换独立 Canvas
 
-- 已有完整布局时，用 `patch_mech_view` 创建。指定不存在的 `view_path`（以 `.tsx` 结尾），父目录须存在。传入空 `old_string` 和完整布局 `new_string`。成功后用原生文件工具复读 `temp/toolkit/` 下的目标视图。
+- 已有完整布局时，用 `patch_mech_view` 创建。指定不存在的 `view_path`（以 `.tsx` 结尾），父目录须存在。传入空 `old_string` 和完整布局 `new_string`。成功后用原生文件工具复读 `temp/quillkit/` 下的目标视图。
 - 脚本已有内联布局时，用 `refactor_canvas_extract`，传入 `script_relative_path` 和原始 `.code` 的行号 `line`（从 1 开始）。写回后原位置引用独立 Canvas。
 - 替换脚本中的 Canvas 引用时，用 `refactor_canvas_import_by_path` 或 `refactor_canvas_import_by_guid`。二者使用相同的脚本与行号定位，分别用 `source_canvas_relative_path` 或 `target_guid` 指定布局。将已有引用转回内联时用 `refactor_canvas_inline`，最后一个引用移除时会删除独立文件。
 

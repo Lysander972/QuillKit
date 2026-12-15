@@ -1,7 +1,7 @@
-import type {} from '@toolkit/host/failures'
+import type {} from '@quillkit/host/failures'
 import { resolve } from 'node:path'
 import { writeFile } from 'node:fs/promises'
-import { CanvasPreviewBackend } from '@toolkit/host/preview-backend'
+import { CanvasPreviewBackend } from '@quillkit/host/preview-backend'
 import type { CanvasKit } from 'canvaskit-wasm'
 import { CanvasAssets } from './CanvasAssets.ts'
 import { CanvasExample } from './CanvasExample.ts'
@@ -14,7 +14,7 @@ export class PreviewAssetBuild {
 
   /**
    * @anchor preview-assets
-   * @throws {import('@toolkit/host/failures').Failure<string, object>} Canvas 或其资源无效。
+   * @throws {import('@quillkit/host/failures').Failure<string, object>} Canvas 或其资源无效。
    */
   public static async run(projectFullPath: Option.Option<string>): Promise<void> {
     if (Option.isSome(projectFullPath)) {

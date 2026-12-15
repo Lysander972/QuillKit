@@ -1,9 +1,9 @@
 import { z } from 'zod'
 
 /** @anchor checked-exception-contracts */
-export class ToolkitException extends Error {
+export class QuillKitException extends Error {
   declare private readonly exceptionBrand: never
-  public override readonly name: string = 'ToolkitException'
+  public override readonly name: string = 'QuillKitException'
 
   public constructor(message: string, options: ErrorOptions = {}) {
     super(message, options)
@@ -11,7 +11,7 @@ export class ToolkitException extends Error {
 }
 
 /** @anchor structured-failure */
-export class Failure<Code extends string, Details extends object> extends ToolkitException {
+export class Failure<Code extends string, Details extends object> extends QuillKitException {
   declare private readonly failureBrand: never
   public override readonly name: string = 'Failure'
 

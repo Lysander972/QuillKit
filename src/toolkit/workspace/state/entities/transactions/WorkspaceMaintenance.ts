@@ -27,7 +27,7 @@ export class WorkspaceMaintenance {
 
   /**
    * @anchor workspace-source-maintenance
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工程扫描、自愈写入或路径校验失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工程扫描、自愈写入或路径校验失败。
    */
   public static async capture(
     disk: ProjectFiles,
@@ -53,7 +53,7 @@ export class WorkspaceMaintenance {
 
   /**
    * @anchor workspace-source-maintenance
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 目录对账或 GUID 伴生文件维护失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 目录对账或 GUID 伴生文件维护失败。
    */
   private declare(
     previous: Option.Option<ProjectFileTree>,
@@ -90,7 +90,7 @@ export class WorkspaceMaintenance {
 
   /**
    * @anchor workspace-source-maintenance
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} GUID 伴生文件或文本规范化失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} GUID 伴生文件或文本规范化失败。
    */
   private reconcileFile(
     file: FileMetadata,
@@ -107,7 +107,7 @@ export class WorkspaceMaintenance {
       this.declarations.push(
         /**
          * @anchor workspace-source-maintenance
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 孤立 GUID 文件删除失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 孤立 GUID 文件删除失败。
          */
         (change: EntityChange): void => {
           change.delete(relativePath)
@@ -129,7 +129,7 @@ export class WorkspaceMaintenance {
       this.declarations.push(
         /**
          * @anchor workspace-source-maintenance
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} GUID 伴生文件创建失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} GUID 伴生文件创建失败。
          */
         (change: EntityChange): void => {
           change.create(companion, GuidMetadataParser.stringify(guid))
@@ -141,7 +141,7 @@ export class WorkspaceMaintenance {
 
   /**
    * @anchor workspace-source-maintenance
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 文本规范化或候选写入声明失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 文本规范化或候选写入声明失败。
    */
   private normalize({ relativePath, revision }: FileMetadata): string {
     const source: string = this.tree.content(relativePath).text(BomPolicy.Preserve)
@@ -151,7 +151,7 @@ export class WorkspaceMaintenance {
     this.declarations.push(
       /**
        * @anchor workspace-source-maintenance
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 规范化正文写入失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 规范化正文写入失败。
        */
       (change: EntityChange): void => {
         change.write(relativePath, normalized)
@@ -162,7 +162,7 @@ export class WorkspaceMaintenance {
 
   /**
    * @anchor workspace-source-maintenance
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 自愈提交或回填扫描失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 自愈提交或回填扫描失败。
    */
   private async commit(disk: ProjectFiles): Promise<FileCapture> {
     const change: EntityChange = EntityChange.open(
@@ -186,7 +186,7 @@ export class WorkspaceMaintenance {
   /**
    * @anchor workspace-source-maintenance
    * @fallback Registry 无有效内嵌身份时分配新 GUID。
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 内嵌 GUID 读取失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 内嵌 GUID 读取失败。
    */
   private guid(relativePath: string, source: Option.Option<string>): string {
     const extension: string = LogicalEntityPaths.assetExtension(relativePath)
@@ -202,7 +202,7 @@ export class WorkspaceMaintenance {
       const parsed: Result.Result<Option.Option<string>, unknown> = Result.try(
         /**
          * @anchor workspace-source-maintenance
-         * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 代码文件 GUID 解析失败。
+         * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 代码文件 GUID 解析失败。
          */
         (): Option.Option<string> => CodeFileReader.readGuid(text),
       )

@@ -364,8 +364,8 @@ export class EntityRuntimeTests {
     test('派生产物不进入源快照，目录事件保留纠偏范围', async (): Promise<void> => {
       const workspace: FileTestWorkspace = await FileTestWorkspace.make()
       try {
-        await mkdir(join(workspace.fullPath, 'temp/toolkit/views'), { recursive: true })
-        await workspace.write('temp/toolkit/views/零件.ts', 'derived')
+        await mkdir(join(workspace.fullPath, 'temp/quillkit/views'), { recursive: true })
+        await workspace.write('temp/quillkit/views/零件.ts', 'derived')
         await workspace.write('temp/source.txt', 'source')
         await (async (): Promise<void> => {
           await using entities: ProjectEntities = await ProjectEntities.make(
@@ -381,12 +381,12 @@ export class EntityRuntimeTests {
           assert.ok(
             snapshot.entities.every(
               (entity: LogicalEntity): boolean =>
-                !entity.primaryRelativePath.startsWith('temp/toolkit'),
+                !entity.primaryRelativePath.startsWith('temp/quillkit'),
             ),
           )
-          assert.deepEqual(entities.classifyChanges(['temp', 'temp/toolkit']), {
+          assert.deepEqual(entities.classifyChanges(['temp', 'temp/quillkit']), {
             sourceDirectoryRelativePaths: ['.'],
-            derivedViewRelativePaths: ['temp/toolkit'],
+            derivedViewRelativePaths: ['temp/quillkit'],
           })
           assert.ok(
             Result.isFailure(
@@ -813,7 +813,7 @@ export class EntityRuntimeTests {
           workspace.files,
           Option.none(),
         )
-        const relativePath: string = 'temp/toolkit/views/folder/first.ts'
+        const relativePath: string = 'temp/quillkit/views/folder/first.ts'
         const product: ReferenceViewEntity = new ReferenceViewEntity(
           relativePath,
           { files: [], directories: [], fixedInputs: [] },
@@ -824,8 +824,8 @@ export class EntityRuntimeTests {
         ])
         await service.commitDerived(products)
         assert.equal(await readFile(join(workspace.fullPath, relativePath), 'utf8'), 'export {}')
-        await mkdir(join(workspace.fullPath, 'temp/toolkit/tests'))
-        await workspace.write('temp/toolkit/tests/user.ts', 'keep')
+        await mkdir(join(workspace.fullPath, 'temp/quillkit/tests'))
+        await workspace.write('temp/quillkit/tests/user.ts', 'keep')
         const written: number = workspace.writtenBytes()
         await service.commitDerived(products)
         assert.equal(workspace.writtenBytes(), written)
@@ -834,7 +834,7 @@ export class EntityRuntimeTests {
           code: 'ENOENT',
         })
         assert.equal(
-          await readFile(join(workspace.fullPath, 'temp/toolkit/tests/user.ts'), 'utf8'),
+          await readFile(join(workspace.fullPath, 'temp/quillkit/tests/user.ts'), 'utf8'),
           'keep',
         )
         await assert.rejects(
@@ -934,13 +934,13 @@ export class EntityRuntimeTests {
             entities.classifyChanges([
               'resource.png',
               'views/零件.ts',
-              'temp/toolkit/views/零件.ts',
-              'temp/toolkit/views',
+              'temp/quillkit/views/零件.ts',
+              'temp/quillkit/views',
               'resource.png',
             ]),
             {
               sourceDirectoryRelativePaths: ['.', 'views'],
-              derivedViewRelativePaths: ['temp/toolkit/views/零件.ts', 'temp/toolkit/views'],
+              derivedViewRelativePaths: ['temp/quillkit/views/零件.ts', 'temp/quillkit/views'],
             },
           )
           assert.equal(workspace.writtenBytes(), written)

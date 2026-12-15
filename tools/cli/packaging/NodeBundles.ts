@@ -356,13 +356,13 @@ export class NodeBundles {
           ) + '\n',
         ),
       ])
-      const archiveFullPath: string = join(stagingFullPath, 'toolkit-pi.tgz')
+      const archiveFullPath: string = join(stagingFullPath, 'quillkit-pi.tgz')
       const exit: number = await HostProcessRunner.run(
         PnpmLaunch.forPlatform(process.platform, ['pack', '--out', archiveFullPath]),
         stagingFullPath,
       )
       if (exit !== 0) throw new Failure('pi-package', 'Pi npm 包装配失败', { exit })
-      await rename(archiveFullPath, join(outputFullPath, 'toolkit-pi.tgz'))
+      await rename(archiveFullPath, join(outputFullPath, 'quillkit-pi.tgz'))
     } finally {
       await rm(stagingFullPath, { recursive: true })
     }

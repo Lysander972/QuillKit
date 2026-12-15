@@ -92,7 +92,7 @@ export class CanvasViewArtifacts {
         /**
          * @throws {import('../../../../state/entities/sources/EntityCanvasResources.ts').CanvasResourceMissingFailure} 调色板资源缺失。
          * @throws {import('../../../../../project/GuidFormat.ts').GuidConflictFailure} 资源 GUID 指向多个实体。
-         * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+         * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
          */
         async (): Promise<ReferenceViewEntity> =>
           ProjectPaletteReference.declare(await this.preview.palette(snapshot, Option.none())),
@@ -195,7 +195,7 @@ export class CanvasViewArtifacts {
       const result: Result.Result<readonly ScriptEntity[], Error> = Result.try({
         try:
           /**
-           * @throws {import('../../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+           * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
            */
           (): readonly ScriptEntity[] => this.entities.scripts(snapshot, [source.id]),
         catch: WorkspaceFailure.from,

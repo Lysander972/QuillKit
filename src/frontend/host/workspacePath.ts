@@ -1,7 +1,7 @@
-import { Failure } from '@toolkit/host/failures'
+import { Failure } from '@quillkit/host/failures'
 import { join, sep } from 'node:path'
 import { Option } from 'effect'
-import { WorkspacePaths } from '@toolkit/host/project-model/paths'
+import { WorkspacePaths } from '@quillkit/host/project-model/paths'
 
 /**
  * 工程根相对路径。拒绝绝对路径、反斜杠、空段和点段。

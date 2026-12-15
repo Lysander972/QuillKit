@@ -3,7 +3,7 @@ import type { Subscription } from 'rxjs'
 import { DiagnosticsService } from '../../../src/toolkit/workspace/delivery/inspection/diagnostics/Diagnostics.ts'
 import { firstValueFrom } from 'rxjs'
 import { SdkMockRegistry } from '../../../src/toolkit/script/language/execution/sdk/SdkMockRegistry.ts'
-import { CanvasTsx } from '@toolkit/host/canvas/tsx'
+import { CanvasTsx } from '@quillkit/host/canvas/tsx'
 import assert from 'node:assert/strict'
 import { appendFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
@@ -21,7 +21,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { ToolkitMcp } from '../../../src/mcp/ToolkitMcp.ts'
 import { Host } from '../../../src/toolkit/workspace/host/composition/Host.ts'
-import { CanvasConverter } from '@toolkit/host/canvas'
+import { CanvasConverter } from '@quillkit/host/canvas'
 import { CanvasRenderer } from '../../../src/toolkit/canvas/render/CanvasRenderer.ts'
 import { CanvasRendererReference } from '../../../src/toolkit/workspace/delivery/presentation/views/references/CanvasRendererReference.ts'
 import { CanvasTypesReference } from '../../../src/toolkit/workspace/delivery/presentation/views/references/ToolkitSupportReferences.ts'
@@ -244,7 +244,7 @@ export class HostInvocationTest {
           await client.connect(clientTransport)
           const view_path: string = 'views/board.tsx'
           await host.readView(
-            'temp/toolkit/' + view_path,
+            'temp/quillkit/' + view_path,
             new AbortController().signal,
             Option.some('pi.read'),
           )
@@ -489,8 +489,8 @@ export class HostInvocationTest {
         )
         try {
           for (const relativePath of [
-            'temp/toolkit/views/board.png',
-            'temp/toolkit/views/arena.map_/1/scripts/Build_inline_0.png',
+            'temp/quillkit/views/board.png',
+            'temp/quillkit/views/arena.map_/1/scripts/Build_inline_0.png',
           ]) {
             const png: Buffer = await readFile(join(workspace.fullPath, relativePath))
             assert.equal(png.toString('ascii', 1, 4), 'PNG')
@@ -1174,7 +1174,7 @@ export class HostInvocationTest {
           CanvasTypesReference,
           'declare',
         )
-        const directoryRelativePath: string = 'temp/toolkit'
+        const directoryRelativePath: string = 'temp/quillkit'
         const configRelativePath: string = directoryRelativePath + '/tsconfig.json'
         const viewRelativePath: string = directoryRelativePath + '/view.ts'
         const typesRelativePath: string = directoryRelativePath + '/types.ts'
@@ -1243,7 +1243,7 @@ export class HostInvocationTest {
           await server.connect(serverTransport)
           await client.connect(clientTransport)
           const sdkView: Awaited<ReturnType<Host['readView']>> = await host.readView(
-            'temp/toolkit/bescript_reference/sdk.ts',
+            'temp/quillkit/bescript_reference/sdk.ts',
             new AbortController().signal,
             Option.none(),
           )
@@ -1270,7 +1270,7 @@ export class HostInvocationTest {
           ): Promise<string> =>
             (
               await host.readView(
-                'temp/toolkit/' + viewPath,
+                'temp/quillkit/' + viewPath,
                 new AbortController().signal,
                 Option.none(),
               )
@@ -1435,7 +1435,7 @@ export class HostInvocationTest {
           assert.equal(
             (
               await host.readView(
-                'temp/toolkit/bescript_reference/sdk.ts',
+                'temp/quillkit/bescript_reference/sdk.ts',
                 new AbortController().signal,
                 Option.none(),
               )
@@ -1479,7 +1479,7 @@ export class HostInvocationTest {
           this: ProjectEntities,
           products: Parameters<ProjectEntities['commitDerived']>[0],
         ): Promise<void> {
-          if (products.has('temp/toolkit/views/board.tsx')) {
+          if (products.has('temp/quillkit/views/board.tsx')) {
             publishing.resolve(true)
             await release.promise
           }
@@ -1500,7 +1500,7 @@ export class HostInvocationTest {
           )
           await publishing.promise
           const request: ReturnType<Host['readView']> = host.readView(
-            'temp/toolkit/views/board.tsx',
+            'temp/quillkit/views/board.tsx',
             new AbortController().signal,
             Option.none(),
           )
@@ -1520,13 +1520,13 @@ export class HostInvocationTest {
           assert.equal(CanvasTsx.read(result.text).name, '新视图')
           await assert.rejects(
             host.readView(
-              'temp/toolkit/views/missing.tsx',
+              'temp/quillkit/views/missing.tsx',
               new AbortController().signal,
               Option.none(),
             ),
             (error: unknown): boolean =>
               error instanceof Error &&
-              error.message === '找不到视图：temp/toolkit/views/missing.tsx',
+              error.message === '找不到视图：temp/quillkit/views/missing.tsx',
           )
         } finally {
           release.resolve(true)
@@ -1568,7 +1568,7 @@ export class HostInvocationTest {
           await client.connect(clientTransport)
           const view_path: string = 'views/board.tsx'
           const view: Awaited<ReturnType<Host['readView']>> = await host.readView(
-            'temp/toolkit/' + view_path,
+            'temp/quillkit/' + view_path,
             new AbortController().signal,
             Option.none(),
           )
@@ -1718,7 +1718,7 @@ export class HostInvocationTest {
           const paths: string[] = [
             'board.canvas',
             'board.canvas.guid',
-            'temp/toolkit/views/board.tsx',
+            'temp/quillkit/views/board.tsx',
           ]
           const before: Buffer[] = await Promise.all(
             paths.map((relativePath: string): Promise<Buffer> =>
@@ -1764,8 +1764,8 @@ export class HostInvocationTest {
           for (const relativePath of [
             'new.canvas',
             'new.canvas.guid',
-            'temp/toolkit/views/new.tsx',
-            'temp/toolkit/views/new.png',
+            'temp/quillkit/views/new.tsx',
+            'temp/quillkit/views/new.png',
           ])
             await assert.rejects(readFile(join(workspace.fullPath, relativePath)), {
               code: 'ENOENT',

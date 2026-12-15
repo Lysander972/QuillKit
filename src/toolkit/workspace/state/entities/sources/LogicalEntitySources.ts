@@ -95,7 +95,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor semantic-assembly-contract
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本声明或语义输入装配失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本声明或语义输入装配失败。
    */
   public semanticInput(
     snapshot: LogicalEntitySnapshot,
@@ -106,7 +106,7 @@ export class LogicalEntitySources {
     const reads: readonly ScriptSourceRead[] = sources.map(
       /**
        * @anchor semantic-assembly-contract
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本文件声明或正文读取失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本文件声明或正文读取失败。
        */
       (entity: LogicalEntity): ScriptSourceRead => this.readScript(snapshot, entity),
     )
@@ -160,7 +160,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor logical-script-sources
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 实体不是脚本来源或脚本正文读取失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 实体不是脚本来源或脚本正文读取失败。
    */
   public scripts(
     tree: ProjectFileTree,
@@ -171,7 +171,7 @@ export class LogicalEntitySources {
       new Set(ids),
       /**
        * @anchor logical-script-sources
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 实体不是脚本来源或脚本正文读取失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 实体不是脚本来源或脚本正文读取失败。
        */
       (id: string): ScriptEntity => {
         const entity: LogicalEntity = snapshot.entity(id)
@@ -194,7 +194,7 @@ export class LogicalEntitySources {
           entity.files.map(
             /**
              * @anchor logical-script-sources
-             * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本文件正文不存在。
+             * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本文件正文不存在。
              */
             (file: EntityFileDeclaration): FileReference => tree.content(file.relativePath),
           ),
@@ -213,7 +213,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本文件声明或正文读取失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本文件声明或正文读取失败。
    */
   private readScript(snapshot: LogicalEntitySnapshot, entity: LogicalEntity): ScriptSourceRead {
     const parsed: Option.Option<ScriptSourceRead> = Option.fromUndefinedOr(
@@ -227,7 +227,7 @@ export class LogicalEntitySources {
       script: Result.try({
         try:
           /**
-           * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 工作区失败。
+           * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
            */
           (): LocalAst => BescriptConverter.parse(this.files.text(entity.primaryRelativePath)),
         catch: WorkspaceFailure.from,
@@ -239,7 +239,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 内联脚本父实体不存在。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 内联脚本父实体不存在。
    */
   private static scriptFiles(
     snapshot: LogicalEntitySnapshot,
@@ -252,7 +252,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 逻辑实体装配失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 逻辑实体装配失败。
    */
   public load(raw: EntitySnapshot): LogicalEntitySnapshot {
     const listings: Map<string, readonly EntityFileMetadata[]> = new Map()
@@ -307,7 +307,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor logical-entity-sources
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本绑定引用收集失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本绑定引用收集失败。
    */
   private static semanticSources(
     snapshot: LogicalEntitySnapshot,
@@ -361,7 +361,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} GUID 资产或载体装配失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} GUID 资产或载体装配失败。
    */
   private loadAsset(
     asset: ScannedFileEntity,
@@ -392,7 +392,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本绑定引用收集失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本绑定引用收集失败。
    */
   private static collectScriptReferences(
     group: LogicalScriptGroup,
@@ -407,7 +407,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 未认领文件无法声明为原始文件。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 未认领文件无法声明为原始文件。
    */
   private static declareRawFiles(
     assembly: EntityAssembly,
@@ -426,7 +426,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 目录实体声明失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 目录实体声明失败。
    */
   private static declareDirectory(assembly: EntityAssembly, directoryRelativePath: string): void {
     if (directoryRelativePath === '.' || assembly.declarations.claimed.has(directoryRelativePath))
@@ -444,7 +444,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor entity-source-assembly
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 载体目录、索引或零件装配失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 载体目录、索引或零件装配失败。
    */
   private carrier(
     asset: FileEntity,
@@ -465,7 +465,7 @@ export class LogicalEntitySources {
         !listing.value.some(
           /**
            * @anchor entity-source-assembly
-           * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 零件目录路径无效。
+           * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 零件目录路径无效。
            */
           (child: EntityFileMetadata): boolean =>
             child.kind === EntityFileKind.Directory &&
@@ -487,7 +487,7 @@ export class LogicalEntitySources {
       assembly,
       /**
        * @anchor entity-source-assembly
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 载体索引解析失败。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 载体索引解析失败。
        */
       (source: string): CarrierIndex => CarrierIndex.read(source),
     )
@@ -538,7 +538,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor logical-entity-sources
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 零件元数据、变量或脚本组装配失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 零件元数据、变量或脚本组装配失败。
    */
   private device(
     carrier: LogicalCarrier,
@@ -626,7 +626,7 @@ export class LogicalEntitySources {
 
   /**
    * @anchor logical-script-sources
-   * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 脚本清单或内联路径装配失败。
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本清单或内联路径装配失败。
    */
   private group(
     relativePath: string,
@@ -657,7 +657,7 @@ export class LogicalEntitySources {
     const entries: LogicalScriptEntry[] = parsed.value.entries.map(
       /**
        * @anchor logical-script-sources
-       * @throws {import('../../../../foundation/failures/Failure.ts').ToolkitException} 内联脚本路径无效。
+       * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 内联脚本路径无效。
        */
       (entry: ScriptEntry): LogicalScriptEntry => ({
         name: entry.name,

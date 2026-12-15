@@ -21,7 +21,7 @@ model {
     asset_commands = container 'Host 资产命令与工程提交协调' {
 
       description '受理确认后保持工作区调用生命周期，向资产服务提供串行的编辑提交能力。候选固定、确认终态和入库 GUID 归资产服务，编辑提交与视图刷新沿用工作区同一入口。'
-      metadata { methods ['src/toolkit/workspace/host/composition/Host.ts#Host.applyCanvasAssets', 'src/toolkit/workspace/host/composition/Host.ts#Host.confirmAsset', 'src/toolkit/workspace/host/composition/Host.ts#Host.commit'] }
+      metadata { methods ['src/toolkit/workspace/host/composition/Host.ts#Host.applyCanvasAssets', 'src/toolkit/workspace/host/composition/Host.ts#Host.confirmAsset'] }
     }
   }
   extend toolkit.workspace {

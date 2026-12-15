@@ -9,7 +9,7 @@ export class CheckedExceptionRulesTest {
   private static readonly samplePath: string = '/repo/src/example.ts'
   private static readonly independentPath: string = '/repo/src/independent.ts'
   private static readonly failureSource: string =
-    'export class ToolkitException extends Error { declare private readonly exceptionBrand: never }'
+    'export class QuillKitException extends Error { declare private readonly exceptionBrand: never }'
 
   private static programFor(sample: string): { program: ts.Program; source: ts.SourceFile } {
     const options: ts.CompilerOptions = {
@@ -50,8 +50,8 @@ export class CheckedExceptionRulesTest {
         if (fileName === CheckedExceptionRulesTest.independentPath)
           return ts.createSourceFile(
             fileName,
-            `import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-             export class IndependentFailure extends ToolkitException {}`,
+            `import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+             export class IndependentFailure extends QuillKitException {}`,
             languageVersion,
             true,
           )
@@ -76,8 +76,8 @@ export class CheckedExceptionRulesTest {
   static {
     test('按真实 TypeScript Program 检查受检异常契约传播、继承分派和终止重抛', (): void => {
       const valid: string = `
-    import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-    export class DataFailure extends ToolkitException {}
+    import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+    export class DataFailure extends QuillKitException {}
     export class DetailedDataFailure extends DataFailure {}
     /** @throws {DetailedDataFailure} */
     export function readData(): void { throw new DetailedDataFailure() }
@@ -96,8 +96,8 @@ export class CheckedExceptionRulesTest {
       assert.deepEqual(CheckedExceptionRules.check(validInput.program, validInput.source), [])
 
       const invalid: string = `
-    import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-    export class DataFailure extends ToolkitException {}
+    import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+    export class DataFailure extends QuillKitException {}
     export class DetailedDataFailure extends DataFailure {}
     export class PlainError extends Error {}
     export function missingContract(): void { throw new DetailedDataFailure() }
@@ -129,7 +129,7 @@ export class CheckedExceptionRulesTest {
         ),
         [
           'TK051 缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
-          'TK051 @throws 类型必须继承 ToolkitException。',
+          'TK051 @throws 类型必须继承 QuillKitException。',
           'TK051 缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
           'TK051 异常分支必须按具体派生类型到父类型排列。',
           'TK051 受检异常捕获必须使用按类型分派并以直接重抛收尾的 if 链。',
@@ -140,9 +140,9 @@ export class CheckedExceptionRulesTest {
 
     test('抛出表达式中的函数调用仍需传播异常契约', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class PrepareFailure extends ToolkitException {}
-        export class ResultFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class PrepareFailure extends QuillKitException {}
+        export class ResultFailure extends QuillKitException {}
         /** @throws {PrepareFailure} */
         export function createFailure(): ResultFailure { throw new PrepareFailure() }
         /** @throws {ResultFailure} */
@@ -160,8 +160,8 @@ export class CheckedExceptionRulesTest {
 
     test('条件重抛会向调用方传播受检异常', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         /** @throws {DataFailure} */
         export function readData(): void { throw new DataFailure() }
         export function consumeData(rethrow: boolean): void {
@@ -185,8 +185,8 @@ export class CheckedExceptionRulesTest {
 
     test('通过父类型分支重抛时保留实际声明的子类型', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         export class DetailedFailure extends DataFailure {}
         /** @throws {DetailedFailure} */
         export function readData(): void { throw new DetailedFailure() }
@@ -221,8 +221,8 @@ export class CheckedExceptionRulesTest {
 
     test('处理异常后可以继续执行后续语句', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         /** @throws {DataFailure} */
         export function readData(): void { throw new DataFailure() }
         export function consumeData(): number {
@@ -241,8 +241,8 @@ export class CheckedExceptionRulesTest {
 
     test('受检异常分支后允许按继承顺序处理 Error', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         /** @throws {DataFailure} */
         export function readData(): void { throw new DataFailure() }
         export function consumeData(): void {
@@ -260,8 +260,8 @@ export class CheckedExceptionRulesTest {
 
     test('Error 父类型分支中的条件重抛保留受检异常', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         /** @throws {DataFailure} */
         export function readData(): void { throw new DataFailure() }
         export function consumeData(rethrow: boolean): void {
@@ -284,8 +284,8 @@ export class CheckedExceptionRulesTest {
 
     test('重抛受检异常时即使存在未受检联合成员也要传播', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         export class OtherError extends Error {}
         /** @throws {DataFailure} */
         export function readData(): void { throw new DataFailure() }
@@ -309,8 +309,8 @@ export class CheckedExceptionRulesTest {
 
     test('嵌套捕获会追踪外层异常的重抛与处理', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         /** @throws {DataFailure} */
         export function readData(): void { throw new DataFailure() }
         export function consumeData(): void {
@@ -331,8 +331,8 @@ export class CheckedExceptionRulesTest {
 
     test('父类契约覆盖的派生异常可在分支中单独重抛', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class ReadFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class ReadFailure extends QuillKitException {}
         export class MissingRecord extends ReadFailure {}
         /** @throws {ReadFailure} */
         export function read(): void { throw new MissingRecord() }
@@ -390,8 +390,8 @@ export class CheckedExceptionRulesTest {
 
     test('通过接口调用时传播方法声明的异常契约', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         export interface Reader {
           /** @throws {DataFailure} */
           read(): void
@@ -410,8 +410,8 @@ export class CheckedExceptionRulesTest {
 
     test('捕获后原样重抛只传播原异常，不要求类型分派链', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         /** @throws {DataFailure} */
         export function readData(): void { throw new DataFailure() }
         export function forwardData(): void {
@@ -430,8 +430,8 @@ export class CheckedExceptionRulesTest {
 
     test('父类异常传播覆盖同一方法内传播的派生异常', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class DataFailure extends ToolkitException {}
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class DataFailure extends QuillKitException {}
         export class DetailedFailure extends DataFailure {}
         /** @throws {DataFailure} */
         export function readData(): void { throw new DataFailure() }
@@ -454,8 +454,8 @@ export class CheckedExceptionRulesTest {
 
     test('泛型受检异常契约覆盖可赋值的具体子类', (): void => {
       const sample: string = `
-        import { ToolkitException } from './toolkit/foundation/failures/Failure.js'
-        export class Failure<Code extends string, Details extends object> extends ToolkitException {
+        import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
+        export class Failure<Code extends string, Details extends object> extends QuillKitException {
           public constructor(public readonly code: Code, public readonly details: Details) {
             super(code)
           }

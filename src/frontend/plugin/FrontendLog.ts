@@ -2,7 +2,7 @@ import pino from 'pino'
 import type { Logger, DestinationStream } from 'pino'
 import { z } from 'zod'
 import { Option } from 'effect'
-import { FailureGroup } from '@toolkit/host/failures'
+import { FailureGroup } from '@quillkit/host/failures'
 
 /** @anchor frontend-log-destination */
 export interface LogDestination {

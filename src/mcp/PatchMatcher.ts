@@ -1,5 +1,5 @@
 import { PatchRanges, PatchRange } from './PatchRanges.ts'
-import { Failure } from '@toolkit/host/failures'
+import { Failure } from '@quillkit/host/failures'
 
 /** @anchor patch-matching-contract */
 export interface PatchEdit {

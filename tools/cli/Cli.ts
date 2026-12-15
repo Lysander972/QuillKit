@@ -88,7 +88,7 @@ export class Cli {
    * @throws {Failure<"cli", { command: CliCommand }>} 命令不接受额外参数。
    * @throws {Failure<string, object>} 子命令失败。
    * @throws {import('./CommandDiagnosticsFailure.ts').CommandDiagnosticsFailure} 子命令诊断失败。
-   * @throws {import('../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} 子命令失败。
+   * @throws {import('../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} 子命令失败。
    */
   public static async run(
     args: readonly string[],
@@ -175,7 +175,7 @@ export class Cli {
    * @throws {Failure<"cli", { command: CliCommand }>} 命令需要一个文件路径参数。
    * @throws {Failure<string, object>} 子命令失败。
    * @throws {import('./CommandDiagnosticsFailure.ts').CommandDiagnosticsFailure} 子命令诊断失败。
-   * @throws {import('../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} 子命令失败。
+   * @throws {import('../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} 子命令失败。
    */
   private static async fileCommand(
     command: CliCommand,
@@ -226,7 +226,7 @@ export class Cli {
   /**
    * @throws {Failure<string, object>} 工作区命令失败。
    * @throws {import('./CommandDiagnosticsFailure.ts').CommandDiagnosticsFailure} 工作区诊断失败。
-   * @throws {import('../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} 工作区命令失败。
+   * @throws {import('../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} 工作区命令失败。
    */
   private static async workspace(
     command: CliCommand,

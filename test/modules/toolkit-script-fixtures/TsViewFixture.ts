@@ -103,7 +103,7 @@ export class TsViewFixture {
           eventName: Option.none(),
           entries: ['first', 'second'].map(
             /**
-             * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').ToolkitException} BEScript 文件、正文或本地 AST 无效。
+             * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} BEScript 文件、正文或本地 AST 无效。
              */
             (name: string): DeviceFunction => ({
               binding: {

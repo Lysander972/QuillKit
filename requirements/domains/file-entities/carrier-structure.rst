@@ -49,7 +49,7 @@
    :status: active
    :implements: 1d3cbda6-aae4-4c7a-bc07-ae70ae013aa5
 
-   宿主在 temp/toolkit/views 下使用载体工程相对路径并追加 .ts，经与其他派生视图相同的文本规范化后写入磁盘。MCP 返回同一内容。kind 表示载体类型，name 表示文件名主体，settings 表示地图设置。有序 children 保留分组与零件。分组用 name、hide、children 表达，既有分组的 source 为原索引位置。零件用 id、type 和 fields 表达。
+   宿主在 temp/quillkit/views 下使用载体工程相对路径并追加 .ts，经与其他派生视图相同的文本规范化后写入磁盘。MCP 返回同一内容。kind 表示载体类型，name 表示文件名主体，settings 表示地图设置。有序 children 保留分组与零件。分组用 name、hide、children 表达，既有分组的 source 为原索引位置。零件用 id、type 和 fields 表达。
 
    同一 patch 入口使用空原文和新视图路径创建载体，通过修改 name 在同目录改名，或置空正文删除载体。children 增删零件对象，保留 id 修改零件类型或属性。改名和零件变更在同一候选内提交，GUID 保持；入口地图及正在被零件引用的机械不可删除。
 
