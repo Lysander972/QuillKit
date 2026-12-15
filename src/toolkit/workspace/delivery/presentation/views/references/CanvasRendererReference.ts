@@ -40,7 +40,10 @@ export class CanvasRendererReference {
   /**
    * @throws {Failure<"canvas-renderer-reference", { className: string; method: string; }>} 缺少渲染类或方法。
    */
-  public static async read(this: void): Promise<string> {
+  public static async read(
+    this: void,
+    sourceDirectory: URL = new URL('../../../../../canvas/', import.meta.url),
+  ): Promise<string> {
     const sections: readonly string[] = await Promise.all(
       CanvasRendererReference.sections.map(
         /**
@@ -52,9 +55,7 @@ export class CanvasRendererReference {
           readonly string[],
         ]): Promise<string> => {
           const name: string = module + '.ts'
-          const text: string = FileText.decode(
-            await readFile(new URL('../../../../../canvas/' + name, import.meta.url)),
-          )
+          const text: string = FileText.decode(await readFile(new URL(name, sourceDirectory)))
           const source: ts.SourceFile = ts.createSourceFile(name, text, ts.ScriptTarget.Latest)
           const className: string = posix.basename(module)
           const renderer: ts.ClassDeclaration = Option.getOrThrowWith(

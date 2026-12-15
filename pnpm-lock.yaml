@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@stryker-mutator/core@10.0.0': 0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889
+  '@stryker-mutator/core@10.0.0': 7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495
   '@vscode/vsce@4.1.1': a923436bc50c9f3fe8bdb8fa6bfc1e9c17a7c0fdf6665ab7050c828f57de4138
   hjson@3.2.2: 12e51db3ac7fb7eb542f0d439b294054fa514086fd30f4626cab94e043040f12
   playwright-core@1.60.0: ecffce51e7862c1cd2add4a404559eaf42cd8dd149da370e514c7b861dd2cffb
@@ -71,13 +71,13 @@ importers:
         version: 4.0.6(@pixi-spine/base@4.0.6(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/graphics@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/mesh-extras@7.4.3(@pixi/core@7.4.3)(@pixi/mesh@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/mesh@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/core@7.4.3)
       '@stryker-mutator/core':
         specifier: 10.0.0
-        version: 10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1)
+        version: 10.0.0(patch_hash=7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495)(@types/node@24.11.1)
       '@stryker-mutator/typescript-checker':
         specifier: 10.0.0
-        version: 10.0.0(@stryker-mutator/core@10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1))(typescript@6.0.3)
+        version: 10.0.0(@stryker-mutator/core@10.0.0(patch_hash=7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495)(@types/node@24.11.1))(typescript@6.0.3)
       '@stryker-mutator/vitest-runner':
         specifier: 10.0.0
-        version: 10.0.0(@stryker-mutator/core@10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1))(vitest@4.1.10)
+        version: 10.0.0(@stryker-mutator/core@10.0.0(patch_hash=7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495)(@types/node@24.11.1))(vitest@4.1.10)
       '@quillkit/host':
         specifier: workspace:*
         version: link:src/toolkit
@@ -9887,7 +9887,7 @@ snapshots:
       tslib: 2.8.1
       typed-inject: 5.0.0
 
-  '@stryker-mutator/core@10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1)':
+  '@stryker-mutator/core@10.0.0(patch_hash=7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495)(@types/node@24.11.1)':
     dependencies:
       '@inquirer/prompts': 8.7.3(@types/node@24.11.1)
       '@stryker-mutator/api': 10.0.0
@@ -9935,20 +9935,20 @@ snapshots:
       tslib: 2.8.1
       weapon-regex: 2.0.6
 
-  '@stryker-mutator/typescript-checker@10.0.0(@stryker-mutator/core@10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1))(typescript@6.0.3)':
+  '@stryker-mutator/typescript-checker@10.0.0(@stryker-mutator/core@10.0.0(patch_hash=7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495)(@types/node@24.11.1))(typescript@6.0.3)':
     dependencies:
       '@stryker-mutator/api': 10.0.0
-      '@stryker-mutator/core': 10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1)
+      '@stryker-mutator/core': 10.0.0(patch_hash=7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495)(@types/node@24.11.1)
       '@stryker-mutator/util': 10.0.0
       semver: 7.8.5
       typescript: 6.0.3
 
   '@stryker-mutator/util@10.0.0': {}
 
-  '@stryker-mutator/vitest-runner@10.0.0(@stryker-mutator/core@10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1))(vitest@4.1.10)':
+  '@stryker-mutator/vitest-runner@10.0.0(@stryker-mutator/core@10.0.0(patch_hash=7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495)(@types/node@24.11.1))(vitest@4.1.10)':
     dependencies:
       '@stryker-mutator/api': 10.0.0
-      '@stryker-mutator/core': 10.0.0(patch_hash=0a0e2b127527c3c21a6ae2e64306123287130e14ede27c2dd7fd56f2d2c7c889)(@types/node@24.11.1)
+      '@stryker-mutator/core': 10.0.0(patch_hash=7b9481b7857ebe3d83984653ab9ca5ea7557cc15f6860b9ab5ea8829e6ad2495)(@types/node@24.11.1)
       '@stryker-mutator/util': 10.0.0
       semver: 7.8.5
       tslib: 2.8.1

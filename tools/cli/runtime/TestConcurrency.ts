@@ -15,11 +15,14 @@ export class TestConcurrency {
 
   /** @anchor test-concurrency */
   public static forRun(coverage: boolean): number {
+    // Stryker's Vitest runner fixes each test process at one worker; keep every project on that limit.
     return TestConcurrency.workers(
       availableParallelism(),
       Math.floor(availableMemory() / TestConcurrency.mib),
       coverage,
-      Option.fromUndefinedOr(process.env.TOOLKIT_TEST_MAX_WORKERS),
+      Option.isSome(Option.fromUndefinedOr(process.env.STRYKER_MUTATOR_WORKER))
+        ? Option.some('1')
+        : Option.fromUndefinedOr(process.env.TOOLKIT_TEST_MAX_WORKERS),
     )
   }
 

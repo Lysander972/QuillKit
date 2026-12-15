@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "1add8b35-a882-4c7b-adfd-130e6c4c5486",
-    "token": "c6c06a0cefc1d987f5aa4cbbd1ddb96ddacd2321a82279267350346397672e2a",
+    "token": "526bfcadcd5c2b9ed90aae222a8d9e0fc48ee3fe6b54313f9f6b55f123aec3c0",
     "snapshot": {
-      "head": "e71022761d311471223315b5a0ee9f222229365e",
-      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
-      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "head": "ba93eefd8ed0420cd2566be7fee00c002736936c",
+      "index": "5b223845c3c5a2535cfae4b8cbcc53a2188ae106",
+      "tree": "5b223845c3c5a2535cfae4b8cbcc53a2188ae106",
       "parents": [
-        "e71022761d311471223315b5a0ee9f222229365e"
+        "ba93eefd8ed0420cd2566be7fee00c002736936c"
       ]
     },
-    "fingerprint": "cf20316f36b3ed3734da718e9a91c82e7f0c2309f725270077cb0d2bc9850650",
+    "fingerprint": "bcf665d6c50610268811c88f06763056103d8c3055e4dac1652028962ab33772",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "86ffa6bcbc2bb265b7a3d5ef5a0e7aa95ca71dd3170ea122bbb58db0562dacf1",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "1add8b35-a882-4c7b-adfd-130e6c4c5486",
         "type": "design",
         "relation": "anchor",
-        "hash": "cf20316f36b3ed3734da718e9a91c82e7f0c2309f725270077cb0d2bc9850650"
+        "hash": "bcf665d6c50610268811c88f06763056103d8c3055e4dac1652028962ab33772"
       },
       {
         "id": "4b3652d7-028a-45c9-859c-fb371844991e",
@@ -40,6 +40,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时覆盖文件与内存模式、同代 SDK 和公开脚本的引用关系，以及工作区的并行声明与交付。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以完整期望树组织固定参考和动态产物，单纯派生纠正复用本代，源变化才重算，保留测试源码。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ProjectViewsService.definitions 与 refresh、CanvasViewArtifacts.declare、ScriptReferences 和 CanvasRendererReference 的投影匹配，场景逐项核对支持文件、写出和清理。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1add8b35-a882-4c7b-adfd-130e6c4c5486\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cf20316f36b3ed3734da718e9a91c82e7f0c2309f725270077cb0d2bc9850650\"\n}\n",
-  "recordedAt": "2026-12-13T18:07:14.536Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计要求由同一声明交付固定渲染参考，开发生成与发行产物具有相同正文。新增来源目录参数保留默认源目录和原有输出合同，测试仅可替换读取目录。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"实现决策复用同一个 AST 摘录入口。来源目录参数让发行产物可在原始源码上构建，并让回归测试直接对照该来源，避免把变异插桩文本误作发布内容。\",\n      \"suggestion\": \"可在设计正文中补充构建时原始源码与变异运行源码的阶段差异。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"发行 VSIX 集成测试逐字节比较生成参考并通过。Stryker 沙箱中的两项初始测试也通过，类型检查与格式检查通过。\",\n      \"suggestion\": \"后续可为 Stryker 的原始源码构建顺序增加可观察的回归断言。\"\n    }\n  },\n  \"summary\": \"来源目录默认值保持既有开发行为，发行参考回归在正常运行与 Stryker 沙箱中均验证通过。\",\n  \"agent\": \"assistant\",\n  \"model\": \"assistant\",\n  \"schema\": 2,\n  \"need\": \"1add8b35-a882-4c7b-adfd-130e6c4c5486\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"bcf665d6c50610268811c88f06763056103d8c3055e4dac1652028962ab33772\"\n}\n",
+  "recordedAt": "2026-12-15T19:55:25.207Z"
 }

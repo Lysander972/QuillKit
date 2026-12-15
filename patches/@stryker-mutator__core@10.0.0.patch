@@ -11,10 +11,59 @@ diff --git a/dist/src/child-proxy/child-process-proxy.js b/dist/src/child-proxy/
              env: { STRYKER_MUTATOR_WORKER: workerId, ...process.env },
          });
          this.initTask = new Task();
+diff --git a/dist/src/fs/project-file.js b/dist/src/fs/project-file.js
+--- a/dist/src/fs/project-file.js
++++ b/dist/src/fs/project-file.js
+@@ -62,11 +62,16 @@
+             await this.fs.writeFile(this.name, this.#currentContent, 'utf-8');
+         }
+     }
+-    async writeToSandbox(sandboxDir) {
++    async writeToSandbox(sandboxDir, original = false) {
+         const folderName = path.join(sandboxDir, path.dirname(this.#relativePath));
+         const targetFileName = path.join(folderName, path.basename(this.#relativePath));
+         await this.fs.mkdir(path.dirname(targetFileName), { recursive: true });
+-        await this.#writeTo(targetFileName);
++        if (original && this.hasChanges) {
++            await this.fs.copyFile(this.name, targetFileName);
++        }
++        else {
++            await this.#writeTo(targetFileName);
++        }
+         return targetFileName;
+     }
+     async backupTo(backupDir) {
 diff --git a/dist/src/sandbox/sandbox.js b/dist/src/sandbox/sandbox.js
 --- a/dist/src/sandbox/sandbox.js
 +++ b/dist/src/sandbox/sandbox.js
-@@ -67,8 +67,9 @@
+@@ -41,8 +41,14 @@
+         }
+     }
+     async init() {
+-        await this.fillSandbox();
++        const buildFromOriginal = this.options.buildCommand && !this.options.inPlace;
++        await this.fillSandbox(buildFromOriginal);
+         await this.runBuildCommand();
++        if (buildFromOriginal) {
++            // Packaged test artifacts must reflect the baseline, while the runner needs the instrumented sources.
++            await Promise.all(objectUtils.map(this.project.files, (file, name) =>
++                file.hasChanges ? this.sandboxFile(name, file) : undefined));
++        }
+         await this.symlinkNodeModulesIfNeeded();
+     }
+     sandboxFileFor(fileName) {
+@@ -57,8 +63,8 @@
+             .resolve(sandboxFileName)
+             .replace(path.resolve(this.workingDirectory), process.cwd());
+     }
+-    async fillSandbox() {
+-        await Promise.all(objectUtils.map(this.project.files, (file, name) => this.sandboxFile(name, file)));
++    async fillSandbox(original) {
++        await Promise.all(objectUtils.map(this.project.files, (file, name) => this.sandboxFile(name, file, original)));
+     }
+     async runBuildCommand() {
+         if (this.options.buildCommand) {
+@@ -67,8 +73,9 @@
              this.log.debug('(using PATH: %s)', env.PATH);
              await this.execCommand(this.options.buildCommand, {
                  cwd: this.workingDirectory,
@@ -24,3 +73,22 @@ diff --git a/dist/src/sandbox/sandbox.js b/dist/src/sandbox/sandbox.js
          }
      }
      async symlinkNodeModulesIfNeeded() {
+@@ -104,8 +111,8 @@
+      * @param name The name of the file
+      * @param file The file reference
+      */
+-    async sandboxFile(name, file) {
++    async sandboxFile(name, file, original = false) {
+         if (this.options.inPlace) {
+             if (file.hasChanges) {
+                 // File is changed (either mutated or by a preprocessor), make a backup and replace in-place
+                 const backupFileName = await file.backupTo(this.backupDirectory);
+@@ -115,7 +122,7 @@
+             this.fileMap.set(name, name);
+         }
+         else {
+-            const targetFileName = await file.writeToSandbox(this.workingDirectory);
++            const targetFileName = await file.writeToSandbox(this.workingDirectory, original);
+             this.fileMap.set(name, targetFileName);
+         }
+     }

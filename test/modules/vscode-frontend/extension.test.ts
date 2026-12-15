@@ -1256,12 +1256,16 @@ export class ExtensionBundleTest {
           throw new Error('VSIX 集成进程在“' + phase + '”中断', { cause: error })
         }
         assert.equal(integration.exitCode, 0, 'VSIX 集成进程在“' + phase + '”失败')
+        // The VSIX embeds original sources before Stryker instruments its sandbox copy.
+        const developmentReference: string = await CanvasRendererReference.read(
+          pathToFileURL(resolve('src/toolkit/canvas') + '/'),
+        )
         assert.equal(
           await readFile(
             join(workspaceFullPath, 'temp/quillkit/bescript_reference/CanvasRenderer.ts'),
             'utf8',
           ),
-          await CanvasRendererReference.read(),
+          developmentReference,
           '发行宿主与开发生成器交付相同的渲染参考',
         )
         let writtenBytes: number = 0
