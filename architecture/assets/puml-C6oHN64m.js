@@ -102,7 +102,7 @@ rectangle "QuillKit" <<Toolkit>> as Toolkit {
     database "==第一层：文件管理与监听\\n\\n持有工作区唯一稳定文件树。按创建时间、修改时间、身份和大小复用节点，预读受管正文，未维护类型只保存元数据。提供受约束的原生 IO 与单一监听事件源；工程内链接、隐藏项和依赖目录在边界过滤。" <<ToolkitWorkspaceStateFiles>> as ToolkitWorkspaceStateFiles
   }
 }
-database "==CreatAI 工程目录\\n\\n用户打开的本地工程。源文件是实体的权威，temp/toolkit 保存 Toolkit 发布的派生视图。" <<Creat_ai_project>> as Creat_ai_project
+database "==CreatAI 工程目录\\n\\n用户打开的本地工程。源文件是实体的权威，temp/quillkit 保存 Toolkit 发布的派生视图。" <<Creat_ai_project>> as Creat_ai_project
 
 Vscode .[#8D8D8D,thickness=2].> FrontendPlugin : <color:#8D8D8D>打开工程、浏览视图与预览
 Mcp_client .[#8D8D8D,thickness=2].> McpLogic : <color:#8D8D8D>发送查询与编辑请求
@@ -689,7 +689,7 @@ rectangle "扩展生命周期与接入" <<Pi_pluginLogic>> as Pi_pluginLogic {
 
   rectangle "==原生视图工具\\n\\nread、edit、write 复用 Pi 原生路径、分页和批量匹配。当前工程的虚拟视图由 Host 交付，受管脚本、派生视图和测试源码经 Host 校验和实体事务写回。普通文件和工程外路径透传原生工具。" <<Pi_pluginLogicNative_views>> as Pi_pluginLogicNative_views
 }
-rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitAssetsRemoteConfigLogic>> as ToolkitAssetsRemoteConfigLogic
+rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、QuillKitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitAssetsRemoteConfigLogic>> as ToolkitAssetsRemoteConfigLogic
 rectangle "==Host 组合根与受控入口\\n\\n每个工作区一个 NestJS 独立应用上下文。组合根以具名服务和构造器注入装配，Host 持有业务端口，请求按 AbortSignal 取消，关闭时释放服务。" <<ToolkitWorkspaceHostCompositionLogic>> as ToolkitWorkspaceHostCompositionLogic
 rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<McpLogic>> as McpLogic
 rectangle "==第三层：视图关联与交付\\n\\nHost 交付同次源快照，Views 统一关联、清理和交付派生视图区。Canvas 文档、资源脚本和首帧由内部产物模块声明，消费同次快照，不写文件。零件与脚本参考使用已绑定的源声明和基准。按 AST 指纹进行反向短路，按零件缓存 Context。TSX 片段在 Context 之后生成，扩展和标准 TS AST 不设缓存。两种模式共享官方打印结果，只有 files 经实体提交派生产物。" <<ToolkitWorkspaceDeliveryPresentationService>> as ToolkitWorkspaceDeliveryPresentationService
@@ -842,12 +842,12 @@ rectangle "扩展生命周期与接入" <<Pi_pluginLogic>> as Pi_pluginLogic {
   skinparam RectangleFontColor<<Pi_pluginLogic>> #3b82f6
   skinparam RectangleBorderStyle<<Pi_pluginLogic>> dashed
 
-  rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<Pi_pluginLogicRegistration>> as Pi_pluginLogicRegistration
+  rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 quillkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<Pi_pluginLogicRegistration>> as Pi_pluginLogicRegistration
   rectangle "==会话拥有的工作区资源\\n\\n根设置通过预检后按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。" <<Pi_pluginLogicLifecycle>> as Pi_pluginLogicLifecycle
   rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 QuillKit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<Pi_pluginLogicContext>> as Pi_pluginLogicContext
   rectangle "==原生视图工具\\n\\nread、edit、write 复用 Pi 原生路径、分页和批量匹配。当前工程的虚拟视图由 Host 交付，受管脚本、派生视图和测试源码经 Host 校验和实体事务写回。普通文件和工程外路径透传原生工具。" <<Pi_pluginLogicNative_views>> as Pi_pluginLogicNative_views
 }
-rectangle "==Pi 只读参数归一化\\n\\nPiConfigSource 将 Pi 的显式端口标志归一为 ToolkitConfig，0 表示系统分配。" <<ToolkitAssetsRemoteConfigLogicPi>> as ToolkitAssetsRemoteConfigLogicPi
+rectangle "==Pi 只读参数归一化\\n\\nPiConfigSource 将 Pi 的显式端口标志归一为 QuillKitConfig，0 表示系统分配。" <<ToolkitAssetsRemoteConfigLogicPi>> as ToolkitAssetsRemoteConfigLogicPi
 rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<McpLogic>> as McpLogic
 rectangle "==Host 组合根与受控入口\\n\\n每个工作区一个 NestJS 独立应用上下文。组合根以具名服务和构造器注入装配，Host 持有业务端口，请求按 AbortSignal 取消，关闭时释放服务。" <<ToolkitWorkspaceHostCompositionLogic>> as ToolkitWorkspaceHostCompositionLogic
 rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件。本服务在同一工作区 Scope 保存调用标识、时间、结果状态、诊断和查询、编辑及资产操作的具名摘要，向日志和侧栏交付同一只读记录。业务执行及取消归 Host 的 AbortSignal，关闭释放记录。" <<ToolkitWorkspaceHostCompositionInvocations>> as ToolkitWorkspaceHostCompositionInvocations
@@ -896,7 +896,7 @@ skinparam rectangle<<Pi_pluginLogicNative_views>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<Pi_pluginLogicRegistration>> as Pi_pluginLogicRegistration
+rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 quillkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<Pi_pluginLogicRegistration>> as Pi_pluginLogicRegistration
 rectangle "==会话拥有的工作区资源\\n\\n根设置通过预检后按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。" <<Pi_pluginLogicLifecycle>> as Pi_pluginLogicLifecycle
 rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 QuillKit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<Pi_pluginLogicContext>> as Pi_pluginLogicContext
 rectangle "==原生视图工具\\n\\nread、edit、write 复用 Pi 原生路径、分页和批量匹配。当前工程的虚拟视图由 Host 交付，受管脚本、派生视图和测试源码经 Host 校验和实体事务写回。普通文件和工程外路径透传原生工具。" <<Pi_pluginLogicNative_views>> as Pi_pluginLogicNative_views
@@ -1165,7 +1165,7 @@ rectangle "资产" <<ToolkitAssets>> as ToolkitAssets {
       skinparam RectangleFontColor<<ToolkitAssetsRemoteConfig>> #3b82f6
       skinparam RectangleBorderStyle<<ToolkitAssetsRemoteConfig>> dashed
 
-      rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitAssetsRemoteConfigLogic>> as ToolkitAssetsRemoteConfigLogic
+      rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、QuillKitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitAssetsRemoteConfigLogic>> as ToolkitAssetsRemoteConfigLogic
     }
   }
 }
@@ -3541,7 +3541,7 @@ rectangle "==Canvas 预览业务\\n\\n接收具名 TSX 视图、视口、字体�
 ToolkitWorkspaceHostCompositionLogic .[#8D8D8D,thickness=2].> ToolkitWorkspaceStateFiles : <color:#8D8D8D>建立监听并等待 ready；期间实际变化保持登记
 ToolkitWorkspaceHostCompositionLogic .[#8D8D8D,thickness=2].> ToolkitWorkspaceStateEntitiesService : <color:#8D8D8D>首次完整装配与确定读取基准；后续批次复用同一实体服务按变化目录重读
 ToolkitWorkspaceStateEntitiesService .[#8D8D8D,thickness=2].> ToolkitScriptSemantic : <color:#8D8D8D>按快照装配完整 Context 与转换依据
-ToolkitWorkspaceHostCompositionLogic .[#8D8D8D,thickness=2].> ToolkitWorkspaceDeliveryPresentationService : <color:#8D8D8D>以同次快照建立整个 temp/toolkit 区域的期望声明
+ToolkitWorkspaceHostCompositionLogic .[#8D8D8D,thickness=2].> ToolkitWorkspaceDeliveryPresentationService : <color:#8D8D8D>以同次快照建立整个 temp/quillkit 区域的期望声明
 ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWorkspaceStateEntitiesService : <color:#8D8D8D>两种模式从同一文件代取得视图声明和来源
 ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWorkspaceDeliveryPresentationTs : <color:#8D8D8D>按声明生成零件视图
 ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWorkspaceDeliveryPresentationTsx : <color:#8D8D8D>按声明生成 Canvas 视图
@@ -3715,7 +3715,7 @@ ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWork
 ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWorkspaceDeliveryPresentationTs : <color:#8D8D8D>按声明重算零件视图
 ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWorkspaceDeliveryPresentationTsx : <color:#8D8D8D>按声明重算 Canvas 视图
 ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWorkspaceDeliveryInspectionPreview : <color:#8D8D8D>按声明重算 Canvas 首帧 PNG
-ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWorkspaceStateEntitiesService : <color:#8D8D8D>交付整个 temp/toolkit 区域的写入和删除，完成后切换可读批次
+ToolkitWorkspaceDeliveryPresentationService .[#8D8D8D,thickness=2].> ToolkitWorkspaceStateEntitiesService : <color:#8D8D8D>交付整个 temp/quillkit 区域的写入和删除，完成后切换可读批次
 ToolkitWorkspaceHostCompositionLogic .[#8D8D8D,thickness=2].> ToolkitWorkspaceDeliveryInspectionPreview : <color:#8D8D8D>按实际影响刷新已打开的展示；memory 仅按展示请求生成视图
 @enduml
 `;case`commit_refresh`:return`@startuml
@@ -4027,7 +4027,7 @@ rectangle "工作区交付" <<ToolkitWorkspaceDelivery>> as ToolkitWorkspaceDeli
   skinparam RectangleBorderStyle<<ToolkitWorkspaceDelivery>> dashed
 
   rectangle "==视图反向转换入口\\n\\n从同一组正反向转换实例取得写回能力。编辑持有反向接口；视图生成及交付仍归发布入口，反向转换不取得工程写权限。" <<ToolkitWorkspaceDeliveryPresentationServiceWriteback>> as ToolkitWorkspaceDeliveryPresentationServiceWriteback
-  rectangle "==唯一派生刷新\\n\\ntemp/toolkit 全树以同次实体快照及发行输入声明目录及产物，声明键是交付和清理共同使用的产物路径。启动、提交、监听与恢复均重建完整期望树，经实体递归对照并交付。files 将 Canvas 首帧、编辑视图和可编译的节点声明一起交付，再切换可读批次。memory 交付同批已计算的只读视图。展示消费本次依赖影响。" <<ToolkitWorkspaceDeliveryPresentationServiceRefresh>> as ToolkitWorkspaceDeliveryPresentationServiceRefresh
+  rectangle "==唯一派生刷新\\n\\ntemp/quillkit 全树以同次实体快照及发行输入声明目录及产物，声明键是交付和清理共同使用的产物路径。启动、提交、监听与恢复均重建完整期望树，经实体递归对照并交付。files 将 Canvas 首帧、编辑视图和可编译的节点声明一起交付，再切换可读批次。memory 交付同批已计算的只读视图。展示消费本次依赖影响。" <<ToolkitWorkspaceDeliveryPresentationServiceRefresh>> as ToolkitWorkspaceDeliveryPresentationServiceRefresh
 }
 
 ToolkitWorkspaceHostCompositionLogicLifecycle .[#8D8D8D,thickness=2].> ToolkitWorkspaceHostCompositionLogicRequests : <color:#8D8D8D>启动预检经同一工作区调用作用域
@@ -4285,7 +4285,7 @@ rectangle "工作区运行" <<ToolkitWorkspace>> as ToolkitWorkspace {
     rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费完整 Context 和显式语义依据，以同次整树打印交付正文与内存位置。视图层统一驱动派生文件更新与删除" <<ToolkitWorkspaceDeliveryPresentationTs>> as ToolkitWorkspaceDeliveryPresentationTs
     rectangle "==独立 Canvas 与 TSX 视图双向转换\\n\\n构造器注入工作区共享的 CanvasConversion，由同一 Canvas 节点树构建 TSX 并导入字段声明，关联视图相对路径。反向保留原实体身份、来源和包含图片元数据的完整基准，切片修改交给变更计划。Views 调度交付与持久化，PNG 由共享渲染交付。" <<ToolkitWorkspaceDeliveryPresentationTsx>> as ToolkitWorkspaceDeliveryPresentationTsx
     rectangle "==视图反向转换入口\\n\\n从同一组正反向转换实例取得写回能力。编辑持有反向接口；视图生成及交付仍归发布入口，反向转换不取得工程写权限。" <<ToolkitWorkspaceDeliveryPresentationServiceWriteback>> as ToolkitWorkspaceDeliveryPresentationServiceWriteback
-    rectangle "==唯一派生刷新\\n\\ntemp/toolkit 全树以同次实体快照及发行输入声明目录及产物，声明键是交付和清理共同使用的产物路径。启动、提交、监听与恢复均重建完整期望树，经实体递归对照并交付。files 将 Canvas 首帧、编辑视图和可编译的节点声明一起交付，再切换可读批次。memory 交付同批已计算的只读视图。展示消费本次依赖影响。" <<ToolkitWorkspaceDeliveryPresentationServiceRefresh>> as ToolkitWorkspaceDeliveryPresentationServiceRefresh
+    rectangle "==唯一派生刷新\\n\\ntemp/quillkit 全树以同次实体快照及发行输入声明目录及产物，声明键是交付和清理共同使用的产物路径。启动、提交、监听与恢复均重建完整期望树，经实体递归对照并交付。files 将 Canvas 首帧、编辑视图和可编译的节点声明一起交付，再切换可读批次。memory 交付同批已计算的只读视图。展示消费本次依赖影响。" <<ToolkitWorkspaceDeliveryPresentationServiceRefresh>> as ToolkitWorkspaceDeliveryPresentationServiceRefresh
   }
   rectangle "工程状态" <<ToolkitWorkspaceState>> as ToolkitWorkspaceState {
     skinparam RectangleBorderColor<<ToolkitWorkspaceState>> #3b82f6
@@ -4558,7 +4558,7 @@ rectangle "工程实体" <<ToolkitWorkspaceStateEntities>> as ToolkitWorkspaceSt
   rectangle "==实体格式与派生编码\\n\\n把同次读取基准和已解析内容封装为格式实体，负责原版与派生内容编码。" <<ToolkitWorkspaceStateEntitiesFormats>> as ToolkitWorkspaceStateEntitiesFormats
 }
 rectangle "==第一层：文件管理与监听\\n\\n持有工作区唯一稳定文件树。按创建时间、修改时间、身份和大小复用节点，预读受管正文，未维护类型只保存元数据。提供受约束的原生 IO 与单一监听事件源；工程内链接、隐藏项和依赖目录在边界过滤。" <<ToolkitWorkspaceStateFiles>> as ToolkitWorkspaceStateFiles
-rectangle "==CreatAI 工程目录\\n\\n用户打开的本地工程。源文件是实体的权威，temp/toolkit 保存 Toolkit 发布的派生视图。" <<Creat_ai_project>> as Creat_ai_project
+rectangle "==CreatAI 工程目录\\n\\n用户打开的本地工程。源文件是实体的权威，temp/quillkit 保存 Toolkit 发布的派生视图。" <<Creat_ai_project>> as Creat_ai_project
 
 ToolkitWorkspaceStateEntitiesService .[#8D8D8D,thickness=2].> ToolkitWorkspaceStateFiles : <color:#8D8D8D>实体层唯一业务 IO；读取与提交分别授权到文件
 ToolkitWorkspaceStateEntitiesService .[#8D8D8D,thickness=2].> ToolkitWorkspaceStateEntitiesSources
@@ -4630,7 +4630,7 @@ rectangle "工作区运行" <<ToolkitWorkspace>> as ToolkitWorkspace {
   database "==工程状态\\n\\n从 CreatAI 工程文件建立工作区实体快照与读取基准，持有唯一写入事务和提交后重读。文件与实体各自保持原有源码目录。" <<ToolkitWorkspaceState>> as ToolkitWorkspaceState
   rectangle "==共享运行能力\\n\\n向 Host、交付和工程状态提供受限计算和耗时观测。Host 管理 Scope 与退出，调用方提交计算输入并消费结果。" <<ToolkitWorkspaceCompute>> as ToolkitWorkspaceCompute
 }
-database "==CreatAI 工程目录\\n\\n用户打开的本地工程。源文件是实体的权威，temp/toolkit 保存 Toolkit 发布的派生视图。" <<Creat_ai_project>> as Creat_ai_project
+database "==CreatAI 工程目录\\n\\n用户打开的本地工程。源文件是实体的权威，temp/quillkit 保存 Toolkit 发布的派生视图。" <<Creat_ai_project>> as Creat_ai_project
 
 McpLogic .[#8D8D8D,thickness=2].> ToolkitWorkspaceHost
 ToolkitWorkspaceHost .[#8D8D8D,thickness=2].> McpLogic : <color:#8D8D8D>实际调用 patch 匹配空壳验证明确失败与顺序输入保真

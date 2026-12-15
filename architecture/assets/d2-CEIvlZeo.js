@@ -1810,7 +1810,7 @@ ToolkitWorkspaceDeliveryInspectionPreview: {
 ToolkitWorkspaceHostCompositionLogic -> ToolkitWorkspaceStateFiles: "建立监听并等待 ready；期间实际变化保持登记"
 ToolkitWorkspaceHostCompositionLogic -> ToolkitWorkspaceStateEntitiesService: "首次完整装配与确定读取基准；后续批次复用同一实体服务按变化目录重读"
 ToolkitWorkspaceStateEntitiesService -> ToolkitScriptSemantic: "按快照装配完整 Context 与转换依据"
-ToolkitWorkspaceHostCompositionLogic -> ToolkitWorkspaceDeliveryPresentationService: "以同次快照建立整个 temp/toolkit 区域的期望声明"
+ToolkitWorkspaceHostCompositionLogic -> ToolkitWorkspaceDeliveryPresentationService: "以同次快照建立整个 temp/quillkit 区域的期望声明"
 ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceStateEntitiesService: "两种模式从同一文件代取得视图声明和来源"
 ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceDeliveryPresentationTs: "按声明生成零件视图"
 ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceDeliveryPresentationTsx: "按声明生成 Canvas 视图"
@@ -1891,7 +1891,7 @@ ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceStateEntitiesServ
 ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceDeliveryPresentationTs: "按声明重算零件视图"
 ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceDeliveryPresentationTsx: "按声明重算 Canvas 视图"
 ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceDeliveryInspectionPreview: "按声明重算 Canvas 首帧 PNG"
-ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceStateEntitiesService: "交付整个 temp/toolkit 区域的写入和删除，完成后切换可读批次"
+ToolkitWorkspaceDeliveryPresentationService -> ToolkitWorkspaceStateEntitiesService: "交付整个 temp/quillkit 区域的写入和删除，完成后切换可读批次"
 ToolkitWorkspaceHostCompositionLogic -> ToolkitWorkspaceDeliveryInspectionPreview: "按实际影响刷新已打开的展示；memory 仅按展示请求生成视图"
 `;case`commit_refresh`:return`direction: right
 

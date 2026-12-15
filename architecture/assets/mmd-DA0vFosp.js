@@ -912,7 +912,7 @@ graph LR
   ToolkitWorkspaceHostCompositionLogic -. "\`建立监听并等待 ready；期间实际变化保持登记\`" .-> ToolkitWorkspaceStateFiles
   ToolkitWorkspaceHostCompositionLogic -. "\`首次完整装配与确定读取基准；后续批次复用同一实体服务按变化目录重读\`" .-> ToolkitWorkspaceStateEntitiesService
   ToolkitWorkspaceStateEntitiesService -. "\`按快照装配完整 Context 与转换依据\`" .-> ToolkitScriptSemantic
-  ToolkitWorkspaceHostCompositionLogic -. "\`以同次快照建立整个 temp/toolkit 区域的期望声明\`" .-> ToolkitWorkspaceDeliveryPresentationService
+  ToolkitWorkspaceHostCompositionLogic -. "\`以同次快照建立整个 temp/quillkit 区域的期望声明\`" .-> ToolkitWorkspaceDeliveryPresentationService
   ToolkitWorkspaceDeliveryPresentationService -. "\`两种模式从同一文件代取得视图声明和来源\`" .-> ToolkitWorkspaceStateEntitiesService
   ToolkitWorkspaceDeliveryPresentationService -. "\`按声明生成零件视图\`" .-> ToolkitWorkspaceDeliveryPresentationTs
   ToolkitWorkspaceDeliveryPresentationService -. "\`按声明生成 Canvas 视图\`" .-> ToolkitWorkspaceDeliveryPresentationTsx
@@ -962,7 +962,7 @@ graph LR
   ToolkitWorkspaceDeliveryPresentationService -. "\`按声明重算零件视图\`" .-> ToolkitWorkspaceDeliveryPresentationTs
   ToolkitWorkspaceDeliveryPresentationService -. "\`按声明重算 Canvas 视图\`" .-> ToolkitWorkspaceDeliveryPresentationTsx
   ToolkitWorkspaceDeliveryPresentationService -. "\`按声明重算 Canvas 首帧 PNG\`" .-> ToolkitWorkspaceDeliveryInspectionPreview
-  ToolkitWorkspaceDeliveryPresentationService -. "\`交付整个 temp/toolkit 区域的写入和删除，完成后切换可读批次\`" .-> ToolkitWorkspaceStateEntitiesService
+  ToolkitWorkspaceDeliveryPresentationService -. "\`交付整个 temp/quillkit 区域的写入和删除，完成后切换可读批次\`" .-> ToolkitWorkspaceStateEntitiesService
   ToolkitWorkspaceHostCompositionLogic -. "\`按实际影响刷新已打开的展示；memory 仅按展示请求生成视图\`" .-> ToolkitWorkspaceDeliveryInspectionPreview
 `;case`commit_refresh`:return`---
 title: "编辑候选校验、提交与刷新"
