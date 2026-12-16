@@ -6,6 +6,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  renameSync,
   rmSync,
   symlinkSync,
   unlinkSync,
@@ -83,9 +84,12 @@ export class RuntimeFileSteps {
     )
     steps.Then(
       '取得文件树后在磁盘替换正文为 {string}',
-      async function (this: VersionedFileWorld, hex: string): Promise<void> {
+      function (this: VersionedFileWorld, hex: string): void {
         this.updated = Buffer.from(hex, 'hex')
-        writeFileSync(join(Option.getOrThrow(this.fixture), this.relativePath), this.updated)
+        const targetFullPath: string = join(Option.getOrThrow(this.fixture), this.relativePath)
+        const replacementFullPath: string = targetFullPath + '.new'
+        writeFileSync(replacementFullPath, this.updated)
+        renameSync(replacementFullPath, targetFullPath)
       },
     )
     steps.Then(
