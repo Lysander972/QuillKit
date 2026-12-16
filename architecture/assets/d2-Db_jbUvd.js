@@ -2378,7 +2378,7 @@ ToolkitWorkspace.Host -> ToolkitWorkspace.State: "[...]"
 ToolkitWorkspace.Delivery -> ToolkitWorkspace.State: "[...]"
 ToolkitWorkspace.Host -> ToolkitWorkspace.Compute: "[...]"
 ToolkitWorkspace.Delivery -> ToolkitWorkspace.Compute: "[...]"
-ToolkitWorkspace.State -> ToolkitWorkspace.Compute: "执行实体和派生产物的依赖图"
+ToolkitWorkspace.State -> ToolkitWorkspace.Compute: "[...]"
 ToolkitWorkspace.State -> Creat_ai_project: "监听、读取与写入工程相对路径"
 `;case`workspace_services`:return`direction: right
 

@@ -8542,7 +8542,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed,
         weight=4];
     state -> compute [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">执行实体和派生产物的依赖图</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14"><B>[...]</B></FONT></TD></TR></TABLE>>,
         likec4_id="11772zs",
         style=dashed,
         weight=3];
@@ -17857,8 +17857,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <title>state&#45;&gt;compute</title>
 <path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M929.45,-370.01C867.21,-327.53 792.86,-276.78 729.73,-233.69"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="731.47,-231.7 723.79,-229.64 728.51,-236.04 731.47,-231.7"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="840.09,-288 840.09,-310.8 997.79,-310.8 997.79,-288 840.09,-288"/>
-<text xml:space="preserve" text-anchor="start" x="843.09" y="-293.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行实体和派生产物的依赖图</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="840.09,-288 840.09,-310.8 867.09,-310.8 867.09,-288 840.09,-288"/>
+<text xml:space="preserve" text-anchor="start" x="843.09" y="-296.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- state&#45;&gt;creat_ai_project -->
 <g id="edge11" class="edge">

@@ -1237,7 +1237,7 @@ graph TB
   ToolkitWorkspace.Delivery -. "\`[...]\`" .-> ToolkitWorkspace.State
   ToolkitWorkspace.Host -. "\`[...]\`" .-> ToolkitWorkspace.Compute
   ToolkitWorkspace.Delivery -. "\`[...]\`" .-> ToolkitWorkspace.Compute
-  ToolkitWorkspace.State -. "\`执行实体和派生产物的依赖图\`" .-> ToolkitWorkspace.Compute
+  ToolkitWorkspace.State -. "\`[...]\`" .-> ToolkitWorkspace.Compute
   ToolkitWorkspace.State -. "\`监听、读取与写入工程相对路径\`" .-> Creat_ai_project
 `;case`workspace_services`:return`---
 title: "工作区组件与生命周期"

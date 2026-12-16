@@ -4641,7 +4641,7 @@ ToolkitWorkspaceHost .[#8D8D8D,thickness=2].> ToolkitWorkspaceState : <color:#8D
 ToolkitWorkspaceDelivery .[#8D8D8D,thickness=2].> ToolkitWorkspaceState : <color:#8D8D8D>[...]
 ToolkitWorkspaceHost .[#8D8D8D,thickness=2].> ToolkitWorkspaceCompute : <color:#8D8D8D>[...]
 ToolkitWorkspaceDelivery .[#8D8D8D,thickness=2].> ToolkitWorkspaceCompute : <color:#8D8D8D>[...]
-ToolkitWorkspaceState .[#8D8D8D,thickness=2].> ToolkitWorkspaceCompute : <color:#8D8D8D>执行实体和派生产物的依赖图
+ToolkitWorkspaceState .[#8D8D8D,thickness=2].> ToolkitWorkspaceCompute : <color:#8D8D8D>[...]
 ToolkitWorkspaceState .[#8D8D8D,thickness=2].> Creat_ai_project : <color:#8D8D8D>监听、读取与写入工程相对路径
 @enduml
 `;case`workspace_services`:return`@startuml
