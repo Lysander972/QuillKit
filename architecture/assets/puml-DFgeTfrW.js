@@ -956,8 +956,8 @@ skinparam rectangle<<ToolkitCanvasRender>>{
   BorderColor #2563eb
 }
 rectangle "==Storybook 原生装配\\n\\n装配固定场景与样式供 Storybook 构建；不拥有业务逻辑。" <<PreviewStorybook>> as PreviewStorybook
-rectangle "==展示主页\\n\\nCanvas 区域读取预先生成并保存的单张 PNG；站点不装配插件或调用渲染器。" <<PreviewSite>> as PreviewSite
-rectangle "==Canvas 展示资源准备\\n\\n显式命令将 Canvas 示例渲染为供站点读取的静态 PNG，也可将指定项目渲染为独立 PNG 和 TSX 产物。" <<PreviewAssets>> as PreviewAssets
+rectangle "==展示主页\\n\\n主页以静态实机截图展示游戏，支持并排对照和单图查看，按章讲解 UGC 编辑过程。" <<PreviewSite>> as PreviewSite
+rectangle "==Canvas 展示资源准备\\n\\n显式命令渲染 Canvas 首帧供独立验证，也可将指定项目渲染为独立 PNG 和 TSX 产物。" <<PreviewAssets>> as PreviewAssets
 rectangle "==正式侧栏固定场景\\n\\n为正式侧栏提供确定模拟宿主；不替换正式 UI 实现。" <<PreviewScenes>> as PreviewScenes
 rectangle "==展示页面样式\\n\\n提供展示页样式和图形；不参与用户工程持久化。" <<ResourcesPreview>> as ResourcesPreview
 rectangle "==侧栏主页与调用记录页面\\n\\n侧栏消费扩展宿主快照，展示配置卡、版本卡、实际启动阶段与用时、可计数进度、会话和分类工具。切换侧栏保留页面上下文。调用记录在独立页面展示，并提供展开、复制和清空。Canvas 页消费快照，在可见时运行共享的持续绘制会话。" <<FrontendUi>> as FrontendUi
@@ -2217,7 +2217,7 @@ rectangle "公开产品预览" <<Preview>> as Preview {
   skinparam RectangleFontColor<<Preview>> #3b82f6
   skinparam RectangleBorderStyle<<Preview>> dashed
 
-  rectangle "==Canvas 展示资源准备\\n\\n显式命令将 Canvas 示例渲染为供站点读取的静态 PNG，也可将指定项目渲染为独立 PNG 和 TSX 产物。" <<PreviewAssets>> as PreviewAssets
+  rectangle "==Canvas 展示资源准备\\n\\n显式命令渲染 Canvas 首帧供独立验证，也可将指定项目渲染为独立 PNG 和 TSX 产物。" <<PreviewAssets>> as PreviewAssets
 }
 
 ToolkitWorkspaceDeliveryPresentationCanvas .[#8D8D8D,thickness=2].> ToolkitCanvasFormatsLogic : <color:#8D8D8D>复用纯格式转换
