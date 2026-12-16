@@ -878,17 +878,26 @@ export class TsSyntax {
   private static liftBlock(block: ts.Block, file: ts.SourceFile): TsViewBlock {
     const root: TsViewStatement[] = []
     const projection: BlockProjection = { statements: root, frames: [] }
+    const scanner: ts.Scanner = ts.createScanner(ts.ScriptTarget.Latest, false)
     let cursor: number = block.getStart(file) + 1
     const close: ts.Node = Option.getOrThrow(Option.fromUndefinedOr(block.getLastToken(file)))
     for (let index: number = 0; index <= block.statements.length; index += 1) {
       const current: Option.Option<ts.Statement> = Option.fromUndefinedOr(block.statements[index])
       const token: ts.Node = Option.isSome(current) ? current.value : close
-      for (const range of TsSyntax.trivia(file, cursor, token.getStart(file))) {
+      const start: number = token.getStart(file)
+      for (const range of TsSyntax.trivia(file, cursor, start, scanner)) {
         projection.statements = TsSyntax.liftTrivia(file, range, projection)
       }
       cursor = token.end
       if (Option.isNone(current)) break
-      projection.statements.push(TsSyntax.liftBlockStatement(current.value, file))
+      projection.statements.push(
+        TsSyntax.liftBlockStatement(
+          current.value,
+          file,
+          false,
+          Option.some({ start, end: token.end }),
+        ),
+      )
     }
     if (projection.frames.length !== 0) throw new TsSyntaxFailure('禁用控制壳缺少结束标记', {})
     return {

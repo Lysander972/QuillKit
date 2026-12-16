@@ -7,7 +7,7 @@ model {
         sourcePath 'src/toolkit/workspace/state/entities/sources'
         boundedContext 'workspace'
         domainLayer 'application'
-        resultCache ['workspace-file-generation', '脚本解析结果与 Canvas 资源元数据', '按同代只读实体复用解析结果，资源正文引用唯一文件树节点', '实体和文件代结束后由弱引用释放']
+        resultCache ['workspace-file-generation', '脚本解析结果与 Canvas 资源元数据', '同一脚本的正文不变时保留解析结果，按提交修订核对候选分析并绑定当前实体', '新代只接收有效结果，旧代实体与索引随最后一个引用释放']
         index ['workspace-file-generation', '图片 GUID 到资源实体的索引、工作簿行和颜色表解析结果', '经实体引用同代文件树节点，预览与诊断共用一次解析', '随文件代释放索引与引用']
         directLifecycle 'workspace-file-generation'
         aggregateLifecycle 'workspace-file-generation'
@@ -43,5 +43,6 @@ model {
   toolkit.workspace.state.entities.sources -> toolkit.script.semantic
   toolkit.workspace.state.entities.sources -> toolkit.workspace.state.entities.formats
   toolkit.workspace.state.entities.sources -> toolkit.workspace.state.files
+  toolkit.workspace.state.entities.sources -> toolkit.workspace.compute.performance '记录本次调用实际发生的脚本解析、符号收集与调用图构建次数'
   toolkit.workspace.state.entities.sources -> toolkit.canvas.formats.logic '读取图片 GUID 的切片元数据'
 }

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "596e19f5-bb86-4b92-8ad4-b26a29e4cc58",
-    "token": "5241f298d8aec76f823e2eae571863811f93d4b55694706fb5d8113e4ef3ba53",
+    "token": "035cd3a4ad40b07743666e3c5705f62fbecd1e8ed031f9cc8b3b565a3b3de9a8",
     "snapshot": {
-      "head": "30ab19d634f84d1e1befd755d98397bb49c37566",
-      "index": "f7abc5dd1b8fccf81d2c13705ef8e6107b8ebbb7",
-      "tree": "f7abc5dd1b8fccf81d2c13705ef8e6107b8ebbb7",
+      "head": "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9",
+      "index": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
+      "tree": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
       "parents": [
-        "30ab19d634f84d1e1befd755d98397bb49c37566"
+        "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9"
       ]
     },
-    "fingerprint": "96f518a649be9d81acb543db92453d8a3475331c5f452367a3d6735c8ab775ea",
+    "fingerprint": "1474591f2d2ea5d6764400326f69f449447efa02a0dcea25339e3600e4647093",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "ac89d9130c8abb36d0adf05f1397afc7eb717ae83c6daed3e3f769999e32f77e",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "596e19f5-bb86-4b92-8ad4-b26a29e4cc58",
         "type": "design",
         "relation": "anchor",
-        "hash": "96f518a649be9d81acb543db92453d8a3475331c5f452367a3d6735c8ab775ea"
+        "hash": "1474591f2d2ea5d6764400326f69f449447efa02a0dcea25339e3600e4647093"
       },
       {
         "id": "20121c85-2895-4634-bc9f-79cb1053b2e0",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"统一纯函数、按用途定稿、读取保留与格式校验均落实在设计正文。NUL 只是正文字符，与上游选择的平台原生 UTF-8 和既有归一一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"依据仓库、普通工程和派生产物三种用途描述执行规则，明确测试区原文、二进制及格式解析边界。删除额外拒绝后，输入和输出复用现有 FileText 方法。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"绑定投影关联 FileText、TextNormalization、实体候选、视图编码及共同架构。新增场景比较定稿字节，启动及重读实盘测试通过且拒绝非法 UTF-8 的旧测试通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"596e19f5-bb86-4b92-8ad4-b26a29e4cc58\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"96f518a649be9d81acb543db92453d8a3475331c5f452367a3d6735c8ab775ea\"\n}\n",
-  "recordedAt": "2026-12-13T07:49:51.648Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"统一 UTF-8、BOM、换行、普通正文和产物末尾策略与上游一致。候选交接仅携带分析输入，编码及派生交付仍经原有格式入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"编辑坐标依赖原始正文，故仅在格式写出时定稿。FileText 和 TextNormalization 统一处理文件用途，候选写入与 ToolkitEntity.encode 均位于字节交付边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原生脚本与视图的终止换行、普通文本及 NUL 有独立场景。大型请求逐次比对完整内容及写入字节，末尾 endcode 和未编辑行的保真可复核。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"596e19f5-bb86-4b92-8ad4-b26a29e4cc58\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1474591f2d2ea5d6764400326f69f449447efa02a0dcea25339e3600e4647093\"\n}\n",
+  "recordedAt": "2026-12-16T19:09:17.841Z"
 }

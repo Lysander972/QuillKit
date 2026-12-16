@@ -37,6 +37,9 @@ interface RuntimeWork {
   canvasCount: number
   viewCount: number
   computedViewCount: number
+  scriptParseCount: number
+  symbolTableCount: number
+  callGraphCount: number
 }
 
 export interface RuntimeStageTiming {
@@ -56,20 +59,11 @@ export interface RuntimePerformanceSnapshot {
 export class RuntimePerformance {
   private readonly started: number = performance.now()
   private readonly stages: Map<RuntimeStage, RuntimeStageTiming> = new Map()
-  private readonly work: Map<keyof RuntimeWork, number> = new Map([
-    ['canvasCacheHit', 0],
-    ['canvasCacheMiss', 0],
-    ['canvasFirstFrameCount', 0],
-    ['writtenBytes', 0],
-    ['entityCount', 0],
-    ['scriptCount', 0],
-    ['canvasCount', 0],
-    ['viewCount', 0],
-    ['computedViewCount', 0],
-  ])
+  private readonly work: Map<keyof RuntimeWork, number> = new Map()
 
+  /** @fallback 尚未发生的工作计数为零，快照也必须报告这些字段。 */
   private count(key: keyof RuntimeWork): number {
-    return Option.getOrThrow(Option.fromUndefinedOr(this.work.get(key)))
+    return Option.getOrElse(Option.fromUndefinedOr(this.work.get(key)), (): number => 0)
   }
 
   public add(key: keyof RuntimeWork, value: number): void {
@@ -107,6 +101,9 @@ export class RuntimePerformance {
         canvasCount: this.count('canvasCount'),
         viewCount: this.count('viewCount'),
         computedViewCount: this.count('computedViewCount'),
+        scriptParseCount: this.count('scriptParseCount'),
+        symbolTableCount: this.count('symbolTableCount'),
+        callGraphCount: this.count('callGraphCount'),
       }),
       // jscpd:ignore-end
     })

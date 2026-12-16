@@ -186,7 +186,7 @@ Toolkit 运行时
    :status: active
    :implements: 42c9e082-ba5d-4e8c-bae4-fc66d6480b6b
 
-   WorkspaceUpdates 在写队列中完成候选准备、分析、提交和刷新。EntityChange.open 从稳定树取得操作涉及的正文，候选语义复用未变的脚本 AST。提交先核对完整基准，再按 GUID、创建或移动正文、覆盖的顺序并发执行各组独立操作，全部完成后刷新受影响的文件事实。
+   WorkspaceUpdates 在写队列中完成候选准备、分析、提交和刷新。EntityChange.open 从稳定树取得操作涉及的正文，候选语义复用未变的脚本 AST。提交先核对完整基准，再按 GUID、创建或移动正文、覆盖的顺序并发执行各组独立操作，全部完成后刷新受影响的文件事实。 候选按脚本路径和正文修订沿用解析结果。提交后按实际写入修订、文件归属和目录内容核对候选，匹配时将方法绑定和调用分析交给此次发布，用新快照绑定载体、零件及读取基准。输入不同则按实际文件重新分析。
 
    主机端记录显示单补丁 326 ms 的首个调用含冷启动和编译，后续五次完整调用为 172、233、129、137、140 ms。热调用均修改并写入同一份 78 字节脚本，完整阶段为 view read、edit prepare、source write、entity refresh 与派生交付。真实 MCP 和文件系统测试覆盖全局写队列、最新视图非冲突匹配、实际冲突、目标筛选反馈、写入并发、中断重读和缓存版本复核。
 
@@ -195,7 +195,7 @@ Toolkit 运行时
    :status: active
    :implements: 1b1754d8-2931-4ee1-9427-ed2e1ac112b0
 
-   requirements bdd run 经 HTTP MCP 入口并发提交两份独立 Canvas 补丁，再读取实际二进制断言两者内容均已交付；host-invocations.test.ts 通过真实 MCP Client 和绘制门闩断言单补丁、批量补丁、异源写入、同源非冲突写入及冲突写入遵循全局队列。mcp-script-lifecycle.test.ts 经 MCP Host 实际执行各类重构，并断言 Canvas 校验持有写队列时重构保持等待；热路径断言无关正文读取为零，六次真实批量补丁各写入 78 字节、完整 Host 调用的算术平均耗时低于 200 ms，并记录逐次完整阶段与平均耗时。约 106 KB 的单脚本 TS 视图由真实 MCP 补丁命中尾部，核对源字节写回并断言完整 Host 调用低于 1 秒。MCP 响应测试检查目标文件及诊断明细和其他文件及诊断的数量、省略状态。logical_operations.test.ts 核对独立正文文件写入并发以及目标冲突后的真实落盘；entity_runtime.test.ts 和 host-invocations.test.ts 验收中断和读取失败后的重读恢复。files.test.ts 检查并发缓存读取、版本查询、版本变化拒绝及实际写入字节。
+   requirements bdd run 经 HTTP MCP 入口并发提交两份独立 Canvas 补丁，再读取实际二进制断言两者内容均已交付；host-invocations.test.ts 通过真实 MCP Client 和绘制门闩断言单补丁、批量补丁、异源写入、同源非冲突写入及冲突写入遵循全局队列。mcp-script-lifecycle.test.ts 经 MCP Host 实际执行各类重构，并断言 Canvas 校验持有写队列时重构保持等待；热路径断言无关正文读取为零，六次真实批量补丁各写入 78 字节、完整 Host 调用的算术平均耗时低于 200 ms，并记录逐次完整阶段与平均耗时。约 106 KB 的单脚本 TS 视图由真实 MCP 补丁命中尾部，核对源字节写回并断言完整 Host 调用低于 1 秒。MCP 响应测试检查目标文件及诊断明细和其他文件及诊断的数量、省略状态。logical_operations.test.ts 核对独立正文文件写入并发以及目标冲突后的真实落盘；entity_runtime.test.ts 和 host-invocations.test.ts 验收中断和读取失败后的重读恢复。files.test.ts 检查并发缓存读取、版本查询、版本变化拒绝及实际写入字节。 大型补丁和六次普通补丁逐次断言一次脚本解析、一次符号表收集和一次调用图构建。semantic_read.test.ts 在候选写入后、重读前替换共享脚本，核对磁盘正文和两个绑定的实际调用。
 
    同会话 Windows 主机的六次完整热调用实测为 129、131、145、156、141、151 毫秒，算术平均为 142.17 毫秒；逐次都写入同一份 78 字节脚本。
 

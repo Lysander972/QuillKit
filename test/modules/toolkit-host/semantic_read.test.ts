@@ -59,6 +59,7 @@ import { ProjectEntities } from '../../../src/toolkit/workspace/state/entities/P
 import { ProjectFiles } from '../../../src/toolkit/workspace/state/files/ProjectFiles.ts'
 import type { EntityCandidate } from '../../../src/toolkit/workspace/state/entities/ProjectEntities.ts'
 import { SemanticAssembly } from '../../../src/toolkit/script/semantic/SemanticAssembly.ts'
+import type { UnresolvedCall } from '../../../src/toolkit/script/analysis/CallGraph.ts'
 import type {
   EntityFileDeclaration,
   LogicalEntitySnapshot,
@@ -545,6 +546,43 @@ export class SemanticReadTests {
           await workspace.write(newRelativePath, unused + '\n')
           await entities.refresh([newRelativePath])
           await assert.rejects(entities.commit(candidate), { code: 'baseline-conflict' })
+          const current: EntitySemanticSnapshot = entities.publishedSemanticSnapshot()
+          const id: string = 'code-repo-script:' + sharedRelativePath
+          const revision: EntityCandidate = entities.prepareOperations(
+            current.entities,
+            sharedRelativePath,
+            [new UpdateScript(id, shared.replace('OnlyHere', 'OnlySecond'))],
+            current.baseline,
+          )
+          const planned: ReturnType<ProjectEntities['analyzeCandidate']> =
+            entities.analyzeCandidate(revision)
+          const write: ProjectFiles['write'] = workspace.files.write.bind(workspace.files)
+          const external: string = shared.replace('OnlyHere', 'External')
+          const overwrite: MockInstance<ProjectFiles['write']> = vi
+            .spyOn(workspace.files, 'write')
+            .mockImplementationOnce(
+              async (...args: Parameters<ProjectFiles['write']>): Promise<string> => {
+                const written: string = await write(...args)
+                await workspace.write(sharedRelativePath, external)
+                return written
+              },
+            )
+          try {
+            await entities.commit(revision)
+          } finally {
+            overwrite.mockRestore()
+          }
+          const actual: EntitySemanticSnapshot = entities.publishedSemanticSnapshot()
+          assert.equal(
+            await readFile(join(workspace.fullPath, sharedRelativePath), 'utf8'),
+            external,
+          )
+          assert.deepEqual(
+            actual.analysis.unresolved.map(({ call }: UnresolvedCall): string => call.functionName),
+            ['External', 'External'],
+          )
+          assert.notEqual(actual.analysis.table.methods, planned.analysis.table.methods)
+          assert.equal(entities.publishedSemanticSnapshot().analysis, actual.analysis)
         })()
         assert.equal(
           await readFile(join(workspace.fullPath, 'arena.map_/1/scripts/list.json'), 'utf8'),

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "e71ccf37-af7a-4e80-815d-c4a8f1b7d021",
-    "token": "f059434f1b6e0beebd07018c0a47782039cfdd990af33a8c4794b4565a05b32b",
+    "token": "68dbfa5b6fb16d1fc6f775099eca973d204c4ccc62d03039aa49d1f07156b628",
     "snapshot": {
-      "head": "38955951b287d9dd209c0130e61342569dd057c5",
-      "index": "f56593b687e0f02e78e542097817e37e4795d336",
-      "tree": "f56593b687e0f02e78e542097817e37e4795d336",
+      "head": "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9",
+      "index": "5dd2754da4911ee1115b828375c4da929f27b560",
+      "tree": "5dd2754da4911ee1115b828375c4da929f27b560",
       "parents": [
-        "38955951b287d9dd209c0130e61342569dd057c5"
+        "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9"
       ]
     },
-    "fingerprint": "774242773c2cacedcd4e05091e37708b8763d6ee59fd72955bc9a75beb74433d",
+    "fingerprint": "e32c4d65924f8fcee26c3f829f01b1960782b8becd97c3a17e34f624136addf0",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "e23f785762a798fc478a98bb0dc5a5d215f80d3bfefdd26d45842ad2d6cd0c13",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "e71ccf37-af7a-4e80-815d-c4a8f1b7d021",
         "type": "design",
         "relation": "anchor",
-        "hash": "774242773c2cacedcd4e05091e37708b8763d6ee59fd72955bc9a75beb74433d"
+        "hash": "e32c4d65924f8fcee26c3f829f01b1960782b8becd97c3a17e34f624136addf0"
       },
       {
         "id": "94bcc4d5-3612-4096-b244-af3050f8bf8a",
         "type": "decision",
         "relation": "implements",
-        "hash": "f80a0eb745163c85ad053acc9edfcde1ab93820e8b729fb5a6b5588b76883e55"
+        "hash": "c2b0e0f10f5a539931db067340beb769c754af65ca64c6dbd8949a95151051a4"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"沿既有 Host 和调用记录交付单调耗时、阶段数据及终态聚合。实际样本仍由最近 500 条终态提供，累计值独立保留，和上游的会话日志、记录容量一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"调用和启动自有计时上下文，从 perf_hooks 取单调时间；阶段和计数由现有上下文采集，窗口统计复用终态留存，会话累计由记录记账。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"RuntimePerformance 的具名快照读取现有计数及耗时，RuntimeObservation 交付上下文。终态场景观察窗口淘汰后 P50/P95、写入量及会话终态累计的各自结果。\",\n      \"suggestion\": \"在设计中把窗口分位和会话累计的文字契约分别指向同一场景内的对应断言。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e71ccf37-af7a-4e80-815d-c4a8f1b7d021\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"774242773c2cacedcd4e05091e37708b8763d6ee59fd72955bc9a75beb74433d\"\n}\n",
-  "recordedAt": "2026-12-11T19:11:02.201Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计沿用 Host 的同次终态、单调时钟及最近五百条留存。新增三个数值工作量由现有调用作用域采集，阶段与会话统计边界一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"阶段可嵌套且并行，无法以耗时相加识别重复。按请求通过 AsyncLocalStorage 关联实际计算点，未执行的工作报告零，计时与线程回复沿用原协议。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RuntimePerformance 的计数和快照、RuntimeObservation 的捕获与测量、ComputeReply 时间和 InvocationState 汇总相互对应。Host 终态测试及逐次补丁断言验证隔离、实际写入量及计算次数。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e71ccf37-af7a-4e80-815d-c4a8f1b7d021\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e32c4d65924f8fcee26c3f829f01b1960782b8becd97c3a17e34f624136addf0\"\n}\n",
+  "recordedAt": "2026-12-16T19:09:42.828Z"
 }

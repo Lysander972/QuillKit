@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "1b1754d8-2931-4ee1-9427-ed2e1ac112b0",
-    "token": "d7a7fdf188f50e42e66e4aacd663c1fb3c81182e01231b3f78bdafba777e311b",
+    "token": "626d76d7fc20cff88a5c57f6ad37d346e301d1837193cecb127abbcd2f2077b0",
     "snapshot": {
-      "head": "115742b5b41a9dcf3da3847cd9059e221a817340",
-      "index": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
-      "tree": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
+      "head": "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9",
+      "index": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
+      "tree": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
       "parents": [
-        "115742b5b41a9dcf3da3847cd9059e221a817340"
+        "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9"
       ]
     },
-    "fingerprint": "bdf2f9db23a0e0e7da0c5d341e375fa4d2fbaf0baf491dde282ce965c09e5a13",
+    "fingerprint": "ff8c32066c9ef3d46f590dab8b456919963be8fa15ead523e6dc57831a36929e",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "8f1622023a4897c199dbd41bafc9811d670b3c96e1f97c6710f04f03fb1f3e1b",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "1b1754d8-2931-4ee1-9427-ed2e1ac112b0",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "bdf2f9db23a0e0e7da0c5d341e375fa4d2fbaf0baf491dde282ce965c09e5a13"
+        "hash": "ff8c32066c9ef3d46f590dab8b456919963be8fa15ead523e6dc57831a36929e"
       },
       {
         "id": "42c9e082-ba5d-4e8c-bae4-fc66d6480b6b",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现描述候选前取写许可、按依赖分组写入及下一批之前等待，与上游队列设计逐项一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"EntityChange 正文装载与全量 revision 复核、ProjectFiles 缓存版本复核分别解释减少读工作量的前提。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"现有 MCP 测试通过真实 Host/Client 检查修改结果、写入量及排队，正文列出的阶段统计与实现测量位置可对应。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1b1754d8-2931-4ee1-9427-ed2e1ac112b0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"bdf2f9db23a0e0e7da0c5d341e375fa4d2fbaf0baf491dde282ce965c09e5a13\"\n}\n",
-  "recordedAt": "2026-12-10T11:14:10.410Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现覆盖写队列内候选准备、完整基准复核、独立文件的分组写入和刷新。按路径与正文修订沿用解析，移交前核对实际修订和目录，与设计要求的共享及冲突边界一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"候选写入前没有实际新修订，EntityChange 以各路径写回的修订核对发布快照。保留方法和边，重绑载体、零件及基准，能同时解释同输入复用和外部改动失效。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实补丁在同一请求内只解析一份变动正文、收集一次符号并建图一次。重读前替换共享脚本时两个绑定都指向外部调用。队列、真实写入和并发失败恢复分别由 Host 和实体事务测试覆盖。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1b1754d8-2931-4ee1-9427-ed2e1ac112b0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ff8c32066c9ef3d46f590dab8b456919963be8fa15ead523e6dc57831a36929e\"\n}\n",
+  "recordedAt": "2026-12-16T18:50:52.351Z"
 }

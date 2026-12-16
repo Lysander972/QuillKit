@@ -31,11 +31,17 @@ export interface TsMethodPosition {
 
 export interface TsViewRevisionSource {
   readonly text: string
-  readonly lineMap: readonly TsLineMapping[]
+  readonly lineMap: readonly RevisionMapping[]
+}
+
+interface RevisionMapping {
+  readonly view: Pick<TsLineMapping['view'], 'start'>
+  readonly statement: TsLineMapping['statement']
 }
 
 /** @anchor bescript-ts-text */
 export interface TsViewOutput extends TsViewRevisionSource {
+  readonly lineMap: readonly TsLineMapping[]
   readonly positions: readonly TsMethodPosition[]
   readonly language: TsLanguageProjection
 }
@@ -158,7 +164,7 @@ export class TsViewText {
     }
   }
   private static placements(
-    lineMap: readonly TsLineMapping[],
+    lineMap: readonly RevisionMapping[],
     changes: Int32Array,
   ): ReadonlyMap<number, TsStatementOrigin> {
     const placements: Map<number, TsStatementOrigin> = new Map()

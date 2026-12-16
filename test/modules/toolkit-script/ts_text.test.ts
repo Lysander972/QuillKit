@@ -9,7 +9,7 @@ import {
 } from '../../../src/toolkit/script/language/format/ts_conversion/ConversionBasis.ts'
 import assert from 'node:assert/strict'
 import { Buffer } from 'node:buffer'
-import { expect, test } from 'vitest'
+import { expect, test, vi, type MockInstance } from 'vitest'
 import { Option } from 'effect'
 import ts from 'typescript'
 import {
@@ -31,7 +31,10 @@ import type {
 } from '../../../src/toolkit/script/language/format/device_context/DeviceContext.ts'
 import { TsViewBasisFixture, TsViewFixture } from '../toolkit-script-fixtures/TsViewFixture.ts'
 import { CanvasConverter } from '../../../src/toolkit/canvas/CanvasConverter.ts'
-import type { TsViewAst } from '../../../src/toolkit/script/language/format/ts_conversion/TsViewAst.ts'
+import type {
+  TsViewAst,
+  TsViewMethod,
+} from '../../../src/toolkit/script/language/format/ts_conversion/TsViewAst.ts'
 import type { LocalAst } from '../../../src/toolkit/script/language/format/local_ast/LocalAst.ts'
 import { BescriptVocabulary } from '../../../src/toolkit/script/language/format/vocabulary/Vocabulary.ts'
 import {
@@ -45,6 +48,37 @@ export class TsSourceTest {
   private constructor() {}
 
   static {
+    test('同块语句共用一个扫描器且每次解析独立保留注释', (): void => {
+      const trivia: MockInstance<typeof TsSyntax.trivia> = vi.spyOn(TsSyntax, 'trivia')
+      try {
+        const inputs: readonly string[] = ['甲', '乙']
+        const scanners: Set<ts.Scanner> = new Set()
+        for (const [index, value] of inputs.entries()) {
+          trivia.mockClear()
+          const file: ts.SourceFile = TsSyntax.parse(
+            'class Device { public first = BeScript({})(() => { G.echo("a"); // ' +
+              value +
+              '\n G.echo("b"); }); }',
+          )
+          const owner: ts.Statement = Option.getOrThrow(Option.fromUndefinedOr(file.statements[0]))
+          assert.ok(ts.isClassDeclaration(owner))
+          const method: ReturnType<typeof TsSyntax.scriptDeclarations> =
+            TsSyntax.scriptDeclarations(owner, file)
+          const body: TsViewMethod['body'] = Option.getOrThrow(
+            Option.fromUndefinedOr(method.get('first')),
+          ).signature.body
+          assert.equal(body.statements.length, 3)
+          expect(body.statements[1]).toMatchObject({ text: ' ' + value })
+          assert.equal(trivia.mock.calls.length, 3)
+          for (const call of trivia.mock.calls)
+            scanners.add(Option.getOrThrow(Option.fromUndefinedOr(call[3])))
+          assert.equal(scanners.size, index + 1)
+        }
+      } finally {
+        trivia.mockRestore()
+      }
+    })
+
     test('脚本区间读取保留箭头函数和异步函数体', (): void => {
       const file: ts.SourceFile = TsSyntax.parse(`
         class Device {

@@ -47,7 +47,7 @@ import { EntityState } from './EntityState.ts'
 import { DerivedEntityChange, EntityChange } from './transactions/EntityChange.ts'
 import { LogicalEntitySources, type SemanticReadInput } from './sources/LogicalEntitySources.ts'
 import { EntityOperations } from './transactions/EntityOperations.ts'
-import type { DeliveredFiles, FileMetadata } from '../files/FileContracts.ts'
+import type { FileMetadata } from '../files/FileContracts.ts'
 import type { FormatEntity } from './formats/FormatEntity.ts'
 import { DeviceEntity } from './formats/DeviceEntity.ts'
 import { CanvasEntity } from './formats/CanvasEntity.ts'
@@ -1102,7 +1102,7 @@ export class ProjectEntities {
        * @throws {QuillKitException} 候选语义输入装配失败。
        */
       (files: EntitySourceFiles): SemanticReadInput =>
-        this.candidateInput(files, generation.raw, change.affectedDirectories(), sdk),
+        this.candidateInput(files, generation, change.affectedDirectories(), sdk),
     )
   }
 
@@ -1112,14 +1112,15 @@ export class ProjectEntities {
    */
   private candidateInput(
     files: EntitySourceFiles,
-    previous: EntitySnapshot,
+    previous: EntityGeneration,
     directories: readonly string[],
     sdk: SemanticPlatformInput,
   ): SemanticReadInput {
     const logical: LogicalEntitySources = new LogicalEntitySources(files)
     const snapshot: LogicalEntitySnapshot = logical.load(
-      new EntitySources(files).refreshMany(previous, directories),
+      new EntitySources(files).refreshMany(previous.raw, directories),
     )
+    logical.retainScripts(snapshot, previous.logicalSources)
     return logical.semanticInput(snapshot, sdk)
   }
 
@@ -1423,7 +1424,7 @@ export class ProjectEntities {
    */
   private async publish(
     directoryRelativePaths: readonly string[],
-    delivered: Option.Option<DeliveredFiles> = Option.none(),
+    delivered: Option.Option<EntityChange> = Option.none(),
     reconcile: boolean = false,
   ): Promise<boolean> {
     try {
@@ -1436,7 +1437,7 @@ export class ProjectEntities {
         delivered,
       )
       const sourceChanged: boolean = sourceDirectories.size > 0
-      if (sourceChanged) this.publishTree(tree, [...sourceDirectories])
+      if (sourceChanged) this.publishTree(tree, [...sourceDirectories], delivered)
       this.failure = Option.none()
       return sourceChanged
     } catch (cause: unknown) {
@@ -1452,13 +1453,24 @@ export class ProjectEntities {
   /**
    * @throws {QuillKitException} 工作区失败。
    */
-  private publishTree(tree: ProjectFileTree, directories: readonly string[]): void {
+  private publishTree(
+    tree: ProjectFileTree,
+    directories: readonly string[],
+    delivered: Option.Option<EntityChange>,
+  ): void {
     const raw: EntitySnapshot = new EntitySources(tree).refreshMany(
       this.state.snapshot(),
       directories,
     )
     const sources: LogicalEntitySources = new LogicalEntitySources(tree)
     const logical: LogicalEntitySnapshot = sources.load(raw)
+    sources.retainScripts(
+      logical,
+      this.generation.logicalSources,
+      Option.flatMap(delivered, (change: EntityChange): Option.Option<SemanticReadInput> =>
+        change.publishedInput(logical),
+      ),
+    )
     const publishedRaw: EntitySnapshot = this.state.replace(raw)
     const published: LogicalEntitySnapshot = this.state.replaceLogical(logical)
     this.generation = new EntityGeneration(tree, publishedRaw, sources)

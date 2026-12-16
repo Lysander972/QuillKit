@@ -377,14 +377,13 @@ export class StatementMapping {
     const nodes: LocalAstNode[] = []
     for (const statement of block.statements) {
       if (statement instanceof VariableStatement) {
-        const name: string = TsViewNames.decode(statement.name)
         if (Option.isSome(statement.initializer))
           nodes.push(
             this.readStatement(
               new InstructionStatement(
                 new ExpressionInstruction(
                   new AssignmentExpression(
-                    this.variables.expression(name),
+                    new TextExpression(TextExpressionKind.Identifier, statement.name),
                     statement.initializer.value,
                   ),
                 ),

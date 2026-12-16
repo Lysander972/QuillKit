@@ -3,9 +3,14 @@ import { Failure } from '../../../../foundation/failures/Failure.ts'
 import { RuntimeObservation } from '../../../compute/performance/RuntimePerformance.ts'
 import { FileText, BomPolicy } from '../../../../foundation/text/FileText.ts'
 import { DerivedViewPaths } from '../../../../project/DerivedViewPaths.ts'
-import type { EntityReadBaseline } from '../../../../project/LogicalEntities.ts'
+import type {
+  EntityReadBaseline,
+  LogicalEntity,
+  LogicalEntitySnapshot,
+} from '../../../../project/LogicalEntities.ts'
 import { EntityBaseline } from '../../../../project/LogicalEntities.ts'
 import { posix } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 import { Graph } from '@dagrejs/graphlib'
 import { WorkspaceTasks } from '../../../compute/WorkspaceTasks.ts'
 import { normalize, virtualFs } from '@angular-devkit/core'
@@ -169,6 +174,7 @@ export class EntityChange implements DeliveredFiles {
   }
 
   private validated: Option.Option<EntityReadBaseline> = Option.none()
+  private analysis: Option.Option<SemanticReadInput> = Option.none()
 
   private constructor(
     public readonly relativePath: string,
@@ -220,7 +226,40 @@ export class EntityChange implements DeliveredFiles {
       if (entries.has(failure.sourceRelativePath)) throw failure.cause
     sources.includeBaseline(result.baseline)
     this.validated = Option.some(sources.readBaseline(result.baseline.fixedInputs))
+    this.analysis = Option.some(result)
     return result.assembly
+  }
+
+  /** 候选文件尚无磁盘修订。只在实际文件和目录与该次分析完全一致时移交结果。 */
+  public publishedInput(snapshot: LogicalEntitySnapshot): Option.Option<SemanticReadInput> {
+    return Option.filter(this.analysis, (input: SemanticReadInput): boolean => {
+      const expected: readonly LogicalEntity[] = input.assembly.entities.entities
+      return (
+        expected.length === snapshot.entities.length &&
+        expected.every((entity: LogicalEntity, index: number): boolean => {
+          const actual: LogicalEntity = Option.getOrThrow(
+            Option.fromUndefinedOr(snapshot.entities[index]),
+          )
+          return (
+            entity.id === actual.id &&
+            isDeepStrictEqual(entity.directories, actual.directories) &&
+            entity.files.length === actual.files.length &&
+            entity.files.every(
+              ({ relativePath, revision }: EntityFileDeclaration, position: number): boolean => {
+                const file: EntityFileDeclaration = Option.getOrThrow(
+                  Option.fromUndefinedOr(actual.files[position]),
+                )
+                return (
+                  file.relativePath === relativePath &&
+                  file.revision ===
+                    (revision === '' ? this.deliveredRevisions.get(relativePath) : revision)
+                )
+              },
+            )
+          )
+        })
+      )
+    })
   }
 
   private candidateEntries(): ReadonlyMap<string, Option.Option<FileMetadata>> {

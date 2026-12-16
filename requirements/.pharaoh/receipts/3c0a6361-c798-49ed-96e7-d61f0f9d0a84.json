@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "3c0a6361-c798-49ed-96e7-d61f0f9d0a84",
-    "token": "bf40c032181af0d199f162a2f825199adbd39feeb0a85d9f8280e1801d8dd1b8",
+    "token": "5ac4342466a079eebfed13f41d687f2d8472eaabb45b7d3d59c1c3edbf056204",
     "snapshot": {
-      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
-      "index": "5c57e3eaa90d37aac16d776967b72192f96804fe",
-      "tree": "5c57e3eaa90d37aac16d776967b72192f96804fe",
+      "head": "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9",
+      "index": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
+      "tree": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
       "parents": [
-        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+        "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9"
       ]
     },
-    "fingerprint": "545ce6d40eaeaa1851958922977f2859770df1a3c9d0e15c32ee17535baae9ea",
+    "fingerprint": "eabd35cf3bf43c39ce68af3436446d0d48d703a26530139f76697e86c9b6287a",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "4fd6c133830e437d40ac83880078251facd4bfe1948f556e878c2a01934fc91a",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "3c0a6361-c798-49ed-96e7-d61f0f9d0a84",
         "type": "design",
         "relation": "anchor",
-        "hash": "545ce6d40eaeaa1851958922977f2859770df1a3c9d0e15c32ee17535baae9ea"
+        "hash": "eabd35cf3bf43c39ce68af3436446d0d48d703a26530139f76697e86c9b6287a"
       },
       {
         "id": "9f87a947-33da-4847-8466-883e809cc8f8",
         "type": "decision",
         "relation": "implements",
-        "hash": "908e4086531217c07f048c9617ea1568c7bbe81749ff4a7b5e11a4cf69ba8208"
+        "hash": "6ad154e2a09b332565fa31a457d4db8eb45112ce172146fe51dce8e7b2792688"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"SymbolTable 与 CallGraph 只消费同次快照、词法树与显式签名，分别维持独立符号和实际边。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"共享源码的 AST 与零件方法身份分离；未知及歧义诊断保留声明、候选和源码位置。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"真实双零件场景证明 AST 共享而变量表不同，缺失同名自定义方法不产生错误的调用边。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3c0a6361-c798-49ed-96e7-d61f0f9d0a84\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"545ce6d40eaeaa1851958922977f2859770df1a3c9d0e15c32ee17535baae9ea\"\n}\n",
-  "recordedAt": "2026-12-11T09:57:52.446Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计和上游均以显式实体、局部树、核心类型、平台签名及回调规则为输入。共享脚本保持各自的方法键、全局排除与可见性，缺失和歧义完整交付。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"作用域来自快照中的载体、零件、全局变量和唯一机械索引，绑定分析再按组与条目建表。将作用域提取为纯投影，使文件版本变化后能关联当前声明，保持分析层无状态。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"SymbolTableBuilder.scopes 与 collect 的职责对应投影，CallGraphBuilder 仍按闭包、签名和目标解析。分析回归覆盖共享身份、缺失来源、作用域与候选，外部改写案例核对两个绑定的实际诊断。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3c0a6361-c798-49ed-96e7-d61f0f9d0a84\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"eabd35cf3bf43c39ce68af3436446d0d48d703a26530139f76697e86c9b6287a\"\n}\n",
+  "recordedAt": "2026-12-16T19:09:17.835Z"
 }

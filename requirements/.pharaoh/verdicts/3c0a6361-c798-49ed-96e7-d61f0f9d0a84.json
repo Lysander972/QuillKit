@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "SymbolTable 与 CallGraph 只消费同次快照、词法树与显式签名，分别维持独立符号和实际边。"
+      "reason": "设计和上游均以显式实体、局部树、核心类型、平台签名及回调规则为输入。共享脚本保持各自的方法键、全局排除与可见性，缺失和歧义完整交付。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "共享源码的 AST 与零件方法身份分离；未知及歧义诊断保留声明、候选和源码位置。"
+      "reason": "作用域来自快照中的载体、零件、全局变量和唯一机械索引，绑定分析再按组与条目建表。将作用域提取为纯投影，使文件版本变化后能关联当前声明，保持分析层无状态。"
     },
     "evidence": {
       "score": 5,
-      "reason": "真实双零件场景证明 AST 共享而变量表不同，缺失同名自定义方法不产生错误的调用边。"
+      "reason": "SymbolTableBuilder.scopes 与 collect 的职责对应投影，CallGraphBuilder 仍按闭包、签名和目标解析。分析回归覆盖共享身份、缺失来源、作用域与候选，外部改写案例核对两个绑定的实际诊断。"
     }
   },
   "schema": 2,
   "need": "3c0a6361-c798-49ed-96e7-d61f0f9d0a84",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "545ce6d40eaeaa1851958922977f2859770df1a3c9d0e15c32ee17535baae9ea"
+  "reviewed_fingerprint": "eabd35cf3bf43c39ce68af3436446d0d48d703a26530139f76697e86c9b6287a"
 }

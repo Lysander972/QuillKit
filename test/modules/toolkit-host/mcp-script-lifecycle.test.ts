@@ -79,7 +79,10 @@ export class McpScriptLifecycleTest {
         await workspace.write('arena.map_/mech.json', 'list:["1-10"]')
         await workspace.write(deviceRelativePath + '/device.json', 'type:10')
         await workspace.write(scriptsRelativePath + '/list.json', '["bulk"]')
-        await workspace.write(scriptsRelativePath + '/bulk.code', source)
+        await workspace.write(
+          scriptsRelativePath + '/bulk.code',
+          source.replace('value_1999', 'seedValue'),
+        )
         const host: Host = await Host.open(
           workspace.fullPath,
           ViewMode.Memory,
@@ -99,25 +102,48 @@ export class McpScriptLifecycleTest {
           await server.connect(incoming)
           await client.connect(outgoing)
           const viewPath: string = 'views/' + deviceRelativePath + '.ts'
-          await host.readView(
-            'temp/quillkit/' + viewPath,
-            new AbortController().signal,
-            Option.none(),
+          const patchTail: (
+            before: string,
+            after: string,
+          ) => Promise<RuntimePerformanceSnapshot> = async (
+            before: string,
+            after: string,
+          ): Promise<RuntimePerformanceSnapshot> => {
+            const patched: CallToolResult = CallToolResultSchema.parse(
+              await client.callTool({
+                name: 'patch_mech_view',
+                arguments: { view_path: viewPath, old_string: before, new_string: after },
+              }),
+            )
+            assert.equal(patched.isError, undefined, JSON.stringify(patched.content))
+            const writtenSource: Buffer = await readFile(
+              join(workspace.fullPath, scriptsRelativePath, 'bulk.code'),
+            )
+            assert.equal(writtenSource.toString('utf8'), source.replace('value_1999', after))
+            const records: readonly InvocationRecord[] = await firstValueFrom(
+              host.invocationChanges(),
+            )
+            const invocation: InvocationRecord = Option.getOrThrow(
+              Option.fromUndefinedOr(
+                records.findLast(
+                  (entry: InvocationRecord): boolean => entry.operation === 'patch_mech_view',
+                ),
+              ),
+            )
+            const timing: RuntimePerformanceSnapshot = Option.getOrThrow(
+              Option.getOrThrow(invocation.completion).performance,
+            )
+            McpScriptLifecycleTest.assertSingleRevision(timing)
+            assert.equal(timing.work.writtenBytes, writtenSource.byteLength)
+            return timing
+          }
+          // 首次写回建立线程方法表。热补丁使用同一工程已交付的原始 2,000 行基准。
+          const firstWrite: RuntimePerformanceSnapshot = await patchTail('seedValue', 'value_1999')
+          const timing: RuntimePerformanceSnapshot = await patchTail('value_1999', 'tailValue')
+          process.stdout.write(
+            JSON.stringify({ operation: 'patch_mech_view', firstWrite, timing }) + '\n',
           )
-          const patched: CallToolResult = CallToolResultSchema.parse(
-            await client.callTool({
-              name: 'patch_mech_view',
-              arguments: {
-                view_path: viewPath,
-                old_string: 'value_1999',
-                new_string: 'tailValue',
-              },
-            }),
-          )
-          assert.equal(patched.isError, undefined, JSON.stringify(patched.content))
-          const writtenSource: Buffer = await readFile(
-            join(workspace.fullPath, scriptsRelativePath, 'bulk.code'),
-          )
+          assert.ok(timing.durationMs < 1000, JSON.stringify({ firstWrite, timing }))
           const { text: writtenText }: Awaited<ReturnType<Host['readView']>> = await host.readView(
             'temp/quillkit/' + viewPath,
             new AbortController().signal,
@@ -141,21 +167,7 @@ export class McpScriptLifecycleTest {
           }
           visit(writtenAst)
           assert.equal(declarations.length, 1)
-          const records: readonly InvocationRecord[] = await firstValueFrom(
-            host.invocationChanges(),
-          )
-          const invocation: InvocationRecord = Option.getOrThrow(
-            Option.fromUndefinedOr(
-              records.find(
-                (entry: InvocationRecord): boolean => entry.operation === 'patch_mech_view',
-              ),
-            ),
-          )
-          const timing: RuntimePerformanceSnapshot = Option.getOrThrow(
-            Option.getOrThrow(invocation.completion).performance,
-          )
-          assert.ok(timing.durationMs < 1000, JSON.stringify(timing))
-          assert.equal(timing.work.writtenBytes, writtenSource.byteLength)
+          assert.notEqual(firstWrite, timing)
         } finally {
           await client.close()
           await server.close()
@@ -165,6 +177,22 @@ export class McpScriptLifecycleTest {
         await workspace.close()
       }
     })
+  }
+
+  private static assertSingleRevision({ work }: RuntimePerformanceSnapshot): void {
+    const {
+      scriptParseCount,
+      symbolTableCount,
+      callGraphCount,
+    }: RuntimePerformanceSnapshot['work'] = work
+    assert.deepEqual(
+      { scriptParseCount, symbolTableCount, callGraphCount },
+      {
+        scriptParseCount: 1,
+        symbolTableCount: 1,
+        callGraphCount: 1,
+      },
+    )
   }
 
   private static removeMethod(text: string, name: string): string {
@@ -381,6 +409,7 @@ export class McpScriptLifecycleTest {
             assert.equal(timings.length, names.length)
             const sourceBytes: number = Buffer.byteLength(await source(script_relative_path))
             for (const timing of timings) {
+              McpScriptLifecycleTest.assertSingleRevision(timing)
               assert.equal(timing.work.writtenBytes, sourceBytes)
             }
             const averageDurationMs: number =

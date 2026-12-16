@@ -63,12 +63,15 @@ interface SymbolAssembly {
   readonly diagnostics: SymbolDiagnostic[]
 }
 
-export interface SymbolTable {
+interface SymbolScopes {
   readonly carriers: readonly LogicalCarrier[]
   readonly mechsByGuid: ReadonlyMap<string, LogicalCarrier>
   readonly devices: readonly LogicalDevice[]
-  readonly coreDeviceTypes: AnalysisInput['coreDeviceTypes']
   readonly globalVariables: ReadonlyMap<string, readonly LogicalVariable[]>
+}
+
+export interface SymbolTable extends SymbolScopes {
+  readonly coreDeviceTypes: AnalysisInput['coreDeviceTypes']
   readonly methods: readonly SymbolMethod[]
   readonly methodsByKey: ReadonlyMap<string, SymbolMethod>
   readonly diagnostics: readonly SymbolDiagnostic[]
@@ -89,12 +92,12 @@ export class SymbolTableBuilder {
     return SymbolTableBuilder.collect(input)
   }
 
-  public static collect(input: AnalysisInput): SymbolTable {
-    const carriers: readonly LogicalCarrier[] = input.entities.entities.flatMap(
+  public static scopes(entities: LogicalEntitySnapshot): SymbolScopes {
+    const carriers: readonly LogicalCarrier[] = entities.entities.flatMap(
       (entity: LogicalEntity): LogicalCarrier[] =>
         entity instanceof LogicalCarrier ? [entity] : [],
     )
-    const devices: readonly LogicalDevice[] = input.entities.entities.flatMap(
+    const devices: readonly LogicalDevice[] = entities.entities.flatMap(
       (entity: LogicalEntity): LogicalDevice[] => (entity instanceof LogicalDevice ? [entity] : []),
     )
     const globalVariables: ReadonlyMap<string, readonly LogicalVariable[]> = new Map(
@@ -103,6 +106,24 @@ export class SymbolTableBuilder {
         Option.getOrElse(device.variables, (): readonly LogicalVariable[] => []),
       ]),
     )
+    return {
+      carriers,
+      devices,
+      globalVariables,
+      mechsByGuid: new Map(
+        carriers
+          .filter(
+            (carrier: LogicalCarrier): boolean =>
+              carrier.kind === LogicalEntityKind.Mech &&
+              Option.isSome(entities.guidIndex.unambiguous(carrier.guid)),
+          )
+          .map((carrier: LogicalCarrier): [string, LogicalCarrier] => [carrier.guid, carrier]),
+      ),
+    }
+  }
+
+  public static collect(input: AnalysisInput): SymbolTable {
+    const scopes: SymbolScopes = SymbolTableBuilder.scopes(input.entities)
     const sources: ReadonlyMap<string, LogicalInlineScript> = new Map(
       input.entities.entities.flatMap((entity: LogicalEntity): [string, LogicalInlineScript][] =>
         entity instanceof LogicalInlineScript
@@ -112,7 +133,7 @@ export class SymbolTableBuilder {
     )
     const bindings: Map<LocalAst, readonly VariableBinding[]> = new Map()
     const globalsByDevice: ReadonlyMap<string, ReadonlySet<string>> = new Map(
-      [...globalVariables].map(
+      [...scopes.globalVariables].map(
         ([key, variables]: [string, readonly LogicalVariable[]]): [string, ReadonlySet<string>] => [
           key,
           new Set(variables.map((variable: LogicalVariable): string => variable.name)),
@@ -135,19 +156,8 @@ export class SymbolTableBuilder {
       })
     }
     return {
-      carriers,
-      mechsByGuid: new Map(
-        carriers
-          .filter(
-            (carrier: LogicalCarrier): boolean =>
-              carrier.kind === LogicalEntityKind.Mech &&
-              Option.isSome(input.entities.guidIndex.unambiguous(carrier.guid)),
-          )
-          .map((carrier: LogicalCarrier): [string, LogicalCarrier] => [carrier.guid, carrier]),
-      ),
-      devices,
+      ...scopes,
       coreDeviceTypes: input.coreDeviceTypes,
-      globalVariables,
       methods,
       methodsByKey: new Map(
         methods.map((method: SymbolMethod): [string, SymbolMethod] => [method.key, method]),

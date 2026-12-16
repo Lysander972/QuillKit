@@ -28,6 +28,7 @@ import type {
   TsTextEdit,
   TsViewOutput,
 } from '../../../../../script/language/format/ts_text/TsViewText.ts'
+import type { TsLineMapping } from '../../../../../script/language/format/ts_text/TsLineMap.ts'
 import type { DeviceEntity } from '../../../../state/entities/formats/DeviceEntity.ts'
 import { TsViewEntity } from '../../../../state/entities/formats/ToolkitEntity.ts'
 
@@ -181,7 +182,13 @@ export class TsViewConversionAdapter implements TsViewConversionPort {
       (): TsRevisionMessage => {
         const { methods, ...basis }: ConversionBasisData = baseline.conversionBasis
         const input: TsRevisionInput = {
-          original: { text: view.text, lineMap: view.lineMap },
+          original: {
+            text: view.text,
+            lineMap: view.lineMap.flatMap(
+              ({ view, statement }: TsLineMapping): TsRevisionInput['original']['lineMap'] =>
+                Option.isSome(statement) ? [{ view: { start: view.start }, statement }] : [],
+            ),
+          },
           updated: updatedText,
           edits,
           basis,

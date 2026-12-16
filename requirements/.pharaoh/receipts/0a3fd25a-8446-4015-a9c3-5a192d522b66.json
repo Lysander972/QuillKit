@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "0a3fd25a-8446-4015-a9c3-5a192d522b66",
-    "token": "353528ae783edb82ede5d2909a943e89520e0c2dce0b2235c67fbb3e602d99f1",
+    "token": "016366d1119d1a0bf7f383b3b45b9ca444b3fdbc0980127154de49fa1154f72e",
     "snapshot": {
-      "head": "115742b5b41a9dcf3da3847cd9059e221a817340",
-      "index": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
-      "tree": "aec8c9df7275e95f9cee70c4a405cf88a3aab3fe",
+      "head": "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9",
+      "index": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
+      "tree": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
       "parents": [
-        "115742b5b41a9dcf3da3847cd9059e221a817340"
+        "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9"
       ]
     },
-    "fingerprint": "e68fcee60e70e9454f88c9e868c4438cdb9893a4ecd3e10757917db418f734e7",
+    "fingerprint": "2f18b769c7b53f66b3656c47690ee638b042ee06973bbef39da4c3c80faacae3",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "55ffba5e2b23a881fd3eba0bd93ad8563b82f8ed2559ad3aa17dd91b6b13d1ed",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "0a3fd25a-8446-4015-a9c3-5a192d522b66",
         "type": "verification",
         "relation": "anchor",
-        "hash": "e68fcee60e70e9454f88c9e868c4438cdb9893a4ecd3e10757917db418f734e7"
+        "hash": "2f18b769c7b53f66b3656c47690ee638b042ee06973bbef39da4c3c80faacae3"
       },
       {
         "id": "1b1754d8-2931-4ee1-9427-ed2e1ac112b0",
         "type": "implementation",
         "relation": "implements",
-        "hash": "bdf2f9db23a0e0e7da0c5d341e375fa4d2fbaf0baf491dde282ce965c09e5a13"
+        "hash": "ff8c32066c9ef3d46f590dab8b456919963be8fa15ead523e6dc57831a36929e"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验收覆盖全局队列、最新匹配、写入量、缓存版本和中断重读，性能统计口径与本次设计一致。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"普通脚本六次热调用算术平均与大型单文件一次完整调用分别对应实际负载，文件断言保持独立。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"测试六次均写入 78 字节并保留阶段统计，既有采样 129/131/145/156/141/151 的平均为 142.17 ms，可直接复算。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0a3fd25a-8446-4015-a9c3-5a192d522b66\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e68fcee60e70e9454f88c9e868c4438cdb9893a4ecd3e10757917db418f734e7\"\n}\n",
-  "recordedAt": "2026-12-10T11:14:10.414Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证保留单文件一秒和六次普通补丁均值二百毫秒的整次调用口径，按请求补充解析与分析次数，覆盖共享、重读、队列及局部写入边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"四脚本只改一份能区分反复解析未改来源与候选二次建图。外部覆盖发生在写回与重读之间，可用两个绑定的新调用区分错误复用与正确重算。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"修复前大型用例三项均为两次，普通用例解析八次、两次收集和建图。修复后各请求三项均为一次，并检查完整源字节和新视图声明。七组回归九十九项通过，含真实覆盖及重新读取。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0a3fd25a-8446-4015-a9c3-5a192d522b66\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2f18b769c7b53f66b3656c47690ee638b042ee06973bbef39da4c3c80faacae3\"\n}\n",
+  "recordedAt": "2026-12-16T18:50:52.361Z"
 }

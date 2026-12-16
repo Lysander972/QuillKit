@@ -67,9 +67,11 @@ import type { ProjectFileTree } from '../../files/ProjectFileTree.ts'
 import type { FileReference } from '../../../../project/FileEntities.ts'
 import { EntityAssembly, EntityDeclarations } from './EntityAssembly.ts'
 import { ScriptEntity } from '../formats/ScriptEntity.ts'
+import { RuntimeObservation } from '../../../compute/performance/RuntimePerformance.ts'
 
 /** @anchor semantic-assembly-contract */
 export interface SemanticReadInput {
+  readonly scripts: ReadonlyMap<string, ScriptSourceRead>
   readonly assembly: SemanticAssemblyInput
   readonly baseline: EntityReadBaseline
   readonly scriptFailures: readonly ScriptParseFailure[]
@@ -91,7 +93,58 @@ interface SemanticSources {
 
 /** @anchor entity-source-assembly */
 export class LogicalEntitySources {
+  /**
+   * @cache-lifecycle workspace-file-generation
+   * @cache-owner LogicalEntitySources.readScript
+   * @cache-eviction 每代仅保留当前路径的解析结果，不持有上代文件树或脚本实体。
+   */
+  private readonly scriptsByPath: Map<string, ScriptSourceRead> = new Map()
+
+  private prepared: Option.Option<SemanticReadInput> = Option.none()
+
   public constructor(private readonly files: EntitySourceFiles) {}
+
+  /**
+   * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本文件版本或父实体读取失败。
+   */
+  public retainScripts(
+    snapshot: LogicalEntitySnapshot,
+    previous: LogicalEntitySources,
+    prepared: Option.Option<SemanticReadInput> = Option.none(),
+  ): void {
+    this.prepared = prepared
+    const parsed: ReadonlyMap<string, ScriptSourceRead> = Option.match(prepared, {
+      onNone: (): ReadonlyMap<string, ScriptSourceRead> => previous.scriptsByPath,
+      onSome: (input: SemanticReadInput): ReadonlyMap<string, ScriptSourceRead> => input.scripts,
+    })
+    for (const entity of snapshot.entities) {
+      if (!(
+        entity instanceof LogicalInlineScript ||
+        entity.kind === LogicalEntityKind.CodeRepositoryScript
+      ))
+        continue
+      const relativePath: string = entity.primaryRelativePath
+      const source: Option.Option<ScriptSourceRead> = Option.fromUndefinedOr(
+        parsed.get(relativePath),
+      )
+      if (Option.isNone(source)) continue
+      if (
+        Option.isNone(prepared) &&
+        !source.value.entity.files.some(
+          (file: EntityFileDeclaration): boolean =>
+            file.relativePath === relativePath &&
+            file.revision === this.files.metadata(relativePath).revision,
+        )
+      )
+        continue
+      this.scriptsByPath.set(relativePath, {
+        published: Option.none(),
+        entity,
+        files: LogicalEntitySources.scriptFiles(snapshot, entity),
+        script: source.value.script,
+      })
+    }
+  }
 
   /**
    * @anchor semantic-assembly-contract
@@ -101,6 +154,32 @@ export class LogicalEntitySources {
     snapshot: LogicalEntitySnapshot,
     sdk: SemanticPlatformInput,
   ): SemanticReadInput {
+    if (Option.isSome(this.prepared)) {
+      const { assembly, baseline, scriptFailures }: SemanticReadInput = this.prepared.value
+      this.prepared = Option.none()
+      const { analysis, platform }: SemanticAssemblyInput = assembly
+      return {
+        scripts: this.scriptsByPath,
+        baseline: {
+          ...baseline,
+          files: baseline.files.map(
+            ({ relativePath }: EntityFileDeclaration): EntityFileDeclaration => ({
+              relativePath,
+              revision: this.files.metadata(relativePath).revision,
+            }),
+          ),
+        },
+        scriptFailures,
+        assembly: {
+          entities: snapshot,
+          platform,
+          analysis: {
+            ...analysis,
+            table: { ...analysis.table, ...SymbolTableBuilder.scopes(snapshot) },
+          },
+        },
+      }
+    }
     const { files, directories, deviceTypes, sources }: SemanticSources =
       LogicalEntitySources.semanticSources(snapshot, sdk)
     const reads: readonly ScriptSourceRead[] = sources.map(
@@ -122,19 +201,30 @@ export class LogicalEntitySources {
           cause: source.script.failure,
         })
     }
+    const baseline: EntityReadBaseline = {
+      files: EntityBaseline.merge(
+        files,
+        (file: EntityFileDeclaration): string => file.relativePath,
+      ),
+      directories,
+      fixedInputs: [{ name: 'sdk', revision: sdk.revision }],
+    }
     const { platform, callbackRules }: ReturnType<typeof SdkWorkspace.select> = SdkWorkspace.select(
       sdk,
       deviceTypes,
     )
+    RuntimeObservation.count('symbolTableCount', 1)
+    const table: ReturnType<typeof SymbolTableBuilder.collect> = SymbolTableBuilder.collect({
+      entities: snapshot,
+      asts,
+      coreDeviceTypes: sdk.coreDeviceTypes,
+    })
+    RuntimeObservation.count('callGraphCount', 1)
     return {
       assembly: {
         entities: snapshot,
         analysis: CallGraphBuilder.build({
-          table: SymbolTableBuilder.collect({
-            entities: snapshot,
-            asts,
-            coreDeviceTypes: sdk.coreDeviceTypes,
-          }),
+          table,
           platformMethods: platform.methods.map(
             (method: SemanticPlatformInput['platform']['methods'][number]): PlatformCall => ({
               kind: method.kind,
@@ -146,14 +236,8 @@ export class LogicalEntitySources {
         }),
         platform,
       },
-      baseline: {
-        files: EntityBaseline.merge(
-          files,
-          (file: EntityFileDeclaration): string => file.relativePath,
-        ),
-        directories,
-        fixedInputs: [{ name: 'sdk', revision: sdk.revision }],
-      },
+      scripts: this.scriptsByPath,
+      baseline,
       scriptFailures,
     }
   }
@@ -205,19 +289,13 @@ export class LogicalEntitySources {
     )
   }
   /**
-   * @cache-lifecycle workspace-file-generation
-   * @cache-owner LogicalEntitySources.readScript
-   * @cache-eviction 同代脚本解析只保留一份，声明随所属文件树释放。
-   */
-  private readonly scriptsByEntity: WeakMap<LogicalEntity, ScriptSourceRead> = new WeakMap()
-
-  /**
    * @anchor entity-source-assembly
    * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 脚本文件声明或正文读取失败。
    */
   private readScript(snapshot: LogicalEntitySnapshot, entity: LogicalEntity): ScriptSourceRead {
+    const relativePath: string = entity.primaryRelativePath
     const parsed: Option.Option<ScriptSourceRead> = Option.fromUndefinedOr(
-      this.scriptsByEntity.get(entity),
+      this.scriptsByPath.get(relativePath),
     )
     if (Option.isSome(parsed)) return parsed.value
     const source: ScriptSourceRead = {
@@ -229,11 +307,15 @@ export class LogicalEntitySources {
           /**
            * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
            */
-          (): LocalAst => BescriptConverter.parse(this.files.text(entity.primaryRelativePath)),
+          (): LocalAst => {
+            const text: string = this.files.text(relativePath)
+            RuntimeObservation.count('scriptParseCount', 1)
+            return BescriptConverter.parse(text)
+          },
         catch: WorkspaceFailure.from,
       }),
     }
-    this.scriptsByEntity.set(entity, source)
+    this.scriptsByPath.set(relativePath, source)
     return source
   }
 

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "f2e919e4-7a1b-4bb3-9e1b-f89208552462",
-    "token": "ae06c95886257d50219c2b1a30fc46d6f8be7163f100fd3847481869d761b597",
+    "token": "b9eb4e1d4f24d5bc31b4b682bfa69765687d6e143ad70abd88e0c4c1987787ff",
     "snapshot": {
-      "head": "ed54ec37589b5c28b2930be74dc3b94d0bd45a82",
-      "index": "1245cdea08da8414700fd2f58dd5edacba74e315",
-      "tree": "1245cdea08da8414700fd2f58dd5edacba74e315",
+      "head": "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9",
+      "index": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
+      "tree": "8d108140854e4a3eece6fdc21df1f4c3d4613e1d",
       "parents": [
-        "ed54ec37589b5c28b2930be74dc3b94d0bd45a82"
+        "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9"
       ]
     },
-    "fingerprint": "073a08a2347955e5533275895b94585787ecfc5c8e75b663fa8873afe82fc2ef",
+    "fingerprint": "c0487327e117d6c90ab70b2d24b89733ec00b0c395f45bb74bbacecc75027593",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "4f5881ecf9e0f37f239e940e3f054dbbd2de119d5411c9e44032e15732705c0a",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "f2e919e4-7a1b-4bb3-9e1b-f89208552462",
         "type": "design",
         "relation": "anchor",
-        "hash": "073a08a2347955e5533275895b94585787ecfc5c8e75b663fa8873afe82fc2ef"
+        "hash": "c0487327e117d6c90ab70b2d24b89733ec00b0c395f45bb74bbacecc75027593"
       },
       {
         "id": "47783dd7-909d-4ae8-b59b-9e4adf44a6ce",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"整批语句来源、顺序编辑与 AST 再绑定符合直接上游原文本模块边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"编辑区间按原始顺序分段；设计描述了语句前、内、后的影响及跨边界解绑。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"第三层的 TsStatementRanges.move 和 TsViewText.placements 锚点已迁移；真实场景覆盖平移、部分覆盖、解绑和坐标回退。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f2e919e4-7a1b-4bb3-9e1b-f89208552462\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"073a08a2347955e5533275895b94585787ecfc5c8e75b663fa8873afe82fc2ef\"\n}\n",
-  "recordedAt": "2026-12-11T09:32:04.049Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计沿用顺序编辑、半开范围及交叉解绑规则，由原文本层批量移动语句来源，并按完整范围和方法身份重新关联。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"移动需要起点和原语句终点，归属需要方法名及来源。写回传入的 RevisionMapping 保留这几项，空白和无语句区间不参与计算，打印仍交付完整映射。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"TsStatementRanges 的分段移动及 placements 与设计投影对应。修订测试涵盖多步插入、重排、UTF-16 字符和控制块两端，真实 MCP 尾部替换同时验证写回字节与新声明。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f2e919e4-7a1b-4bb3-9e1b-f89208552462\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c0487327e117d6c90ab70b2d24b89733ec00b0c395f45bb74bbacecc75027593\"\n}\n",
+  "recordedAt": "2026-12-16T19:09:17.853Z"
 }

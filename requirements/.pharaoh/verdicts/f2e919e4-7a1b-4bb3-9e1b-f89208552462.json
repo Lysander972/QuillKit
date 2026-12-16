@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "整批语句来源、顺序编辑与 AST 再绑定符合直接上游原文本模块边界。"
+      "reason": "设计沿用顺序编辑、半开范围及交叉解绑规则，由原文本层批量移动语句来源，并按完整范围和方法身份重新关联。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "编辑区间按原始顺序分段；设计描述了语句前、内、后的影响及跨边界解绑。"
+      "reason": "移动需要起点和原语句终点，归属需要方法名及来源。写回传入的 RevisionMapping 保留这几项，空白和无语句区间不参与计算，打印仍交付完整映射。"
     },
     "evidence": {
       "score": 5,
-      "reason": "第三层的 TsStatementRanges.move 和 TsViewText.placements 锚点已迁移；真实场景覆盖平移、部分覆盖、解绑和坐标回退。"
+      "reason": "TsStatementRanges 的分段移动及 placements 与设计投影对应。修订测试涵盖多步插入、重排、UTF-16 字符和控制块两端，真实 MCP 尾部替换同时验证写回字节与新声明。"
     }
   },
   "schema": 2,
   "need": "f2e919e4-7a1b-4bb3-9e1b-f89208552462",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "073a08a2347955e5533275895b94585787ecfc5c8e75b663fa8873afe82fc2ef"
+  "reviewed_fingerprint": "c0487327e117d6c90ab70b2d24b89733ec00b0c395f45bb74bbacecc75027593"
 }

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "db44b4b5-97b6-46c7-a357-ae07ff8cb505",
-    "token": "34d1d08e420eacad1936b6c62fcbc613a4cd3fab45665fe4f46ac5d0784dae18",
+    "token": "2ea3d1fbc3a91cd7d0e7615aef45dd35096241f5a5f4a626b34813499479ff5e",
     "snapshot": {
-      "head": "e71022761d311471223315b5a0ee9f222229365e",
-      "index": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
-      "tree": "4db3eeb80fe5d6dc75857e16126f962232e34b51",
+      "head": "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9",
+      "index": "0c859bbf6f0cb030704bc5c3c65e170ba00e5b5b",
+      "tree": "0c859bbf6f0cb030704bc5c3c65e170ba00e5b5b",
       "parents": [
-        "e71022761d311471223315b5a0ee9f222229365e"
+        "bc15fbf05e3be8092d6ac3ecb74e23cf71df48c9"
       ]
     },
-    "fingerprint": "8add5bd53a2ab5ec1b530ceb8e613e591924071d2eb71e1a713880770a1e6fb3",
+    "fingerprint": "893979fd54d91391ea3e31ae71790d9c34d722d30634968d339e14f682aee5fa",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "3aeb671f75d288c2f58683901f7069cb13cc814eb34f6cb4158bc8f2bf7c9954",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "db44b4b5-97b6-46c7-a357-ae07ff8cb505",
         "type": "design",
         "relation": "anchor",
-        "hash": "8add5bd53a2ab5ec1b530ceb8e613e591924071d2eb71e1a713880770a1e6fb3"
+        "hash": "893979fd54d91391ea3e31ae71790d9c34d722d30634968d339e14f682aee5fa"
       },
       {
         "id": "c906c4dd-67f0-4e0a-a377-5c0125d51d35",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原生文本、局部节点、绑定与官方 TS 语法分层对应三层纯转换决策，工作区负责传入基准和交付结果。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"通过显式执行身份和压缩表确定调用语义，原语句仅提供拼写与位置信息，打印与定位使用同一 DTO，避免二次语义推导。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"TsViewConversionAdapter 实现 TsViewConversionPort，图中归展示层。BescriptConverter、DeviceTsConverter、TsSyntax 和 TsLineMap 分别承接原文、映射、打印和定位，语料与双轮往返场景覆盖保真。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"db44b4b5-97b6-46c7-a357-ae07ff8cb505\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8add5bd53a2ab5ec1b530ceb8e613e591924071d2eb71e1a713880770a1e6fb3\"\n}\n",
-  "recordedAt": "2026-12-13T18:42:44.974Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留式脚本、显式绑定与官方 TS 语法分层对应上游。原视图继续携带全部位置，修订只传参与语句移动的来源、起点和末端，方法身份和当前上下文保持独立。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同一块可由官方 scanner 在各间隙重设范围，避免逐条重新构造。变量声明已有 TS 标识符，直接交给映射恢复变量，避免中间解码后再编码。两项都不引入中间树缓存或第二套语法。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"文本层和工作线程投影保留语法提升、修订绑定及官方整树打印。实际解析两份不同注释的代码验证块内同一扫描器和跨解析隔离。文本、两组转换与 Host 共四十二项通过，涵盖重排、控制块和尾部写回。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"db44b4b5-97b6-46c7-a357-ae07ff8cb505\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"893979fd54d91391ea3e31ae71790d9c34d722d30634968d339e14f682aee5fa\"\n}\n",
+  "recordedAt": "2026-12-16T19:09:57.737Z"
 }
