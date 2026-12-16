@@ -360,37 +360,23 @@ if (G.long.gt(moves, optimalMoves)) {
               <p>以下是旧版工具的累计调用数据，成功率按成功次数除以总调用次数计算。</p>
               <dl className="history-metrics">
                 <div>
-                  <dt>修改 BeScript 视图</dt>
+                  <dt>edit</dt>
                   <dd>
                     <strong>4,157 / 4,801</strong>
                     <span>86.6%</span>
                   </dd>
                 </div>
                 <div>
-                  <dt>批量修改视图</dt>
+                  <dt>multiedit</dt>
                   <dd>
                     <strong>3,021 / 3,577</strong>
                     <span>84.5%</span>
                   </dd>
                 </div>
-                <div>
-                  <dt>读取 Lint 诊断</dt>
-                  <dd>
-                    <strong>969 / 977</strong>
-                    <span>99.2%</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>重命名文件</dt>
-                  <dd>
-                    <strong>96 / 101</strong>
-                    <span>95.0%</span>
-                  </dd>
-                </div>
               </dl>
               <p>
                 新版提升了对通用 AI 的友好度，并移除了部分会导致失败的 Lint 差分处理。基于这些改进，
-                预期成功率不会低于旧版；新版仍缺少足够调用量验证这一预期。
+                预期成功率不会低于旧版；但是新版数据不足暂时以旧版数据代替。
               </p>
             </div>
           </section>
