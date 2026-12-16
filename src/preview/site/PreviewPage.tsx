@@ -23,6 +23,7 @@ export class PreviewPage extends Component {
             <a href="#mcp">MCP 编辑</a>
             <a href="#visual">视觉反馈</a>
             <a href="#quality">验证</a>
+            <a href="#evidence">使用记录</a>
             <a href="#docs">文档</a>
           </nav>
         </header>
@@ -51,23 +52,36 @@ export class PreviewPage extends Component {
         </MotionTrack>
         <article>
           <section id="language" className="chapter">
-            <h2>写得出算法，却写不对一行乘法</h2>
+            <h2>写得出算法，却写不对一段关卡逻辑</h2>
             <div>
               <p>
                 到 2025 年底，我用大模型写日常代码时，已经很少遇到纯粹的语法错误。换到 UGC
-                游戏平台，连「取宽度的一半」都可能卡住。
+                游戏平台，模型还要同时处理平台语法、状态读取和多层条件判断。
               </p>
               <figure className="sample">
-                <figcaption>《水果切切切》地图空气墙的尺寸计算</figcaption>
+                <figcaption>《兔兔回家》的关卡星级计算</figcaption>
                 <pre>
-                  <code>
-                    Float temp=fun float.multiply(var width:Float <mark>0.5</mark>)
-                  </code>
+                  <code>{`Long twoStarLimit=fun long.add(var optimalMoves:Long 6)
+if{fun long.gt(var moves:var optimalMoves)
+  if{fun long.lt(var moves:var twoStarLimit)
+    Long stars=fun create.long(Long 2)
+  }
+}
+if{fun long.lt(var life:Long 3)
+  Long stars=fun create.long(Long 2)
+}
+if{fun long.lte(var moves:var optimalMoves)
+  if{fun long.equal(var life:var initialLife)
+    Long stars=fun create.long(Long 3)
+  }
+}`}</code>
                 </pre>
               </figure>
               <p>
-                这行代码来自 CreatAI 的自研脚本语言 BeScript。变量前要写 <code>var</code>
-                ，常量带着类型，实参之间用冒号分隔。少一个标记，平台就可能读不懂。
+                这段代码来自 CreatAI 的自研脚本语言 BeScript。变量声明要带类型，函数调用写成
+                <code>fun 类型.方法</code>，实参之间用冒号分隔，分支则用{' '}
+                <code>if&#123;...&#125;</code>
+                表达。多条规则交叠时，改动需要保住原有条件和执行顺序。
               </p>
               <p>
                 不少 UGC
@@ -101,25 +115,35 @@ export class PreviewPage extends Component {
               </p>
             </div>
             <figure className="roundtrip">
-              <figcaption>把宽度的一半改成四分之一</figcaption>
+              <figcaption>把关卡星级规则投影到 TypeScript，再写回 BeScript</figcaption>
               <ol>
                 <li>
-                  读取原生表达式
-                  <code>
-                    fun float.multiply(var width:Float <mark>0.5</mark>)
-                  </code>
+                  读取原生脚本中的步数阈值和嵌套分支
+                  <pre>
+                    <code>{`Long twoStarLimit=fun long.add(var optimalMoves:Long 6)
+if{fun long.gt(var moves:var optimalMoves)
+  if{fun long.lt(var moves:var twoStarLimit)
+    Long stars=fun create.long(Long 2)
+  }
+}`}</code>
+                  </pre>
                 </li>
                 <li>
-                  在 TypeScript 视图里改常量
-                  <code>
-                    G.float.multiply(width, new BeFloat.Const(<mark>0.25</mark>))
-                  </code>
+                  在 TypeScript 视图里把二星步数余量从 6 调到 8
+                  <pre>
+                    <code>{`const twoStarLimit = G.long.add(optimalMoves, new BeLong.Const(8n))
+if (G.long.gt(moves, optimalMoves)) {
+  if (G.long.lt(moves, twoStarLimit)) {
+    stars = new BeLong.Const(2n)
+  }
+}`}</code>
+                  </pre>
                 </li>
                 <li>
-                  校验通过后写回 BeScript
-                  <code>
-                    fun float.multiply(var width:Float <mark>0.25</mark>)
-                  </code>
+                  校验通过后将修改写回原生常量
+                  <pre>
+                    <code>{`Long twoStarLimit=fun long.add(var optimalMoves:Long 8)`}</code>
+                  </pre>
                 </li>
               </ol>
               <details>
@@ -287,33 +311,39 @@ export class PreviewPage extends Component {
               </p>
               <h3>编译通过了，结果算对了吗？</h3>
               <p>
-                回到开头那行乘法。把常量写成 0.5 或
-                0.25，类型都正确。要判断修改是否完成，得把需求写成能运行的断言。
+                回到关卡星级计算。阈值改成 8 后，多出最优步数 7 步仍可获得两星，恰好多 8
+                步则不满足严格小于条件。生命数少于 3
+                时，规则会把星级设为两星。编译能检查表达式，运行断言再核对这些边界。
               </p>
               <table>
-                <caption>取宽度的四分之一 · 断言示例</caption>
+                <caption>星级规则 · 运行断言示例</caption>
                 <thead>
                   <tr>
-                    <th scope="col">输入宽度</th>
-                    <th scope="col">原来 × 0.5</th>
-                    <th scope="col">期望 × 0.25</th>
+                    <th scope="col">步数</th>
+                    <th scope="col">剩余生命</th>
+                    <th scope="col">期望星级</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>100</td>
-                    <td>50</td>
-                    <td>25</td>
-                  </tr>
-                  <tr>
+                    <td>最优步数</td>
+                    <td>与初始生命相同</td>
                     <td>3</td>
-                    <td>1.5</td>
-                    <td>0.75</td>
                   </tr>
                   <tr>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0</td>
+                    <td>最优步数 + 7</td>
+                    <td>不少于 3</td>
+                    <td>2</td>
+                  </tr>
+                  <tr>
+                    <td>最优步数 + 8</td>
+                    <td>不少于 3</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>最优步数 + 8</td>
+                    <td>少于 3</td>
+                    <td>2</td>
                   </tr>
                 </tbody>
               </table>
@@ -321,6 +351,46 @@ export class PreviewPage extends Component {
                 这个 UGC 平台缺少原生自动化测试入口。为了核对几个数字就加载整个 Unity
                 引擎和场景，代价太高。于是我为数百个 SDK 方法实现了模拟，让 Agent
                 可以运行单帧同步脚本，核对返回值和状态变化。涉及真实物理碰撞和场景时序的行为，留在游戏里验证。
+              </p>
+            </div>
+          </section>
+          <section id="evidence" className="chapter">
+            <h2>真实调用记录</h2>
+            <div>
+              <p>以下是旧版工具的累计调用数据，成功率按成功次数除以总调用次数计算。</p>
+              <dl className="history-metrics">
+                <div>
+                  <dt>修改 BeScript 视图</dt>
+                  <dd>
+                    <strong>4,157 / 4,801</strong>
+                    <span>86.6%</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>批量修改视图</dt>
+                  <dd>
+                    <strong>3,021 / 3,577</strong>
+                    <span>84.5%</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>读取 Lint 诊断</dt>
+                  <dd>
+                    <strong>969 / 977</strong>
+                    <span>99.2%</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>重命名文件</dt>
+                  <dd>
+                    <strong>96 / 101</strong>
+                    <span>95.0%</span>
+                  </dd>
+                </div>
+              </dl>
+              <p>
+                新版提升了对通用 AI 的友好度，并移除了部分会导致失败的 Lint 差分处理。基于这些改进，
+                预期成功率不会低于旧版；新版仍缺少足够调用量验证这一预期。
               </p>
             </div>
           </section>

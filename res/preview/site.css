@@ -2,11 +2,12 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #102342;
-  --ocean: #006c70;
-  --mint: #93f4de;
-  --sky: #e8f5f7;
-  --paper: #fbfcfe;
+  --ink: #183a43;
+  --ocean: #277b74;
+  --sky: #e9f2ef;
+  --paper: #f5f8f6;
+  --muted: #526d70;
+  --line: #d4e2dd;
 }
 body {
   margin: 0;
@@ -88,8 +89,8 @@ header a:hover {
 }
 .workbench,
 .closing {
-  background: #102343;
-  color: white;
+  background: #edf4f1;
+  color: var(--ink);
 }
 h1,
 h2,
@@ -126,27 +127,27 @@ p + p,
   margin-top: 1.1em;
 }
 .intro p {
-  color: #d8e4f0;
+  color: var(--muted);
   max-width: 26em;
   margin: 1.4em 0 1.8em;
   font-size: clamp(17px, 1.5vw, 20px);
 }
 .intro a {
   display: inline-block;
-  color: var(--mint);
+  color: var(--ocean);
   font-weight: 600;
   font-size: 16px;
 }
 .intro .primary {
-  color: var(--ink);
-  background: var(--mint);
+  color: white;
+  background: var(--ocean);
   padding: 11px 22px;
   border-radius: 7px;
   margin: 0 24px 12px 0;
   text-decoration: none;
 }
 .primary:hover {
-  background: white;
+  background: #1c625d;
 }
 .viewer {
   min-width: 0;
@@ -181,7 +182,7 @@ summary {
   font: inherit;
 }
 button {
-  color: #c1d7ec;
+  color: var(--muted);
   border: none;
   border-bottom: 2px solid transparent;
   padding: 8px 0;
@@ -189,11 +190,11 @@ button {
   font-size: 15px;
 }
 button:hover {
-  color: white;
+  color: var(--ink);
 }
 button[aria-pressed='true'] {
-  border-color: var(--mint);
-  color: var(--mint);
+  border-color: var(--ocean);
+  color: var(--ocean);
   font-weight: bold;
 }
 .patch-fields {
@@ -207,7 +208,7 @@ button[aria-pressed='true'] {
   margin: 20px 0 0;
 }
 .patch-fields dt {
-  color: #b6cfe4;
+  color: #567174;
 }
 .patch-fields dd {
   margin: 0;
@@ -226,8 +227,8 @@ button[aria-pressed='true'] {
 }
 .sample,
 .roundtrip {
-  background: var(--ink);
-  color: #f3f8ff;
+  background: #e8f0ed;
+  color: var(--ink);
   border-radius: 12px;
   overflow-wrap: anywhere;
   padding: clamp(18px, 2.4vw, 32px);
@@ -238,7 +239,7 @@ button[aria-pressed='true'] {
 .sample figcaption,
 .roundtrip li {
   font-size: 15px;
-  color: #bfd3e7;
+  color: var(--muted);
 }
 code {
   font:
@@ -253,7 +254,7 @@ pre {
 }
 mark {
   background: transparent;
-  color: var(--mint);
+  color: var(--ocean);
   font-weight: bold;
 }
 aside {
@@ -268,7 +269,7 @@ aside a,
   font-weight: bold;
 }
 .translation {
-  background: var(--sky);
+  background: var(--paper);
 }
 .roundtrip figcaption {
   font-size: 1.2em;
@@ -281,22 +282,23 @@ aside a,
   margin-block: 1.5em;
 }
 .roundtrip li::marker {
-  color: var(--mint);
+  color: var(--ocean);
 }
 .roundtrip code {
   display: block;
-  color: white;
+  color: var(--ink);
   font-size: 16px;
   margin-top: 6px;
+  white-space: pre-wrap;
 }
 details {
-  border-top: 1px solid #48617d;
+  border-top: 1px solid var(--line);
   padding-top: 16px;
   font-size: 15px;
 }
 summary,
 details a {
-  color: var(--mint);
+  color: var(--ocean);
 }
 details p {
   margin-top: 10px;
@@ -352,21 +354,21 @@ td:last-child {
   gap: 12%;
 }
 .closing p {
-  color: #d8e4f0;
+  color: var(--muted);
 }
 .closing nav {
   display: grid;
   gap: 0;
 }
 .closing a {
-  color: var(--mint);
-  border-bottom: 1px solid #45617b;
+  color: var(--ocean);
+  border-bottom: 1px solid var(--line);
   padding: 12px 0;
   font-size: 17px;
   text-decoration: none;
 }
 .closing a:hover {
-  color: white;
+  color: var(--ink);
   text-decoration: underline;
 }
 footer {
@@ -475,5 +477,47 @@ footer {
   th,
   td {
     padding: 8px 5px;
+  }
+}
+
+.history-metrics {
+  margin: 1.6em 0;
+  border-top: 1px solid var(--line);
+}
+.history-metrics > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.history-metrics dt {
+  color: var(--muted);
+}
+.history-metrics dd {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.history-metrics dd strong {
+  font-weight: 600;
+}
+.history-metrics dd span {
+  min-width: 4.5em;
+  color: var(--ocean);
+  font-weight: 700;
+  text-align: right;
+}
+@media (max-width: 560px) {
+  .history-metrics > div {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .history-metrics dd {
+    display: grid;
+    gap: 0;
+    text-align: right;
   }
 }
