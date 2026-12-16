@@ -22,7 +22,7 @@ description: 阅读需求关系两侧全文，按仓内评分标准登记绑定�
 执行 `pnpm requirements:verify`。正式低分按条目和评分轴比较 Git 基线，存量分数可维持或改善，新增低分轴和存量低分轴降分阻断。`review status --pending` 显示评分轴、理由和纠偏动作。基线已经指出的偏差以有效合格复审清偿。缺失、过期和缺少领取证明按需求指南的逐项棘轮处理。使用 `pnpm requirements debt status` 定位存量、阻断原因与已清偿条目，`pnpm requirements verify --strict` 查看全量缺口。
 阈值由 `requirements/ubproject.toml` 定义，未满分建议保存在正式意见中，后续专项检视读取这些建议。
 
-仅设计层按实际职责选择代码与架构锚定。实现收集类、方法声明壳及 docs，架构收集直接元素正文及不继续下钻的子级摘要；使用成熟结构化解析器定位对象，再按文件合并必要行区间。不支持的格式仅提及，不整体导入。程序生成的审计产物不增加独立语义审计义务；修改受审正文后重新领取。未绑定清单只辅助查漏，不增加全量绑定或检视义务，已声明目标严格校验，未迁移规范单独报告。自身投影变化使所属设计证明过期，直接上游投影变化不影响下游证明。正式意见及 receipt 随源码暂存，`pnpm check:commit` 检查 index，`pnpm requirements:verify:head` 检查 HEAD；两者独立读取各自 blob。
+仅设计层按实际职责选择代码与架构锚定。实现收集类、方法声明壳及 docs，架构收集直接元素正文及不继续下钻的子级摘要；使用成熟结构化解析器定位对象，再按文件合并必要行区间。不支持的格式仅提及，不整体导入。程序生成的审计产物不增加独立语义审计义务；修改受审正文后重新领取。未绑定清单只辅助查漏，不增加全量绑定或检视义务，已声明目标严格校验，未迁移规范单独报告。自身投影变化使所属设计证明过期，直接上游投影变化不影响下游证明。正式意见及 receipt 随源码暂存，由 `git commit` 自动触发的钩子检查 index，`pnpm requirements:verify:head` 检查 HEAD；两者独立读取各自 blob。
 
 工作树 `review` 与默认 `pnpm requirements:verify` 会清除已消失条目的证明；`verify HEAD`、`verify index` 与 `debt status` 只读。
 `pnpm requirements review reconcile` 只从当前 HEAD 与合并直接父继承正文、覆盖和标准完全匹配的证明；意见冲突保持待审。pre-rebase 记录所属输入，post-rewrite 校验 Git 重写映射后额外使用该输入；不扫描任意祖先，不自动提交或合并。

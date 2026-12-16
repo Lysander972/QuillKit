@@ -117,7 +117,8 @@
 - Windows 后台进程必须直接执行原生程序或由 Node 执行工具的 JS 入口。`cmd.exe`、批处理包装器与 `shell` 启动均由正式门禁拒绝，隐藏窗口也不得放行。mise 的 `run` 每项只执行一个原生命令，多步任务使用 `run` 数组，保证原生直接执行优化适用。根脚本中的 pnpm 转发统一经过 `node tools/workspace.mjs exec -- pnpm`；进程约束随 mise 的 `NODE_OPTIONS` 自动装载，运行时在启动前拒绝命令解释器，依赖安装按锁文件自动应用受管修复。验收必须同时运行真实 Windows 嵌套启动、解释器拒绝测试和根 `check`。
 - 测试耗时治理：每次全量测试必须保留 Vitest 和 mise 的逐项耗时报告。耗时测试必须对应真实的构建、需求图、浏览器渲染、Git 操作或外部进程，并在实现与验证中说明工作量。禁止固定 `sleep`、无界轮询、重复构建、重复安装、空转重试和为绕过超时增加等待；优先复用 mise、pnpm、uv、Vitest 的原生缓存、任务锁和自适应并发。发现耗时没有对应实际工作时，先删除等待、旁路和重复入口，再运行全量测试。
 - 检视：按 `.agents/skills/review-traceability/SKILL.md` 暂存受审正文，通过 `node tools/workspace.mjs exec -- pnpm requirements review status --pending` 定位条目，再用 `node tools/workspace.mjs exec -- pnpm requirements review audit --id <UUID>` 领取全文和标准；实际阅读评分后通过 `node tools/workspace.mjs exec -- pnpm requirements review record --stdin` 登记。
-- 验收：运行 `node tools/workspace.mjs exec -- pnpm check`；需求文档变更另运行 `node tools/workspace.mjs exec -- pnpm requirements:build`。提交前暂存源码、需求图与正式检视文件，运行 `node tools/workspace.mjs exec -- pnpm check:commit`；审计已提交内容用 `node tools/workspace.mjs exec -- pnpm requirements:verify:head`。
+- 验收：运行 `node tools/workspace.mjs exec -- pnpm check`；需求文档变更另运行 `node tools/workspace.mjs exec -- pnpm requirements:build`。审计已提交内容用 `node tools/workspace.mjs exec -- pnpm requirements:verify:head`。
+- 获授权提交时，暂存本次提交所需的源码、需求图与正式检视文件，直接执行 `git commit`。获授权推送时，直接执行 `git push`。钩子由 Git 自动触发。禁止为提交或推送单独运行钩子、预跑或补跑钩子对应的检查命令。钩子失败时，针对实际报错定位原因，修正后直接重试原 Git 操作。
 - 还债：用 `node tools/workspace.mjs exec -- pnpm requirements debt status` 定位，修复后运行 `node tools/workspace.mjs exec -- pnpm requirements verify`；基线直接从 HEAD 计算，无 HEAD 时历史欠账为空，全量诊断用 `node tools/workspace.mjs exec -- pnpm requirements verify --strict`。
 
 ### GitNexus
