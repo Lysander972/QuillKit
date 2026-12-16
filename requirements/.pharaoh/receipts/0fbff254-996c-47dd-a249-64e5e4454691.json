@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "0fbff254-996c-47dd-a249-64e5e4454691",
-    "token": "a66037e9269c9ca51eb15a18bcc020f39a6437d7d7444c8bc16475d014ecf1fa",
+    "token": "331116facf4422facb4da26d0811305a8c3fcff4fb1fd22d84f628b0442db074",
     "snapshot": {
-      "head": "fd1581ec26bd120f5bba42c55b2ad9aeac253978",
-      "index": "cee64d797d65f00641fb7ab1b7d1d70285ae1ec6",
-      "tree": "cee64d797d65f00641fb7ab1b7d1d70285ae1ec6",
+      "head": "e93b21464296a101458168091def54526027b5e2",
+      "index": "e8a1ea362c9ce92744d3ab1588a61f8f0520511b",
+      "tree": "e8a1ea362c9ce92744d3ab1588a61f8f0520511b",
       "parents": [
-        "fd1581ec26bd120f5bba42c55b2ad9aeac253978"
+        "e93b21464296a101458168091def54526027b5e2"
       ]
     },
-    "fingerprint": "a1f2a31773b0135b9b3c47b56f4bc639bbf068a628f8d284b386a87b50c0e111",
+    "fingerprint": "b8eac14b7f4ac69c61223f0e5746e2cd5ca49498a4c59cda069ff69b4c7618ca",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "0fa93665a021455e833597441490ef7211d02856934193b15d36d805799d654a",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "0fbff254-996c-47dd-a249-64e5e4454691",
         "type": "design",
         "relation": "anchor",
-        "hash": "a1f2a31773b0135b9b3c47b56f4bc639bbf068a628f8d284b386a87b50c0e111"
+        "hash": "b8eac14b7f4ac69c61223f0e5746e2cd5ca49498a4c59cda069ff69b4c7618ca"
       },
       {
         "id": "e21b073f-0452-415c-b0d5-e57cb23be2f5",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"预览场景沿用正式侧栏消息，主页读取保存的 Canvas PNG，资源准备及 Storybook 各有独立入口，符合直接决策的职责划分。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"复用共享出图结果，页面以 MotionTrack 承载首帧与开发步骤，手动切换仅改变本地索引，架构链接沿用同站基址。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"PreviewScenario 暴露连接和订阅，CanvasAssets 明确资源及调色板错误。组件测试核对静态图、无 iframe、架构入口及三步切换，发布任务同时依赖 tools 和 audit。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0fbff254-996c-47dd-a249-64e5e4454691\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"a1f2a31773b0135b9b3c47b56f4bc639bbf068a628f8d284b386a87b50c0e111\"\n}\n",
-  "recordedAt": "2026-12-15T11:31:15.457Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"React 场景契约、共享绘制、工程导出、静态图片和发布职责与上游一致。双图切换由展示主页承担，符合 LikeC4 的职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"CanvasAssets 负责工程引用和颜色，GalleryState 只选择展示状态。不同输入由独立入口准备，设计明确区分组件行为和几何验收。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"预览回归验证双导出纹理像素、缺资源失败、订阅释放、实机图切换和静态白名单；选关 PNG 另由独立场景核验。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0fbff254-996c-47dd-a249-64e5e4454691\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b8eac14b7f4ac69c61223f0e5746e2cd5ca49498a4c59cda069ff69b4c7618ca\"\n}\n",
+  "recordedAt": "2026-12-16T02:03:00.334Z"
 }

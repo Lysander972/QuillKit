@@ -73,13 +73,13 @@ export class FrontendBehaviorSteps {
       },
     )
     steps.Then(
-      '绘制的 PNG 与公开站点读取的保存图片字节一致',
+      '绘制的 PNG 与显式出图保存的图片字节一致',
       async function (this: ExampleImageWorld): Promise<void> {
         await FrontendBehaviorSteps.assertSavedExample(this.rendered)
       },
     )
     steps.When(
-      '将另一张有效 PNG 用作公开站点的 Canvas 示例',
+      '将另一张有效 PNG 用作显式出图的 Canvas 示例',
       async function (this: ExampleImageWorld): Promise<void> {
         this.rendered = await readFile('test/data/projects/水果切切切/图片/贴图/封面图.png')
       },
@@ -89,7 +89,7 @@ export class FrontendBehaviorSteps {
       async function (this: ExampleImageWorld): Promise<void> {
         await assert.rejects(FrontendBehaviorSteps.assertSavedExample(this.rendered), {
           name: 'AssertionError',
-          message: '公开站点的 Canvas 示例 PNG 已过期',
+          message: '保存的 Canvas 示例 PNG 已过期',
         })
       },
     )
@@ -216,8 +216,8 @@ export class FrontendBehaviorSteps {
   }
 
   private static async assertSavedExample(rendered: Uint8Array): Promise<void> {
-    const saved: Buffer = await readFile('res/preview/canvas-demo.png')
-    assert.ok(saved.equals(rendered), '公开站点的 Canvas 示例 PNG 已过期')
+    const saved: Buffer = await readFile('test/data/canvas-render/level-select.png')
+    assert.ok(saved.equals(rendered), '保存的 Canvas 示例 PNG 已过期')
   }
 
   private static registerStartup(steps: FrontendStepRegistration): void {

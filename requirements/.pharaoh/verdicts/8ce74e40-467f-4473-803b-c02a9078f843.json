@@ -1,27 +1,21 @@
 {
   "axes": {
     "parent_fit": {
-      "score": 4,
-      "reason": "与直接上游目标、范围及验收一致：验证正文过短。",
-      "suggestion": "补充保存图片的输入工程与期望字节条件。"
+      "score": 5,
+      "reason": "原图发布、站内章节链接、MCP 文字以及画面选择均有对应验证，独立首帧由自身 BDD 检查。"
     },
     "reasoning": {
-      "score": 4,
-      "reason": "推导与结论可回溯，设计选择与用户要求区分明确",
-      "suggestion": "说明与站点构建失败传播路径。"
+      "score": 5,
+      "reason": "逐次核对可见的原图及唯一选择能识别切换错误。产物读取实际字节可识别原图被处理或导错，过期首帧用另一张有效 PNG 触发。"
     },
     "evidence": {
-      "score": 3,
-      "reason": "缺少可复核的验证或下游导航锚点",
-      "suggestion": "登记对应 vitest 场景并反向链接。"
+      "score": 5,
+      "reason": "四个预览测试文件的 10 项通过，含两张 PNG 的逐字节对照、原始反斜杠和三个画面状态。独立样本正常及过期场景同样通过。"
     }
   },
-  "summary": "验证正文过短。",
-  "agent": "cursor-subagent",
-  "model": "composer-2.5",
   "schema": 2,
   "need": "8ce74e40-467f-4473-803b-c02a9078f843",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "73059f69e306246e1a18ca3968df70fc7ab1e65679c545cbe525be8600b5ae76"
+  "reviewed_fingerprint": "632bfdf0e73a4ac88979d62a3bacfd7233507344d362ccd0786151a1a0b87f96"
 }

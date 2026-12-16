@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "配置归工具和界面入口，图标与语言资源归前端，符合上游按消费者和模型划分文件职责的方案。"
+      "reason": "静态合同保留原生配置与 LikeC4 归属，前端图标置于统一资源区，实机图由公开预览消费，回归用图归测试夹具。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "根配置由统一 TypeScript 入口读取，两个 Vite 入口独立。插件图标随前端目录交付，分享图只服务仓库展示，归属各有依据。"
+      "reason": "依据消费入口区分资源。预览站点直接导入官方标识与用户图像，独立验证依赖移动到 test/data/canvas-render，现有配置和编译入口按所属职责组织。"
     },
     "evidence": {
       "score": 5,
-      "reason": "TypeScriptProjectConfiguration.read 与 RepositoryTypeScript.open 对应配置消费。resources.frontend 覆盖两版标识，VSIX 清单与归档字节核对通过。"
+      "reason": "TypeScriptProjectConfiguration.read 和 RepositoryTypeScript.open 绑定统一类型入口，preview.site 与 resources.frontend 指明消费方。站点编译产出品牌图标和两张实机图；移入夹具的 PNG 已在 Host 与 BDD 验证。"
     }
   },
   "schema": 2,
   "need": "5235fc2c-e67a-4368-8984-9d64e1488509",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "495baebe68c0ae56ce376409d94f711088a0e1f6d28c50623552402440482847"
+  "reviewed_fingerprint": "a4e93f812f4bdf24bc75d2845af76ee862bdf704aea25b1ec245320769c32224"
 }

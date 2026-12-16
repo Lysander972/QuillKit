@@ -96,7 +96,9 @@ export class CanvasAssets {
    * @throws {PreviewPaletteMissingFailure} 工程未配置调色板。
    * @throws {Failure<string, object>} Canvas 或其资源无效。
    */
-  public async prepare(): Promise<readonly PreparedCanvas[]> {
+  public async prepare(
+    selections: readonly CanvasSelection[] = CanvasAssets.selections,
+  ): Promise<readonly PreparedCanvas[]> {
     const assets: PreviewResource[] = []
     const guids: Set<string> = new Set()
     const entries: readonly string[] = await readdir(this.projectFullPath, { recursive: true })
@@ -115,7 +117,7 @@ export class CanvasAssets {
     const resourceIndex: GuidIndex<PreviewResource> = new GuidIndex(assets)
     resourceIndex.requireUnique()
     const documents: CanvasDocument[] = []
-    for (const selection of CanvasAssets.selections) {
+    for (const selection of selections) {
       const bytes: Buffer = await readFile(join(this.projectFullPath, selection.sourceRelativePath))
       const document: CanvasDocument = CanvasConverter.fromBinary(bytes)
       for (const guid of document.resourceGuids()) guids.add(guid)
@@ -155,7 +157,7 @@ export class CanvasAssets {
         document: CanvasDocument,
         index: number,
       ): PreparedCanvas => ({
-        outputRelativePath: Option.getOrThrow(Option.fromNullishOr(CanvasAssets.selections[index]))
+        outputRelativePath: Option.getOrThrow(Option.fromNullishOr(selections[index]))
           .outputRelativePath,
         tsx: CanvasTsx.write(document, Option.none()),
         input: {

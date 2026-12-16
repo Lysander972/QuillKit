@@ -1,24 +1,21 @@
 {
   "axes": {
     "parent_fit": {
-      "score": 4,
-      "reason": "上游要求站点不依赖插件内容，只依赖渲染并保存的一张图。解读分开出图与构建；Host/Storybook 分建是额外边界。",
-      "suggestion": "Host 与 Storybook 分建标成设计选择，或移到 decision。"
+      "score": 5,
+      "reason": "第 1 至 3 项落实原图与独立出图，第 4、5 项区分产品主线、论文和专门导航，第 6 项承接三种 MCP 设计。"
     },
     "reasoning": {
-      "score": 4,
-      "reason": "出图一次、站点只读保存图可回溯。",
-      "suggestion": "把内部预览边界标成选择。"
+      "score": 5,
+      "reason": "从一次正确修改因为文本差异失败，导出参数习惯、信息密度和定位边界。明确示例作用并将分章方案留给设计选择。"
     },
     "evidence": {
-      "score": 4,
-      "reason": "一张保存图可核对。",
-      "suggestion": "分建边界另给决策依据。"
+      "score": 5,
+      "reason": "原生乘法可同时解释反向转译和新旧原文，转义实例与唯一匹配规则可以对照，运行时画面和测试断言有各自确切来源。"
     }
   },
   "schema": 2,
   "need": "2aeb33e0-b28d-4fd1-b3df-b8a3d5ffa79b",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "b28ed94c4dd5ea498f8d9349433296fd000268de9ade263e4aa4d527a5aa0f0c"
+  "reviewed_fingerprint": "e99520e355c625ff46502ab43875dbc67ee446b3c28f0c6f601e0017b0a8bba4"
 }

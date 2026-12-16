@@ -57,7 +57,7 @@ export class PreviewAssetsTest {
           ),
         )
         await Promise.all([
-          project.copy('texture.png', 'res/preview/canvas-demo.png'),
+          project.copy('texture.png', 'res/frontend/icons/quillkit.png'),
           project.write('texture.png.guid', guid),
           project.bytes('UI_Menu.canvas', bytes),
           project.bytes('UI_GameOver.canvas', bytes),
@@ -76,7 +76,7 @@ export class PreviewAssetsTest {
             assert.equal(image.height(), 2160)
             const pixel: Uint8Array | Float32Array = Option.getOrThrow(
               Option.fromNullishOr(
-                image.readPixels(10, 10, {
+                image.readPixels(216, 320, {
                   width: 1,
                   height: 1,
                   colorType: backend.ColorType.RGBA_8888,
@@ -85,7 +85,7 @@ export class PreviewAssetsTest {
                 }),
               ),
             )
-            assert.deepEqual(Array.from(pixel), [15, 28, 38, 255])
+            assert.deepEqual(Array.from(pixel), [17, 34, 66, 255])
           } finally {
             image.delete()
           }

@@ -2,24 +2,21 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "与直接上游目标、范围及验收一致：Vite 发布链与解读一致。"
+      "reason": "静态发布由同次站点构建供给，适用于解读中的两张预存图片和独立出图，Storybook 继续单独装配。"
     },
     "reasoning": {
-      "score": 5,
-      "reason": "推导与结论可回溯，设计选择与用户要求区分明确"
+      "score": 4,
+      "reason": "明确将发布与工程出图解耦的收益和白名单检查依据，已保存的图片来源可在专门的展示决策中查到。",
+      "suggestion": "将站点静态贴图一词具体写为实机截图，便于定位图源。"
     },
     "evidence": {
-      "score": 4,
-      "reason": "主张可由正文、Gherkin 或测试声明核对",
-      "suggestion": "与 7f6ff1a2 决策交叉链接避免重复论证。"
+      "score": 5,
+      "reason": "Vite 产物含两张实机原图与品牌图标，独立运行出图 BDD 使用测试夹具，静态发布入口与渲染入口明确分开。"
     }
   },
-  "summary": "Vite 发布链与解读一致。",
-  "agent": "cursor-subagent",
-  "model": "composer-2.5",
   "schema": 2,
   "need": "7f789fe3-66cf-42b8-80ae-f8a82027abde",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "aa70c4e40d7fa0a7ecd5b123753811598106d091e0d3e302b79ede3657c906df"
+  "reviewed_fingerprint": "c48278a69403304bd846f43afa2a54ebd2ef24dc7893f1108fe188db0af8bd8b"
 }

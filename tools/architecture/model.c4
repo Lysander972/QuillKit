@@ -389,7 +389,7 @@ model {
     preview = container '展示页面样式' {
       #build
       description '提供展示页样式和图形；不参与用户工程持久化。'
-      metadata { sourcePath 'res/preview' directLifecycle 'pure' aggregateLifecycle 'pure' files ['res/preview/*.css', 'res/preview/*.svg', 'res/preview/*.tsx.txt', 'res/preview/*.png'] }
+      metadata { sourcePath 'res/preview' directLifecycle 'pure' aggregateLifecycle 'pure' files ['res/preview/*.css', 'res/preview/*.png'] }
     }
     schemas = container 'JSON 依赖 Schema 镜像' {
       #build
@@ -487,7 +487,7 @@ model {
   tools.frontend_bdd -> toolkit.workspace.delivery.presentation.service '断言首轮派生视图的真实完成数和总数'
   tools.frontend_bdd -> toolkit.workspace.host.composition.invocations '验证当前运行的工具调用统计'
   tools.frontend_bdd -> preview.scenes '验证正式侧栏场景的配置与订阅'
-  tools.frontend_bdd -> preview.assets '验证展示站点保存的 Canvas 首帧'
+  tools.frontend_bdd -> preview.assets '验证显式出图保存的 Canvas 首帧'
   tools.runtime_bdd -> toolkit.workspace.compute.compute '验证工作区计算池的关闭边界'
   tools.runtime_bdd -> toolkit.workspace.host.composition.logic '按正式组合根打开和关闭工作区'
   tools.runtime_bdd -> toolkit.workspace.delivery.authoring.editing '验证同一服务的候选准备与提交'
@@ -677,6 +677,9 @@ model {
   frontend.tests -> toolkit.canvas.formats.logic '生成扩展测试使用的原生 Canvas 文件'
   preview.site -> resources.preview #runtime {
     metadata { runtime '预览构建读取静态资源' }
+  }
+  preview.site -> resources.frontend #runtime {
+    metadata { runtime '页头与站点图标共用 QuillKit 品牌标识' }
   }
   preview.site -> specifications.preview
   preview.storybook -> specifications.preview

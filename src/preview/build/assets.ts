@@ -27,7 +27,7 @@ export class PreviewAssetBuild {
       }
       return
     }
-    await writeFile('res/preview/canvas-demo.png', await CanvasExample.render())
+    await writeFile('test/data/canvas-render/level-select.png', await CanvasExample.render())
   }
 
   static {

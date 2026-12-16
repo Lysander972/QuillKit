@@ -2,20 +2,21 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "包内名称、显式本地图集、姿态和字体沿用字段映射与同一 CPU 渲染链。"
+      "reason": "预览准备的架构说明改成独立验证，保留 CanvasAssets 对本地引用的解析。上游规定的包内名、独立索引及 Medium 字体没有改变。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "以节点锚点和骨架元数据计算缩放，皮肤和动画独立取索引，按图页采样并保留遮罩层次。"
+      "reason": "由引用与资源类型分离得出包内保留几何、本地按图集绑定。CpuSpine 的姿态选择、骨架尺度与渲染步骤对应设计给出的原点、遮罩和纹理规则。"
     },
     "evidence": {
-      "score": 5,
-      "reason": "SpineFields 区分 nameInBundle 和资源 GUID，CpuSpine 的 poseIndex、scale 和 drawSlots 负责姿态与像素，包内场景验证几何存在但不绘制本地图形。"
+      "score": 4,
+      "reason": "包内 Spine BDD 验证 8×8 几何、透明像素和无动画，导出测试覆盖 atlas、SKEL、JSON 与纹理，CanvasProjectRenderTest 提供工程姿态采样入口。",
+      "suggestion": "将工程图像断言入口名称写在姿态验收说明旁以便查找。"
     }
   },
   "schema": 2,
   "need": "18117adb-15a6-4a8d-8120-79d2f0db1ee4",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "a3dd498f08112d10d4cae87fbc2e6702dbd224ad3a948eb856dbb3a84a11bf64"
+  "reviewed_fingerprint": "83b983666d857d81c6294e248e61537cd642f2a3348c7bff60efd76ee9b4d18f"
 }

@@ -17,19 +17,20 @@ export class PreviewArtifactsTest {
       }
       assert.ok(files.includes('index.html'))
       assert.ok(files.includes('.nojekyll'))
-      const canvasRelativePath: string = Option.getOrThrow(
-        Option.fromUndefinedOr(
-          files.find((entry: string): boolean =>
-            // eslint-disable-next-line toolkit-test-regex/usage -- 核对原生产物路径的完整命名格式，支持两种文件分隔符。
-            /^assets[/\\]canvas-demo-[\w-]+\.png$/u.test(entry),
-          ),
-        ),
+      const screenshots: readonly string[] = files.filter(
+        (entry: string): boolean => extname(entry) === '.png',
       )
-      const [built, saved]: [Buffer, Buffer] = await Promise.all([
-        readFile('_build/preview/site/' + canvasRelativePath),
-        readFile('res/preview/canvas-demo.png'),
-      ])
-      assert.ok(built.equals(saved), '公开站点的 Canvas 示例 PNG 与保存图片不同')
+      assert.equal(screenshots.length, 2)
+      const published: readonly Buffer[] = await Promise.all(
+        screenshots.map((file: string): Promise<Buffer> => readFile('_build/preview/site/' + file)),
+      )
+      for (const name of ['blockout_puzzle.png', '兔兔回家.png']) {
+        const original: Buffer = await readFile('res/preview/' + name)
+        assert.ok(
+          published.some((image: Buffer): boolean => image.equals(original)),
+          name,
+        )
+      }
       for (const entry of files) {
         const file: string = entry.replaceAll('\\', '/')
         if (!(await stat('_build/preview/site/' + file)).isFile()) continue

@@ -294,7 +294,7 @@ export class LegacyViewArtifactsTest {
         )
         await workspace.write('panel.canvas', input)
         await workspace.write('panel.canvas.guid', '33333333333333333333333333333333')
-        const texture: Buffer = await readFile('res/preview/canvas-demo.png')
+        const texture: Buffer = await readFile('test/data/canvas-render/level-select.png')
         await workspace.write('background.png', texture)
         await workspace.write('background.png.guid', '0529a38c5b04477e84e4d1e4d9251e2d')
         await mkdir(join(workspace.fullPath, 'temp/quillkit/views'), { recursive: true })

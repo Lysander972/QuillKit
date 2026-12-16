@@ -2,19 +2,18 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "实现与上游预览/Canvas 设计边界一致。"
+      "reason": "指定工程输出两套 PNG 和 TSX，独立命令维护单张样本，主页用静态图片切换并单独交付 Storybook，和设计的职责相符。"
     },
     "reasoning": {
-      "score": 5,
-      "reason": "资源准备链与共享渲染决策相符。"
+      "score": 4,
+      "reason": "工程引用经共享渲染器导出，实机图与固定侧栏分别在已有消费入口装配，可以逐项回溯。",
+      "suggestion": "将轮播的措辞细化为并排对照与单独查看，突出可选的第三个状态。"
     },
     "evidence": {
-      "score": 4,
-      "reason": "实现正文充分；像素验收在 canvas 测试。",
-      "suggestion": "链接 preview BDD 文件。"
+      "score": 5,
+      "reason": "导出测试回读 menu 与 game_over 的 TSX 并取像素，页面交互核对两幅实机图，订阅测试核对正式侧栏场景释放。"
     }
   },
-  "summary": "预览场景与资源准备实现。",
   "schema": 2,
   "need": "4e4330d3-cc56-4e1e-89de-8eeba32d76dc",
   "criteria": "quality",

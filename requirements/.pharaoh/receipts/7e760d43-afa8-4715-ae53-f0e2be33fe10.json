@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "7e760d43-afa8-4715-ae53-f0e2be33fe10",
-    "token": "e5915ae2ed1a629437e4bcdb9824e9fd2fef6513845ae6561d73c4456d208441",
+    "token": "1541760b1b8c3405c1a7649b17037ef6f934359c31a7779559d8f1b4cfc137e7",
     "snapshot": {
-      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
-      "index": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
-      "tree": "c35973c4198a7d4444262a8c210ebdd0e89fb91e",
+      "head": "e93b21464296a101458168091def54526027b5e2",
+      "index": "e8a1ea362c9ce92744d3ab1588a61f8f0520511b",
+      "tree": "e8a1ea362c9ce92744d3ab1588a61f8f0520511b",
       "parents": [
-        "397eaddcc682bcfd0828688115347eda76b34a5d"
+        "e93b21464296a101458168091def54526027b5e2"
       ]
     },
-    "fingerprint": "16a552d9b94a92993abe546bbe1480e999c36ecdfe315bb651f538cc4d29e82f",
+    "fingerprint": "c6d686239b24bb132a9a9237331904a9f24cdd75e9446ab4fc0c65e732d7e4fd",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "61e723bd5b8555eca4f1fb18c89c4cbef0f1330670f23b74d811ec24414db21f",
     "subjects": [
@@ -18,10 +18,10 @@
         "id": "7e760d43-afa8-4715-ae53-f0e2be33fe10",
         "type": "source",
         "relation": "anchor",
-        "hash": "16a552d9b94a92993abe546bbe1480e999c36ecdfe315bb651f538cc4d29e82f"
+        "hash": "c6d686239b24bb132a9a9237331904a9f24cdd75e9446ab4fc0c65e732d7e4fd"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"无直接上游。原话要求站点不依赖具体插件内容，只依赖渲染并保存的一张图。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"未把出图命令写成原文。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原话可核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7e760d43-afa8-4715-ae53-f0e2be33fe10\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"16a552d9b94a92993abe546bbe1480e999c36ecdfe315bb651f538cc4d29e82f\"\n}\n",
-  "recordedAt": "2026-12-06T17:18:58.772Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"沿用原需求身份，以用户点名的两张实机图取代旧图，保留 UGC 主题、平台实例、正式标识和文档跳转例外。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"作者新增的编辑失败经验分别对应 Claude Code 参数、后训练、TOON 内联 JSON 与分级容错；与此前转译、视觉和验证顺序一致。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"两张提供的原图分别呈现方块第 3 关和兔兔第 90 关。第 5、7 项完整保留原始叙事应说明的内容，按实践描述成功率。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7e760d43-afa8-4715-ae53-f0e2be33fe10\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c6d686239b24bb132a9a9237331904a9f24cdd75e9446ab4fc0c65e732d7e4fd\"\n}\n",
+  "recordedAt": "2026-12-16T02:03:00.259Z"
 }

@@ -57,7 +57,7 @@ export class PreviewPageTest {
         vi.unstubAllGlobals()
       }
     })
-    test('主页展示静态 Canvas 图片、开发步骤与架构入口', async (): Promise<void> => {
+    test('主页按章节导航，在实机对照和两款游戏的独立截图之间切换', async (): Promise<void> => {
       vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
       const element: HTMLDivElement = document.createElement('div')
       document.body.appendChild(element)
@@ -67,33 +67,55 @@ export class PreviewPageTest {
           await Promise.resolve()
           root.render(<PreviewPage />)
         })
-        const canvas: HTMLImageElement = Option.getOrThrow(
-          Option.fromNullishOr(element.querySelector<HTMLImageElement>('#proof img')),
+        const screenshots: NodeListOf<HTMLImageElement> = element.querySelectorAll('#proof img')
+        assert.deepEqual(
+          Array.from(screenshots, (image: HTMLImageElement): string =>
+            decodeURIComponent(new URL(image.src).pathname),
+          ),
+          ['/res/preview/blockout_puzzle.png', '/res/preview/兔兔回家.png'],
         )
-        assert.equal(canvas.alt, '果园接力 Canvas 布局示例')
-        assert.ok(canvas.src.endsWith('/canvas-demo.png'))
+        assert.equal(element.querySelectorAll('#proof img:not([hidden])').length, 2)
+        const escape: Element = Option.getOrThrow(
+          Option.fromNullishOr(element.querySelector('#mcp code')),
+        )
+        assert.equal(escape.textContent, String.raw`\u5173\u5361`)
         assert.equal(element.querySelectorAll('iframe').length, 0)
         const architecture: HTMLAnchorElement = Option.getOrThrow(
           Option.fromNullishOr(
             element.querySelector<HTMLAnchorElement>('a[href="/QuillKit/architecture/"]'),
           ),
         )
-        assert.equal(architecture.textContent, '查看工程结构 ↗')
-        assert.ok(element.textContent.includes('找到计分事件'))
-        const next: HTMLButtonElement = Option.getOrThrow(
-          Option.fromNullishOr(element.querySelector<HTMLButtonElement>('[aria-label="下一张"]')),
-        )
-        await act(async (): Promise<void> => {
-          await Promise.resolve()
-          next.click()
-        })
-        assert.ok(element.textContent.includes('调整按钮'))
-        assert.ok(element.textContent.includes('按钮宽 290'))
-        await act(async (): Promise<void> => {
-          await Promise.resolve()
-          next.click()
-        })
-        assert.ok(element.textContent.includes('检查改动'))
+        assert.equal(architecture.textContent, '工程架构')
+        for (const link of element.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
+          assert.equal(element.querySelectorAll(link.hash).length, 1, link.hash)
+        }
+        for (const link of element.querySelectorAll<HTMLAnchorElement>('a[href^="https:"]')) {
+          const target: URL = new URL(link.href)
+          assert.ok(
+            target.pathname.startsWith('/abs/') || link.closest('#docs') !== null,
+            link.href,
+          )
+        }
+        const buttons: NodeListOf<HTMLButtonElement> = element.querySelectorAll('.controls button')
+        assert.equal(buttons.length, 3)
+        const selections: readonly [number, number[]][] = [
+          [1, [0]],
+          [2, [1]],
+          [0, [0, 1]],
+        ]
+        for (const [index, visible] of selections) {
+          const button: HTMLButtonElement = buttons.item(index)
+          await act(async (): Promise<void> => {
+            await Promise.resolve()
+            button.click()
+          })
+          assert.deepEqual(
+            Array.from(element.querySelectorAll('#proof img:not([hidden])')),
+            visible.map((i: number): HTMLImageElement => screenshots.item(i)),
+          )
+          assert.equal(button.getAttribute('aria-pressed'), 'true')
+          assert.equal(element.querySelectorAll('[aria-pressed="true"]').length, 1)
+        }
       } finally {
         await act(async (): Promise<void> => {
           await Promise.resolve()
