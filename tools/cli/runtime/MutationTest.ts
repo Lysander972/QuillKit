@@ -11,23 +11,31 @@ export class MutationTest {
     options: ConstructorParameters<typeof Stryker>[0],
   ): ReturnType<Stryker['runMutationTest']> {
     const workers: MutationWorkers = MutationWorkers.forHost()
+    if (process.platform === 'win32') {
+      const { WindowsWorkerJob }: typeof import('./WindowsWorkerJob.ts') =
+        await import('./WindowsWorkerJob.ts')
+      Object.assign(workers, { bindWorker: WindowsWorkerJob.bindWorker })
+    }
     const memory: () => number = await MutationWorkers.memoryProbe()
-    const sample: () => Promise<void> = async (): Promise<void> => {
-      await workers.sample(memory())
-    }
-    let sampling: Promise<void> = Promise.resolve()
-    const monitor: NodeJS.Timeout = setInterval((): void => {
-      sampling = sampling.then(sample)
-    }, 1000)
-    try {
-      return await workerScheduling.run(workers, (): ReturnType<Stryker['runMutationTest']> =>
-        new Stryker(options).runMutationTest(),
-      )
-    } finally {
-      clearInterval(monitor)
-      await sampling
-      await workers.drain()
-    }
+    // 扩容时队列会在采样回调内启动进程，因此计时器也必须继承本次运行的作业绑定。
+    return workerScheduling.run(workers, async (): ReturnType<Stryker['runMutationTest']> => {
+      const sample: () => Promise<void> = async (): Promise<void> => {
+        await workers.sample(memory())
+      }
+      let sampling: Promise<void> = Promise.resolve()
+      const monitor: NodeJS.Timeout = setInterval((): void => {
+        sampling = sampling.then(sample).catch((error: unknown): void => {
+          process.stderr.write(`Stryker 工作池采样或回收失败，下一轮继续调度。 ${String(error)}\n`)
+        })
+      }, 1000)
+      try {
+        return await new Stryker(options).runMutationTest()
+      } finally {
+        clearInterval(monitor)
+        await sampling
+        await workers.drain()
+      }
+    })
   }
 
   static {

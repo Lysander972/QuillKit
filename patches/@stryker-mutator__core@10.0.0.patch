@@ -1,7 +1,15 @@
 diff --git a/dist/src/child-proxy/child-process-proxy.js b/dist/src/child-proxy/child-process-proxy.js
 --- a/dist/src/child-proxy/child-process-proxy.js
 +++ b/dist/src/child-proxy/child-process-proxy.js
-@@ -27,8 +27,9 @@
+@@ -3,6 +3,7 @@
+ import { fileURLToPath, URL } from 'url';
+ import { isErrnoException, Task, ExpirableTask, StrykerError, } from '@stryker-mutator/util';
+ import { objectUtils } from '../utils/object-utils.js';
++import { workerScheduling } from '../concurrent/pool.js';
+ import { StringBuilder } from '../utils/string-builder.js';
+ import { deserialize, padLeft, serialize } from '../utils/string-utils.js';
+ import { ChildProcessCrashedError } from './child-process-crashed-error.js';
+@@ -27,8 +28,18 @@
      constructor(modulePath, namedExport, loggingServerAddress, options, fileDescriptions, pluginModulePaths, workingDirectory, logger, execArgv, idGenerator) {
          const workerId = idGenerator.next().toString();
          this.worker = childProcess.fork(fileURLToPath(new URL('./child-process-proxy-worker.js', import.meta.url)), {
@@ -10,7 +18,45 @@ diff --git a/dist/src/child-proxy/child-process-proxy.js b/dist/src/child-proxy/
              execArgv,
              env: { STRYKER_MUTATOR_WORKER: workerId, ...process.env },
          });
++        const bindWorker = workerScheduling.getStore()?.bindWorker;
++        if (bindWorker && this.worker.pid !== undefined) {
++            try {
++                this.releaseWorker = bindWorker(this.worker, this.worker.pid);
++            } catch (error) {
++                this.worker.kill();
++                throw error;
++            }
++        }
          this.initTask = new Task();
+@@ -131,7 +142,7 @@
+                 case ParentMessageKind.InitError:
+                     this.fatalError = new StrykerError(message.error);
+                     this.reportError(this.fatalError);
+-                    void this.dispose();
++                    this.dispose().catch(error => this.log.error('Worker cleanup failed', error));
+                     break;
+                 default:
+                     this.logUnidentifiedMessage(message);
+@@ -214,13 +225,17 @@
+             this.isDisposed = true;
+             this.log.debug('Disposing of worker process %s', this.worker.pid);
+             this.disposeTask = new ExpirableTask(TIMEOUT_FOR_DISPOSE);
+-            this.send({ kind: WorkerMessageKind.Dispose });
+             try {
++                this.send({ kind: WorkerMessageKind.Dispose });
+                 await this.disposeTask.promise;
+             }
+             finally {
+                 this.log.debug('Kill %s', this.worker.pid);
+-                await objectUtils.kill(this.worker.pid);
++                if (this.releaseWorker) {
++                    await this.releaseWorker();
++                } else {
++                    await objectUtils.kill(this.worker.pid);
++                }
+             }
+         }
+     }
 diff --git a/dist/src/concurrent/pool.js b/dist/src/concurrent/pool.js
 --- a/dist/src/concurrent/pool.js
 +++ b/dist/src/concurrent/pool.js
@@ -81,10 +127,11 @@ diff --git a/dist/src/concurrent/pool.js b/dist/src/concurrent/pool.js
 diff --git a/dist/src/index.d.ts b/dist/src/index.d.ts
 --- a/dist/src/index.d.ts
 +++ b/dist/src/index.d.ts
-@@ -1,3 +1,11 @@
+@@ -1,3 +1,12 @@
 +import type { Resource } from './concurrent/pool.js';
 +export { Pool as WorkerPool, type Resource as WorkerResource } from './concurrent/pool.js';
 +export declare const workerScheduling: import('node:async_hooks').AsyncLocalStorage<{
++    bindWorker?(worker: import('node:child_process').ChildProcess, pid: number): () => Promise<void>;
 +    pool<T extends Resource>(factory: () => T): {
 +        run(task: (worker: T) => Promise<void>): Promise<void>;
 +        dispose(): Promise<void>;
