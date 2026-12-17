@@ -12,17 +12,8 @@ export class MutationTest {
   ): ReturnType<Stryker['runMutationTest']> {
     const workers: MutationWorkers = MutationWorkers.forHost()
     const memory: () => number = await MutationWorkers.memoryProbe()
-    let current: number = 1
-    process.stderr.write(`[mutation] concurrency=1 availableMiB=${String(memory())}\n`)
     const sample: () => Promise<void> = async (): Promise<void> => {
-      const available: number = memory()
-      const next: number = await workers.sample(available)
-      if (next !== current) {
-        current = next
-        process.stderr.write(
-          `[mutation] concurrency=${String(next)} availableMiB=${String(available)}\n`,
-        )
-      }
+      await workers.sample(memory())
     }
     let sampling: Promise<void> = Promise.resolve()
     const monitor: NodeJS.Timeout = setInterval((): void => {
