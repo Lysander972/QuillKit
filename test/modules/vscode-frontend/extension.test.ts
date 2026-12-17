@@ -18,6 +18,8 @@ import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { once } from 'node:events'
+import { Option } from 'effect'
+import { EnvironmentVariables } from '../../../tools/cli/runtime/EnvironmentVariables.ts'
 import { CanvasConverter } from '@quillkit/host/canvas'
 import { unzipSync, zipSync } from 'fflate'
 import type { UnzipFileInfo, Unzipped } from 'fflate'
@@ -1256,9 +1258,13 @@ export class ExtensionBundleTest {
           throw new Error('VSIX 集成进程在“' + phase + '”中断', { cause: error })
         }
         assert.equal(integration.exitCode, 0, 'VSIX 集成进程在“' + phase + '”失败')
-        // The VSIX embeds original sources before Stryker instruments its sandbox copy.
+        // @fallback VSIX 在插桩前生成。Stryker 从原始源码根生成对照文本，普通 Vitest 使用当前工作树。
+        const sourceRootFullPath: string = Option.getOrElse(
+          Option.fromUndefinedOr(process.env[EnvironmentVariables.mutationSourceRoot]),
+          (): string => process.cwd(),
+        )
         const developmentReference: string = await CanvasRendererReference.read(
-          pathToFileURL(resolve('src/toolkit/canvas') + '/'),
+          pathToFileURL(join(sourceRootFullPath, 'src/toolkit/canvas') + '/'),
         )
         assert.equal(
           await readFile(

@@ -644,6 +644,7 @@ model {
   frontend.plugin -> toolkit.assets.remote.config.logic '原生来源实现只读合同；激活读取端口值'
   frontend.plugin -> specifications.vscode_frontend
   frontend.tests -> specifications.vscode_frontend
+  frontend.tests -> tools.cli '通过受管环境变量定位 VSIX 打包时使用的原始源码'
   frontend.plugin -> documentation.manual
   toolkit.assets.remote.config.tests -> frontend.plugin '通过原生配置适配验证当前值、边界与读取失败'
   frontend.ui -> frontend.host_client
