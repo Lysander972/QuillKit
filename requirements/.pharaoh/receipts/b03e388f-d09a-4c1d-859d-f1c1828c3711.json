@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
-    "token": "375305da0d1d7f24c52dd1ff0e8f3af5b4e1a51c76a1c47a8da8a81c4ca1ab59",
+    "token": "def25a86acc201b57ba8ff0339480221e47d7e1a7efa7524490fc35e70f88a22",
     "snapshot": {
-      "head": "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
-      "index": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
-      "tree": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
       "parents": [
-        "ac579cc178e4818c46c88bd3cf8840f5d50829c9"
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
       ]
     },
-    "fingerprint": "b20f0969c072e1080201d4e372871444fee237dc044be0a1ff8934b2a0a5511f",
+    "fingerprint": "52f6fdd348273c165744a5a6fd827a3e55a48eedb76cf053583f9e8304026044",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "1b58f5ac0368beb741aca1b9fd0fb188dd45714b56e3d5ca22254be0067a4e93",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
         "type": "design",
         "relation": "anchor",
-        "hash": "b20f0969c072e1080201d4e372871444fee237dc044be0a1ff8934b2a0a5511f"
+        "hash": "52f6fdd348273c165744a5a6fd827a3e55a48eedb76cf053583f9e8304026044"
       },
       {
         "id": "3da92cd6-2ef6-4144-b699-40863a19078a",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计延续 Semgrep 对真实局部数据流及 SonarJS 对常量断言的分工。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"规则检查语义来源和求值结果，保存对结构化证据测试的认可。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"test-evidence.yml 与 CodebaseConfiguration 已迁移至编码检查，Semgrep 通过正式根入口读取配置。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b03e388f-d09a-4c1d-859d-f1c1828c3711\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b20f0969c072e1080201d4e372871444fee237dc044be0a1ff8934b2a0a5511f\"\n}\n",
-  "recordedAt": "2026-12-10T13:38:48.736Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Semgrep 负责读取来源和局部传播，SonarJS 负责恒真断言。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"分开检查来源和常量语义，保留业务返回集合的比较。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"根检查扫描 125 个文件，场景分别核对 Node、Vitest、常量变量和实际渲染集合。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b03e388f-d09a-4c1d-859d-f1c1828c3711\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"52f6fdd348273c165744a5a6fd827a3e55a48eedb76cf053583f9e8304026044\"\n}\n",
+  "recordedAt": "2026-12-17T18:45:33.815Z"
 }

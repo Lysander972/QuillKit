@@ -64,7 +64,7 @@ export class LanguageBehaviorSteps {
             await writeFile(join(workspaceFullPath, relativePath), content)
           const sdk: Parameters<typeof Host.open>[3] = Option.some({
             revision: 'language-bdd:1',
-            declaration: Option.none(),
+            declaration: '',
             platform: {
               types: [],
               events: [],

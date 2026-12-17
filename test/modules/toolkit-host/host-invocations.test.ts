@@ -1205,9 +1205,7 @@ export class HostInvocationTest {
         )
         const sdk: SemanticPlatformInput = {
           revision: 'tsc-fixture:1',
-          declaration: Option.some(
-            'declare namespace FixtureStaticSdk { const revision: "fixture" }',
-          ),
+          declaration: 'declare namespace FixtureStaticSdk { const revision: "fixture" }',
           platform: {
             types: [],
             methods: [],

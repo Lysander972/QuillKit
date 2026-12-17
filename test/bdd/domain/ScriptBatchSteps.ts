@@ -77,7 +77,7 @@ export class ScriptBatchSteps {
           .parse(fixture.rows())
         const sdk: SemanticPlatformInput = {
           revision,
-          declaration: Option.none(),
+          declaration: '',
           platform: { types: [], methods: [], events: [], enums: [], collidable: new Map() },
           coreDeviceTypes: new Map([[LogicalEntityKind.Map, '0']]),
           actionOwners: new Map(),

@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import tseslint from 'typescript-eslint'
 import { CodebaseConfiguration } from './CodebaseConfiguration.ts'
 import { CheckedExceptionRules } from './CheckedExceptionRules.ts'
+import { FieldPresence } from './FieldPresence.ts'
 import { ArchitectureProject } from '../../../cli/architecture/ArchitectureProject.ts'
 import { WorkspaceFiles } from '../../../cli/workspace/WorkspaceFiles.ts'
 import { BackgroundDependencies } from './BackgroundDependencies.ts'
@@ -48,13 +49,24 @@ export function withProgram(program) {
   ]
 }
 
-export function checkExceptions(program) {
-  return implementation.flatMap((relativePath) => {
+export function checkProgram(program) {
+  const sources = implementation.map((relativePath) => {
     const source = program.getSourceFile(join(repositoryFullPath, relativePath))
     if (!source) throw new Error(`TypeScript Program 缺少受管文件 ${relativePath}`)
-    return CheckedExceptionRules.check(program, source).map((finding) => {
-      const position = source.getLineAndCharacterOfPosition(finding.position)
-      return `${relativePath}:${position.line + 1}:${position.character + 1}: ${finding.message}`
-    })
+    return source
   })
+  const diagnostics = FieldPresence.check(program, sources).map((field) => {
+    const source = field.getSourceFile()
+    const position = source.getLineAndCharacterOfPosition(field.getStart())
+    return `${source.fileName}:${position.line + 1}:${position.character + 1}: TK057 字段 ${field.name.getText()} 的所有写入均有值，移除 Option 包装。`
+  })
+  return diagnostics.concat(
+    sources.flatMap((source, index) => {
+      const relativePath = implementation[index]
+      return CheckedExceptionRules.check(program, source).map((finding) => {
+        const position = source.getLineAndCharacterOfPosition(finding.position)
+        return `${relativePath}:${position.line + 1}:${position.character + 1}: ${finding.message}`
+      })
+    }),
+  )
 }

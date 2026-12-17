@@ -82,7 +82,7 @@ export class LanguageClientTest {
         for (const [relativePath, content] of files) await workspace.write(relativePath, content)
         const sdk: SemanticPlatformInput = {
           revision: 'language-test:1',
-          declaration: Option.none(),
+          declaration: '',
           platform: {
             types: [
               { name: VarTypeName.Long, tsName: 'Long', bases: [], storage: TypeStorage.Value },

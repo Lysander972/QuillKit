@@ -2836,3 +2836,68 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
    :implements: 0da75073-a5de-4b9e-8e37-97a714a8747e
 
    ArchitectureBehaviorSteps 调用根静态结构规则并核对诊断位置。静态风格回归覆盖未登记、链式合并、复合赋值、空理由、登记不足、错位和字符串文字。
+
+字段可空性
+----------
+
+.. interpretation:: 字段可空性取决于写入值
+   :id: a6e937d5-4d1e-4f57-9413-cbb074364f10
+   :status: active
+   :implements: 5d43b142-b95d-41d9-bed0-509cf489306b
+
+   声明允许缺值会让调用方承担额外分支。应合并同一字段的初始化和后续写入，全部路径均有值时阻断可空声明并清除既有包装。任一路径允许缺值时保留该语义。
+
+.. decision:: 在正式类型检查中汇总字段写入
+   :id: 1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba
+   :status: active
+   :implements: a6e937d5-4d1e-4f57-9413-cbb074364f10
+
+   Effect 的 some 返回宽类型 Option，消费处的冗余条件检查无法区分构造来源。单文件检查还会漏掉其他文件的清空操作。复用正式 TypeScript Program 的声明和调用签名补足写入分析，随全仓类型化检查执行，避免按字段名称猜测或受单文件缓存影响。
+
+.. design:: 按声明汇总有值证据
+   :id: 53a2e313-58d8-4f2b-a22c-77c5055edca9
+   :status: active
+   :implements: 1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba
+
+   TK057 检查受管实现的类字段和对象字段。按声明合并初始化、赋值及带上下文类型的对象字面量。追踪常量、条件两支、Some 收窄和 Effect 构造器。至少一次写入且每次都能证明有值时，在声明处报错。缺值或来源未明的写入保留可空性。
+
+   .. code-block:: gherkin
+
+      # language: zh-CN
+      功能: 字段可空性
+        场景: 区分全路径有值和实际可空的同名字段
+          当 对下列同一 TypeScript Program 执行字段可空性检查
+            """
+            import { Option as O } from 'effect'
+            class Fixed {
+              value: O.Option<number>
+              constructor(flag: boolean) {
+                const one = O.some(1)
+                this.value = flag ? one : O.fromNullishOr(2)
+              }
+            }
+            class Changing {
+              value: O.Option<number> = O.some(1)
+              clear() { this.value = O.none() }
+            }
+            interface Row { key: O.Option<string> }
+            const row: Row = { key: O.some('a') }
+            class Input {
+              value: O.Option<string> = O.fromUndefinedOr(new Map<string,string>().get('x'))
+            }
+            """
+          那么 仅第 "3 13" 行的字段被判定为恒有值
+
+.. implementation:: 在类型化门禁执行字段分析
+   :id: 7d21a148-766a-403f-8d09-a56ad015c2cc
+   :status: active
+   :implements: 53a2e313-58d8-4f2b-a22c-77c5055edca9
+
+   TypedCheck 通过 checkProgram 交付 FieldPresence 的声明位置和字段名。方法起始位置和已生成的 SDK 声明直接传递值，来源或 SDK 缺失由外层表达。
+
+.. verification:: 核对字段诊断和实际消费
+   :id: 8a7c4871-9cbd-4145-a93b-14ccd86cb0c4
+   :status: active
+   :implements: 7d21a148-766a-403f-8d09-a56ad015c2cc
+
+   ArchitectureBehaviorSteps 对真实 TypeScript 程序核对命中行，覆盖分支、常量、别名、同名字段、清空和查找。ts_text 与 sdk-document 回归分别核对语句位置和生成声明的解析结果。

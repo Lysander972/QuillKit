@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "2722c50e-ca01-4109-a2f3-48801463ce68",
-    "token": "15573429a038749081aa70f5f018ba7adec64784e6c9c37994e43bd1c98d963c",
+    "token": "12816b095537674f80dc4f23e17ad53f2070a1a66d6f8fea327941b4ce23d664",
     "snapshot": {
-      "head": "e71022761d311471223315b5a0ee9f222229365e",
-      "index": "933e56c9bf6bfcbe8304c45764af49248f662348",
-      "tree": "933e56c9bf6bfcbe8304c45764af49248f662348",
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
       "parents": [
-        "e71022761d311471223315b5a0ee9f222229365e"
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
       ]
     },
-    "fingerprint": "01f468c8ae194cd8fe0ab83dedf844de346aef40f8e63c586d4522781e8e655c",
+    "fingerprint": "6ecf1ebbfe8e87c70b14ef91cbf613040b5c4b046cc228d1258ae506720d8bb6",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "5f860c1ad696f2c8906cee4dfcf05ae880dd2f10d211779f2503c52382960ac4",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "2722c50e-ca01-4109-a2f3-48801463ce68",
         "type": "design",
         "relation": "anchor",
-        "hash": "01f468c8ae194cd8fe0ab83dedf844de346aef40f8e63c586d4522781e8e655c"
+        "hash": "6ecf1ebbfe8e87c70b14ef91cbf613040b5c4b046cc228d1258ae506720d8bb6"
       },
       {
         "id": "db88f266-5d21-45d4-a966-d00f65db051b",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"首页可达、目录同构、分类声明和按层约束同名端口均直接落实决策。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"公开、私有与静态性由声明修饰符给出，层由所有者给出，显式实现与端口同词干共同约束服务。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"展示订阅投影分开类与接口，导航和绑定检查均有声明锚点。正式 BDD 覆盖当前模型、导航失败及端口偏差。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2722c50e-ca01-4109-a2f3-48801463ce68\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"01f468c8ae194cd8fe0ab83dedf844de346aef40f8e63c586d4522781e8e655c\"\n}\n",
-  "recordedAt": "2026-12-13T17:11:29.174Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"从首页跳转、目录归属到成对端口均沿用 LikeC4 计算模型。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"导航可达性和声明所属目录分别约束展示及归属，端口按层核对。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"validateOnboardingViews、unreachableSourceModules 和 matchesPort 对应隐藏、移位、错层场景。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2722c50e-ca01-4109-a2f3-48801463ce68\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6ecf1ebbfe8e87c70b14ef91cbf613040b5c4b046cc228d1258ae506720d8bb6\"\n}\n",
+  "recordedAt": "2026-12-17T18:45:33.774Z"
 }

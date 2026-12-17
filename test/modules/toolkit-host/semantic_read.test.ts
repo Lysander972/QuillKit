@@ -188,7 +188,7 @@ export class SemanticReadTests {
         ]
         const sdk: SemanticPlatformInput = {
           revision: 'fixture-new-types:1',
-          declaration: Option.none(),
+          declaration: '',
           platform: {
             types: types.map(
               (name: VarTypeName): SemanticPlatformInput['platform']['types'][number] => ({
@@ -396,7 +396,7 @@ export class SemanticReadTests {
         for (const [relativePath, content] of fixture) await workspace.write(relativePath, content)
         const sdk: SemanticPlatformInput = {
           revision: 'fixture-sdk:1',
-          declaration: Option.none(),
+          declaration: '',
           platform: {
             types: [],
             methods: [],
@@ -639,7 +639,7 @@ export class SemanticReadTests {
         ]
         const sdk: SemanticPlatformInput = {
           revision: 'fixture-sdk:1',
-          declaration: Option.none(),
+          declaration: '',
           platform: {
             types: [],
             methods: ownerTypes.map((ownerType: Option.Option<string>): PlatformMethod => ({

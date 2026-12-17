@@ -8,7 +8,7 @@ export interface ScriptPosition extends SourceRange {
 
 /** @anchor bescript-ts-positions */
 export interface NodePositions {
-  readonly opening: Option.Option<ScriptPosition>
+  readonly opening: ScriptPosition
   readonly closing: Option.Option<ScriptPosition>
 }
 
@@ -24,7 +24,7 @@ export class MethodOrigins {
     const result: Map<number, NodePositions> = new Map()
     for (const node of nodes)
       result.set(node.id, {
-        opening: Option.some({ ...node.openingRange, scriptRelativePath }),
+        opening: { ...node.openingRange, scriptRelativePath },
         closing: Option.map(node.closingRange, (range: SourceRange): ScriptPosition => ({
           ...range,
           scriptRelativePath,

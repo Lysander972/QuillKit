@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "边界、方向、预算及合法依赖下的越权分别检查，实际解析目标决定合法性。"
+      "reason": "实际导入归属、公开文件和组件预算分别核对，保留实体事务控制权。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "不同层级归并后再计数，避免同目标重复导入或内部拆分改变对外预算。"
+      "reason": "按来源目标去重防止重复引用抬高边数，内部拆分仍按外层计数。"
     },
     "evidence": {
       "score": 5,
-      "reason": "CheckArchitecture.run 和 componentViolations 使用实际图，编辑容器公示公开文件与候选所有者，门禁及编辑回归分别覆盖越权。"
+      "reason": "componentViolations 接收组件图与文件图，editing 只公开 Editing.ts，别名越界和预算场景区分成功失败。"
     }
   },
   "schema": 2,
   "need": "54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "46168fdd660465650a4a328941952a55e4b8e9ea82b3a0698f25177af52a44c9"
+  "reviewed_fingerprint": "f934a6d726864ea062b00d7572d9f4bac07878ebe8bd607b4ddaecbedb8426a5"
 }

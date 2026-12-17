@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "52f11bc0-a4f2-4de0-9084-86c5b9e15dd0",
-    "token": "930a8c4084233c8ac4a3c8ea19708bd059cdf4fabca9a652a254fba343dbb440",
+    "token": "b34c15fb0183e224d7f16ce9c99406044630a4b2bdb0036905e730088cf7e2ed",
     "snapshot": {
-      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
-      "index": "4b076b08db68e0b6adb86c8050475889be128fe6",
-      "tree": "4b076b08db68e0b6adb86c8050475889be128fe6",
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
       "parents": [
-        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
       ]
     },
-    "fingerprint": "5052acf29b0dd887f0df9da02c2b73600f7446b244b85094c6b445f9030fc536",
+    "fingerprint": "3488a2a368a41fbc01cff63b755c27bc5800ffbe77f7650aa7c299b9c89dda0e",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "bc65557e6d98dd0dd44298a212d0872e13eaecb6d78c0a0f8bf679ceffa8b87b",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "52f11bc0-a4f2-4de0-9084-86c5b9e15dd0",
         "type": "design",
         "relation": "anchor",
-        "hash": "5052acf29b0dd887f0df9da02c2b73600f7446b244b85094c6b445f9030fc536"
+        "hash": "3488a2a368a41fbc01cff63b755c27bc5800ffbe77f7650aa7c299b9c89dda0e"
       },
       {
         "id": "b02d47fa-e40c-4614-b61a-ec399124880c",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"按同一 Git 基线逐函数比较，满足上游使用 SonarJS 结构化诊断和避免跨函数额度冲抵的要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按声明作用域与语法顺序匹配旧函数，阈值与历史允许值共同限制增长，行号变化不影响身份。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 与 CognitiveComplexity 声明对应正式入口，实跑 BDD 中 14 到 15、20 保持和下降通过，15 到 16、19 到 20 按期报错。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"52f11bc0-a4f2-4de0-9084-86c5b9e15dd0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5052acf29b0dd887f0df9da02c2b73600f7446b244b85094c6b445f9030fc536\"\n}\n",
-  "recordedAt": "2026-12-13T13:55:58.272Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"共享自检按函数比较 Git 基线，遵循 SonarJS 阈值。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"位置配对允许行号移动，历史高分只可维持或降低。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 与 CognitiveComplexity.check 的输入对应，实际指出新方法 16 和 17 超过 15，拆分后消除。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"52f11bc0-a4f2-4de0-9084-86c5b9e15dd0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3488a2a368a41fbc01cff63b755c27bc5800ffbe77f7650aa7c299b9c89dda0e\"\n}\n",
+  "recordedAt": "2026-12-17T18:45:33.789Z"
 }

@@ -14,7 +14,7 @@ export enum TypedCheckMode {
 
 interface EslintModule {
   readonly withProgram: (program: ts.Program) => Linter.Config[]
-  readonly checkExceptions: (program: ts.Program) => readonly string[]
+  readonly checkProgram: (program: ts.Program) => readonly string[]
 }
 
 /** @anchor typed-check */
@@ -24,7 +24,7 @@ export class TypedCheck {
       (value: Parameters<NonNullable<Parameters<typeof z.custom>[0]>>[0]): boolean =>
         typeof value === 'function',
     ),
-    checkExceptions: z.custom<EslintModule['checkExceptions']>(
+    checkProgram: z.custom<EslintModule['checkProgram']>(
       (value: Parameters<NonNullable<Parameters<typeof z.custom>[0]>>[0]): boolean =>
         typeof value === 'function',
     ),
@@ -83,9 +83,8 @@ export class TypedCheck {
     const configured: EslintModule = TypedCheck.eslintModule.parse(
       await import(pathToFileURL(eslintFullPath).href),
     )
-    const exceptionDiagnostics: readonly string[] = configured.checkExceptions(program)
-    if (exceptionDiagnostics.length > 0)
-      process.stderr.write(exceptionDiagnostics.join('\n') + '\n')
+    const diagnostics: readonly string[] = configured.checkProgram(program)
+    if (diagnostics.length > 0) process.stderr.write(diagnostics.join('\n') + '\n')
     const eslint: ESLint = new EslintConstructor({
       cwd: repositoryFullPath,
       overrideConfigFile: true,
@@ -106,7 +105,7 @@ export class TypedCheck {
     ])
     const formatter: ESLint.Formatter = await eslint.loadFormatter('stylish')
     process.stdout.write(await formatter.format(results))
-    return exceptionDiagnostics.length > 0 ||
+    return diagnostics.length > 0 ||
       results.some(
         (result: ESLint.LintResult): boolean => result.errorCount > 0 || result.warningCount > 0,
       )

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe",
-    "token": "2dc03c7fb9e8a261108de0e8cf89b46f4b0d86e2b38712329f3f1cd0119477a0",
+    "token": "7061df2685d36a35c88a42e42548d8532fffc6b9bb0b61319c0bde4c462b6b2a",
     "snapshot": {
-      "head": "e71022761d311471223315b5a0ee9f222229365e",
-      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
-      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
       "parents": [
-        "e71022761d311471223315b5a0ee9f222229365e"
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
       ]
     },
-    "fingerprint": "46168fdd660465650a4a328941952a55e4b8e9ea82b3a0698f25177af52a44c9",
+    "fingerprint": "f934a6d726864ea062b00d7572d9f4bac07878ebe8bd607b4ddaecbedb8426a5",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "626c3e2b16e2a32dc54cfd09239688c86d4b660ac6bb055ab444621fb1c68e99",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe",
         "type": "design",
         "relation": "anchor",
-        "hash": "46168fdd660465650a4a328941952a55e4b8e9ea82b3a0698f25177af52a44c9"
+        "hash": "f934a6d726864ea062b00d7572d9f4bac07878ebe8bd607b4ddaecbedb8426a5"
       },
       {
         "id": "8ba7f573-430d-4310-bb50-772376f8735c",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"边界、方向、预算及合法依赖下的越权分别检查，实际解析目标决定合法性。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"不同层级归并后再计数，避免同目标重复导入或内部拆分改变对外预算。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckArchitecture.run 和 componentViolations 使用实际图，编辑容器公示公开文件与候选所有者，门禁及编辑回归分别覆盖越权。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"46168fdd660465650a4a328941952a55e4b8e9ea82b3a0698f25177af52a44c9\"\n}\n",
-  "recordedAt": "2026-12-13T17:25:52.136Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实际导入归属、公开文件和组件预算分别核对，保留实体事务控制权。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按来源目标去重防止重复引用抬高边数，内部拆分仍按外层计数。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"componentViolations 接收组件图与文件图，editing 只公开 Editing.ts，别名越界和预算场景区分成功失败。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f934a6d726864ea062b00d7572d9f4bac07878ebe8bd607b4ddaecbedb8426a5\"\n}\n",
+  "recordedAt": "2026-12-17T18:45:33.796Z"
 }

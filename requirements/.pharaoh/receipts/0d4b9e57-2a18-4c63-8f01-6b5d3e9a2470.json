@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470",
-    "token": "bea9e99a3001e431d47c6d29c588da1c12c12d99f8b81990848393149fd8c4a7",
+    "token": "c263946fee3fd6907e048f5162bd1152973272654a1fac5227d6a27fa6b9957f",
     "snapshot": {
-      "head": "e71022761d311471223315b5a0ee9f222229365e",
-      "index": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
-      "tree": "f1c34f545b8ebcb9d81d304fe60f1ffc7939d1b9",
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
       "parents": [
-        "e71022761d311471223315b5a0ee9f222229365e"
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
       ]
     },
-    "fingerprint": "96100569aba9f15604820d98b6369e71bed5c65af404c05ebd104679c84ab8da",
+    "fingerprint": "e1ede8cda8062239acb6c66bd5a8e545e93ddd1c5b237f0431ed71d15ba8c909",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "063554db696dca81820320a9be0346608eb8d1c5459c7111afe99c5129f08f75",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470",
         "type": "design",
         "relation": "anchor",
-        "hash": "96100569aba9f15604820d98b6369e71bed5c65af404c05ebd104679c84ab8da"
+        "hash": "e1ede8cda8062239acb6c66bd5a8e545e93ddd1c5b237f0431ed71d15ba8c909"
       },
       {
         "id": "8f3a6c12-1e59-4d80-9b24-7c0e5a1d3862",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计覆盖算法、用途、声明内调用及同文件非许可计算。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按实际计算节点与登记方法比对，避免用导入或其他方法代替，区分绘制摘要与预览短路。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"review_binding 的私有静态 digest 与 render.entry 的公开静态 render 分开登记。HashComputation 的检查和两个 ESLint 场景均可复查。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"96100569aba9f15604820d98b6369e71bed5c65af404c05ebd104679c84ab8da\"\n}\n",
-  "recordedAt": "2026-12-13T17:14:20.611Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"哈希登记按方法与算法约束，保留 SDK 的 MD5 和内容 SHA-256 分工。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"整文件放行会漏掉同文件其他方法，引入声明范围能精确划界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"review_binding 与渲染入口分别登记 digest 和 render，HashComputation 的 missingSites 和同文件第七行用例核对两端。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e1ede8cda8062239acb6c66bd5a8e545e93ddd1c5b237f0431ed71d15ba8c909\"\n}\n",
+  "recordedAt": "2026-12-17T18:45:33.765Z"
 }

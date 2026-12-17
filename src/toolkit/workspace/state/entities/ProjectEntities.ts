@@ -274,14 +274,10 @@ export class ProjectEntities {
     private readonly sdk: Option.Option<SemanticPlatformInput>,
   ) {
     this.bindGeneration(state.logicalSnapshot())
-    this.sdkDeclaration = Option.flatMap(
-      sdk,
-      (input: SemanticPlatformInput): Option.Option<SdkDeclaration> =>
-        Option.map(input.declaration, (text: string): SdkDeclaration => ({
-          text,
-          revision: input.revision,
-        })),
-    )
+    this.sdkDeclaration = Option.map(sdk, (input: SemanticPlatformInput): SdkDeclaration => ({
+      text: input.declaration,
+      revision: input.revision,
+    }))
   }
 
   /**

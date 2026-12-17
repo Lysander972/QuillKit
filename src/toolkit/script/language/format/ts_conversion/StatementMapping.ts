@@ -145,7 +145,7 @@ export class StatementMapping {
       )
       const source: Option.Option<StatementSource> = Option.some({
         sourceRef: node.sourceRef,
-        opening: Option.flatMap(
+        opening: Option.map(
           origin,
           (value: NodePositions): NodePositions['opening'] => value.opening,
         ),

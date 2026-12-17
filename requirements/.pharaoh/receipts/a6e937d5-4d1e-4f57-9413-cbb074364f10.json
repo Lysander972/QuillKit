@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "a6e937d5-4d1e-4f57-9413-cbb074364f10",
+    "token": "0177cc2297345de939f1b8bffbf35f3c8375c20e57e540faecaed3550fd6b883",
+    "snapshot": {
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
+      "tree": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
+      "parents": [
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+      ]
+    },
+    "fingerprint": "01ab045296ed3ad6b2f5a55aeefdf57c9e5cb76042a321fe90cf3d7f28326ecd",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "879a6315ca8a64ca339b672826ad0125d8f59c91fc4364e84f6be3b28c27d904",
+    "subjects": [
+      {
+        "id": "a6e937d5-4d1e-4f57-9413-cbb074364f10",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "01ab045296ed3ad6b2f5a55aeefdf57c9e5cb76042a321fe90cf3d7f28326ecd"
+      },
+      {
+        "id": "5d43b142-b95d-41d9-bed0-509cf489306b",
+        "type": "source",
+        "relation": "implements",
+        "hash": "c1d27e31059a90a903b1622e1e740039082d3e8263daf02c2fa13efe672fd47d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"对同一字段合并初始化与后续写入，覆盖存量和新增。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从调用方被迫处理缺值推导出仅在全路径有值时去包装。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文明确对照全有值与任一路径缺值两种结果。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a6e937d5-4d1e-4f57-9413-cbb074364f10\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"01ab045296ed3ad6b2f5a55aeefdf57c9e5cb76042a321fe90cf3d7f28326ecd\"\n}\n",
+  "recordedAt": "2026-12-17T18:42:42.153Z"
+}

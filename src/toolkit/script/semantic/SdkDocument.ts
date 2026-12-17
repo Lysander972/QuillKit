@@ -50,7 +50,7 @@ interface SdkPlatformEvent extends PlatformEvent {
 /** @anchor sdk-document-contract */
 export interface SemanticPlatformInput {
   readonly revision: string
-  readonly declaration: Option.Option<string>
+  readonly declaration: string
   readonly platform: SdkPlatformData
   readonly coreDeviceTypes: ReadonlyMap<LogicalCarrier['kind'], string>
   readonly callbackRules: readonly CallbackRule[]
@@ -607,25 +607,21 @@ export class SdkDocument {
         document.sourceRevision,
         Object.fromEntries(document.types),
       ]),
-      declaration: Option.some(
-        SdkTypeDeclarations.encode(
-          platform,
-          compression,
-          events,
-          document.deviceTypes,
-          actionParents,
-          declarations,
-          [...document.events.values()].flatMap(
-            ({ events: definitions }: SdkEventOwner): readonly SdkTypeDeclarationsEvent[] =>
-              [...definitions].map(
-                ([name, event]: [string, SdkEvent]): SdkTypeDeclarationsEvent => ({
-                  name,
-                  parameters: event.params,
-                }),
-              ),
-          ),
-          document.enums,
+      declaration: SdkTypeDeclarations.encode(
+        platform,
+        compression,
+        events,
+        document.deviceTypes,
+        actionParents,
+        declarations,
+        [...document.events.values()].flatMap(
+          ({ events: definitions }: SdkEventOwner): readonly SdkTypeDeclarationsEvent[] =>
+            [...definitions].map(([name, event]: [string, SdkEvent]): SdkTypeDeclarationsEvent => ({
+              name,
+              parameters: event.params,
+            })),
         ),
+        document.enums,
       ),
       platform,
       coreDeviceTypes,

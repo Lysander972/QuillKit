@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "89cc9b90-19ab-4559-9a02-07c21d86d80b",
-    "token": "cfb54127539ebf2ee72456797fab8ed702b529e885e27fc086f1f678a71dd8d5",
+    "token": "620697dfe7eb4b1efaf08f93ab95296c1bc0911b01bf551f7372d4e64e5dedfd",
     "snapshot": {
-      "head": "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
-      "index": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
-      "tree": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
       "parents": [
-        "ac579cc178e4818c46c88bd3cf8840f5d50829c9"
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
       ]
     },
-    "fingerprint": "0766591345184b714989ff8afa1107ff7e8d56ad8c4516a38a0a514f493366fa",
+    "fingerprint": "8b0b49a869aae5568a490f0240ce40ebafeaf9834afc0e9fec66e5744ff808e8",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "989af9a02c26b681dbc53f12a332a661ca0bc636242467148dd6b776740f40d4",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "89cc9b90-19ab-4559-9a02-07c21d86d80b",
         "type": "design",
         "relation": "anchor",
-        "hash": "0766591345184b714989ff8afa1107ff7e8d56ad8c4516a38a0a514f493366fa"
+        "hash": "8b0b49a869aae5568a490f0240ce40ebafeaf9834afc0e9fec66e5744ff808e8"
       },
       {
         "id": "e4035ef4-f757-42c6-be2e-a77e5088a998",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计保留 jscpd 原生比较、TS 词表语义和同一 Git 基线。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"去除静态导入噪声，独立处理枚举，改名使用 Git 的前后路径身份。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"CheckDuplication 真实读取基线和当前源码，已有重复和新增重复测试执行同一入口，目录搬迁后的定向查重通过。\",\n      \"suggestion\": \"在既有查重设计正文注明重命名后的比较路径。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"89cc9b90-19ab-4559-9a02-07c21d86d80b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"0766591345184b714989ff8afa1107ff7e8d56ad8c4516a38a0a514f493366fa\"\n}\n",
-  "recordedAt": "2026-12-10T13:38:48.709Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"词法结构扫描和有限值域检查沿用两种入口各自的比较依据。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"静态导入排除保留同一行代码，Git 文件差异筛除重新配对的存量。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckDuplication.run 接受比较引用，DuplicateKnowledge.scan 接收源码，短表达式与完整计算分别断言退出码。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"89cc9b90-19ab-4559-9a02-07c21d86d80b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8b0b49a869aae5568a490f0240ce40ebafeaf9834afc0e9fec66e5744ff808e8\"\n}\n",
+  "recordedAt": "2026-12-17T18:45:33.802Z"
 }

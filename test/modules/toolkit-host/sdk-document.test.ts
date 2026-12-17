@@ -330,7 +330,7 @@ export class SdkDocumentTests {
         deviceTypes: { 10: ['Zone', 'Base'], 11: ['Base'] },
       }
       const sdk: SemanticPlatformInput = SdkDocument.prepare(SdkMockRegistry.support, source)
-      const declaration: ts.SourceFile = TsSyntax.parse(Option.getOrThrow(sdk.declaration))
+      const declaration: ts.SourceFile = TsSyntax.parse(sdk.declaration)
       const notes: string[] = []
       const readNotes: (node: ts.Node) => void = (node: ts.Node): void => {
         if (ts.isFunctionDeclaration(node) && node.name?.text === 'Start') {

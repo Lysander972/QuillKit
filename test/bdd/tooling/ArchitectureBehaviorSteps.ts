@@ -28,6 +28,7 @@ import {
 } from '../../../tools/governance/coding/eslint/StructuralRules.ts'
 import ts from 'typescript'
 import { CheckedExceptionRules } from '../../../tools/governance/coding/eslint/CheckedExceptionRules.ts'
+import { FieldPresence } from '../../../tools/governance/coding/eslint/FieldPresence.ts'
 import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
 import {
   WorkspaceTree,
@@ -561,8 +562,8 @@ export class ArchitectureBehaviorSteps {
       },
     )
     steps.When(
-      '对下列同一 TypeScript Program 执行受检异常检查',
-      function (this: TypeScriptGraphWorld, text: string): void {
+      /^对下列同一 TypeScript Program 执行(受检异常|字段可空性)检查$/,
+      function (this: TypeScriptGraphWorld, rule: string, text: string): void {
         const sampleFullPath: string = resolve('src/checked-exception-scenario.ts')
         const options: ts.CompilerOptions = {
           strict: true,
@@ -588,9 +589,28 @@ export class ArchitectureBehaviorSteps {
         const source: ts.SourceFile = Option.getOrThrow(
           Option.fromUndefinedOr(program.getSourceFile(sampleFullPath)),
         )
+        if (rule === '字段可空性') {
+          assert.deepEqual(
+            program
+              .getSemanticDiagnostics(source)
+              .map((issue: ts.Diagnostic): ts.Diagnostic['messageText'] => issue.messageText),
+            [],
+          )
+          this.source = FieldPresence.check(program, [source]).map(
+            (field: ts.Declaration): string =>
+              String(source.getLineAndCharacterOfPosition(field.getStart()).line + 1),
+          )
+          return
+        }
         this.source = CheckedExceptionRules.check(program, source).map(
           (finding: { readonly message: string }): string => finding.message,
         )
+      },
+    )
+    steps.Then(
+      '仅第 {string} 行的字段被判定为恒有值',
+      function (this: TypeScriptGraphWorld, lines: string): void {
+        assert.deepEqual(this.source, lines.split(' '))
       },
     )
     steps.Then(

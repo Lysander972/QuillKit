@@ -125,7 +125,7 @@ export class TsSourceTest {
       const control: NodePositions = Option.getOrThrow(Option.fromUndefinedOr(positions.get(0)))
       const statement: NodePositions = Option.getOrThrow(Option.fromUndefinedOr(positions.get(1)))
       assert.equal(positions.size, 2)
-      assert.deepEqual(Option.getOrThrow(control.opening), {
+      assert.deepEqual(control.opening, {
         start: 27,
         end: 45,
         startLine: 4,
@@ -139,7 +139,7 @@ export class TsSourceTest {
         endLine: 6,
         scriptRelativePath,
       })
-      assert.deepEqual(Option.getOrThrow(statement.opening), {
+      assert.deepEqual(statement.opening, {
         start: 46,
         end: 68,
         startLine: 5,

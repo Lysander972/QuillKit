@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "按同一 Git 基线逐函数比较，满足上游使用 SonarJS 结构化诊断和避免跨函数额度冲抵的要求。"
+      "reason": "共享自检按函数比较 Git 基线，遵循 SonarJS 阈值。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "按声明作用域与语法顺序匹配旧函数，阈值与历史允许值共同限制增长，行号变化不影响身份。"
+      "reason": "位置配对允许行号移动，历史高分只可维持或降低。"
     },
     "evidence": {
       "score": 5,
-      "reason": "CheckTask 与 CognitiveComplexity 声明对应正式入口，实跑 BDD 中 14 到 15、20 保持和下降通过，15 到 16、19 到 20 按期报错。"
+      "reason": "CheckTask 与 CognitiveComplexity.check 的输入对应，实际指出新方法 16 和 17 超过 15，拆分后消除。"
     }
   },
   "schema": 2,
   "need": "52f11bc0-a4f2-4de0-9084-86c5b9e15dd0",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "5052acf29b0dd887f0df9da02c2b73600f7446b244b85094c6b445f9030fc536"
+  "reviewed_fingerprint": "3488a2a368a41fbc01cff63b755c27bc5800ffbe77f7650aa7c299b9c89dda0e"
 }

@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "8a7c4871-9cbd-4145-a93b-14ccd86cb0c4",
+    "token": "d828250e90d664ec2b5a1544ec7f5d6e162b6d089a93c98a3eaac762fcbc1537",
+    "snapshot": {
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
+      "tree": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
+      "parents": [
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+      ]
+    },
+    "fingerprint": "5fa544293e9e4159250525564ba64761bf8f645c8b471ee6af6fda11df217502",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "2d6a918182a6252b442a7ada28dec90ba36e1fb17088e1726204e7c3b65b2c4b",
+    "subjects": [
+      {
+        "id": "8a7c4871-9cbd-4145-a93b-14ccd86cb0c4",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "5fa544293e9e4159250525564ba64761bf8f645c8b471ee6af6fda11df217502"
+      },
+      {
+        "id": "7d21a148-766a-403f-8d09-a56ad015c2cc",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "c82f7acb8c01f106a43ea561400f35973234a3653a3d523b12b3f5a3b71ee63c"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证同时覆盖字段诊断与两个已修复的生产消费点。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"逐行断言能区分同名字段，真实解析和坐标核对能发现误删包装。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"字段场景命中第 3 和 13 行，ts_text 和 sdk-document 两个文件共 14 项通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8a7c4871-9cbd-4145-a93b-14ccd86cb0c4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5fa544293e9e4159250525564ba64761bf8f645c8b471ee6af6fda11df217502\"\n}\n",
+  "recordedAt": "2026-12-17T18:42:42.169Z"
+}

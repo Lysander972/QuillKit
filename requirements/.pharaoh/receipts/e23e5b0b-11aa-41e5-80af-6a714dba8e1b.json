@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "e23e5b0b-11aa-41e5-80af-6a714dba8e1b",
-    "token": "1f5b5f31a419521b654da01588e6abb0bf2488344f5afc60c51f2ffc2a051d38",
+    "token": "46114f38b7c8e1a2555a68a689a09894b685961651e99b65024469e91b0f441f",
     "snapshot": {
-      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
-      "index": "c3b0dd7fbec0b4e5c5012578d5589c0db8b711a8",
-      "tree": "c3b0dd7fbec0b4e5c5012578d5589c0db8b711a8",
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
       "parents": [
-        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
       ]
     },
-    "fingerprint": "8e509136ccd58eab90c35e09aa0acd8a5235a4f2f5a8527487ffef3c05088d92",
+    "fingerprint": "e1f9e6ca2c5147f009e1565cdd7263f05b999c0e91c5ee370c7ab18766b39f64",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "6e4583a9043016054dd0fd7bb4d8a5f766d969b6af34bbba2a2630dab7096f77",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "e23e5b0b-11aa-41e5-80af-6a714dba8e1b",
         "type": "design",
         "relation": "anchor",
-        "hash": "8e509136ccd58eab90c35e09aa0acd8a5235a4f2f5a8527487ffef3c05088d92"
+        "hash": "e1f9e6ca2c5147f009e1565cdd7263f05b999c0e91c5ee370c7ab18766b39f64"
       },
       {
         "id": "45308121-d68d-4370-8942-bd3ca6c29bfa",
         "type": "decision",
         "relation": "implements",
-        "hash": "34f007cb0f3e744598ffb1bd3da2be78538adb14982a7de327db8ab359f225fc"
+        "hash": "9d980f8a8dab972b628bba663bc296332d4b461d0ebc6ede78082bf27c26e1f9"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"类型门禁保持声明级基线、容器类型检查和异常捕获约束。变更只识别导入自 eslint-utils 的既有跟踪协议键。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"UnionTypeRules 延续 TypeScript Program 和现有声明检查，区分库协议符号与任意动态成员访问，规则来源由具名导入校验。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"静态结构场景仍逐项检出枚举、存在性探测、内部 unknown 和异常分派问题。正式根检查已通过类型与 lint 阶段。\"\n    }\n  },\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"e23e5b0b-11aa-41e5-80af-6a714dba8e1b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8e509136ccd58eab90c35e09aa0acd8a5235a4f2f5a8527487ffef3c05088d92\"\n}\n",
-  "recordedAt": "2026-12-13T13:37:03.438Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"动态探测和异常分派保持独立规则，复用同一 Program。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"派生类型优先避免遮蔽，最后原样重抛保留未知异常。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"UnionTypeRules 与 StaticExemptionTag 对应边界判断，实跑原设计通过，错误顺序和缺尾分支触发 TK051。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e23e5b0b-11aa-41e5-80af-6a714dba8e1b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e1f9e6ca2c5147f009e1565cdd7263f05b999c0e91c5ee370c7ab18766b39f64\"\n}\n",
+  "recordedAt": "2026-12-17T18:45:33.826Z"
 }

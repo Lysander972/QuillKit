@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "5d43b142-b95d-41d9-bed0-509cf489306b",
+    "token": "c7fff6dae470d873daf16c774f834d918a6a80a6e68f8a950a12e7776569419b",
+    "snapshot": {
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
+      "tree": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
+      "parents": [
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+      ]
+    },
+    "fingerprint": "c1d27e31059a90a903b1622e1e740039082d3e8263daf02c2fa13efe672fd47d",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "92f2e1697662f22b57998a659179c7e2db2d3365ccbd28fc1870dfd4b8771720",
+    "subjects": [
+      {
+        "id": "5d43b142-b95d-41d9-bed0-509cf489306b",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "c1d27e31059a90a903b1622e1e740039082d3e8263daf02c2fa13efe672fd47d"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"用户要求同时包括静态阻断和清除滥用，两条记录分别保留。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以全部赋值路径有值限定违规范围，保留有缺值路径的字段。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"用户消息中的字段、全路径条件和消除目标均在记录中可逐项核对。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"5d43b142-b95d-41d9-bed0-509cf489306b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c1d27e31059a90a903b1622e1e740039082d3e8263daf02c2fa13efe672fd47d\"\n}\n",
+  "recordedAt": "2026-12-17T18:42:42.147Z"
+}

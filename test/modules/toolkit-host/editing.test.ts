@@ -228,7 +228,7 @@ export class EditingTest {
         for (const [relativePath, content] of fixture) await workspace.write(relativePath, content)
         const sdk: SemanticPlatformInput = {
           revision: 'rename-fixture:1',
-          declaration: Option.none(),
+          declaration: '',
           platform: {
             types: [
               { name: VarTypeName.Long, tsName: 'BeLong', bases: [], storage: TypeStorage.Value },

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "d42b2872-7546-446b-ac8a-51b16ba2dac8",
-    "token": "808ef587c8e5e7d829beb26a9835483199165cc19e1d1217dec5e6322c44ce3f",
+    "token": "a50c92476d1b1a4db32eea917be66a0600be6c6557a91bb2cc5c8a8166b7d96f",
     "snapshot": {
-      "head": "ac579cc178e4818c46c88bd3cf8840f5d50829c9",
-      "index": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
-      "tree": "5584bcb4b76342abf1f906dba6c9a2b1a89cd570",
+      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
+      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
       "parents": [
-        "ac579cc178e4818c46c88bd3cf8840f5d50829c9"
+        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
       ]
     },
-    "fingerprint": "68e685abaa3b76308b179818adf02fea61ba4725be4e8dddc087e2cfa2d4c9b1",
+    "fingerprint": "6a4a432dd38f7e33043fa7941bec11ac6705f13bd71e87a229979f8a7d7a4505",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "c7d877d1d15fe52ca83195dfc87e6a459b0b2ce77ea162b73891cb6c87399758",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "d42b2872-7546-446b-ac8a-51b16ba2dac8",
         "type": "design",
         "relation": "anchor",
-        "hash": "68e685abaa3b76308b179818adf02fea61ba4725be4e8dddc087e2cfa2d4c9b1"
+        "hash": "6a4a432dd38f7e33043fa7941bec11ac6705f13bd71e87a229979f8a7d7a4505"
       },
       {
         "id": "df3d91cb-b45b-47b2-8f50-201c2f3ddaf3",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计保留语法结构识别、真实模块路径与理由化豁免。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"选择器交给 ESQuery，JS 与 TS 语义继续由解析树定位。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"迁移后 BDD 检查实际 CodebaseConfiguration 路径的拒绝、通过及作用域。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d42b2872-7546-446b-ac8a-51b16ba2dac8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"68e685abaa3b76308b179818adf02fea61ba4725be4e8dddc087e2cfa2d4c9b1\"\n}\n",
-  "recordedAt": "2026-12-10T13:38:48.774Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"配置谓词按 ESQuery 语义分类，等值字符串与实际正则分开。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"语法树辨别斜线字符串，逐行豁免约束相邻位置。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RegexConfigurationRules.lintRegex 对应复合谓词第二行与豁免后第三行诊断。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d42b2872-7546-446b-ac8a-51b16ba2dac8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6a4a432dd38f7e33043fa7941bec11ac6705f13bd71e87a229979f8a7d7a4505\"\n}\n",
+  "recordedAt": "2026-12-17T18:45:33.821Z"
 }

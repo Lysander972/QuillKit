@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "设计延续 Semgrep 对真实局部数据流及 SonarJS 对常量断言的分工。"
+      "reason": "Semgrep 负责读取来源和局部传播，SonarJS 负责恒真断言。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "规则检查语义来源和求值结果，保存对结构化证据测试的认可。"
+      "reason": "分开检查来源和常量语义，保留业务返回集合的比较。"
     },
     "evidence": {
       "score": 5,
-      "reason": "test-evidence.yml 与 CodebaseConfiguration 已迁移至编码检查，Semgrep 通过正式根入口读取配置。"
+      "reason": "根检查扫描 125 个文件，场景分别核对 Node、Vitest、常量变量和实际渲染集合。"
     }
   },
   "schema": 2,
   "need": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "b20f0969c072e1080201d4e372871444fee237dc044be0a1ff8934b2a0a5511f"
+  "reviewed_fingerprint": "52f6fdd348273c165744a5a6fd827a3e55a48eedb76cf053583f9e8304026044"
 }
