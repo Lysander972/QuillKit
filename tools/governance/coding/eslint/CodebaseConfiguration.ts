@@ -326,6 +326,7 @@ export class CodebaseConfiguration {
         files: ['**/*.{js,mjs,cjs}'],
         linterOptions: { noInlineConfig: true },
         rules: {
+          ...tseslint.configs.disableTypeChecked.rules,
           eqeqeq: strictEquality,
           'no-unsafe-negation': 'error',
         },

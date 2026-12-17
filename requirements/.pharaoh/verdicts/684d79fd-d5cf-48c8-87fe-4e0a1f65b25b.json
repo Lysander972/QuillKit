@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "设计保留实际进程树的资源观测和单个整仓增量 Program。"
+      "reason": "按阶段监控整棵树并隔离本地模拟与远端，符合决策中的系统采样和原生程序共享。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "按阶段重用官方缓存，采用系统树采样，超限后结束整个阶段。"
+      "reason": "CPU 计时按间隔换算，RSS 合计按堆预算比较，阶段内复用程序以抑制额外占用。"
     },
     "evidence": {
       "score": 5,
-      "reason": "LocalCiMonitor.run 有真实进程内存与 CPU 负载场景，RepositoryTypeScript.open 保持原生增量编译入口。"
+      "reason": "LocalCiMonitor.run 接收预算和取消信号，RepositoryTypeScript.open 返回增量构建器，场景区分内存、CPU 越界和正常工作。"
     }
   },
   "schema": 2,
   "need": "684d79fd-d5cf-48c8-87fe-4e0a1f65b25b",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "fd01e68b0c4f87e20a5a95bb88d9e0c48726a3cc993a87ee830bbe54617a4e24"
+  "reviewed_fingerprint": "cb80ac5c3009ec599f09c38f1d64966dc7d83ae7f664d3e781067bd4f74ea5e4"
 }

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "e738c9bd-27c2-4e50-88fb-b7016cec6046",
-    "token": "69b598977ec43ee30db8098123143f23520520d4ccdeede33c57719915288e7e",
+    "token": "1797119629f4922c102fe87638863a7f32dc31487f3d9b807ae5cdd8c22c8364",
     "snapshot": {
-      "head": "e71022761d311471223315b5a0ee9f222229365e",
-      "index": "69047816cb0bc9991391f8dddadb4d1199cc5082",
-      "tree": "69047816cb0bc9991391f8dddadb4d1199cc5082",
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "tree": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
       "parents": [
-        "e71022761d311471223315b5a0ee9f222229365e"
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
       ]
     },
-    "fingerprint": "df20cd5b0e5b9bf7953033202e26124f86ca7db09c9d92dc9960818e03d00cfb",
+    "fingerprint": "1b5d0836311bcd1dffbcb6f87c5848523b3c4cb7b87c4cda808d6f56e78b6157",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "3704d4b7ee4642b60cab811dbd35aee427782465b3b1bb0439260a8a66cd84dc",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "e738c9bd-27c2-4e50-88fb-b7016cec6046",
         "type": "design",
         "relation": "anchor",
-        "hash": "df20cd5b0e5b9bf7953033202e26124f86ca7db09c9d92dc9960818e03d00cfb"
+        "hash": "1b5d0836311bcd1dffbcb6f87c5848523b3c4cb7b87c4cda808d6f56e78b6157"
       },
       {
         "id": "981366f5-6239-472e-b204-bdbd1f13be9d",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"有向文件依赖、分辨率、均衡和双向耦合合并评分，保留整组件可行性检查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"候选从同一有向图产生，再对同一组预算检验，五分边界区分项目参数与论文公式。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ArchitectureSolver 的 model、communities、score 和 componentViolations 对应建图、求解和检查，扁平与内聚输入比较可复核。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e738c9bd-27c2-4e50-88fb-b7016cec6046\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"df20cd5b0e5b9bf7953033202e26124f86ca7db09c9d92dc9960818e03d00cfb\"\n}\n",
-  "recordedAt": "2026-12-13T17:25:52.132Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"有向文件对形成权重，Louvain 提议后校验层级及依赖限制，保留组件完整。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"内聚、均衡和双向耦合同时计分，明确等权与五分为治理参数，未混同公式依据。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ArchitectureSolver.model、communities、project、score 对应求解流程，componentViolations 承接分差判定，场景以相同依赖对照两种划分。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e738c9bd-27c2-4e50-88fb-b7016cec6046\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1b5d0836311bcd1dffbcb6f87c5848523b3c4cb7b87c4cda808d6f56e78b6157\"\n}\n",
+  "recordedAt": "2026-12-17T13:09:55.497Z"
 }

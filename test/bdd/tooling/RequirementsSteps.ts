@@ -51,6 +51,7 @@ import {
 import { CommitMessageGuard } from '../../../tools/cli/git/HookGuards.ts'
 import { Git } from '../../../tools/cli/git/Git.ts'
 import { TestConcurrency } from '../../../tools/cli/runtime/TestConcurrency.ts'
+import { MutationWorkers, type WorkerGroup } from '../../../tools/cli/runtime/MutationWorkers.ts'
 import { TestMetrics } from '../../../tools/cli/reports/TestMetrics.ts'
 import { LocalCiMonitor } from '../../../tools/cli/runtime/LocalCiMonitor.ts'
 import { CodebaseConfiguration } from '../../../tools/governance/coding/eslint/CodebaseConfiguration.ts'
@@ -89,6 +90,16 @@ interface CommitMessageWorld {
 }
 interface TestConcurrencyWorld {
   workers: Result.Result<number, unknown>
+}
+interface MutationWorld {
+  concurrency: number
+  completed: number[]
+}
+/** @anchor mutation-workers */
+class MutationSlot extends AbortController {
+  public dispose(): void {
+    this.abort()
+  }
 }
 interface LocalCiWorld {
   exitStatus: number
@@ -680,6 +691,39 @@ export class RequirementsSteps {
       assert.ok(Result.isFailure(this.workers))
       assert.ok(this.workers.failure instanceof z.ZodError)
     })
+    steps.When(
+      '两项变异工作共享一个起始槽位且预留 {int} MiB，采样可用内存为 {int} MiB',
+      async function (this: MutationWorld, reserve: number, memory: number): Promise<void> {
+        const workers: MutationWorkers = new MutationWorkers(2, reserve)
+        const pool: WorkerGroup<MutationSlot> = workers.pool((): MutationSlot => new MutationSlot())
+        const started: PromiseWithResolvers<void> = Promise.withResolvers()
+        const release: PromiseWithResolvers<void> = Promise.withResolvers()
+        this.completed = []
+        const first: Promise<void> = pool.run(async (worker: AbortController): Promise<void> => {
+          started.resolve()
+          await release.promise
+          worker.signal.throwIfAborted()
+          this.completed.push(1)
+        })
+        const second: Promise<void> = pool.run((worker: AbortController): Promise<void> => {
+          worker.signal.throwIfAborted()
+          this.completed.push(2)
+          return Promise.resolve()
+        })
+        await started.promise
+        this.concurrency = await workers.sample(memory)
+        release.resolve()
+        await Promise.all([first, second])
+        await pool.dispose()
+      },
+    )
+    steps.Then(
+      '变异工作的并发额度为 {int} 且两项工作都完成',
+      function (this: MutationWorld, concurrency: number): void {
+        assert.equal(this.concurrency, concurrency)
+        assert.deepEqual(this.completed.sort(), [1, 2])
+      },
+    )
     steps.When(
       '用根 ESLint 的 {string} 检查以下 {string} 内容',
       async function (

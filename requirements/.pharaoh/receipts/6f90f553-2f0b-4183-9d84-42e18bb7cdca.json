@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "6f90f553-2f0b-4183-9d84-42e18bb7cdca",
+    "token": "e72add5e4c5f07af2219c3fc8607033b8acee3aebb2020aa79c55a459439db1a",
+    "snapshot": {
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "76eea133e1796235c3063baddc370e41c81e5f90",
+      "tree": "76eea133e1796235c3063baddc370e41c81e5f90",
+      "parents": [
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
+      ]
+    },
+    "fingerprint": "f7cd07d1a95b99c5fbbd1cbc5a349d16b9c7830676cb9c044b0066efa6eef863",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d33e61d02695c7d6fa59bc2c2548e2e7c761714540840419efbd04871ae66897",
+    "subjects": [
+      {
+        "id": "6f90f553-2f0b-4183-9d84-42e18bb7cdca",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "f7cd07d1a95b99c5fbbd1cbc5a349d16b9c7830676cb9c044b0066efa6eef863"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原文保留全量变异 OOM 的背景、安全前提、并发恢复与最差串行，未增加终止条件。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"低资源仅约束扩张，串行仍要推进工作，兼顾系统和任务进度。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"用户给出 8798 MiB 时拒绝启动的报错并明确否决运行时自杀，第三项逐项保留了约束。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"6f90f553-2f0b-4183-9d84-42e18bb7cdca\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f7cd07d1a95b99c5fbbd1cbc5a349d16b9c7830676cb9c044b0066efa6eef863\"\n}\n",
+  "recordedAt": "2026-12-17T12:55:43.838Z"
+}

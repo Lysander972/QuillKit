@@ -12,6 +12,7 @@ allowBuilds:
   esbuild: true
   fsevents: false
   gitnexus: true
+  koffi: false
   protobufjs: false
   tree-sitter: true
   '@scarf/scarf': false

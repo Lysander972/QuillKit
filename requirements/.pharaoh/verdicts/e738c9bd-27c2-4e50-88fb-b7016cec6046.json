@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "有向文件依赖、分辨率、均衡和双向耦合合并评分，保留整组件可行性检查。"
+      "reason": "有向文件对形成权重，Louvain 提议后校验层级及依赖限制，保留组件完整。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "候选从同一有向图产生，再对同一组预算检验，五分边界区分项目参数与论文公式。"
+      "reason": "内聚、均衡和双向耦合同时计分，明确等权与五分为治理参数，未混同公式依据。"
     },
     "evidence": {
       "score": 5,
-      "reason": "ArchitectureSolver 的 model、communities、score 和 componentViolations 对应建图、求解和检查，扁平与内聚输入比较可复核。"
+      "reason": "ArchitectureSolver.model、communities、project、score 对应求解流程，componentViolations 承接分差判定，场景以相同依赖对照两种划分。"
     }
   },
   "schema": 2,
   "need": "e738c9bd-27c2-4e50-88fb-b7016cec6046",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "df20cd5b0e5b9bf7953033202e26124f86ca7db09c9d92dc9960818e03d00cfb"
+  "reviewed_fingerprint": "1b5d0836311bcd1dffbcb6f87c5848523b3c4cb7b87c4cda808d6f56e78b6157"
 }

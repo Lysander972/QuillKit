@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "4f365492-0af1-40f0-978d-b591a0ab3025",
+    "token": "9079bd14298104afbbe312581f5f8227d8928907591a3431f5fa5eb643f6f552",
+    "snapshot": {
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "e05a5b20a7af5980fa4fdf26611d6caa47c91bfc",
+      "tree": "e05a5b20a7af5980fa4fdf26611d6caa47c91bfc",
+      "parents": [
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
+      ]
+    },
+    "fingerprint": "2fdb0d2eab4cf2b0596fa5f59da14e1804440af125838bedebbb193fc5806136",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "4548b0cffcc13414e027253b70b98888e77d6dd7f8b099a49a2e6a851d606cde",
+    "subjects": [
+      {
+        "id": "4f365492-0af1-40f0-978d-b591a0ab3025",
+        "type": "decision",
+        "relation": "anchor",
+        "hash": "2fdb0d2eab4cf2b0596fa5f59da14e1804440af125838bedebbb193fc5806136"
+      },
+      {
+        "id": "72452c78-fde1-42e3-8d41-cf2f4ee1c756",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "461bfb4dcee683f8e525daa0eabf26d543734670db823a62daecdb14d4998d36"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求共同派发、保留进度及释放闲置进程，决策在 Stryker 两类原生工作池共用一次运行的队列。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"单独配置并发一仍会分别初始化两个进程，按需分配解决预建问题，p-queue 动态限流且可通过 onIdle 等待在途任务。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"受管补丁在资源工厂之前取得队列，Windows 取物理及提交余量，未用分页池总量作拒绝条件。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4f365492-0af1-40f0-978d-b591a0ab3025\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2fdb0d2eab4cf2b0596fa5f59da14e1804440af125838bedebbb193fc5806136\"\n}\n",
+  "recordedAt": "2026-12-17T13:06:18.642Z"
+}

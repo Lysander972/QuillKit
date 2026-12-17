@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "44ad1c63-9572-4d67-952d-ea045b304635",
+    "token": "790d39a8112aaf4322cdab2309b9866b111c79c60b536dbfae8dbd986725d1cd",
+    "snapshot": {
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "e05a5b20a7af5980fa4fdf26611d6caa47c91bfc",
+      "tree": "e05a5b20a7af5980fa4fdf26611d6caa47c91bfc",
+      "parents": [
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
+      ]
+    },
+    "fingerprint": "4d22ad2939aa628293c4cf0f399e9f8ca71be72c537c2bf56814caf45f47a442",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "b521bf96b5148712c326ae070f0d7af975b522c493b75b194f046a09c3ca81f1",
+    "subjects": [
+      {
+        "id": "44ad1c63-9572-4d67-952d-ea045b304635",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "4d22ad2939aa628293c4cf0f399e9f8ca71be72c537c2bf56814caf45f47a442"
+      },
+      {
+        "id": "4f365492-0af1-40f0-978d-b591a0ab3025",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "2fdb0d2eab4cf2b0596fa5f59da14e1804440af125838bedebbb193fc5806136"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计在检查和运行间共享起始资格，低余量保留一个，有积压按单槽恢复，符合原生工作池与共享队列的决策。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"每秒以待处理数、忙碌数和可用内存决定额度。收缩只回收闲置及后续完成的资源，退出等待队列清空。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"MutationWorkers 使用 Stryker WorkerResource、PQueue 及 releaseExcess、drain，MutationTest.run 负责采样。双池场景核对任务未丢失，临界输入覆盖差一槽位。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"44ad1c63-9572-4d67-952d-ea045b304635\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4d22ad2939aa628293c4cf0f399e9f8ca71be72c537c2bf56814caf45f47a442\"\n}\n",
+  "recordedAt": "2026-12-17T13:06:18.650Z"
+}

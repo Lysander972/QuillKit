@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "上游要求共同派发、保留进度及释放闲置进程，决策在 Stryker 两类原生工作池共用一次运行的队列。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "单独配置并发一仍会分别初始化两个进程，按需分配解决预建问题，p-queue 动态限流且可通过 onIdle 等待在途任务。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "受管补丁在资源工厂之前取得队列，Windows 取物理及提交余量，未用分页池总量作拒绝条件。"
+    }
+  },
+  "schema": 2,
+  "need": "4f365492-0af1-40f0-978d-b591a0ab3025",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "2fdb0d2eab4cf2b0596fa5f59da14e1804440af125838bedebbb193fc5806136"
+}

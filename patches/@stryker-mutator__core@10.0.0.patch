@@ -11,6 +11,96 @@ diff --git a/dist/src/child-proxy/child-process-proxy.js b/dist/src/child-proxy/
              env: { STRYKER_MUTATOR_WORKER: workerId, ...process.env },
          });
          this.initTask = new Task();
+diff --git a/dist/src/concurrent/pool.js b/dist/src/concurrent/pool.js
+--- a/dist/src/concurrent/pool.js
++++ b/dist/src/concurrent/pool.js
+@@ -1,3 +1,5 @@
++import { AsyncLocalStorage } from 'node:async_hooks';
++export const workerScheduling = new AsyncLocalStorage();
+ import { notEmpty } from '@stryker-mutator/util';
+ import { BehaviorSubject, filter, ignoreElements, lastValueFrom, mergeMap, ReplaySubject, Subject, takeUntil, tap, zip, } from 'rxjs';
+ import { tokens } from 'typed-inject';
+@@ -61,17 +63,27 @@
+-    // The queued work items. This is a replay subject, so scheduled work items can easily be rejected after it was picked up
+-    todoSubject = new ReplaySubject();
++    // Keep only unfinished work for rejection and shutdown, not the entire mutation run.
++    todoSubject = new Subject();
++    pending = new Set();
+     constructor(factory, concurrencyToken$) {
++        // Tokens bound outstanding requests. Allocate a worker only when the shared scheduler admits work.
++        const scheduler = workerScheduling.getStore()?.pool(factory);
++        if (scheduler) this.createdResources.push(scheduler);
+         // Stream resources that are ready to pick up work
+         const resourcesSubject = new Subject();
+         // Stream ongoing work.
+         zip(resourcesSubject, this.todoSubject)
+             .pipe(mergeMap(async ([resource, workItem]) => {
+-            await workItem.execute(resource);
++            if (scheduler) {
++                await scheduler.run(worker => workItem.execute(worker));
++            } else {
++                await workItem.execute(resource);
++            }
++            this.pending.delete(workItem);
+             resourcesSubject.next(resource); // recycle resource so it can pick up more work
+         }), ignoreElements(), takeUntil(this.dispose$))
+             .subscribe({
+             error: (error) => {
+-                this.todoSubject.subscribe((workItem) => workItem.reject(error));
++                for (const workItem of this.pending) workItem.reject(error);
++                this.pending.clear();
+             },
+         });
+         // Create resources
+@@ -81,6 +93,7 @@
+                 // Don't create new resources when disposed
+                 return;
+             }
++            if (scheduler) return scheduler;
+             const resource = factory();
+             this.createdResources.push(resource);
+             await resource.init?.();
+@@ -115,6 +128,7 @@
+     schedule(input$, task) {
+         return input$.pipe(mergeMap((input) => {
+             const workItem = new WorkItem(input, task);
++            this.pending.add(workItem);
+             this.todoSubject.next(workItem);
+             return workItem.result$;
+         }));
+@@ -125,7 +139,8 @@
+     async dispose() {
+         if (!this.disposedSubject.value) {
+             this.disposedSubject.next(true);
+-            this.todoSubject.subscribe((workItem) => workItem.complete());
++            for (const workItem of this.pending) workItem.complete();
++            this.pending.clear();
+             this.todoSubject.complete();
+             await Promise.all(
+             // We're mixing promises with undefined values, which triggers the lint warning. We can safely ignore it here.
+diff --git a/dist/src/index.d.ts b/dist/src/index.d.ts
+--- a/dist/src/index.d.ts
++++ b/dist/src/index.d.ts
+@@ -1,3 +1,11 @@
++import type { Resource } from './concurrent/pool.js';
++export { Pool as WorkerPool, type Resource as WorkerResource } from './concurrent/pool.js';
++export declare const workerScheduling: import('node:async_hooks').AsyncLocalStorage<{
++    pool<T extends Resource>(factory: () => T): {
++        run(task: (worker: T) => Promise<void>): Promise<void>;
++        dispose(): Promise<void>;
++    };
++}>;
+ export { StrykerCli } from './stryker-cli.js';
+ import { Stryker } from './stryker.js';
+ export { Stryker };
+diff --git a/dist/src/index.js b/dist/src/index.js
+--- a/dist/src/index.js
++++ b/dist/src/index.js
+@@ -1,3 +1,4 @@
++export { workerScheduling, Pool as WorkerPool } from './concurrent/pool.js';
+ export { StrykerCli } from './stryker-cli.js';
+ import { Stryker } from './stryker.js';
+ export { Stryker };
 diff --git a/dist/src/fs/project-file.js b/dist/src/fs/project-file.js
 --- a/dist/src/fs/project-file.js
 +++ b/dist/src/fs/project-file.js

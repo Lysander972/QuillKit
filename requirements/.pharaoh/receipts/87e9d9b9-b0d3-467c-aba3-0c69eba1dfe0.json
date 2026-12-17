@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "87e9d9b9-b0d3-467c-aba3-0c69eba1dfe0",
-    "token": "0cd653bc05e2789d7fad25ec8369a0548600f121164ac48b829037314b53f2ca",
+    "token": "50a89d9e4afcf8fc88b813a824c7eb63523e55547d09f2f7449878927453551f",
     "snapshot": {
-      "head": "9404842180ff1454f871c3da957cb9b1f550ef5b",
-      "index": "ca4fb1fca42dc235ea09feb96c3fb7b8d8386770",
-      "tree": "ca4fb1fca42dc235ea09feb96c3fb7b8d8386770",
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "tree": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
       "parents": [
-        "9404842180ff1454f871c3da957cb9b1f550ef5b"
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
       ]
     },
-    "fingerprint": "e50350d0696b2ffc0dc63a2a71c0b4dc1aa18ef2363fccf9d4a0c74e790092ae",
+    "fingerprint": "405ff29e8003367a59f189f47f76fcadcfb66f0c5d03d775da1188ae0452cc73",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "2d03391b94051455398324997d9e6219954df91b692498db34be00307569b247",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "87e9d9b9-b0d3-467c-aba3-0c69eba1dfe0",
         "type": "design",
         "relation": "anchor",
-        "hash": "e50350d0696b2ffc0dc63a2a71c0b4dc1aa18ef2363fccf9d4a0c74e790092ae"
+        "hash": "405ff29e8003367a59f189f47f76fcadcfb66f0c5d03d775da1188ae0452cc73"
       },
       {
         "id": "663b690f-e5d0-45b8-9a26-7561fa2bb253",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖设计对应按 UUID 比较 Git 基线的决定，场景减少和整体覆盖倒退均纳入约束。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从官方 Gherkin 编译结果计算场景实例，作者标签承载例外，验证入口复用需求树隔离。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsBddCoverage、Debt 和 ExecutableRequirements 投影对应计量链，三个场景直接覆盖不变、补充与减少边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"87e9d9b9-b0d3-467c-aba3-0c69eba1dfe0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e50350d0696b2ffc0dc63a2a71c0b4dc1aa18ef2363fccf9d4a0c74e790092ae\"\n}\n",
-  "recordedAt": "2026-12-10T10:59:18.631Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"按设计标识比较 Git 基线并执行实际场景，符合逐项覆盖要求。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同时看 UUID 场景数和总比例，避免别处新增抵消局部减少。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsBddCoverage.regressions、RequirementsDebt.run 和 parseFiles 对应比较与输入，例子给出保持、提高、退化三类结果。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"87e9d9b9-b0d3-467c-aba3-0c69eba1dfe0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"405ff29e8003367a59f189f47f76fcadcfb66f0c5d03d775da1188ae0452cc73\"\n}\n",
+  "recordedAt": "2026-12-17T13:09:55.478Z"
 }

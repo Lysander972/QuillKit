@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "顶层包清单、嵌套目录、入口可达性和公开文件约束对应原生模块依赖决策。"
+      "reason": "源码顶层包、入口可达性、公开文件和组件环对齐 dependency-cruiser 与 Graphlib 分工。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "从真实入口可达性发现成组脱离模块，归并图检查跨组件环。"
+      "reason": "真实文件依赖能区别入口可达模块和脱离产品的互依模块组。"
     },
     "evidence": {
       "score": 5,
-      "reason": "checkSourcePackageShape、ownerOf 和 realEdges 贯通源码与依赖，场景含接回入口和同别名访问内部文件的对照。"
+      "reason": "checkSourcePackageShape 与 fileEdges、componentViolations 对应层次，四个场景对照包目录、脱离入口及别名边界。"
     }
   },
   "schema": 2,
   "need": "a247735a-08bc-450b-af21-34e992b667e4",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "70cfe8260a0fb946d0f8608cfbe95ba4ed5c76d1acfe2610dd7deca8fe023d9d"
+  "reviewed_fingerprint": "ba28a61e9cc8372684462cfd4eefd416aeef3e0480de570df73712abe09b9b14"
 }

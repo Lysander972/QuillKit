@@ -23,8 +23,7 @@ if (process.platform === 'win32') {
     childProcess[method] = function (file, args, options) {
       assertNativeExecutable(file)
       const argv = Array.isArray(args) ? args : []
-      const settings =
-        Array.isArray(args) || args === undefined || args === null ? options : args
+      const settings = Array.isArray(args) || args === undefined || args === null ? options : args
       if (settings?.shell) rejectCommandInterpreter()
       return launchSync(file, argv, { ...settings, windowsHide: true, detached: false })
     }

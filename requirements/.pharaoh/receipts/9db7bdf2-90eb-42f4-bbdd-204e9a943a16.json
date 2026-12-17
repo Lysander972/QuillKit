@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "9db7bdf2-90eb-42f4-bbdd-204e9a943a16",
+    "token": "d872b604b88028e9d5da20b7784b79a46c3ce58c71f72adde5e2291dba2fa1a4",
+    "snapshot": {
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "76eea133e1796235c3063baddc370e41c81e5f90",
+      "tree": "76eea133e1796235c3063baddc370e41c81e5f90",
+      "parents": [
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
+      ]
+    },
+    "fingerprint": "773a6e1cb8edd6de661ff77f7b3b81f5a59c37129d5974c6f6f399d6657a64fc",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "e6b1b64163ae970f576723d193a3efcbeee7d30126710bb24c3e01639191e869",
+    "subjects": [
+      {
+        "id": "9db7bdf2-90eb-42f4-bbdd-204e9a943a16",
+        "type": "verification",
+        "relation": "anchor",
+        "hash": "773a6e1cb8edd6de661ff77f7b3b81f5a59c37129d5974c6f6f399d6657a64fc"
+      },
+      {
+        "id": "72d05379-58d9-404a-b347-14a61e227812",
+        "type": "implementation",
+        "relation": "implements",
+        "hash": "502368c3e4d37aed96a799f6909ce6b0ed755f1d4691024e388851d5dd1a17d8"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"交错使用两个原生池，覆盖初始无进程、串行、扩张、收缩、交付和关闭。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以两个独立完成信号保持在途工作，降速后核对开始顺序和全部结果，避免时间假设。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"定向测试实际返回检查结果 1 和运行结果 2、3、4，零余量测试返回 21，两组退出后的存活计数均为零。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9db7bdf2-90eb-42f4-bbdd-204e9a943a16\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"773a6e1cb8edd6de661ff77f7b3b81f5a59c37129d5974c6f6f399d6657a64fc\"\n}\n",
+  "recordedAt": "2026-12-17T12:55:43.894Z"
+}

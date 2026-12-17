@@ -772,6 +772,27 @@
             "element": "resources"
           }
         ],
+        "44ad1c63-9572-4d67-952d-ea045b304635": [
+          {
+            "kind": "architecture",
+            "element": "tools.cli"
+          },
+          {
+            "kind": "typescript",
+            "relativePath": "tools/cli/runtime/MutationTest.ts",
+            "selector": "MutationTest/run"
+          },
+          {
+            "kind": "typescript",
+            "relativePath": "tools/cli/runtime/MutationWorkers.ts",
+            "selector": "MutationWorkers"
+          },
+          {
+            "kind": "typescript",
+            "relativePath": "test/modules/tools/mutation_workers.test.ts",
+            "selector": "MutationWorkersTest"
+          }
+        ],
         "7a64e49a-2782-434f-9e0a-26da17c66b4e": [
           {
             "kind": "architecture",

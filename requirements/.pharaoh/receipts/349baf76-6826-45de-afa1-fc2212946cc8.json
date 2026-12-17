@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "349baf76-6826-45de-afa1-fc2212946cc8",
-    "token": "214dc863e6894c9a711a6a4a9a7ec6098defb22d903986cbf2157b0d9ed750b2",
+    "token": "a876136e69fc7b3908d1a8aace9dd95552ce7d2155caa87a5ff1e5c6f8eaa8c8",
     "snapshot": {
-      "head": "123223ae6dbb164dde766c5c50fc19bd3aae89f1",
-      "index": "d4becddbdf122504206d6237da35e8d36952dfd7",
-      "tree": "d4becddbdf122504206d6237da35e8d36952dfd7",
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "tree": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
       "parents": [
-        "123223ae6dbb164dde766c5c50fc19bd3aae89f1"
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
       ]
     },
-    "fingerprint": "f660a9238fb6278354b75e23d96e69307a9ce0e3aeac27be936004117c6deeb7",
+    "fingerprint": "22bebe7f3718934f9e1b82ab59feb953081a31dd8f0a29958233c7a20a3d6d90",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "a2105138895d895748da736abbaab428020009f1843d811e761ebad3a53dc884",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "349baf76-6826-45de-afa1-fc2212946cc8",
         "type": "design",
         "relation": "anchor",
-        "hash": "f660a9238fb6278354b75e23d96e69307a9ce0e3aeac27be936004117c6deeb7"
+        "hash": "22bebe7f3718934f9e1b82ab59feb953081a31dd8f0a29958233c7a20a3d6d90"
       },
       {
         "id": "602d4bb4-355d-471d-a68b-08cfe0bcdcb1",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"设计保留 Node 直接装载、esbuild Node API、同一 CLI 和隐藏服务入口，新增加载插件处于现有打包 API 内。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"依赖原生 Node 与 esbuild 生命周期完成生成和装配，输出及退出状态继续沿现有 CLI 传递，没有额外启动层。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"已读 NodeBundles 和 CLI 架构投影，开发与正式 VSIX 输出路径拒绝场景实际通过，正式打包及扩展运行通过。\"\n    }\n  },\n  \"agent\": \"Codex\",\n  \"schema\": 2,\n  \"need\": \"349baf76-6826-45de-afa1-fc2212946cc8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f660a9238fb6278354b75e23d96e69307a9ce0e3aeac27be936004117c6deeb7\"\n}\n",
-  "recordedAt": "2026-12-11T12:53:46.359Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Node 直接加载 tsx，esbuild 走库入口，线程隔离与原命令回传行为保留。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"省掉额外脚本层，打包使用同一输出约束，原生 Stryker CLI 仍在调用进程中执行。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"NodeBundles.bundle、buildFrontend、buildPi 对应两类装配，场景对照开发和正式 VSIX 对非法位置的拒绝。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"349baf76-6826-45de-afa1-fc2212946cc8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"22bebe7f3718934f9e1b82ab59feb953081a31dd8f0a29958233c7a20a3d6d90\"\n}\n",
+  "recordedAt": "2026-12-17T13:09:55.434Z"
 }

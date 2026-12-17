@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "d0e5a817-3b9c-4e2f-91a6-48c7d2e0fb15",
+    "token": "e8e9d94fb9f6d33deb65c4914fee35c5c4ae5d05d5420ed8bc8c40d7d6f0908f",
+    "snapshot": {
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "tree": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "parents": [
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
+      ]
+    },
+    "fingerprint": "f440d3ca57d6aa7469d6626d65338f6b4101888bbef9f2bca53795b5c4b1d7a1",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "8c3eb32e6d7cec5f323c0cde9eaf250172ca55df611e517751c21c927ccb3e91",
+    "subjects": [
+      {
+        "id": "d0e5a817-3b9c-4e2f-91a6-48c7d2e0fb15",
+        "type": "design",
+        "relation": "anchor",
+        "hash": "f440d3ca57d6aa7469d6626d65338f6b4101888bbef9f2bca53795b5c4b1d7a1"
+      },
+      {
+        "id": "6b2d9e71-0c4a-4f13-a8e5-1d7c6b3f902e",
+        "type": "decision",
+        "relation": "implements",
+        "hash": "340289e49d3c2b355e05057255ac066cf066dd7cdf3b61aa03fa8085f97ae7ed"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"配置声明提升与去重，磁盘按包根白名单扫描，链接和依赖树不下钻。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"安装布局控制新依赖，磁盘检查识别旧残留，构建区排除符合成品归属。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"toolchain、extraInstallDirectories 和 WorkspaceHygieneTest 的两种目录场景对应非法嵌套和合法包根。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d0e5a817-3b9c-4e2f-91a6-48c7d2e0fb15\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f440d3ca57d6aa7469d6626d65338f6b4101888bbef9f2bca53795b5c4b1d7a1\"\n}\n",
+  "recordedAt": "2026-12-17T13:09:55.494Z"
+}

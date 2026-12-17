@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "本次调用共享队列并清理采样器，两池独立复用进程，已完成工作从待办集合移除。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "异步作用域隔离每次运行，队列限制新工作，原生池回收进程，压力变化不会取消已获资格的任务。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "入口 finally 清除计时器，受管 Pool 在执行后删除待办，组关闭释放空闲对象，测试检查实际存活集合。"
+    }
+  },
+  "schema": 2,
+  "need": "72d05379-58d9-404a-b347-14a61e227812",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "502368c3e4d37aed96a799f6909ce6b0ed755f1d4691024e388851d5dd1a17d8"
+}

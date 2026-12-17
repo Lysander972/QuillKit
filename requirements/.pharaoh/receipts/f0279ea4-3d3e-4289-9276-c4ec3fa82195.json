@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "f0279ea4-3d3e-4289-9276-c4ec3fa82195",
-    "token": "0733c0c35ac7a13d76e375ee8f4cff263b8c65e064b63620135a583c59589d1e",
+    "token": "505664292108967379cbe74248966251ede104b12f66972863cca9bc08b3c323",
     "snapshot": {
-      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
-      "index": "4b076b08db68e0b6adb86c8050475889be128fe6",
-      "tree": "4b076b08db68e0b6adb86c8050475889be128fe6",
+      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
+      "index": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "tree": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
       "parents": [
-        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
       ]
     },
-    "fingerprint": "c1dd8af80853229566c1ed68a4f9010b2dfc97b35c12a09d68500453881faf9d",
+    "fingerprint": "e8af17aca27439813099d56303cf3553ec9e18563effafba746792568a27f2a8",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "5d8f43449deb01edcfc1356f4c5643f8e65de8270045acf6bbc5f9412d6ffa15",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "f0279ea4-3d3e-4289-9276-c4ec3fa82195",
         "type": "design",
         "relation": "anchor",
-        "hash": "c1dd8af80853229566c1ed68a4f9010b2dfc97b35c12a09d68500453881faf9d"
+        "hash": "e8af17aca27439813099d56303cf3553ec9e18563effafba746792568a27f2a8"
       },
       {
         "id": "022cc25e-92e2-4a59-9bf7-3b4e0ef03aa8",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"命令白名单与本地依赖、当前仓库、仅索引约束相符，分析和查询以根 CLI 为唯一入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"GitNexusCommand 组装参数与执行，BackgroundScripts 检查脚本，GitNexusBoundary 按 AST 校验源码，分工覆盖直接命令和包导入。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式 BDD 对照直接 gitnexus 调用与根 CLI 转发的诊断。架构投影中封装归 CLI，受管依赖归仓库构建。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f0279ea4-3d3e-4289-9276-c4ec3fa82195\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c1dd8af80853229566c1ed68a4f9010b2dfc97b35c12a09d68500453881faf9d\"\n}\n",
-  "recordedAt": "2026-12-13T13:55:58.287Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"根命令绑定本地依赖、当前仓库及 index-only，限制上游排除的全局与 MCP 调用。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从清单定位 bin 并按操作限制参数，脚本和源码分别检查未登记的调用方式。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"GitNexusCommand.arguments、GitNexusBoundary.check 和 BackgroundScripts 对应参数、引用和脚本，场景校验直接命令拒绝及 CLI 转发通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f0279ea4-3d3e-4289-9276-c4ec3fa82195\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"e8af17aca27439813099d56303cf3553ec9e18563effafba746792568a27f2a8\"\n}\n",
+  "recordedAt": "2026-12-17T13:09:55.500Z"
 }

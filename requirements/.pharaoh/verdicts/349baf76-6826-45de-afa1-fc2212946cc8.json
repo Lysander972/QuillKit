@@ -2,21 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "设计保留 Node 直接装载、esbuild Node API、同一 CLI 和隐藏服务入口，新增加载插件处于现有打包 API 内。"
+      "reason": "Node 直接加载 tsx，esbuild 走库入口，线程隔离与原命令回传行为保留。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "依赖原生 Node 与 esbuild 生命周期完成生成和装配，输出及退出状态继续沿现有 CLI 传递，没有额外启动层。"
+      "reason": "省掉额外脚本层，打包使用同一输出约束，原生 Stryker CLI 仍在调用进程中执行。"
     },
     "evidence": {
       "score": 5,
-      "reason": "已读 NodeBundles 和 CLI 架构投影，开发与正式 VSIX 输出路径拒绝场景实际通过，正式打包及扩展运行通过。"
+      "reason": "NodeBundles.bundle、buildFrontend、buildPi 对应两类装配，场景对照开发和正式 VSIX 对非法位置的拒绝。"
     }
   },
-  "agent": "Codex",
   "schema": 2,
   "need": "349baf76-6826-45de-afa1-fc2212946cc8",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "f660a9238fb6278354b75e23d96e69307a9ce0e3aeac27be936004117c6deeb7"
+  "reviewed_fingerprint": "22bebe7f3718934f9e1b82ab59feb953081a31dd8f0a29958233c7a20a3d6d90"
 }
