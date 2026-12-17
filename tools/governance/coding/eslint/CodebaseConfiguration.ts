@@ -180,6 +180,7 @@ export class CodebaseConfiguration {
       namedFailure,
       triviaBoundary,
     ]
+    const strictEquality: Linter.RuleEntry = ['error', 'always']
     const rules: Linter.RulesRecord = {
       'no-var': 'error',
       'eslint-comments/no-use': ['error', { allow: ['eslint-disable-next-line'] }],
@@ -223,7 +224,7 @@ export class CodebaseConfiguration {
         { 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true },
       ],
       'no-template-curly-in-string': 'error',
-      eqeqeq: ['error', 'always'],
+      eqeqeq: strictEquality,
       '@typescript-eslint/explicit-member-accessibility': ['error', { accessibility: 'explicit' }],
       '@typescript-eslint/explicit-function-return-type': [
         'error',
@@ -324,6 +325,10 @@ export class CodebaseConfiguration {
         ...tseslint.configs.disableTypeChecked,
         files: ['**/*.{js,mjs,cjs}'],
         linterOptions: { noInlineConfig: true },
+        rules: {
+          eqeqeq: strictEquality,
+          'no-unsafe-negation': 'error',
+        },
       },
       {
         files: ['**/*.{ts,tsx,js,mjs,cjs}'],

@@ -43,6 +43,8 @@ export class MatureRulesTest {
         'try { work() } catch ({ message }) { throw new Error(message, { cause: other }) }',
         'preserve-caught-error',
       ],
+      ['if (left == right) return false', 'eqeqeq'],
+      ['if (left != right) return false', 'eqeqeq'],
     ]
     for (const [source, ruleId] of rejected) {
       assert.ok(
@@ -167,6 +169,23 @@ export class MatureRulesTest {
   }
 
   static {
+    test('JavaScript 模块与 TypeScript 同样禁止松散相等', (): void => {
+      for (const source of ['if (left == right) return', 'export const same = value != other']) {
+        assert.ok(
+          MatureRulesTest.diagnostics(source, 'tools/sample.ts').some(
+            (message: Linter.LintMessage): boolean => message.ruleId === 'eqeqeq',
+          ),
+          source,
+        )
+        assert.ok(
+          MatureRulesTest.diagnostics(source, 'tools/sample.mjs').some(
+            (message: Linter.LintMessage): boolean => message.ruleId === 'eqeqeq',
+          ),
+          source,
+        )
+      }
+    })
+
     test('检查层由入口注入文件清单与架构模型', (): void => {
       const path: string = 'tools/cli/checks/CheckSample.ts'
       const prohibited: string =
