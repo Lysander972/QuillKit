@@ -112,7 +112,7 @@ export class CheckDuplication {
     const current: ReadonlyMap<string, string> = DuplicateKnowledge.scan(
       CheckDuplication.worktreeSources(
         repositoryFullPath,
-        WorkspaceFiles.implementationTypeScript(model, files),
+        WorkspaceFiles.implementationTypeScript(model, files).filter(CheckDuplication.isTypeScript),
       ),
     )
     const previous: ReadonlyMap<string, string> =
@@ -133,6 +133,7 @@ export class CheckDuplication {
     base: Option.Option<string>,
     renames: ReadonlyMap<string, string>,
   ): number {
+    if (!files.some(CheckDuplication.isCloneSource)) return 0
     const buildFullPath: string = join(repositoryFullPath, '_build')
     mkdirSync(buildFullPath, { recursive: true })
     using reportDirectory: ReturnType<typeof mkdtempDisposableSync> = mkdtempDisposableSync(
@@ -199,13 +200,11 @@ export class CheckDuplication {
   }
 
   private static runJscpd(sourceFullPath: string, args: readonly string[]): boolean {
-    const formats: string = 'typescript,tsx'
     const clones: SpawnSyncReturns<Buffer> = runJscpd(
       [
         '.',
         // jscpd:ignore-start — 这里的字面量是 jscpd 选项，跟业务词表只有排列相似。
-        '--format=' + formats,
-        '--cross-formats=' + formats,
+        '--format=typescript',
         '--skip-comments',
         '--ignore-identifiers=consistent',
         '--ignore-literals',
@@ -228,12 +227,15 @@ export class CheckDuplication {
     return clones.status === 0
   }
 
+  private static isTypeScript(this: void, relativePath: string): boolean {
+    return relativePath.endsWith('.ts')
+  }
+
   private static isCloneSource(this: void, relativePath: string): boolean {
     return (
       CheckDuplication.sourceRoots.some((root: string): boolean =>
         relativePath.startsWith(root + '/'),
-      ) &&
-      (relativePath.endsWith('.ts') || relativePath.endsWith('.tsx'))
+      ) && CheckDuplication.isTypeScript(relativePath)
     )
   }
 
@@ -340,13 +342,17 @@ export class CheckDuplication {
       CheckDuplication.relocatedPath(entry.relativePath, renames),
     )
     const implementation: ReadonlySet<string> = new Set(
-      WorkspaceFiles.implementationTypeScript(model, destinations),
+      WorkspaceFiles.implementationTypeScript(model, destinations).filter(
+        CheckDuplication.isTypeScript,
+      ),
     )
     const paths: ReadonlySet<string> = new Set(
       entries
         .map((entry: WorkspaceTreeEntry): string => entry.relativePath)
-        .filter((path: string): boolean =>
-          implementation.has(CheckDuplication.relocatedPath(path, renames)),
+        .filter(
+          (path: string): boolean =>
+            CheckDuplication.isTypeScript(path) &&
+            implementation.has(CheckDuplication.relocatedPath(path, renames)),
         ),
     )
     return DuplicateKnowledge.scan(

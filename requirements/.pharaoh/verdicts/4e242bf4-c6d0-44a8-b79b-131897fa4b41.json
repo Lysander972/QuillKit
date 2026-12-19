@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "保留重复词表、跨文件函数、静态导入排除及局部豁免的原话，补入用户最新的两项默认阈值要求。"
+      "reason": "记录把工具库 TSX 查重排除并入原来的重复检查范围，保留类型词表、实体身份和跨文件函数检测。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "将阈值调整作为后续用户原话，保留必要的先前规则语境。"
+      "reason": "第 2 项区分依赖声明和实现，第 4 项按页面结构划界，保留默认阈值和有理由的局部豁免。"
     },
     "evidence": {
       "score": 5,
-      "reason": "当前会话消息逐字给出两个参数、官方默认值与减少误报的目标。"
+      "reason": "可直接核对同一复制内容放在 .tsx 和 .ts 时的不同判定，原文同时给出 import 和误判的处理要求。"
     }
   },
   "schema": 2,
   "need": "4e242bf4-c6d0-44a8-b79b-131897fa4b41",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "f9dab53ac2debe82511baf03740bdf86683edf6e64fc96f9a363f652fadbae3f"
+  "reviewed_fingerprint": "fb10ecbd94489a1a33154999042522da3f00410915ed82e1d9b16769824806fc"
 }

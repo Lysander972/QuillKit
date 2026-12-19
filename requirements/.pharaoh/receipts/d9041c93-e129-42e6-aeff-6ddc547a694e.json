@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "d9041c93-e129-42e6-aeff-6ddc547a694e",
-    "token": "88df4aecb08dace48063647fe16d413a6b2a5ffe8750b7fa031e3279312f33ac",
+    "token": "3b6fa67dac4a9ad2574e1913cecb446c433f8da490e1c42887257c8dbbf4f18f",
     "snapshot": {
-      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
-      "index": "cb1617300a6f897437bb2eaaf99e0d327348fba9",
-      "tree": "cb1617300a6f897437bb2eaaf99e0d327348fba9",
+      "head": "82c96aa7e52da20a1c52eb0ba27901801acba3ad",
+      "index": "623875fcc8dd556d449f89e001654d7aa16e5d76",
+      "tree": "623875fcc8dd556d449f89e001654d7aa16e5d76",
       "parents": [
-        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+        "82c96aa7e52da20a1c52eb0ba27901801acba3ad"
       ]
     },
-    "fingerprint": "71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b",
+    "fingerprint": "c22d8c74e48bfabed57f87f17109ddca2e08592f6f46681a51848bffca1305fa",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "a276f1bfe8aeb34aa23257ba11f672b7c0f128c18bcdf201b0f19beed6040113",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "d9041c93-e129-42e6-aeff-6ddc547a694e",
         "type": "interpretation",
         "relation": "anchor",
-        "hash": "71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b"
+        "hash": "c22d8c74e48bfabed57f87f17109ddca2e08592f6f46681a51848bffca1305fa"
       },
       {
         "id": "4e242bf4-c6d0-44a8-b79b-131897fa4b41",
         "type": "source",
         "relation": "implements",
-        "hash": "f9dab53ac2debe82511baf03740bdf86683edf6e64fc96f9a363f652fadbae3f"
+        "hash": "fb10ecbd94489a1a33154999042522da3f00410915ed82e1d9b16769824806fc"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时落实静态检测、诊断两处出处、导入排除、来源处豁免及恢复两个词法阈值。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"根据用户后续要求更新阈值选择，既有规则与阈值职责分开描述。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"锁定版 README 明示 5 行与 50 词元默认值。CheckDuplication 移除两项覆盖，其他静态选项继续传递。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d9041c93-e129-42e6-aeff-6ddc547a694e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b\"\n}\n",
-  "recordedAt": "2026-12-06T19:22:52.589Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"直接依据 4e242bf4 的 jscpd 跨文件复制与必要豁免要求，并明确补足 TSX 静态页面范围；TSX 排除于两种扫描，TypeScript 复制仍检查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分静态 UI 节点结构与玩法、工具实现的重复语义，同时保留 TSX 的语法、类型、资源及 UI 契约检查。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"同图下游设计、实现和验证记录分别规定过滤边界、两端输入及实际回归。\"\n    }\n  },\n  \"summary\": \"解释与原重复检查目标一致，明确排除范围和保留的检查。\",\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"d9041c93-e129-42e6-aeff-6ddc547a694e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c22d8c74e48bfabed57f87f17109ddca2e08592f6f46681a51848bffca1305fa\"\n}\n",
+  "recordedAt": "2026-12-19T17:11:25.568Z"
 }

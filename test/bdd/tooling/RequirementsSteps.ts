@@ -481,27 +481,45 @@ export class RequirementsSteps {
         )
       },
     )
+    const compareFiles = async (
+      world: DuplicationWorld,
+      files: readonly string[],
+      source: string,
+    ): Promise<void> => {
+      const { model }: ArchitectureSnapshot = await architecture()
+      mkdirSync(resolve('_build/tests'), { recursive: true })
+      using fixture: ReturnType<typeof mkdtempDisposableSync> = mkdtempDisposableSync(
+        resolve('_build/tests/bdd-duplication-'),
+      )
+      Git.run(fixture.path, ['init', '--quiet'])
+      for (const relativePath of files) {
+        const fileFullPath: string = join(fixture.path, relativePath)
+        mkdirSync(dirname(fileFullPath), { recursive: true })
+        writeFileSync(fileFullPath, source)
+      }
+      const buildFullPath: string = join(fixture.path, '_build')
+      mkdirSync(buildFullPath)
+      writeFileSync(join(buildFullPath, 'other-task.txt'), '其他任务的输入')
+      world.duplicationExitCode = CheckDuplication.run(model, fixture.path, files, Option.none())
+      world.buildEntries = readdirSync(buildFullPath)
+    }
     steps.When(
       '检查两份包含下列相同代码的 TypeScript 文件',
       { timeout: 15_000 },
-      async function (this: DuplicationWorld, source: string): Promise<void> {
-        const { model }: ArchitectureSnapshot = await architecture()
-        mkdirSync(resolve('_build/tests'), { recursive: true })
-        using fixture: ReturnType<typeof mkdtempDisposableSync> = mkdtempDisposableSync(
-          resolve('_build/tests/bdd-duplication-'),
-        )
-        Git.run(fixture.path, ['init', '--quiet'])
-        const files: readonly string[] = ['src/first.ts', 'src/second.ts']
-        for (const relativePath of files) {
-          const fileFullPath: string = join(fixture.path, relativePath)
-          mkdirSync(dirname(fileFullPath), { recursive: true })
-          writeFileSync(fileFullPath, source)
-        }
-        const buildFullPath: string = join(fixture.path, '_build')
-        mkdirSync(buildFullPath)
-        writeFileSync(join(buildFullPath, 'other-task.txt'), '其他任务的输入')
-        this.duplicationExitCode = CheckDuplication.run(model, fixture.path, files, Option.none())
-        this.buildEntries = readdirSync(buildFullPath)
+      function (this: DuplicationWorld, source: string): Promise<void> {
+        return compareFiles(this, ['src/first.ts', 'src/second.ts'], source)
+      },
+    )
+    steps.When(
+      '查重比较 {string} 和 {string} 中的相同声明',
+      { timeout: 15_000 },
+      function (
+        this: DuplicationWorld,
+        first: string,
+        second: string,
+        source: string,
+      ): Promise<void> {
+        return compareFiles(this, [first, second], source)
       },
     )
     steps.Then('重复检查返回 {int}', function (this: DuplicationWorld, expected: number): void {

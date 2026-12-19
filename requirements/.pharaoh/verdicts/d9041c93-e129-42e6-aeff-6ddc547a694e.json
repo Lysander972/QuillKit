@@ -2,20 +2,23 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "同时落实静态检测、诊断两处出处、导入排除、来源处豁免及恢复两个词法阈值。"
+      "reason": "直接依据 4e242bf4 的 jscpd 跨文件复制与必要豁免要求，并明确补足 TSX 静态页面范围；TSX 排除于两种扫描，TypeScript 复制仍检查。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "根据用户后续要求更新阈值选择，既有规则与阈值职责分开描述。"
+      "reason": "区分静态 UI 节点结构与玩法、工具实现的重复语义，同时保留 TSX 的语法、类型、资源及 UI 契约检查。"
     },
     "evidence": {
       "score": 5,
-      "reason": "锁定版 README 明示 5 行与 50 词元默认值。CheckDuplication 移除两项覆盖，其他静态选项继续传递。"
+      "reason": "同图下游设计、实现和验证记录分别规定过滤边界、两端输入及实际回归。"
     }
   },
+  "summary": "解释与原重复检查目标一致，明确排除范围和保留的检查。",
+  "agent": "Codex",
+  "model": "GPT-6",
   "schema": 2,
   "need": "d9041c93-e129-42e6-aeff-6ddc547a694e",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b"
+  "reviewed_fingerprint": "c22d8c74e48bfabed57f87f17109ddca2e08592f6f46681a51848bffca1305fa"
 }

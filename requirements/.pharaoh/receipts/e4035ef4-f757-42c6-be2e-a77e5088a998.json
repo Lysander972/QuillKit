@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "e4035ef4-f757-42c6-be2e-a77e5088a998",
-    "token": "5994b17f4850eb18f488c7fdea8262b0ff2284713bfc4ae729920bd84bf199c3",
+    "token": "5d57f6faa49e3d4c9c000fc31a8732dc891fc034ff8bcf029755531fc0ffb2e9",
     "snapshot": {
-      "head": "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d",
-      "index": "cb1617300a6f897437bb2eaaf99e0d327348fba9",
-      "tree": "cb1617300a6f897437bb2eaaf99e0d327348fba9",
+      "head": "82c96aa7e52da20a1c52eb0ba27901801acba3ad",
+      "index": "623875fcc8dd556d449f89e001654d7aa16e5d76",
+      "tree": "623875fcc8dd556d449f89e001654d7aa16e5d76",
       "parents": [
-        "ad00054411cb4dc0cfc0f41ab5c17efe4c837c2d"
+        "82c96aa7e52da20a1c52eb0ba27901801acba3ad"
       ]
     },
-    "fingerprint": "231d497df94faaeadede58f856d503d92d2b2c428eab21237e76638313a06930",
+    "fingerprint": "b142a63ae666518ac4e6f448d250b6153efc86ee394dc2215a4f7b67af82f0aa",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "f2c8259966bfb6ccb4db9b0a265241af955103507ab7d5e5dfdbc0183f82f0c4",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "e4035ef4-f757-42c6-be2e-a77e5088a998",
         "type": "decision",
         "relation": "anchor",
-        "hash": "231d497df94faaeadede58f856d503d92d2b2c428eab21237e76638313a06930"
+        "hash": "b142a63ae666518ac4e6f448d250b6153efc86ee394dc2215a4f7b67af82f0aa"
       },
       {
         "id": "d9041c93-e129-42e6-aeff-6ddc547a694e",
         "type": "interpretation",
         "relation": "implements",
-        "hash": "71d3926b7465ca95e4b53de36efddc842c67cd00c6613e515fbcec5a314c816b"
+        "hash": "c22d8c74e48bfabed57f87f17109ddca2e08592f6f46681a51848bffca1305fa"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保持词表及跨文件克隆两种检查，词法参数继承指定的官方默认值。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"使用现成 SonarJS、jscpd、TypeScript AST 和 Git 能力。词法、语法及跨语法值集合解决不同输入，静态导入解析保留同行代码。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实现使用原生参数、原生 JSON 指纹报告与 Git 差异核对。隔离仓库通过真实检查重放词表、短片段、跨格式克隆和显式基线。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e4035ef4-f757-42c6-be2e-a77e5088a998\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"231d497df94faaeadede58f856d503d92d2b2c428eab21237e76638313a06930\"\n}\n",
-  "recordedAt": "2026-12-06T19:22:52.595Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"决策保持原生 jscpd、有限词表扫描及 Git 基线，并按新增来源明确不把 TSX 页面结构作为代码复制。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"复用现有文件筛选、TypeScript AST 与 jscpd；排除 TSX 只去掉静态布局误报，未削减 TypeScript 玩法和工具检查。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实现和真实 CheckDuplication 回归证明 TSX 不参与两类扫描，TypeScript 词法复制和同值枚举继续被拒绝。\"\n    }\n  },\n  \"summary\": \"决策沿用既有检查能力并按页面与逻辑文件语义划界。\",\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"e4035ef4-f757-42c6-be2e-a77e5088a998\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b142a63ae666518ac4e6f448d250b6153efc86ee394dc2215a4f7b67af82f0aa\"\n}\n",
+  "recordedAt": "2026-12-19T17:11:25.578Z"
 }

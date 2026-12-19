@@ -94,7 +94,7 @@ export class DuplicationTest {
           rootFullPath,
           Option.none(),
         )
-        const cloneRelativePath: string = 'tools/code/clone.tsx'
+        const cloneRelativePath: string = 'tools/code/clone.ts'
         const cloneFullPath: string = join(rootFullPath, cloneRelativePath)
         const expanded: readonly string[] = [...files, cloneRelativePath]
         writeFileSync(cloneFullPath, imports)
@@ -138,7 +138,7 @@ export class DuplicationTest {
       }
     })
 
-    test('查重按默认阈值发现跨格式重复，并只忽略标注区间', async (): Promise<void> => {
+    test('查重排除 TSX 页面并保留 TypeScript 重复，只忽略标注区间', async (): Promise<void> => {
       mkdirSync(resolve('_build/tests'), { recursive: true })
       const rootFullPath: string = mkdtempSync(resolve('_build/tests/clone-threshold-'))
       try {
@@ -148,8 +148,9 @@ export class DuplicationTest {
           resolve('.'),
           Option.none(),
         )
-        const tsRelativePath: string = 'src/metrics.ts'
-        const tsxRelativePath: string = 'src/timing.tsx'
+        const tsRelativePath: string = 'src/frontend/ui/CanvasPreviewPlayer.ts'
+        const tsxRelativePath: string = 'src/frontend/ui/Sidebar.tsx'
+        mkdirSync(join(rootFullPath, 'src/frontend/ui'), { recursive: true })
         const metrics: readonly string[] = [
           'export const metrics = {',
           '  minimumBytes: limits.minimum * (1024 + 256),',
@@ -174,13 +175,21 @@ export class DuplicationTest {
         assert.equal(CheckDuplication.run(model, rootFullPath, current, Option.none()), 0)
         writeFileSync(metricsFullPath, [...metrics, '}'].join('\n'))
         const timing: string = [...timingFields, '}'].join('\n')
-        writeFileSync(timingFullPath, timing)
-        assert.equal(CheckDuplication.run(model, rootFullPath, current, Option.none()), 1)
-        const ignored: string = `// jscpd:ignore-start — 独立计时参数表\n${timing}\n// jscpd:ignore-end\n`
-        writeFileSync(timingFullPath, ignored)
+        writeFileSync(
+          timingFullPath,
+          timing + '\nexport default <section><h1>Timing</h1></section>',
+        )
         assert.equal(CheckDuplication.run(model, rootFullPath, current, Option.none()), 0)
-        writeFileSync(timingFullPath, ignored + timing.replace('timing', 'otherTiming'))
-        assert.equal(CheckDuplication.run(model, rootFullPath, current, Option.none()), 1)
+        const ignored: string = `// jscpd:ignore-start — 独立计时参数表\n${timing}\n// jscpd:ignore-end\n`
+        const timingTsRelativePath: string = 'src/timing.ts'
+        const timingTsFullPath: string = join(rootFullPath, timingTsRelativePath)
+        const typescriptCurrent: readonly string[] = [...current, timingTsRelativePath]
+        writeFileSync(timingTsFullPath, timing)
+        assert.equal(CheckDuplication.run(model, rootFullPath, typescriptCurrent, Option.none()), 1)
+        writeFileSync(timingTsFullPath, ignored)
+        assert.equal(CheckDuplication.run(model, rootFullPath, typescriptCurrent, Option.none()), 0)
+        writeFileSync(timingTsFullPath, ignored + timing.replace('timing', 'otherTiming'))
+        assert.equal(CheckDuplication.run(model, rootFullPath, typescriptCurrent, Option.none()), 1)
       } finally {
         rmSync(rootFullPath, { recursive: true })
       }

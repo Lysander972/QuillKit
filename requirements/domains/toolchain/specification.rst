@@ -1280,6 +1280,8 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    用户要求开启 jscpd 静态复制规则，覆盖复制后改名、替换字面量、修改装饰器或插入少量代码的情形。后续明确将最小行数和最小词元数恢复为官方默认值，压低短片段重复造成的误报。静态导入声明表达模块依赖，跨文件重复出现时统一排除。确认误判或确实必须保留的重复应允许在来源处局部豁免。
 
+   TSX 是静态 UI 布局；标签、属性和页面结构相似不表示玩法或工具逻辑复制。当前代码与 Git 基线均只比较 TypeScript。TSX 继续由语法、类型、资源及 UI 契约检查。
+
 .. decision:: 用原生复制检测和有限的词表结构检查
    :id: e4035ef4-f757-42c6-be2e-a77e5088a998
    :status: active
@@ -1289,7 +1291,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    同一字符串枚举直接作为静态类型和 schema 的运行时值源。枚举投影由静态 OOP 风格迁移的联合棘轮处理。
 
-   复用 jscpd 的一致重命名、字面量归一化、装饰器跳过、跨格式和短间隔合并。标识符按一对一关系匹配，以保留片段中变量的复用关系。词法阈值直接继承锁定版的原生默认参数，同一入口的基线和工作树因此使用相同阈值。结构阈值采用原生 AST 扫描的默认参数。实验性语义检测依赖嵌入模型，日常静态门禁使用确定性的词法及语法扫描。
+   jscpd 和 DuplicateKnowledge 都只扫描 TypeScript，排除表达静态 UI 布局的 TSX。这样页面节点复用不会被报告成业务克隆，玩法与工具逻辑仍保留词法、结构和词表检查。jscpd 继续使用一致重命名、字面量归一化、装饰器跳过和短间隔合并；标识符按一对一关系匹配，以保留片段中变量的复用关系。词法阈值直接继承锁定版的原生默认参数，同一入口的基线和工作树因此使用相同阈值。结构阈值采用原生 AST 扫描的默认参数。实验性语义检测依赖嵌入模型，日常静态门禁使用确定性的词法及语法扫描。
 
    jscpd 的代码级排除提供正则和源码区间标记。复用 TypeScript AST 识别静态导入，覆盖跨行声明和同行相邻的业务代码。其余局部豁免使用 jscpd 原生区间标记，理由和对应代码一同维护。扫描器会重新选择相似片段的配对，原样文件之间可能因此被标为新增。使用原生 JSON 报告与相对所选提交的 Git 文件差异复核新增标记，保留全量诊断，也覆盖显式基线之后已提交的变更。
 
@@ -1298,7 +1300,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: e4035ef4-f757-42c6-be2e-a77e5088a998
 
-   根命令 check:duplication 提供定向检查。check:lint 在 ESLint 之后执行该扫描，常规 check、提交检查与 CI 沿用同一入口。jscpd 检查 src 和 tools 下的 TypeScript 与 TSX，两种格式互相比较，跳过注释。词法匹配沿用锁定版原生默认值，至少 5 行及 50 个词元。检查精确复制、按一致标识符和归一化字面量匹配且可跳过装饰器的复制，并合并两侧各相隔至多三行的匹配。函数结构相似度阈值为 0.8，至少 20 个节点。
+   根命令 check:duplication 提供定向检查。check:lint 在 ESLint 之后执行该扫描，常规 check、提交检查与 CI 沿用同一入口。jscpd 检查 src 和 tools 下的 TypeScript，当前工作树和 Git 基线均过滤 TSX 后再投影，语言限定为 TypeScript 并跳过注释。两种检查在工作树和 Git 基线都排除 .tsx 文件，词表范围仍按 LikeC4 的实现归属确定。词法匹配沿用锁定版原生默认值，至少 5 行及 50 个词元。检查精确复制、按一致标识符和归一化字面量匹配且可跳过装饰器的复制，并合并两侧各相隔至多三行的匹配。函数结构相似度阈值为 0.8，至少 20 个节点。
 
    工作树和 Git 基线在扫描前统一跳过静态导入声明，保留源码位置。同行其余语句与动态导入表达式继续参与检查。
 
@@ -1336,12 +1338,33 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
             """
           那么 重复检查返回 1
 
+        场景: TSX 页面及词表不参与重复检查
+          当 查重比较 "src/frontend/ui/CanvasPreviewPlayer.ts" 和 "src/frontend/ui/Sidebar.tsx" 中的相同声明
+            """
+            export enum State { Open = 'open', Closed = 'closed' }
+            export const dimensions = {
+              left: Math.ceil(width * 0.5),
+              right: Math.max(0, width - padding),
+              top: Math.ceil(height * 0.25),
+              bottom: Math.max(0, height - padding),
+              area: (width - padding) * (height - padding),
+            }
+            """
+          那么 重复检查返回 0
+
+        场景: TypeScript 同值枚举仍然被拒绝
+          当 查重比较 "tools/cli/checks/CheckDuplication.ts" 和 "tools/cli/checks/CheckTask.ts" 中的相同声明
+            """
+            export enum State { Open = 'open', Closed = 'closed' }
+            """
+          那么 重复检查返回 1
+
 .. implementation:: 接入仓库代码检查并复用实体枚举
    :id: 03d7ef8d-441c-4a13-90a3-ebcb50a41f23
    :status: active
    :implements: 89cc9b90-19ab-4559-9a02-07c21d86d80b
 
-   CheckDuplication 使用锁定的 jscpd CLI 的最小行数和词元数默认值，并传递跨格式、标识符和字面量归一化、装饰器跳过、间隔合并与 AST 阈值选项。入口在根构建目录的独占临时子目录投影当前与基线源码，用空格替换 TypeScript AST 识别的静态导入区间并保留换行。用同一配置在相同投影路径生成 jscpd 原生基线并扫描工作树。入口读取原生 JSON 报告，以 Git 文件差异复核新增标记，并将两端位置还原为仓库相对路径。CheckDuplication 对工作树和基线声明执行 DuplicateKnowledge。根 CLI、CommitCheck 及原 CI 入口共用该检查。实体模型只声明一次种类，MCP schema 使用同一枚举作为值源。
+   CheckDuplication 使用锁定的 jscpd CLI 的最小行数和词元数默认值，并传递 TypeScript 格式、标识符和字面量归一化、装饰器跳过、间隔合并与 AST 阈值选项。入口在根构建目录的独占临时子目录投影当前与基线源码，用空格替换 TypeScript AST 识别的静态导入区间并保留换行。投影源在当前工作树与 Git 基线均由 isCloneSource 限定为 TypeScript，同一配置在相同投影路径生成 jscpd 原生基线并扫描工作树。入口读取原生 JSON 报告，以 Git 文件差异复核新增标记，并将两端位置还原为仓库相对路径。CheckDuplication 从 LikeC4 登记的实现中排除 TSX，对工作树和基线分别执行 DuplicateKnowledge。根 CLI、CommitCheck 及原 CI 入口共用该检查。实体模型只声明一次种类，MCP schema 使用同一枚举作为值源。
 
 .. verification:: 真实 Git 基线与两类重复的回归
    :id: b2e8ae9b-5262-4a56-ada9-014a83899437
@@ -1354,9 +1377,9 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    查重回归从实际 SDK 生成器提取方法说明表，并与实际素材步骤和 Worker 步骤一同扫描，核对局部数据豁免和 Worker 缺件场景的装配不会引入新增复制。
 
-   在隔离工程中加入 TypeScript 片段及改名、替换数值的 TSX 副本。四行的短片段通过，两个片段扩展至默认阈值以上时新增跨格式复制使同一门禁失败。将扩展后的副本标记为豁免后通过，再在结束标记之后写入副本以确认门禁仍然阻断。
+   在隔离工程中加入 TypeScript 实现与含同值枚举、相同字段的 TSX 页面，确认 jscpd 与 DuplicateKnowledge 均不跨格式比较。将两份实现都改为 TypeScript 后，词法复制和同值枚举继续按现有门禁失败。四行短片段、阈值以上复制、局部豁免及结束标记后的复制沿用原行为验证。
 
-   隔离工程验证 TypeScript 与 TSX 中完全相同的多行、类型、等号及副作用导入通过。紧跟副作用导入、从同一行开始复制的函数仍然使门禁失败。
+   隔离工程验证两个 TypeScript 文件中完全相同的多行、类型、等号及副作用导入通过。紧跟副作用导入、从同一行开始复制的函数仍然使门禁失败。
 
    在仓库以合并来源提交为比较基线执行扫描，核对源文件一致的三对已知原生误报仍可见且不会阻断。隔离工程的显式基线回归验证基线后的已提交复制仍被阻断。
 
