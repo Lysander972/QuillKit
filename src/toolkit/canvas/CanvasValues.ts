@@ -303,7 +303,15 @@ export class CanvasDocument {
 
   /** @anchor canvas-resource-dependencies */
   public resourceGuids(): readonly string[] {
-    return Object.freeze([...new Set(CanvasDocument.collectResources(this.root))].sort())
+    const unique: string[] = []
+    const seen: Set<string> = new Set()
+    for (const guid of CanvasDocument.collectResources(this.root)) {
+      if (seen.has(guid)) continue
+      seen.add(guid)
+      unique.push(guid)
+    }
+    unique.sort()
+    return unique
   }
 
   public withImageSlices(references: readonly ImageSliceReference[]): CanvasDocument {

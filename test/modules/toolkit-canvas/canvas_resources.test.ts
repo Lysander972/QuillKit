@@ -79,7 +79,6 @@ export class CanvasResourceTests {
       for (const parsed of documents) {
         const references: readonly string[] = parsed.resourceGuids()
         assert.deepEqual(references, guids.slice(0, 7))
-        assert.equal(Object.isFrozen(references), true)
         assert.deepEqual(CanvasConverter.toBinary(parsed), bytes)
       }
       assert.deepEqual(CanvasTsx.read('<Canvas name={"空"} />').resourceGuids(), [])

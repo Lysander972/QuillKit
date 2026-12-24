@@ -1,17 +1,24 @@
 import assert from 'node:assert/strict'
 import ts from 'typescript'
 import { test } from 'vitest'
+import { Linter } from 'eslint'
 import { Option } from 'effect'
-import { CheckedExceptionRules } from '../../../tools/governance/coding/eslint/CheckedExceptionRules.ts'
+import { resolve } from 'node:path'
+import { CodebaseConfiguration } from '../../../tools/governance/coding/eslint/CodebaseConfiguration.ts'
 
 export class CheckedExceptionRulesTest {
-  private static readonly failurePath: string = '/repo/src/toolkit/foundation/failures/Failure.ts'
-  private static readonly samplePath: string = '/repo/src/example.ts'
-  private static readonly independentPath: string = '/repo/src/independent.ts'
+  private static readonly failurePath: string = resolve(
+    '/repo/src/toolkit/foundation/failures/Failure.ts',
+  ).replaceAll('\\', '/')
+  private static readonly samplePath: string = resolve('/repo/src/example.ts').replaceAll('\\', '/')
+  private static readonly independentPath: string = resolve('/repo/src/independent.ts').replaceAll(
+    '\\',
+    '/',
+  )
   private static readonly failureSource: string =
     'export class QuillKitException extends Error { declare private readonly exceptionBrand: never }'
 
-  private static programFor(sample: string): { program: ts.Program; source: ts.SourceFile } {
+  private static lint(sample: string): string[] {
     const options: ts.CompilerOptions = {
       strict: true,
       target: ts.ScriptTarget.Latest,
@@ -28,11 +35,11 @@ export class CheckedExceptionRulesTest {
         ts.sys.fileExists(fileName),
       directoryExists: (directoryName: string): boolean =>
         [
-          '/repo',
-          '/repo/src',
-          '/repo/src/toolkit',
-          '/repo/src/toolkit/foundation',
-          '/repo/src/toolkit/foundation/failures',
+          resolve('/repo').replaceAll('\\', '/'),
+          resolve('/repo/src').replaceAll('\\', '/'),
+          resolve('/repo/src/toolkit').replaceAll('\\', '/'),
+          resolve('/repo/src/toolkit/foundation').replaceAll('\\', '/'),
+          resolve('/repo/src/toolkit/foundation/failures').replaceAll('\\', '/'),
         ].includes(directoryName) || ts.sys.directoryExists(directoryName),
       getSourceFile: (
         fileName: string,
@@ -67,10 +74,26 @@ export class CheckedExceptionRulesTest {
       options,
       host,
     )
-    const source: ts.SourceFile = Option.getOrThrow(
-      Option.fromUndefinedOr(program.getSourceFile(CheckedExceptionRulesTest.samplePath)),
+    const root: string = resolve('/repo')
+    const messages: Linter.LintMessage[] = new Linter({ cwd: root }).verify(
+      sample,
+      CodebaseConfiguration.javaStyle(
+        ['src/example.ts'],
+        [],
+        Option.some({ programs: [program], tsconfigRootDir: root }),
+      ),
+      CheckedExceptionRulesTest.samplePath,
     )
-    return { program, source }
+    assert.deepEqual(
+      messages.filter((message: Linter.LintMessage): boolean => message.fatal === true),
+      [],
+    )
+    return messages
+      .filter(
+        (message: Linter.LintMessage): boolean =>
+          message.ruleId === 'java-style/checked-exceptions',
+      )
+      .map((message: Linter.LintMessage): string => message.message)
   }
 
   static {
@@ -91,9 +114,7 @@ export class CheckedExceptionRulesTest {
       }
     }
   `
-      const validInput: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(valid)
-      assert.deepEqual(CheckedExceptionRules.check(validInput.program, validInput.source), [])
+      assert.deepEqual(CheckedExceptionRulesTest.lint(valid), [])
 
       const invalid: string = `
     import { QuillKitException } from './toolkit/foundation/failures/Failure.js'
@@ -121,21 +142,14 @@ export class CheckedExceptionRulesTest {
       }
     }
   `
-      const invalidInput: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(invalid)
-      assert.deepEqual(
-        CheckedExceptionRules.check(invalidInput.program, invalidInput.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        [
-          'TK051 缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
-          'TK051 @throws 类型必须继承 QuillKitException。',
-          'TK051 缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
-          'TK051 异常分支必须按具体派生类型到父类型排列。',
-          'TK051 受检异常捕获必须使用按类型分派并以直接重抛收尾的 if 链。',
-          'TK051 缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
-        ],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(invalid), [
+        '缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
+        '@throws 类型必须继承 QuillKitException。',
+        '缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
+        '异常分支必须按具体派生类型到父类型排列。',
+        '缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
+        '受检异常捕获必须使用按类型分派并以直接重抛收尾的 if 链。',
+      ])
     })
 
     test('抛出表达式中的函数调用仍需传播异常契约', (): void => {
@@ -148,14 +162,9 @@ export class CheckedExceptionRulesTest {
         /** @throws {ResultFailure} */
         export function run(): never { throw createFailure() }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 PrepareFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 PrepareFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('条件重抛会向调用方传播受检异常', (): void => {
@@ -173,14 +182,9 @@ export class CheckedExceptionRulesTest {
           }
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 DataFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 DataFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('通过父类型分支重抛时保留实际声明的子类型', (): void => {
@@ -209,14 +213,9 @@ export class CheckedExceptionRulesTest {
           }
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 DataFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 DataFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('处理异常后可以继续执行后续语句', (): void => {
@@ -234,9 +233,7 @@ export class CheckedExceptionRulesTest {
           return recovered ? 1 : 0
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(CheckedExceptionRules.check(input.program, input.source), [])
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [])
     })
 
     test('受检异常分支后允许按继承顺序处理 Error', (): void => {
@@ -253,9 +250,7 @@ export class CheckedExceptionRulesTest {
           }
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(CheckedExceptionRules.check(input.program, input.source), [])
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [])
     })
 
     test('Error 父类型分支中的条件重抛保留受检异常', (): void => {
@@ -272,14 +267,9 @@ export class CheckedExceptionRulesTest {
           }
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 DataFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 DataFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('重抛受检异常时即使存在未受检联合成员也要传播', (): void => {
@@ -297,14 +287,9 @@ export class CheckedExceptionRulesTest {
           }
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 DataFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 DataFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('嵌套捕获会追踪外层异常的重抛与处理', (): void => {
@@ -324,9 +309,7 @@ export class CheckedExceptionRulesTest {
           }
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(CheckedExceptionRules.check(input.program, input.source), [])
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [])
     })
 
     test('父类契约覆盖的派生异常可在分支中单独重抛', (): void => {
@@ -359,17 +342,10 @@ export class CheckedExceptionRulesTest {
           }
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        [
-          'TK051 缺少覆盖 MissingRecord 的 JSDoc @throws 契约。',
-          'TK051 缺少覆盖 MissingRecord 的 JSDoc @throws 契约。',
-        ],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 MissingRecord 的 JSDoc @throws 契约。',
+        '缺少覆盖 MissingRecord 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('解析仅在 JSDoc 契约中引用的模块异常类型', (): void => {
@@ -378,14 +354,9 @@ export class CheckedExceptionRulesTest {
         export function source(): void {}
         export function caller(): void { source() }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 IndependentFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 IndependentFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('通过接口调用时传播方法声明的异常契约', (): void => {
@@ -398,14 +369,9 @@ export class CheckedExceptionRulesTest {
         }
         export function run(reader: Reader): void { reader.read() }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 DataFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 DataFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('捕获后原样重抛只传播原异常，不要求类型分派链', (): void => {
@@ -418,14 +384,9 @@ export class CheckedExceptionRulesTest {
           try { readData() } catch (cause: unknown) { throw cause }
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 DataFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 DataFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('父类异常传播覆盖同一方法内传播的派生异常', (): void => {
@@ -442,14 +403,9 @@ export class CheckedExceptionRulesTest {
           readDetailedData()
         }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(
-        CheckedExceptionRules.check(input.program, input.source).map(
-          (finding: { readonly message: string }): string => finding.message,
-        ),
-        ['TK051 缺少覆盖 DataFailure 的 JSDoc @throws 契约。'],
-      )
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [
+        '缺少覆盖 DataFailure 的 JSDoc @throws 契约。',
+      ])
     })
 
     test('泛型受检异常契约覆盖可赋值的具体子类', (): void => {
@@ -476,9 +432,7 @@ export class CheckedExceptionRulesTest {
         /** @throws {AnyFailureGroup} */
         export function forwardDataGroup(): void { readDataGroup() }
       `
-      const input: ReturnType<typeof CheckedExceptionRulesTest.programFor> =
-        CheckedExceptionRulesTest.programFor(sample)
-      assert.deepEqual(CheckedExceptionRules.check(input.program, input.source), [])
+      assert.deepEqual(CheckedExceptionRulesTest.lint(sample), [])
     })
   }
 }

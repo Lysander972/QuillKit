@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "实体来自唯一文件树，候选绑定签发代并携带完整读取基准。文件提交后重读、派生分类、Canvas 和脚本同代来源及冲突拒绝均保留。"
+      "reason": "以文件为权威，状态、格式实体与候选共用本次读取基准，提交后执行真实重读。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "候选暂未取得磁盘版本，移交依据为实际写入修订与重读后的实体、文件及目录成员。发布按新文件树生成读取基准和作用域，变更不符时按实际输入计算，维持文件权威。"
+      "reason": "文件、目录和固定输入限定候选范围，提交前再校验磁盘。目录重读同发布许可串行，避免发布半成品。"
     },
     "evidence": {
       "score": 5,
-      "reason": "ProjectEntities 发布、EntityChange.publishedInput、LogicalEntitySources.retainScripts 对应事务与来源装配投影。实体运行、逻辑操作、共享脚本抢写测试核对部分失败、旧候选拒绝及真实文件内容。"
+      "reason": "LogicalEntitySnapshot、ProjectEntities、EntityChange 和 EntityOperations 的声明与 C4 状态及提交关系吻合。旧候选冲突和冷扫描两个场景通过。"
     }
   },
   "schema": 2,
   "need": "c53356f5-5a73-4cff-a890-9fcc8367ca80",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "ff148f907f26fc62bba8be28c9c3a1fbf75a4bef577871f5d1f73c76c3df836b"
+  "reviewed_fingerprint": "fffac38bcf2a8d0ee9eb07b2f5a65bfbc7cba2db5b63a514c6f4862be0a37b94"
 }

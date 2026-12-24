@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "a4e87ac3-53ea-4417-a878-ed40125c6e06",
-    "token": "fceec38a5533636f9a043b8c4a1c3f9823308f4b28d9aaf9f0e0481a9db5c896",
+    "token": "b5d9a8d0203137fecb23a9e74557519e5dc0fbdd6e4ba222e8d1144f4ff8c51d",
     "snapshot": {
-      "head": "e26862f821bdd839c65fef7eaf9a9cf27bed03f8",
-      "index": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
-      "tree": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "e26862f821bdd839c65fef7eaf9a9cf27bed03f8"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "793a40af8796f8b38b2a0a4502cb9920a897cefce239e5bbd3f673625a9e1a77",
+    "fingerprint": "8778cf7364607fb24af74265ac83e11d800720028109efc71019ebe4d03d20b8",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "6b5f82ae88c238ad004e366395d5e1e531cb6f626a8c45de8551c24b74695fde",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "a4e87ac3-53ea-4417-a878-ed40125c6e06",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "793a40af8796f8b38b2a0a4502cb9920a897cefce239e5bbd3f673625a9e1a77"
+        "hash": "8778cf7364607fb24af74265ac83e11d800720028109efc71019ebe4d03d20b8"
       },
       {
         "id": "976673c6-1d75-4617-8cda-8bf80dbbfd36",
         "type": "design",
         "relation": "implements",
-        "hash": "4536a1f717a2dbfdfb3ef17408c96ae744261bb9c0556c7afaa165d8399a5a9d"
+        "hash": "d36dcaf910b953dc392e7f3b995cfea13f3d5127a70b7ecef403362e53c129d4"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"前端通过 Host 包导出校验路径，实体和 MCP 继续使用设计规定的两个布局入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"前端声明 Host 依赖及具名包出口，TypeScript 和工作区解析提供实际导入，TK042 继续从业务输入识别布局复制。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"WorkspacePathBoundary、host 清单 exports、前端清单与 lockfile 相符，工程路径 BDD 和 Lint 测试已执行。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a4e87ac3-53ea-4417-a878-ed40125c6e06\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"793a40af8796f8b38b2a0a4502cb9920a897cefce239e5bbd3f673625a9e1a77\"\n}\n",
-  "recordedAt": "2026-12-10T04:58:49.287Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"路径校验、逻辑布局和视图定位各归单独入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"统一实体路径计算消除消费端的重复公式。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"LogicalEntityPaths 及 entity-paths 行为用例覆盖中心与业务层。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"a4e87ac3-53ea-4417-a878-ed40125c6e06\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8778cf7364607fb24af74265ac83e11d800720028109efc71019ebe4d03d20b8\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:45.990Z"
 }

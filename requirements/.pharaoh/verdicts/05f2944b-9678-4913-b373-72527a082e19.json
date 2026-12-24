@@ -2,22 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "类型身份+工厂登记拦截违规构造，保留值对象/AST 构造例外，与上游 Scope 唯一所有权及禁止消费者 new 服务一致。"
+      "reason": "类型身份区分服务、静态类和值对象。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "从 TK037、私有构造与 pure 模块误报问题推出用 TS 类型检查解析构造目标，而非名称匹配。"
+      "reason": "类内另建无法仅靠私有构造阻断，工厂限定有依据。"
     },
     "evidence": {
-      "score": 4,
-      "reason": "决策可对照 ESLint/TS 门禁规则绑定；本条未列规则 id。",
-      "suggestion": "链接登记工厂所有权检查的实现或 verification need。"
+      "score": 5,
+      "reason": "同名类及跨模块别名形成直接对照。"
     }
   },
-  "summary": "IOC 构造约束决策与解读一致。",
   "schema": 2,
   "need": "05f2944b-9678-4913-b373-72527a082e19",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "64b336c3278baecbf40509b03457d977f36bd8cce244551569629b963694116e"
+  "reviewed_fingerprint": "57400c8ef0840b66595d4cc7d8ef07900543390d8fc0b3d6ed0734b2f4b9f2dc"
 }

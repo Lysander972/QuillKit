@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "21824129-db1b-49c3-a246-51e7e34759e4",
-    "token": "053dfe1ffc8904576bcb113b507893c10eb6e62b06fa54b5b21f9e3459496bf6",
+    "token": "fa9cb8ceae8b856b301f70d934ae5922d577d5b989ed51c1a2dee9e95f6bac88",
     "snapshot": {
-      "head": "e26862f821bdd839c65fef7eaf9a9cf27bed03f8",
-      "index": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
-      "tree": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "e26862f821bdd839c65fef7eaf9a9cf27bed03f8"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "f5124ab3b97f345f3cc78c71d5a0b94fe29036e039ed2e3393a81c198689ca6a",
+    "fingerprint": "1bf984949f36e5d4f121e97ca582b4ec51556f8653ea9f0ba6f155b7775d7a45",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "02aa9625a793f9528961deb9ba4c10071cb60fa5c6faf3834f1aa1f20b68dfef",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "21824129-db1b-49c3-a246-51e7e34759e4",
         "type": "verification",
         "relation": "anchor",
-        "hash": "f5124ab3b97f345f3cc78c71d5a0b94fe29036e039ed2e3393a81c198689ca6a"
+        "hash": "1bf984949f36e5d4f121e97ca582b4ec51556f8653ea9f0ba6f155b7775d7a45"
       },
       {
         "id": "a4e87ac3-53ea-4417-a878-ed40125c6e06",
         "type": "implementation",
         "relation": "implements",
-        "hash": "793a40af8796f8b38b2a0a4502cb9920a897cefce239e5bbd3f673625a9e1a77"
+        "hash": "8778cf7364607fb24af74265ac83e11d800720028109efc71019ebe4d03d20b8"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证覆盖前端和工程模型的路径正常及错误输入，并覆盖实现登记的 TK042 错误与合法中心入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"真实 WorkspacePaths 和 WorkspacePathBoundary 由前端路径测试直接调用，Lint 测试对 TypeScript 输入断言具体规则诊断。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"workspacePaths.test.ts 区分反斜杠、绝对路径、点段和空段，style_rules.test.ts 核对 TK042 的固定名称和派生路径。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"21824129-db1b-49c3-a246-51e7e34759e4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f5124ab3b97f345f3cc78c71d5a0b94fe29036e039ed2e3393a81c198689ca6a\"\n}\n",
-  "recordedAt": "2026-12-10T04:58:49.312Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证区分非法路径输入和布局越权。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"对照中心实现和业务调用能发现误判。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"style_rules 检查固定文件名及扩展名，工程路径有专门的输入边界用例。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"21824129-db1b-49c3-a246-51e7e34759e4\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1bf984949f36e5d4f121e97ca582b4ec51556f8653ea9f0ba6f155b7775d7a45\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:45.994Z"
 }

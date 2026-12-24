@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "52f11bc0-a4f2-4de0-9084-86c5b9e15dd0",
-    "token": "b34c15fb0183e224d7f16ce9c99406044630a4b2bdb0036905e730088cf7e2ed",
+    "token": "e73c9d37a7db45d133163d34cd38b39f159a857c3e0f870c09ea89421aa73265",
     "snapshot": {
-      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
-      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
-      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "3488a2a368a41fbc01cff63b755c27bc5800ffbe77f7650aa7c299b9c89dda0e",
+    "fingerprint": "1853919e05abdd35e3e9dc685f072dc7fe92ed077ec0ebfd7ee5f2180da8d2f6",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "bc65557e6d98dd0dd44298a212d0872e13eaecb6d78c0a0f8bf679ceffa8b87b",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "52f11bc0-a4f2-4de0-9084-86c5b9e15dd0",
         "type": "design",
         "relation": "anchor",
-        "hash": "3488a2a368a41fbc01cff63b755c27bc5800ffbe77f7650aa7c299b9c89dda0e"
+        "hash": "1853919e05abdd35e3e9dc685f072dc7fe92ed077ec0ebfd7ee5f2180da8d2f6"
       },
       {
         "id": "b02d47fa-e40c-4614-b61a-ec399124880c",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"共享自检按函数比较 Git 基线，遵循 SonarJS 阈值。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"位置配对允许行号移动，历史高分只可维持或降低。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 与 CognitiveComplexity.check 的输入对应，实际指出新方法 16 和 17 超过 15，拆分后消除。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"52f11bc0-a4f2-4de0-9084-86c5b9e15dd0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3488a2a368a41fbc01cff63b755c27bc5800ffbe77f7650aa7c299b9c89dda0e\"\n}\n",
-  "recordedAt": "2026-12-17T18:45:33.789Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同一函数按作用域身份比较，保留存量但拒绝增加。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"阈值 15 与基线分数共同决定允许值，行移动不转移额度。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 向 CognitiveComplexity.check 传入源码和历史文本，回归覆盖跨过阈值及存量升降。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"52f11bc0-a4f2-4de0-9084-86c5b9e15dd0\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"1853919e05abdd35e3e9dc685f072dc7fe92ed077ec0ebfd7ee5f2180da8d2f6\"\n}\n",
+  "recordedAt": "2026-12-24T10:51:15.450Z"
 }

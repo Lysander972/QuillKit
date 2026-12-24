@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "统一载体树、成员稳定身份、基准和伴生事务，保留公开方法索引的独立来源。"
+      "reason": "从结构树到声明和原生输出保持唯一所有权。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "索引先解析再认领载体，原生写回按类型和路径定位，读取并行与顺序解码相互独立。"
+      "reason": "先解析索引再装配并按数字身份维护目录。"
     },
     "evidence": {
       "score": 5,
-      "reason": "CarrierIndex、CarrierStructure、EntityOperations、ScriptReferences 和 TK046 分别对应成员、编码、事务、声明及越权检查。"
+      "reason": "updateCarrier 处理保留、删除与新增，快照负责范围约束。"
     }
   },
   "schema": 2,
   "need": "30184b21-de75-41ea-beec-33e29bb87c0e",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "21d313c52ec0658bd8dc5d526822794c77783c68665a3131ffe6c699a606df89"
+  "reviewed_fingerprint": "e73068cee051c7bc1b9a3ebed67456e19f9bffdc99dcff6405bb49477ea7079a"
 }

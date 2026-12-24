@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "设计沿用词法、结构、同值词表及 Git 新增判断，将 TSX 从双方输入排除，保留静态导入的同行语句。"
+      "reason": "词法、结构和同值词表均比较指定基线，两端一致排除 TSX。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "按扩展名限定复制扫描并保留 LikeC4 对词表实现的筛选，分别描述原生阈值、局部忽略和历史判断。"
+      "reason": "声明身份和变更文件共同限定新增，静态导入与动态表达式有不同处理。"
     },
     "evidence": {
       "score": 5,
-      "reason": "检查入口、DuplicateKnowledge.scan 和 tools.coding 的投影与职责匹配。四个场景分别覆盖短表达式、长函数、TSX 同值声明和 TS 同值枚举。"
+      "reason": "CheckDuplication.run、DuplicateKnowledge.scan 和短样本、长计算、TSX 与同值枚举场景可逐项核对，提交检查已报告新增零对。"
     }
   },
   "schema": 2,
   "need": "89cc9b90-19ab-4559-9a02-07c21d86d80b",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "11e0673fdcd1d6227cf555f4c6879e512066b6f7daee55c3af7fc602be22c003"
+  "reviewed_fingerprint": "3bb59fc49d5a7d761e86e2586b9773b339ef9d24e2f30c1093cdfa7a06ab3a40"
 }

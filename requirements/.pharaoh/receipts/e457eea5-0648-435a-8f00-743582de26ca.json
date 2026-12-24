@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "e457eea5-0648-435a-8f00-743582de26ca",
-    "token": "dc086c8196754638ed177b87fd9cde52fead14eaa126e0c01e3ded5fc1639eaa",
+    "token": "82be9859f9209acf9e059e3ac46ca702922e4425991d7d9cc9e0948dd1e977e4",
     "snapshot": {
-      "head": "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27",
-      "index": "8992c4b4748b37bbe825922bec8c469f5f591252",
-      "tree": "8992c4b4748b37bbe825922bec8c469f5f591252",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "b52b0aab0cb72310a06c678f21734340e315509f048d998831bec01dec33e8d2",
+    "fingerprint": "9a10193137c379ba4ca9fa89302166d1419bc682a72e69a9b33648e4fe44ba29",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "388b9218f4fd62ee398b06dfd93e314bd84ec1196d51477b83dc6e08c87342fd",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "e457eea5-0648-435a-8f00-743582de26ca",
         "type": "verification",
         "relation": "anchor",
-        "hash": "b52b0aab0cb72310a06c678f21734340e315509f048d998831bec01dec33e8d2"
+        "hash": "9a10193137c379ba4ca9fa89302166d1419bc682a72e69a9b33648e4fe44ba29"
       },
       {
         "id": "9221021f-5763-4e22-98c4-e5a575cc4c26",
         "type": "implementation",
         "relation": "implements",
-        "hash": "086b7cbffa6009fbd5227b1804be409e1c2670dba238d8631719be9c494881f6"
+        "hash": "8f9feb455da285a8e4f544eaab07ae8044a50b202fa19a4ed8670dcefdb7576e"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证保留现有语言、编译和自举约束，并覆盖新增运行时成员反射。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"样本执行 TS AST 门禁，以声明移位和旧违规保留区分命中和棘轮。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"static_oop.test.ts 的七项检查均执行真实规则，覆盖字符串访问、存在性判断及可用索引。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e457eea5-0648-435a-8f00-743582de26ca\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b52b0aab0cb72310a06c678f21734340e315509f048d998831bec01dec33e8d2\"\n}\n",
-  "recordedAt": "2026-12-08T08:21:17.972Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证包含当前树禁令、联合增量和单一实现。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"自举、访问和构建验证各有边界。\",\n      \"suggestion\": \"可按执行入口分组导航。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"静态 OOP 和改名回归通过，包内容另有 VSIX 集成用例负责。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"e457eea5-0648-435a-8f00-743582de26ca\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9a10193137c379ba4ca9fa89302166d1419bc682a72e69a9b33648e4fe44ba29\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:45.947Z"
 }

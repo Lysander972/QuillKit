@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "23174907-4e41-4085-bf99-8480ef55051c",
-    "token": "f49de6db2e0565b0bad03df9ba34fcf2d42f735c9445ef2bdd554a7ca9d5af24",
+    "token": "c0b3ba9f42fc7bb5c30b607dbccd01cd8efe4caa7eb252746194495f349906ea",
     "snapshot": {
-      "head": "30977e470134f0ee40a1ef5e028bde75afc4ea88",
-      "index": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
-      "tree": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "30977e470134f0ee40a1ef5e028bde75afc4ea88"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "094061b37832652e177d44a19a55da845f17886f2119c0972540a99a3217d502",
+    "fingerprint": "6a1e51aa9b37c11f412b2b6f4499f93aa1f36cfce60a7705ef22747358498e79",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "977c0b729b4fe7d4322be53d10223a11a73ccc2dc9492c2e6788e8e2bf2b64ed",
     "subjects": [
@@ -18,10 +18,10 @@
         "id": "23174907-4e41-4085-bf99-8480ef55051c",
         "type": "source",
         "relation": "anchor",
-        "hash": "094061b37832652e177d44a19a55da845f17886f2119c0972540a99a3217d502"
+        "hash": "6a1e51aa9b37c11f412b2b6f4499f93aa1f36cfce60a7705ef22747358498e79"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"原文完整保留七项约束，正文只摘录持续有效的规则范围。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"来源条目区分用户要求与后续设计，未扩张授权。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文可逐项回查当前会话原话。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"23174907-4e41-4085-bf99-8480ef55051c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"094061b37832652e177d44a19a55da845f17886f2119c0972540a99a3217d502\"\n}\n",
-  "recordedAt": "2026-12-11T14:56:40.444Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留数字列表下标、字典、成员探测、unknown、捕获链和存量清偿的原始边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"补充澄清明确区分清零和新增限制。\",\n      \"suggestion\": \"将最后的清偿澄清并入首条以便查阅。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文列出枚举、in 和 undefined 比较，能据此构造相互独立的输入。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"23174907-4e41-4085-bf99-8480ef55051c\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6a1e51aa9b37c11f412b2b6f4499f93aa1f36cfce60a7705ef22747358498e79\"\n}\n",
+  "recordedAt": "2026-12-24T10:36:10.937Z"
 }

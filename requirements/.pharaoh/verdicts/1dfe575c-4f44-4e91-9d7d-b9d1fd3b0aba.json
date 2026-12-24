@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "按声明跨文件汇总与上游要求的同一字段所有写入对应。"
+      "reason": "使用所有写入决定可空性，保留不确定及真实清空路径。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "some 的返回类型会丢失必有值事实，单文件缓存又看不到其他文件变化，故使用现有 Program。"
+      "reason": "跨文件清空要求按工程汇总，类型声明能避免同名误判。"
     },
     "evidence": {
       "score": 5,
-      "reason": "Effect 声明的 some 返回 Option，TypedCheck 在 ESLint 缓存前传入整个 Program。"
+      "reason": "writer.ts 对声明文件以外的字段写入 None，包测试确认该字段不再被报告。"
     }
   },
   "schema": 2,
   "need": "1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "28d5217a677cf1b6788f93c108d0e253471f93754786ea7c4b20fe3674c05da2"
+  "reviewed_fingerprint": "5715f4b5ba535563d9dcbc5ba58af1af1e4c78233c39d78c5f0ecd5a873fde63"
 }

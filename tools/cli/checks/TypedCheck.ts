@@ -13,18 +13,13 @@ export enum TypedCheckMode {
 }
 
 interface EslintModule {
-  readonly withProgram: (program: ts.Program) => Linter.Config[]
-  readonly checkProgram: (program: ts.Program) => readonly string[]
+  readonly withProgram: (program: ts.Program, strict: boolean) => Linter.Config[]
 }
 
 /** @anchor typed-check */
 export class TypedCheck {
   private static readonly eslintModule: z.ZodType<EslintModule> = z.object({
     withProgram: z.custom<EslintModule['withProgram']>(
-      (value: Parameters<NonNullable<Parameters<typeof z.custom>[0]>>[0]): boolean =>
-        typeof value === 'function',
-    ),
-    checkProgram: z.custom<EslintModule['checkProgram']>(
       (value: Parameters<NonNullable<Parameters<typeof z.custom>[0]>>[0]): boolean =>
         typeof value === 'function',
     ),
@@ -36,17 +31,23 @@ export class TypedCheck {
    * @anchor typed-check
    * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').Failure<"check-types-config", {}>} TypeScript 项目配置无效。
    */
-  public static async run(repositoryFullPath: string, mode: TypedCheckMode): Promise<number> {
+  public static async run(
+    repositoryFullPath: string,
+    mode: TypedCheckMode,
+    strict: boolean = false,
+  ): Promise<number> {
     const project: ts.EmitAndSemanticDiagnosticsBuilderProgram =
       RepositoryTypeScript.open(repositoryFullPath)
     switch (mode) {
       case TypedCheckMode.Types:
         return TypedCheck.types(project)
       case TypedCheckMode.Lint:
-        return TypedCheck.lint(repositoryFullPath, project.getProgram())
+        return TypedCheck.lint(repositoryFullPath, project.getProgram(), strict)
       case TypedCheckMode.Both: {
         const status: number = TypedCheck.types(project)
-        return status === 0 ? TypedCheck.lint(repositoryFullPath, project.getProgram()) : status
+        return status === 0
+          ? TypedCheck.lint(repositoryFullPath, project.getProgram(), strict)
+          : status
       }
     }
   }
@@ -73,7 +74,11 @@ export class TypedCheck {
   }
 
   /** @module-path-exempt 加载受检仓库的 ESLint 配置，并注入当前检查的 TypeScript Program。 */
-  private static async lint(repositoryFullPath: string, program: ts.Program): Promise<number> {
+  private static async lint(
+    repositoryFullPath: string,
+    program: ts.Program,
+    strict: boolean,
+  ): Promise<number> {
     const { ESLint: EslintConstructor }: typeof import('eslint') = await import('eslint')
     // @non-manual-path 正式 ESLint 配置只消费本次检查的 Program。
     const eslintFullPath: string = join(
@@ -83,15 +88,13 @@ export class TypedCheck {
     const configured: EslintModule = TypedCheck.eslintModule.parse(
       await import(pathToFileURL(eslintFullPath).href),
     )
-    const diagnostics: readonly string[] = configured.checkProgram(program)
-    if (diagnostics.length > 0) process.stderr.write(diagnostics.join('\n') + '\n')
     const eslint: ESLint = new EslintConstructor({
       cwd: repositoryFullPath,
       overrideConfigFile: true,
-      overrideConfig: configured.withProgram(program),
+      overrideConfig: configured.withProgram(program, strict),
       cache: true,
       cacheStrategy: 'content',
-      cacheLocation: '_build/eslint/cache',
+      cacheLocation: strict ? '_build/eslint/strict' : '_build/eslint/cache',
     })
     const results: ESLint.LintResult[] = await eslint.lintFiles([
       'tools',
@@ -105,10 +108,9 @@ export class TypedCheck {
     ])
     const formatter: ESLint.Formatter = await eslint.loadFormatter('stylish')
     process.stdout.write(await formatter.format(results))
-    return diagnostics.length > 0 ||
-      results.some(
-        (result: ESLint.LintResult): boolean => result.errorCount > 0 || result.warningCount > 0,
-      )
+    return results.some(
+      (result: ESLint.LintResult): boolean => result.errorCount > 0 || result.warningCount > 0,
+    )
       ? 1
       : 0
   }

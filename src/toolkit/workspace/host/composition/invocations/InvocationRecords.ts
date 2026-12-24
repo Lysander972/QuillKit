@@ -464,15 +464,18 @@ class InvocationState {
     records.set(
       event.invocationId,
       Object.freeze({
-        ...previous.value,
+        invocationId: previous.value.invocationId,
+        operation: previous.value.operation,
+        startedAt: previous.value.startedAt,
+        patch: previous.value.patch,
         completion: Object.freeze(
           Option.some(
             Object.freeze({
               finishedAt: event.finishedAt,
               outcome: event.outcome,
               diagnostics: Object.freeze([...event.diagnostics]),
-              summary: Object.freeze(event.summary),
-              performance: Object.freeze(event.performance),
+              summary: event.summary,
+              performance: event.performance,
             }),
           ),
         ),
@@ -539,7 +542,11 @@ class InvocationState {
             viewRelativePath: patch.viewRelativePath,
             edits: Object.freeze(
               patch.edits.map((edit: InvocationPatchEdit): InvocationPatchEdit =>
-                Object.freeze({ ...edit }),
+                Object.freeze({
+                  oldText: edit.oldText,
+                  newText: edit.newText,
+                  replaceAll: edit.replaceAll,
+                }),
               ),
             ),
           }),

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "d42b2872-7546-446b-ac8a-51b16ba2dac8",
-    "token": "a50c92476d1b1a4db32eea917be66a0600be6c6557a91bb2cc5c8a8166b7d96f",
+    "token": "163da28c1888914801f7c118b2ef889457744f0885a4af9244c65e28df5eaffd",
     "snapshot": {
-      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
-      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
-      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "6a4a432dd38f7e33043fa7941bec11ac6705f13bd71e87a229979f8a7d7a4505",
+    "fingerprint": "30375d9accbceca65725277a52febdd0d2323d2a3dd9f957af4d4cb578581b9b",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "c7d877d1d15fe52ca83195dfc87e6a459b0b2ce77ea162b73891cb6c87399758",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "d42b2872-7546-446b-ac8a-51b16ba2dac8",
         "type": "design",
         "relation": "anchor",
-        "hash": "6a4a432dd38f7e33043fa7941bec11ac6705f13bd71e87a229979f8a7d7a4505"
+        "hash": "30375d9accbceca65725277a52febdd0d2323d2a3dd9f957af4d4cb578581b9b"
       },
       {
         "id": "df3d91cb-b45b-47b2-8f50-201c2f3ddaf3",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"配置谓词按 ESQuery 语义分类，等值字符串与实际正则分开。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"语法树辨别斜线字符串，逐行豁免约束相邻位置。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RegexConfigurationRules.lintRegex 对应复合谓词第二行与豁免后第三行诊断。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d42b2872-7546-446b-ac8a-51b16ba2dac8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6a4a432dd38f7e33043fa7941bec11ac6705f13bd71e87a229979f8a7d7a4505\"\n}\n",
-  "recordedAt": "2026-12-17T18:45:33.821Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"区分正则谓词与普通斜线字面量，配置自身受检。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"ESQuery 对复合选择器进行结构判断，行级理由限定生效范围。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"lintRegex 及配置工厂有绑定，mature_rules 对相邻两处和普通文本的断言均通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d42b2872-7546-446b-ac8a-51b16ba2dac8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"30375d9accbceca65725277a52febdd0d2323d2a3dd9f957af4d4cb578581b9b\"\n}\n",
+  "recordedAt": "2026-12-24T10:51:15.510Z"
 }

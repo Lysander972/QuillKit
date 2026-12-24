@@ -129,7 +129,7 @@ model {
     }
     coding = container 'Java 风格规则' {
       #common
-      description '装配 ESLint 编码纪律、Failure 受检异常契约、静态 OOP 和业务 Wasm 禁令，执行源码复杂度和重复知识检查。'
+      description '根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用 ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。'
       metadata {
         sourcePath 'tools/governance/coding'
         directLifecycle 'pure'

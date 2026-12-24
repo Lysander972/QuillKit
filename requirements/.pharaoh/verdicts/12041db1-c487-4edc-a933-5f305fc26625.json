@@ -2,15 +2,16 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "覆盖原生负载、成员身份、侧车、粘连、公开方法索引及真实 Host 编辑。"
+      "reason": "原生往返、入口保护、结构编辑和派生声明均有测试。"
     },
     "reasoning": {
-      "score": 5,
-      "reason": "以原生二进制与 Hjson 互证写回，用独立编译验证公开签名不会泄露私有入口。"
+      "score": 4,
+      "reason": "同一编辑对照二进制与磁盘索引。",
+      "suggestion": "可按样本、Host、发行包拆分验证段落。"
     },
     "evidence": {
       "score": 5,
-      "reason": "四份样本、冲突索引、128 个零件的顺序及语言服务跳转提供分层证据，失败路径检查原值。"
+      "reason": "logical_entities、logical_operations 已验证非法操作及冲突，carrier_views 核对声明和实际文件。"
     }
   },
   "schema": 2,

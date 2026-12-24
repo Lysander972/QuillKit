@@ -2,15 +2,15 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "实现以 Failure 和 FailureGroup 持有稳定分类、上下文及原生原因，正式 Lint 拒绝裸构造。"
+      "reason": "受管实现使用 Failure 和 FailureGroup，错误原因与分类分别保留。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "LikeC4 界定适用实现，CodebaseConfiguration 迁入治理模块仍使用现有 ESLint 执行。"
+      "reason": "根配置提供统一约束，领域层选择具体诊断字段。"
     },
     "evidence": {
       "score": 5,
-      "reason": "BDD 实际校验 Error 实例化失败及具名异常允许，正式 CLI 的嵌套原因验证仍使用同一入口。"
+      "reason": "具名异常 BDD 和 mature_rules 覆盖原生构造、别名及合法子类，配置通过声明传入自定义构造参数位置。"
     }
   },
   "schema": 2,

@@ -3,12 +3,9 @@ import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import { Option } from 'effect'
 import { CodebaseConfiguration } from '../../../tools/governance/coding/eslint/CodebaseConfiguration.ts'
-import {
-  UnionTypeRules,
-  StructuralRules,
-} from '../../../tools/governance/coding/eslint/StructuralRules.ts'
-import { ESLint } from 'eslint'
-import type { Linter } from 'eslint'
+import { StructuralRules } from '../../../tools/governance/coding/eslint/StructuralRules.ts'
+import { ESLint, Linter } from 'eslint'
+import { javaStyle } from 'ts-java-rules'
 import ts from 'typescript'
 import { ServiceConstruction } from '../../../tools/governance/coding/eslint/ServiceConstruction.ts'
 
@@ -66,9 +63,9 @@ new Managed(3)`,
       }
       const program: ts.Program = ts.createProgram([...sources.keys()], options, host)
       assert.deepEqual(ServiceConstruction.check(program, '/'), [
-        'service.ts:4:27: TK045 Managed 只能在登记的 IOC 工厂 Services.layer 中构造。',
-        'service.ts:11:25: TK045 StaticOperations 是静态类，禁止实例化。',
-        'consumer.ts:3:1: TK045 Managed 只能在登记的 IOC 工厂 Services.layer 中构造。',
+        'service.ts:4:27: service-construction Managed 只能在登记的 IOC 工厂 Services.layer 中构造。',
+        'service.ts:11:25: service-construction StaticOperations 是静态类，禁止实例化。',
+        'consumer.ts:3:1: service-construction Managed 只能在登记的 IOC 工厂 Services.layer 中构造。',
       ])
     })
 
@@ -85,7 +82,7 @@ new Managed(3)`,
         )
         assert.equal(
           StructuralRules.check(file, false).filter((message: string): boolean =>
-            message.includes('TK044'),
+            message.includes('reuse-object-schema'),
           ).length,
           1,
         )
@@ -122,6 +119,7 @@ new Managed(3)`,
           tsconfigRootDir: process.cwd(),
           disallowAutomaticSingleRunInference: true,
         }),
+        {},
       ),
     })
     for (const source of [
@@ -129,13 +127,11 @@ new Managed(3)`,
       'export interface Sample { value(): number }',
       'export enum Sample { First, Second }',
       'export class Sample { private count: number = 0; public increment(): number { return ++this.count } }',
-      'export class Sample { public readonly value: number = 1 }',
+      'export class Sample { private constructor() {} public readonly value: number = 1 }',
       'export class Sample { private constructor() {} public static values(input: readonly number[]): readonly number[] { return [...input, 1] } }',
       'export class Sample { private constructor() {} public static value(): number { const operation: () => number = (): number => 1; return operation() } }',
       'export class Sample { private constructor() {} public static run(operation: () => void): void { try { operation() } catch { /* 此次尽力释放失败不覆盖原始错误 */ } } }',
       'export class Sample { private constructor() {} public static run(operation: () => void): void { try { operation() } catch {\n// 此次尽力释放失败不覆盖原始错误\n} } }',
-      "type Mode = 'build' | 'test'\nexport class Sample { private constructor() {} public read(input: Mode): Mode { return input } }",
-      'export type Level = 1 | 2 | 3',
     ]) {
       const results: ESLint.LintResult[] = await eslint.lintText(source, {
         filePath: fixtureRelativePath,
@@ -159,7 +155,7 @@ new Managed(3)`,
         result.messages
           .filter(
             (message: Linter.LintMessage): boolean =>
-              message.ruleId === 'toolkit-structure/list-subscript',
+              message.ruleId === 'java-style/list-subscript',
           )
           .map((message: Linter.LintMessage): number => message.line),
       ),
@@ -179,13 +175,15 @@ new Managed(3)`,
         '@typescript-eslint/strict-boolean-expressions',
       ],
 
-      ['export const sample: number = 1', 'no-restricted-syntax'],
+      ["type Mode = 'build' | 'test'", 'java-style/no-type-alias'],
+      ['export type Level = 1 | 2 | 3', 'java-style/no-union'],
+      ['export const sample: number = 1', 'java-style/named-exports'],
       [
         'export class Sample { public value(): string | undefined { return undefined } }',
-        'no-restricted-syntax',
+        'java-style/declarations',
       ],
-      ['export function sample(): number { return 1 }', 'no-restricted-syntax'],
-      ['export default class Sample {}', 'no-restricted-syntax'],
+      ['export function sample(): number { return 1 }', 'java-style/named-exports'],
+      ['export default class Sample {}', 'java-style/declarations'],
       [
         'export class Sample { public value(): number { var value: number = 1; return value } }',
         'no-var',
@@ -211,11 +209,11 @@ new Managed(3)`,
         '@typescript-eslint/typedef',
       ],
       ['/* eslint-disable */ export const sample: number = 1', 'eslint-comments/no-use'],
-      ['export class Sample { public value: number = 1 }', 'no-restricted-syntax'],
-      ['export class Sample { protected value: number = 1 }', 'no-restricted-syntax'],
+      ['export class Sample { public value: number = 1 }', 'java-style/declarations'],
+      ['export class Sample { protected value: number = 1 }', 'java-style/declarations'],
       [
         'export class Sample { public constructor(public value: number) {} }',
-        'no-restricted-syntax',
+        'java-style/declarations',
       ],
       [
         'export class Sample { private constructor() {} public static value(input: number): number { input += 1; return input } }',
@@ -227,15 +225,15 @@ new Managed(3)`,
       ],
       [
         'export class Sample { private constructor() {} public static value(input: number[]): number { return input.length } }',
-        'no-restricted-syntax',
+        'java-style/declarations',
       ],
       [
         'export class Sample { private constructor() {} public static value(input: Map<string, number>): number { return input.size } }',
-        'no-restricted-syntax',
+        'java-style/declarations',
       ],
       [
         'export class Sample { private constructor() {} public static value(input: Set<number>): number { return input.size } }',
-        'no-restricted-syntax',
+        'java-style/declarations',
       ],
       [
         'export class Sample { private value: number = 1; public getValue(): number { return this.value } }',
@@ -251,7 +249,7 @@ new Managed(3)`,
       ],
       [
         'export class Sample { public isValue(input: string): input is string { return input.length > 0 } }',
-        'no-restricted-syntax',
+        'java-style/declarations',
       ],
       [
         'export class Sample { private holder: { value?: number } = {}; public read(): number { return this.holder.value! } }',
@@ -315,7 +313,7 @@ new Managed(3)`,
       ],
       [
         'export class Sample { public static value(): string | undefined { return undefined } }',
-        'no-restricted-syntax',
+        'java-style/declarations',
       ],
     ]) {
       assert.ok(source !== undefined && expected !== undefined)
@@ -776,7 +774,7 @@ new Managed(3)`,
       for (const source of rejected)
         assert.ok(
           RulesTest.diagnostics(source, 'src/toolkit/example.ts').some((message: string): boolean =>
-            message.includes('TK046'),
+            message.includes('carrier-ownership'),
           ),
         )
       const owner: string = 'src/toolkit/workspace/state/entities/transactions/EntityOperations.ts'
@@ -788,7 +786,7 @@ new Managed(3)`,
         const source: string = `class EntityOperations { private ${method}(): void { this.change.write(carrier.indexRelativePath, output.index) } }`
         assert.equal(
           RulesTest.diagnostics(source, owner).some((message: string): boolean =>
-            message.includes('TK046'),
+            message.includes('carrier-ownership'),
           ),
           expected,
         )
@@ -805,7 +803,7 @@ new Managed(3)`,
       ])
         assert.ok(
           RulesTest.diagnostics(source, file).some((message: string): boolean =>
-            message.includes('TK054'),
+            message.includes('revision-ownership'),
           ),
         )
       assert.deepEqual(
@@ -829,7 +827,7 @@ new Managed(3)`,
       ])
         assert.ok(
           RulesTest.diagnostics(source, file).some((message: string): boolean =>
-            message.includes('TK053'),
+            message.includes('no-generators'),
           ),
         )
       const valid: string =
@@ -841,7 +839,7 @@ new Managed(3)`,
       ])
         assert.ok(
           RulesTest.diagnostics(source, file).some((message: string): boolean =>
-            message.includes('TK037'),
+            message.includes('cache-lifecycle'),
           ),
         )
     })
@@ -858,7 +856,7 @@ new Managed(3)`,
       ]) {
         assert.ok(
           RulesTest.diagnostics(source, consumer).some((message: string): boolean =>
-            message.includes('TK051'),
+            message.includes('filesystem-boundary'),
           ),
         )
       }
@@ -870,7 +868,7 @@ new Managed(3)`,
       ]) {
         assert.ok(
           RulesTest.diagnostics(source, consumer).some((message: string): boolean =>
-            message.includes('TK055'),
+            message.includes('service-boundary'),
           ),
           source,
         )
@@ -882,7 +880,7 @@ new Managed(3)`,
       ]) {
         assert.ok(
           RulesTest.diagnostics(source, consumer).some((message: string): boolean =>
-            message.includes('TK052'),
+            message.includes('file-tree-ownership'),
           ),
         )
       }
@@ -904,7 +902,7 @@ new Managed(3)`,
       ])
         assert.ok(
           RulesTest.diagnostics(source, 'src/toolkit/workspace/delivery/read.ts').some(
-            (message: string): boolean => message.includes('TK052'),
+            (message: string): boolean => message.includes('file-tree-ownership'),
           ),
         )
       assert.deepEqual(
@@ -918,7 +916,9 @@ new Managed(3)`,
         'export class OtherFiles { private readonly contents: ReadonlyMap<string, Uint8Array> = new Map() }',
         'src/toolkit/workspace/state/entities/OtherFiles.ts',
       )
-      assert.ok(duplicated.some((message: string): boolean => message.includes('TK052')))
+      assert.ok(
+        duplicated.some((message: string): boolean => message.includes('file-tree-ownership')),
+      )
       assert.deepEqual(
         RulesTest.diagnostics(
           'export class ProjectFileTree { private readonly contents: ReadonlyMap<string, Uint8Array> = new Map() }',
@@ -930,7 +930,7 @@ new Managed(3)`,
         RulesTest.diagnostics(
           "import type { ProjectFiles } from '../../files/ProjectFiles.ts'",
           'src/toolkit/workspace/state/entities/sources/Sources.ts',
-        ).some((message: string): boolean => message.includes('TK052')),
+        ).some((message: string): boolean => message.includes('file-tree-ownership')),
       )
     })
     test('测试质量门禁拒绝源码文本断言并允许结构化结果', RulesTest.testQuality)
@@ -942,64 +942,93 @@ new Managed(3)`,
       source,
       relativePath,
     )
-    return [...StructuralRules.check(parsed), ...UnionTypeRules.checkUnions(parsed, '')]
+    const messages: Linter.LintMessage[] = new Linter().verify(
+      source,
+      javaStyle({ ...CodebaseConfiguration.style, typed: false }),
+      relativePath,
+    )
+    const rules: readonly string[] = [
+      'java-style/no-union',
+      'java-style/no-inline-object',
+      'java-style/nominal-class',
+      'java-style/typed-dictionary',
+      'java-style/no-type-alias',
+      'java-style/no-any',
+      'java-style/no-computed-type',
+      'java-style/require-fallback-reason',
+    ]
+    return [
+      ...StructuralRules.check(parsed),
+      ...messages.flatMap((item: Linter.LintMessage): string[] =>
+        item.ruleId !== null && rules.includes(item.ruleId) ? [item.ruleId] : [],
+      ),
+    ]
   }
 
   private static structural(this: void): void {
     for (const [source, expected] of [
-      ['const value: string | Buffer = read()', 'TK023'],
-      ['const value: Array<string | number> = read()', 'TK023'],
-      ['const cached: Options | null = resolve()', 'TK023'],
-      ["const mode: 'build' | null = parse()", 'TK023'],
-      ['const value: { id: number } = find()', 'TK026'],
-      ['const value: Array<{ id: number }> = findAll()', 'TK026'],
-      ['const schema: z.ZodObject<{ id: z.ZodString }> = build()', 'TK026'],
-      ['interface Nested { readonly head: { ref: string } }', 'TK026'],
-      ['export class PublicOnly { public value(): number { return 1 } }', 'TK027'],
+      ['const value: string | Buffer = read()', 'java-style/no-union'],
+      ['const value: Array<string | number> = read()', 'java-style/no-union'],
+      ['const cached: Options | null = resolve()', 'java-style/no-union'],
+      ["const mode: 'build' | null = parse()", 'java-style/no-union'],
+      ['const value: { id: number } = find()', 'java-style/no-inline-object'],
+      ['const value: Array<{ id: number }> = findAll()', 'java-style/no-inline-object'],
+      ['const schema: z.ZodObject<{ id: z.ZodString }> = build()', 'java-style/no-inline-object'],
+      ['interface Nested { readonly head: { ref: string } }', 'java-style/no-inline-object'],
       [
-        "export class OnlyStatic { private static readonly token: string = 'x' public value(): number { return 1 } }",
-        'TK027',
+        'export class PublicOnly { public value(): number { return 1 } }',
+        'java-style/nominal-class',
       ],
-      ['const value = JSON.parse(text)', 'TK028'],
-      ['function read(): unknown { return JSON.parse(text) }', 'TK028'],
-      ['const schema = z.object({ id: z.string() })', 'TK029'],
+      [
+        "export class OnlyStatic { private static readonly token: string = 'x'; public value(): number { return 1 } }",
+        'java-style/nominal-class',
+      ],
+      ['const value = JSON.parse(text)', 'validate-json-input'],
+      ['function read(): unknown { return JSON.parse(text) }', 'validate-json-input'],
+      ['const schema = z.object({ id: z.string() })', 'named-schema'],
       [
         'function build(): unknown { return z.strictObject({ id: z.string() }).parse(input) }',
-        'TK029',
+        'named-schema',
       ],
-      ['export class Sample { public f(x: Input): Output { return this.g(x) } }', 'TK030'],
+      [
+        'export class Sample { public f(x: Input): Output { return this.g(x) } }',
+        'no-passthrough-method',
+      ],
       [
         'export class Sample { public f(x: Input): Promise<Output> { return await this.g(x) } }',
-        'TK030',
+        'no-passthrough-method',
       ],
       [
         'export class Sample { public write(message: string): void { this.output.append(message) } }',
-        'TK030',
+        'no-passthrough-method',
       ],
-      ['const value: Record<string, unknown> = read()', 'TK032'],
-      ['const value: Map<string, object> = read()', 'TK032'],
-      ['const value: Record<string, Record<string, string>> = read()', 'TK032'],
-      ['interface Index { readonly [key: string]: unknown }', 'TK032'],
-      ['type Sample = { id: number }', 'TK033'],
-      ['type Sample = (input: string) => number', 'TK033'],
-      ['type Sample = string | number', 'TK023'],
-      ["type Sample = 'a' | 1", 'TK023'],
-      ['type Sample = ReadonlyArray<string>', 'TK033'],
-      ["const mode: 'build' | 'test' = parse()", 'TK023'],
-      ["function pick(input: 'build' | 'test'): void {}", 'TK023'],
-      ["function mode(): 'build' | 'test' { return 'build' }", 'TK023'],
-      ['function pick(input: number | null): void {}', 'TK023'],
-      ['const pattern = /ab+c/', 'TK035'],
-      ['const matched: boolean = /ab+c/.test(input)', 'TK035'],
-      ["const pattern = new RegExp('ab+c')", 'TK036'],
-      ["const pattern = RegExp('ab+c')", 'TK036'],
+      ['const value: Record<string, unknown> = read()', 'java-style/typed-dictionary'],
+      ['const value: Map<string, object> = read()', 'java-style/typed-dictionary'],
+      [
+        'const value: Record<string, Record<string, string>> = read()',
+        'java-style/typed-dictionary',
+      ],
+      ['interface Index { readonly [key: string]: unknown }', 'java-style/typed-dictionary'],
+      ['type Sample = { id: number }', 'java-style/no-type-alias'],
+      ['type Sample = (input: string) => number', 'java-style/no-type-alias'],
+      ['type Sample = string | number', 'java-style/no-union'],
+      ["type Sample = 'a' | 1", 'java-style/no-union'],
+      ['type Sample = ReadonlyArray<string>', 'java-style/no-type-alias'],
+      ["const mode: 'build' | 'test' = parse()", 'java-style/no-union'],
+      ["function pick(input: 'build' | 'test'): void {}", 'java-style/no-union'],
+      ["function mode(): 'build' | 'test' { return 'build' }", 'java-style/no-union'],
+      ['function pick(input: number | null): void {}', 'java-style/no-union'],
+      ['const pattern = /ab+c/', 'no-regex-literal'],
+      ['const matched: boolean = /ab+c/.test(input)', 'no-regex-literal'],
+      ["const pattern = new RegExp('ab+c')", 'no-regex-constructor'],
+      ["const pattern = RegExp('ab+c')", 'no-regex-constructor'],
       [
         "import { Cache } from 'effect'\nfunction make(): void { const cache: Cache.Cache<string, string> = yield* Cache.make({ capacity: 1, lookup: () => Effect.succeed('x') }) }",
-        'TK037',
+        'cache-lifecycle',
       ],
       [
         "import { Effect } from 'effect'\nfunction read(): void { /** @cache-lifecycle workspace */ const value: Effect.Effect<number> = yield* Effect.cached(Effect.succeed(1)) }",
-        'TK037',
+        'cache-lifecycle',
       ],
     ]) {
       assert.ok(source !== undefined && expected !== undefined)
@@ -1016,7 +1045,7 @@ new Managed(3)`,
     }
     const fallbackDiagnostics: (source: string) => string[] = (source: string): string[] =>
       RulesTest.diagnostics(source, 'sample.ts').filter((message: string): boolean =>
-        message.includes('TK056'),
+        message.includes('java-style/require-fallback-reason'),
       )
     assert.equal(fallbackDiagnostics('const value = options.timeout ?? Defaults.timeout').length, 1)
     assert.equal(fallbackDiagnostics('const value = first ?? second ?? third').length, 2)
@@ -1053,7 +1082,7 @@ new Managed(3)`,
     ]) {
       assert.ok(
         RulesTest.diagnostics(source, 'src/toolkit/workspace/delivery/sample.ts').some(
-          (message: string): boolean => message.includes('TK051'),
+          (message: string): boolean => message.includes('filesystem-boundary'),
         ),
       )
       assert.deepEqual(
@@ -1072,7 +1101,7 @@ new Managed(3)`,
       RulesTest.diagnostics(
         'export class Sample {\npublic a(input: string): boolean { return /a+/.test(input) }\n/**\n * @format-exempt sample-exempt\n */\npublic b(input: string): boolean { return /b+/.test(input) }\n}',
         'sample.ts',
-      ).some((message: string): boolean => message.includes('TK035')),
+      ).some((message: string): boolean => message.includes('no-regex-literal')),
     )
     assert.deepEqual(RulesTest.diagnostics('const value = String(input)', 'sample.ts'), [])
     assert.deepEqual(
@@ -1193,7 +1222,7 @@ new Managed(3)`,
         'sample.ts',
       ),
       [
-        'sample.ts:3: TK030 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
+        'sample.ts:3: no-passthrough-method 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
       ],
     )
     assert.deepEqual(
@@ -1228,7 +1257,7 @@ new Managed(3)`,
         'sample.ts',
       ),
       [
-        'sample.ts:3: TK030 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
+        'sample.ts:3: no-passthrough-method 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
       ],
     )
     assert.deepEqual(
@@ -1237,8 +1266,8 @@ new Managed(3)`,
         'sample.ts',
       ),
       [
-        'sample.ts:3: TK030 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
-        'sample.ts:4: TK030 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
+        'sample.ts:3: no-passthrough-method 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
+        'sample.ts:4: no-passthrough-method 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
       ],
     )
     assert.deepEqual(
@@ -1247,7 +1276,7 @@ new Managed(3)`,
         'sample.ts',
       ),
       [
-        'sample.ts:3: TK030 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
+        'sample.ts:3: no-passthrough-method 纯转发壳必须消除：零加工转发没有承载行为；确需保留时使用方法级 @passthrough-exempt 理由标签。',
       ],
     )
     assert.deepEqual(
@@ -1277,7 +1306,7 @@ new Managed(3)`,
         'src/toolkit/workspace/state/entities/sample.ts',
       ),
       [
-        'src/toolkit/workspace/state/entities/sample.ts:2: TK042 实体固定文件名必须经 LogicalEntityPaths 生成，禁止在业务层拼接。',
+        'src/toolkit/workspace/state/entities/sample.ts:2: entity-paths 实体固定文件名必须经 LogicalEntityPaths 生成，禁止在业务层拼接。',
       ],
     )
     assert.deepEqual(
@@ -1286,7 +1315,7 @@ new Managed(3)`,
         'src/toolkit/workspace/state/entities/sample.ts',
       ),
       [
-        'src/toolkit/workspace/state/entities/sample.ts:1: TK042 实体派生路径必须经 LogicalEntityPaths 生成，禁止复制路径公式。',
+        'src/toolkit/workspace/state/entities/sample.ts:1: entity-paths 实体派生路径必须经 LogicalEntityPaths 生成，禁止复制路径公式。',
       ],
     )
     assert.deepEqual(

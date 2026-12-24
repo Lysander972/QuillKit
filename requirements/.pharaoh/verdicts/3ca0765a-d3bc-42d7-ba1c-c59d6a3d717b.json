@@ -1,20 +1,19 @@
 {
   "axes": {
     "parent_fit": {
-      "score": 4,
-      "reason": "字符路径选择与上游「删 Wasm 单 TS 路径」同属 toolchain，但上游正文侧重内核形态，本决策侧重写回来源；关键不矛盾。",
-      "suggestion": "在 relates 或解读中一句锚定写回场景与 Wasm 删除的并列关系。"
+      "score": 5,
+      "reason": "TS 字符差异保留同一实现。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "最短编辑路径歧义、jsdiff 8.0.4 基准与只比最终文本会漏检的推导完整。"
+      "reason": "重复文本的匹配路径影响语句来源，保留 Myers 裁剪有明确原因。"
     },
     "evidence": {
-      "score": 5,
-      "reason": "开发与发布共用移植实现、jsdiff 对照与许可证随附在正文可验收。"
+      "score": 4,
+      "reason": "锁定 jsdiff 8.0.4 作独立对照。",
+      "suggestion": "补充 TsViewDiff 名称便于定位。"
     }
   },
-  "summary": "锁定 jsdiff 字符路径，移植 Myers 选择保行为。",
   "schema": 2,
   "need": "3ca0765a-d3bc-42d7-ba1c-c59d6a3d717b",
   "criteria": "quality",

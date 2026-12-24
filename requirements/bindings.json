@@ -393,7 +393,7 @@
           "implements": [
             "852cfa3f-a01b-4ba8-9d7d-8db499cd351b"
           ],
-          "content": "PlatformFiles 负责真实 IO 和原生修订。ProjectFiles.capture 在文件层构造 ProjectFileTree，预读受维护类型，按创建时间、修改时间、身份和大小复用未变节点。ProjectWatcher 经 node:fs 原生递归监听交付工程相对路径，待处理批次按路径去重，由 Host 通过 take 消费；监听和定时器随工作区关闭。实体发布切换完成的文件代，候选经 Schematics 差量和完整基准提交，原生替换保留排他新建和失败语义。TK051 按职责登记原生文件读写边界，TK052 限制磁盘服务的取得并禁止额外正文缓存。"
+          "content": "PlatformFiles 负责真实 IO 和原生修订。ProjectFiles.capture 在文件层构造 ProjectFileTree，预读受维护类型，按创建时间、修改时间、身份和大小复用未变节点。ProjectWatcher 经 node:fs 原生递归监听交付工程相对路径，待处理批次按路径去重，由 Host 通过 take 消费。监听和定时器随工作区关闭。实体发布切换完成的文件代，候选经 Schematics 差量和完整基准提交，原生替换保留排他新建和失败语义。StructuralRules 按职责限制原生文件读写和磁盘服务的取得，禁止在工作区另建正文缓存。"
         },
         "37b80674-fbb6-42fc-8f5a-486fde0ab2fb": {
           "id": "37b80674-fbb6-42fc-8f5a-486fde0ab2fb",
@@ -1011,13 +1011,23 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/governance/coding/eslint/StructuralRules.ts",
-            "selector": "UnionTypeRules"
+            "relativePath": "tools/governance/coding/eslint/CodebaseConfiguration.ts",
+            "selector": "CodebaseConfiguration/javaStyle"
           },
           {
             "kind": "typescript",
             "relativePath": "tools/governance/source/typescript-source.ts",
             "selector": "StaticExemptionTag"
+          },
+          {
+            "kind": "typescript",
+            "relativePath": "tools/governance/coding/eslint/CodebaseConfiguration.ts",
+            "selector": "CodebaseConfiguration/style"
+          },
+          {
+            "kind": "typescript",
+            "relativePath": "tools/cli/checks/TypedCheck.ts",
+            "selector": "TypedCheck/lint"
           }
         ],
         "bb4f6ddc-4a71-48c1-bfee-f8f0fbc06804": [
@@ -1028,8 +1038,8 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/governance/coding/eslint/StructuralRules.ts",
-            "selector": "UnionTypeRules/checkUnions"
+            "relativePath": "tools/governance/coding/eslint/CodebaseConfiguration.ts",
+            "selector": "CodebaseConfiguration/create"
           },
           {
             "kind": "architecture",

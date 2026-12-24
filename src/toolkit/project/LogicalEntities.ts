@@ -191,37 +191,29 @@ export abstract class LogicalEntity {
   ) {
     this.primaryRelativePath = WorkspacePaths.require(declaration.primaryRelativePath)
     this.id = LogicalEntityId.fromPath(kind, this.primaryRelativePath)
-    this.files = Object.freeze(
-      declaration.files.map((file: EntityFileDeclaration): EntityFileDeclaration =>
-        Object.freeze({ ...file }),
-      ),
-    )
-    this.directories = Object.freeze(
-      declaration.directories.map(
-        (directory: EntityDirectoryDeclaration): EntityDirectoryDeclaration =>
-          Object.freeze({
-            relativePath: directory.relativePath,
-            entries: Object.freeze([...directory.entries]),
-          }),
-      ),
-    )
-    this.ownedRelativePaths = Object.freeze([
-      ...this.files.map(
-        /**
-         * @anchor logical-entity-shape
-         * @throws {Failure<string, object>} 工程相对路径不符合路径规范。
-         */
-        (file: EntityFileDeclaration): string => WorkspacePaths.require(file.relativePath),
-      ),
-      ...this.directories.map(
-        /**
-         * @anchor logical-entity-shape
-         * @throws {Failure<string, object>} 工程相对路径不符合路径规范。
-         */
-        (directory: EntityDirectoryDeclaration): string =>
-          WorkspacePaths.require(directory.relativePath),
-      ),
-    ])
+    const files: EntityFileDeclaration[] = []
+    for (const file of declaration.files) {
+      files.push({
+        relativePath: file.relativePath,
+        revision: file.revision,
+      })
+    }
+    this.files = files
+    const directories: EntityDirectoryDeclaration[] = []
+    for (const directory of declaration.directories) {
+      const entries: string[] = []
+      for (const entry of directory.entries) entries.push(entry)
+      directories.push({
+        relativePath: directory.relativePath,
+        entries,
+      })
+    }
+    this.directories = directories
+    const ownedRelativePaths: string[] = []
+    for (const file of files) ownedRelativePaths.push(WorkspacePaths.require(file.relativePath))
+    for (const directory of directories)
+      ownedRelativePaths.push(WorkspacePaths.require(directory.relativePath))
+    this.ownedRelativePaths = ownedRelativePaths
     if (
       new Set(this.ownedRelativePaths).size !== this.ownedRelativePaths.length ||
       !this.ownedRelativePaths.includes(this.primaryRelativePath)
@@ -527,15 +519,24 @@ export class LogicalDevice extends LogicalChildEntity {
     this.deviceType = declaration.deviceType
     this.deviceJsonRelativePath = LogicalEntityPaths.deviceMetadata(this.primaryRelativePath)
     this.variablesRelativePath = LogicalEntityPaths.deviceVariables(this.primaryRelativePath)
-    this.fields = Object.freeze({ ...declaration.fields })
+    this.fields = {
+      logicName: declaration.fields.logicName,
+      mechFileGuid: declaration.fields.mechFileGuid,
+      stickToBone: declaration.fields.stickToBone,
+    }
     this.variables = Option.map(
       declaration.variables,
-      (variables: readonly LogicalVariable[]): readonly LogicalVariable[] =>
-        Object.freeze(
-          variables.map((variable: LogicalVariable): LogicalVariable =>
-            Object.freeze({ ...variable }),
-          ),
-        ),
+      (variables: readonly LogicalVariable[]): readonly LogicalVariable[] => {
+        const copied: LogicalVariable[] = []
+        for (const variable of variables) {
+          copied.push({
+            name: variable.name,
+            typeName: variable.typeName,
+            comment: variable.comment,
+          })
+        }
+        return copied
+      },
     )
     Object.freeze(this)
   }
@@ -570,11 +571,17 @@ export class LogicalScriptGroup extends LogicalChildEntity {
     super(LogicalEntityKind.ScriptGroup, declaration)
     this.listRelativePath = LogicalEntityPaths.scriptList(this.primaryRelativePath)
     this.eventName = declaration.eventName
-    this.entries = Object.freeze(
-      declaration.entries.map((entry: LogicalScriptEntry): LogicalScriptEntry =>
-        Object.freeze({ ...entry }),
-      ),
-    )
+    const entries: LogicalScriptEntry[] = []
+    for (const entry of declaration.entries) {
+      entries.push({
+        name: entry.name,
+        origin: entry.origin,
+        guid: entry.guid,
+        private: entry.private,
+        relativePath: entry.relativePath,
+      })
+    }
+    this.entries = entries
     Object.freeze(this)
   }
 }
@@ -681,31 +688,38 @@ export class LogicalEntitySnapshot {
     entities: readonly LogicalEntity[],
     diagnostics: readonly LogicalDiagnostic[],
   ) {
-    this.entities = Object.freeze([...entities])
-    this.diagnostics = Object.freeze(
-      diagnostics.map((diagnostic: LogicalDiagnostic): LogicalDiagnostic =>
-        Object.freeze({
-          ...diagnostic,
-          relatedRelativePaths: Object.freeze([...diagnostic.relatedRelativePaths]),
-        }),
-      ),
-    )
+    const copiedEntities: LogicalEntity[] = []
+    for (const entity of entities) copiedEntities.push(entity)
+    this.entities = copiedEntities
+    const copiedDiagnostics: LogicalDiagnostic[] = []
+    for (const diagnostic of diagnostics) {
+      const relatedRelativePaths: string[] = []
+      for (const relativePath of diagnostic.relatedRelativePaths)
+        relatedRelativePaths.push(relativePath)
+      copiedDiagnostics.push({
+        kind: diagnostic.kind,
+        relativePath: diagnostic.relativePath,
+        relatedRelativePaths,
+        detail: diagnostic.detail,
+      })
+    }
+    this.diagnostics = copiedDiagnostics
     const byId: Map<string, LogicalEntity> = new Map()
     for (const entity of entities) {
       if (byId.has(entity.id))
         throw new Failure('logical-entities', `重复实体身份: ${entity.id}`, { id: entity.id })
       byId.set(entity.id, entity)
     }
-    this.slices = Object.freeze(
-      entities.flatMap(
-        (
-          entity: LogicalEntity,
-        ): readonly import('../canvas/ImageSlice.ts').ImageSliceReference[] =>
-          entity instanceof LogicalGuidAsset && entity.kind === LogicalEntityKind.Resource
-            ? [Object.freeze({ guid: entity.guid, ...entity.imageSlices })]
-            : [],
-      ),
-    )
+    const slices: import('../canvas/ImageSlice.ts').ImageSliceReference[] = []
+    for (const entity of entities) {
+      if (entity instanceof LogicalGuidAsset && entity.kind === LogicalEntityKind.Resource)
+        slices.push({
+          guid: entity.guid,
+          slice: entity.imageSlices.slice,
+          legacySlice: entity.imageSlices.legacySlice,
+        })
+    }
+    this.slices = Object.freeze(slices)
     this.entitiesById = byId
     this.guidIndex = new GuidIndex(
       this.entities.flatMap((entity: LogicalEntity): LogicalGuidEntity[] =>
@@ -718,22 +732,30 @@ export class LogicalEntitySnapshot {
       ),
       (entity: LogicalChildEntity): string => entity.parentEntityId,
     )
-    const owned: Map<string, LogicalEntity> = new Map()
-    for (const entity of entities) {
-      for (const relativePath of entity.ownedRelativePaths) {
-        if (owned.has(relativePath))
-          throw new Failure('logical-entities', `重复文件归属: ${relativePath}`, { relativePath })
-        owned.set(relativePath, entity)
-      }
-      if (entity instanceof LogicalChildEntity) this.validateParent(entity)
-    }
-    this.owners = owned
+    this.owners = this.validateEntities(entities)
     if (
       entities.length > 0 &&
       this.subtree(this.entity('root').require(LogicalRoot)).length !== entities.length
     )
       throw new Failure('logical-entities', '实体层级必须连通工程根', {})
     Object.freeze(this)
+  }
+
+  /**
+   * @anchor logical-entity-shape
+   * @throws {Failure<string, object>} 文件被多个实体声明归属或父级关系无效。
+   */
+  private validateEntities(entities: readonly LogicalEntity[]): Map<string, LogicalEntity> {
+    const owners: Map<string, LogicalEntity> = new Map()
+    for (const entity of entities) {
+      for (const relativePath of entity.ownedRelativePaths) {
+        if (owners.has(relativePath))
+          throw new Failure('logical-entities', `重复文件归属: ${relativePath}`, { relativePath })
+        owners.set(relativePath, entity)
+      }
+      if (entity instanceof LogicalChildEntity) this.validateParent(entity)
+    }
+    return owners
   }
 
   /**

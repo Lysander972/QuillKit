@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "8922d1fc-90d9-4a50-9c08-87d24a7b7729",
-    "token": "abfd32136097bad0ff8519d0fb29d0370109d1c4a6721f0c3bcae825d089e292",
+    "token": "a7a4e9279457f80b1147a3d037e5c445ecd91b28e6f4ddf7665cd52c8e57d534",
     "snapshot": {
-      "head": "397eaddcc682bcfd0828688115347eda76b34a5d",
-      "index": "80a3edf967f63ea29c065643d3980f9ba0407eef",
-      "tree": "80a3edf967f63ea29c065643d3980f9ba0407eef",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "397eaddcc682bcfd0828688115347eda76b34a5d"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "ce1d513596601ae194bbe2799afec283a835012c9e1e0d2a0a35e5d114847920",
+    "fingerprint": "656837aa9da8c79b186cc73e7d16fe81d0f37418697b58ba3e37bfb2da3d6c66",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "77b6b7943f26d407a649efbc1e2958ab3c10aa25b167116a994661ba27583731",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "8922d1fc-90d9-4a50-9c08-87d24a7b7729",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "ce1d513596601ae194bbe2799afec283a835012c9e1e0d2a0a35e5d114847920"
+        "hash": "656837aa9da8c79b186cc73e7d16fe81d0f37418697b58ba3e37bfb2da3d6c66"
       },
       {
         "id": "df38b342-1f1e-47d8-9034-eceda1160841",
         "type": "design",
         "relation": "implements",
-        "hash": "074423f92b0dd46b9c1b60b239cef2f449cb99b0a6f5a421471e09effc89bc18"
+        "hash": "41a95e63f9daef18cae245004ce93e2cf024a248a144a11478201407303a9402"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"在共享 Program 上继续按真实类型身份校验工厂、别名及静态类。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"规则审核与类型化 Lint 同一解析器结果，保留 TK045 和不同文件的符号识别。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"构造规则的真实跨模块测试与全仓 ESLint 同时通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8922d1fc-90d9-4a50-9c08-87d24a7b7729\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"ce1d513596601ae194bbe2799afec283a835012c9e1e0d2a0a35e5d114847920\"\n}\n",
-  "recordedAt": "2026-12-06T18:12:17.774Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"构造规则共享工程，依赖使用受组合根约束。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"容器和实例构造各有检查。\",\n      \"suggestion\": \"可分段说明两项职责。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ServiceConstruction.rule 已注册，别名和静态类用例通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8922d1fc-90d9-4a50-9c08-87d24a7b7729\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"656837aa9da8c79b186cc73e7d16fe81d0f37418697b58ba3e37bfb2da3d6c66\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:45.972Z"
 }

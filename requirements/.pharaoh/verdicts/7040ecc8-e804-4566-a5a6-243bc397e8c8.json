@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "验证正文覆盖结构诊断、棘轮、标签登记、catch 和类型化列表判断。"
+      "reason": "异常、动态访问、类型和字段分析的观察点均使用实际 ESLint 诊断。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "验证场景使用真实规则入口和共享 ESLint 配置，边界输入可复查。"
+      "reason": "独立包验证规则行为，消费方检查项目声明和真实类型信息的组合。"
     },
     "evidence": {
       "score": 5,
-      "reason": "BDD 通过，static_oop 11 项、style_rules 15 项及配置回归通过。"
+      "reason": "异常传播用例、改名后的基线、跨文件清空与 Effect 字段场景分别覆盖这些边界。"
     }
   },
   "schema": 2,
   "need": "7040ecc8-e804-4566-a5a6-243bc397e8c8",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "f293b9a6c78c7ac1d233661d86e8b728feb1ace65feba8cc9bf9315819b91cc4"
+  "reviewed_fingerprint": "2e7af96be29b920b56a3f34dd3b81217e7116cb14f9b52f230a00691b577ab04"
 }

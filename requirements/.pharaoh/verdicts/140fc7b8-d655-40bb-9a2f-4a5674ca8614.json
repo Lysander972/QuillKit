@@ -2,23 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "载体识别仍由有效目录与 CarrierIndex 决定，索引有序成员及二进制结构读写均沿用原入口。普通资产伴生来源字段不改变载体声明、成员身份或结构候选。"
+      "reason": "有序索引、基准和原生负载共同约束载体操作。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "载体加载成功时仍使用索引字节和原有结构基准。新字段仅供未装配为载体的 GUID 资产解析图片切片，候选与结构写回不变。"
+      "reason": "ID 决定目录复用，粘连与入口检查防止悬挂。"
     },
     "evidence": {
       "score": 5,
-      "reason": "冷扫描真实工程同时包含两个索引载体和脚本、Canvas、图片资源。BDD 断言载体数量、普通资源身份、图片切片及索引文件读取路径。"
+      "reason": "CarrierIndex 和 CarrierStructure 对应解析、编码，结构操作及 carrierAuthorityViolations 限定写入边界。"
     }
   },
-  "summary": "扫描输入复用不改变载体结构模型、读取或写入行为。",
-  "agent": "Codex",
-  "model": "GPT-6",
   "schema": 2,
   "need": "140fc7b8-d655-40bb-9a2f-4a5674ca8614",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "532bae8afec69234128d9c72417ee209bd833aa66d75489cba9594d527abae2d"
+  "reviewed_fingerprint": "10ad318dc45217a0eecd71b76369e9350eece6dd9c8f5d2286a54e58bb2ad639"
 }

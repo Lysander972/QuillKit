@@ -1,0 +1,21 @@
+{
+  "axes": {
+    "parent_fit": {
+      "score": 5,
+      "reason": "验证区分未登记、链式、复合赋值与非表达式文本。"
+    },
+    "reasoning": {
+      "score": 5,
+      "reason": "通过 ESLint 核对位置与归属可以区分字符串及真实运算符。"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "兜底设计块和 style_rules 回归已通过，包含只登记一次的双操作样本。"
+    }
+  },
+  "schema": 2,
+  "need": "d1ac0015-4bb5-433f-83ae-86168fb61792",
+  "criteria": "quality",
+  "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+  "reviewed_fingerprint": "7d16fc78ecf993a08c633d338501c0d60ae94a2d843ce2b7d96cbce2bd04ebed"
+}

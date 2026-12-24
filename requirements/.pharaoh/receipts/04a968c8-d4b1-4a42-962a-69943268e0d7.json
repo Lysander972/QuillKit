@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "04a968c8-d4b1-4a42-962a-69943268e0d7",
-    "token": "2b12fa3bba03b5ceeec8c73004bc9d9bfe5856d9eb60c67a871a96cdf8a10152",
+    "token": "0551d68a0b000c7454d71c6bddb8291d8f584787fce6274c8ff20897474d7d65",
     "snapshot": {
-      "head": "b3682daa7b46839e0580ea0127e50d8b563c19df",
-      "index": "7e212177b6459427c2a36ace226ec9f4683fbbb0",
-      "tree": "7e212177b6459427c2a36ace226ec9f4683fbbb0",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "88e10e9b5e0f8a5a396c2d503ee6acb9bcdec1bb",
+      "tree": "88e10e9b5e0f8a5a396c2d503ee6acb9bcdec1bb",
       "parents": [
-        "b3682daa7b46839e0580ea0127e50d8b563c19df"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "4075a7c2fc4fd1b5e41a878306745f72da99f2607a77d3a64bc097017f3bbae0",
+    "fingerprint": "b67fac0cd37c147c99cdf1d0c1378fe03f88fd4200eaa19dbda0367816a1260a",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "c8e84aa16749800c80c9699de9e81bf86d531cd5311bd6f4a8ed2206866a6d62",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "04a968c8-d4b1-4a42-962a-69943268e0d7",
         "type": "design",
         "relation": "anchor",
-        "hash": "4075a7c2fc4fd1b5e41a878306745f72da99f2607a77d3a64bc097017f3bbae0"
+        "hash": "b67fac0cd37c147c99cdf1d0c1378fe03f88fd4200eaa19dbda0367816a1260a"
       },
       {
         "id": "bef2d642-c018-4c7b-9a99-78d13d47b056",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"保留上游四格式语义、六向转换、历史位置和图片切片事务范围。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"同一 CanvasDocument 为格式保真的依据，完整输入及文件代解释了转换职责和资源边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CanvasHjson 按字段种类写入，字符串列表验证独立且保持有序。四格式往返、二进制边界和工作区转换用例通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"04a968c8-d4b1-4a42-962a-69943268e0d7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4075a7c2fc4fd1b5e41a878306745f72da99f2607a77d3a64bc097017f3bbae0\"\n}\n",
-  "recordedAt": "2026-12-14T13:07:42.860Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"纯格式到工作区六向服务保留基准、历史位置及图片切片职责。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"字段表统一声明与读写，位型比较选取最短文本，独立与内联布局共用节点和二进制边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CanvasBinaryInput、CanvasBinaryOutput、CanvasTsx、FloatText 与 ImageSlice 投影对应读写步骤。四格式往返、历史位置和切片场景均通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"04a968c8-d4b1-4a42-962a-69943268e0d7\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b67fac0cd37c147c99cdf1d0c1378fe03f88fd4200eaa19dbda0367816a1260a\"\n}\n",
+  "recordedAt": "2026-12-24T10:58:20.271Z"
 }

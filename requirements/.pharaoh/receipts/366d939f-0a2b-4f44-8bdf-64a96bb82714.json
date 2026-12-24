@@ -1,13 +1,13 @@
 {
   "ticket": {
     "id": "366d939f-0a2b-4f44-8bdf-64a96bb82714",
-    "token": "e3d33755e5851bf52b0ae163b067a71e0325f5e5719f385f4154c0abc74bdf23",
+    "token": "f7005468495f5f3eb1deff34994c7ba6bceafa877162234bf9cc26991ae21339",
     "snapshot": {
-      "head": "7a7a505302bb7fc2a63a26a3dec66f66fdce2834",
-      "index": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
-      "tree": "dde9ab32d76d773fdfe03a994031cb3d182e3d7a",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "7a7a505302bb7fc2a63a26a3dec66f66fdce2834"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
     "fingerprint": "33e5c315d81b08ebaa8da2d815db1aa55fa7eeaa107e205616638450949bd110",
@@ -24,10 +24,10 @@
         "id": "cb4db3a4-431f-440a-a1e6-b4dc52bc8c0b",
         "type": "implementation",
         "relation": "implements",
-        "hash": "69a7cccc8506d99e38eb9611f9ebe1bc0608d06305b118214be0c301c1a3f602"
+        "hash": "db64ade6c627307578f909972873ded40cc6118402c37c57b0185cfd3c5d172c"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证明确区分版本复用、可写副本、伴生切片换代及语义 SDK 更新，覆盖实现主要行为。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以同修订引用、BOM 原文、外部字节变化和实际读取集合共同验证，避免仅以耗时推定复用。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"大文本变更前一次解码、变化后累计两次，旧副本不污染内容。图片伴生修订变化只读取该文件，切片值和引用随代更新。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"366d939f-0a2b-4f44-8bdf-64a96bb82714\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"33e5c315d81b08ebaa8da2d815db1aa55fa7eeaa107e205616638450949bd110\"\n}\n",
-  "recordedAt": "2026-12-13T13:28:42.542Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"正文、切片和缓存归属均有验证入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"实际读取路径和引用变化区分复用与刷新。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"entity_runtime 已验证只读删除失败及伴生更新，style_rules 验证缓存权限。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"366d939f-0a2b-4f44-8bdf-64a96bb82714\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"33e5c315d81b08ebaa8da2d815db1aa55fa7eeaa107e205616638450949bd110\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:46.020Z"
 }

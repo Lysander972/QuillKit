@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "根规则按来源和绑定跟踪源码，保留解析结果断言。"
+      "reason": "按来源和绑定检查测试断言，保留结构与完整字节的断言。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "局部转发仍持有读取来源，解析后结构改变了判断对象。"
+      "reason": "跟踪转发变量避免按字符串方法名误判。"
     },
     "evidence": {
       "score": 5,
-      "reason": "TestEvidenceRules.testEvidence 对应 readView 经 found 到第三行报错及 parse 通过的场景。"
+      "reason": "TestEvidenceRules.testEvidence 在根配置注册，场景对比局部变量传递的文本检查和结构化结果。"
     }
   },
   "schema": 2,
   "need": "28aec570-aa1f-4bd7-8956-77cdc9f66024",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "396dab2e1e96ed4861ede80929c8d8e48ffa3fc79939a37108731248cc16eb5c"
+  "reviewed_fingerprint": "e7cd90b3a7c10f1d7c0dba8b4197e729d423a407755402eb4f533e0c80b4c599"
 }

@@ -1,17 +1,12 @@
+import { javaStyle, type JavaStyleOptions } from 'ts-java-rules'
+import { StaticExemptionTag } from '../../source/typescript-source.ts'
 import tseslint from 'typescript-eslint'
-import unicorn from 'eslint-plugin-unicorn'
 import sonarjs from 'eslint-plugin-sonarjs'
-import eslintComments from '@eslint-community/eslint-plugin-eslint-comments'
 import { resolve } from 'node:path'
 import { defineConfig } from 'eslint/config'
 import { Option } from 'effect'
 import type { Linter } from 'eslint'
-import {
-  ModuleImportRules,
-  RegexConfigurationRules,
-  TestEvidenceRules,
-  UnionTypeRules,
-} from './StructuralRules.ts'
+import { ModuleImportRules, RegexConfigurationRules, TestEvidenceRules } from './StructuralRules.ts'
 import { EscapeBoundary } from './EscapeBoundary.ts'
 import { BackgroundProcess } from './BackgroundProcess.ts'
 import { HashComputation } from './HashComputation.ts'
@@ -23,13 +18,40 @@ interface RestrictedProperty {
   readonly message: string
 }
 
-interface RestrictedSelector {
-  readonly selector: string
-  readonly message: string
-}
-
 /** @anchor java-style-config */
 export class CodebaseConfiguration {
+  public static readonly style: JavaStyleOptions = {
+    exceptionRoot: {
+      file: 'src/toolkit/foundation/failures/Failure.ts',
+      name: 'QuillKitException',
+    },
+    optionContract: {
+      declarationSuffix: '/effect/dist/Option.d.ts',
+      some: 'some',
+      fromNullable: 'fromNullishOr',
+      fromUndefined: 'fromUndefinedOr',
+      fromNull: 'fromNullOr',
+    },
+    errorClassNames: [
+      { name: 'Failure', argumentPosition: 4 },
+      { name: 'FailureGroup', argumentPosition: 4 },
+    ],
+    dictionaryTag: StaticExemptionTag.Format,
+    externalInputTag: StaticExemptionTag.ExternalInput,
+    modulePathTag: StaticExemptionTag.ModulePath,
+    topLevelExceptions:
+      ':not(TSDeclareFunction[id.name="acquireVsCodeApi"]):not(VariableDeclaration:has(VariableDeclarator[id.name="piExtension"] > Identifier > TSTypeAnnotation > TSTypeReference[typeName.name="ExtensionFactory"])):not(ExportDefaultDeclaration[declaration.name="piExtension"])',
+    exportExceptions:
+      ':not(:has(VariableDeclarator[id.name="activate"])):not(:has(VariableDeclarator[id.name="deactivate"])):not(:has(VariableDeclarator[id.type="ObjectPattern"][init.name="ComputeWorker"]))',
+  }
+
+  private static memberSelector(keys: readonly string[], names: readonly string[]): string {
+    const selectors: string[] = keys.flatMap((key: string): string[] =>
+      names.map((name: string): string => '[' + key + '=' + JSON.stringify(name) + ']'),
+    )
+    return ':matches(' + selectors.join(', ') + ')'
+  }
+
   private static readonly testSupportPatterns: readonly string[] = ['test/{bdd,support}/**/*.ts']
   private static readonly testFileIsolation: Linter.Config = {
     languageOptions: { parser: tseslint.parser },
@@ -59,82 +81,33 @@ export class CodebaseConfiguration {
 
   private constructor() {}
 
+  public static javaStyle(
+    implementationRelativePaths: readonly string[],
+    testRelativePaths: readonly string[],
+    typeInformation: Option.Option<Linter.ParserOptions>,
+    style: JavaStyleOptions = CodebaseConfiguration.style,
+  ): Linter.Config[] {
+    return javaStyle({
+      ...style,
+      files: implementationRelativePaths,
+      tests: testRelativePaths,
+      typed: Option.isSome(typeInformation),
+      parserOptions: {
+        tsconfigRootDir: CodebaseConfiguration.repositoryFullPath,
+        ...Option.getOrElse(typeInformation, (): Linter.ParserOptions => ({})),
+      },
+    })
+  }
+
   /** @anchor java-style-config */
   public static create(
     implementationRelativePaths: readonly string[],
     testRelativePaths: readonly string[],
     hashSites: ReadonlyMap<string, readonly string[]> = new Map(),
     typeInformation: Option.Option<Linter.ParserOptions> = Option.none(),
+    style: JavaStyleOptions = CodebaseConfiguration.style,
   ): Linter.Config[] {
     const pngRenderBoundary: string = '预览消费快照和持久绘制会话，禁止逐帧调用 PNG 出图入口。'
-    const bareErrors: readonly string[] = [
-      'Error',
-      'AggregateError',
-      'EvalError',
-      'RangeError',
-      'ReferenceError',
-      'SyntaxError',
-      'TypeError',
-      'URIError',
-    ]
-    const exportedDeclarations: RestrictedSelector = {
-      selector:
-        'ExportNamedDeclaration:not([declaration.type="ClassDeclaration"]):not([declaration.type="TSInterfaceDeclaration"]):not([declaration.type="TSEnumDeclaration"]):not([declaration.type="TSTypeAliasDeclaration"]):not(:has(VariableDeclarator[id.name="activate"])):not(:has(VariableDeclarator[id.name="deactivate"]))' +
-        ':not(:has(VariableDeclarator[id.type="ObjectPattern"][init.name="ComputeWorker"]))',
-      message: '直接导出 class、interface、enum 或 type 别名。',
-    }
-    const standaloneFunction: RestrictedSelector = {
-      selector: 'FunctionDeclaration',
-      message: '函数行为放入类方法。',
-    }
-    const typeAssertion: RestrictedSelector = {
-      selector: 'TSAsExpression',
-      message: '禁止 as 断言；用显式类型、schema 收窄或受检工厂表达。',
-    }
-    const restrictedSyntax: ['error', ...object[]] = [
-      'error',
-      typeAssertion,
-      {
-        selector: 'TSTypePredicate',
-        message: '禁止类型谓词 is；类型判断使用 instanceof 或结构化解析。',
-      },
-      {
-        selector: 'Identifier[optional=true]',
-        message: '禁止可选形参；缺省语义经 Option 或显式重载表达。',
-      },
-      {
-        selector: 'TSPropertySignature[optional=true], TSMethodSignature[optional=true]',
-        message: '禁止可选成员；可空语义经 Option 字段表达。',
-      },
-      {
-        selector: 'TSUndefinedKeyword',
-        message: '类型注解禁止 undefined；可空语义经 Option 包装表达。',
-      },
-      {
-        selector:
-          'PropertyDefinition[accessibility!="private"][readonly!=true], TSParameterProperty[accessibility!="private"][readonly!=true]',
-        message: '可变状态必须私有；对外字段必须只读。',
-      },
-      {
-        selector:
-          ':matches(FunctionExpression, ArrowFunctionExpression, TSMethodSignature, TSFunctionType) > Identifier.params > TSTypeAnnotation > TSArrayType',
-        message: '数组输入必须使用 readonly 数组。',
-      },
-      {
-        selector:
-          ':matches(FunctionExpression, ArrowFunctionExpression, TSMethodSignature, TSFunctionType) > Identifier.params > TSTypeAnnotation > TSTypeReference' +
-          CodebaseConfiguration.attributes(['typeName.name'], ['Array', 'Map', 'Set']),
-        message: '集合输入必须使用 ReadonlyArray、ReadonlyMap 或 ReadonlySet。',
-      },
-      {
-        selector:
-          'Program > :not(ImportDeclaration):not(ClassDeclaration):not(TSInterfaceDeclaration):not(TSEnumDeclaration):not(TSTypeAliasDeclaration):not(ExportNamedDeclaration):not(TSDeclareFunction[id.name="acquireVsCodeApi"]):not(VariableDeclaration:has(VariableDeclarator[id.name="piExtension"] > Identifier > TSTypeAnnotation > TSTypeReference[typeName.name="ExtensionFactory"])):not(ExportDefaultDeclaration[declaration.name="piExtension"])',
-        message: '顶层只允许 import、class、interface、enum、type 别名。',
-      },
-      exportedDeclarations,
-      standaloneFunction,
-    ]
-    const [severity, ...syntaxSelectors]: ['error', ...object[]] = restrictedSyntax
     const staticConversion: object = {
       selector: 'ImportExpression, TSImportType, TSImportEqualsDeclaration',
       message: 'TS 语义层禁止通过动态导入和类型查询绕过 DTO 数据边界。',
@@ -153,37 +126,16 @@ export class CodebaseConfiguration {
     const triviaBoundary: object = {
       selector: [
         'MemberExpression' +
-          CodebaseConfiguration.attributes(['property.name', 'property.value'], tsTrivia),
+          CodebaseConfiguration.memberSelector(['property.name', 'property.value'], tsTrivia),
         'ImportDeclaration[source.value="typescript"] ImportSpecifier' +
-          CodebaseConfiguration.attributes(['imported.name', 'imported.value'], tsTrivia),
+          CodebaseConfiguration.memberSelector(['imported.name', 'imported.value'], tsTrivia),
         'ObjectPattern > Property' +
-          CodebaseConfiguration.attributes(['key.name', 'key.value'], tsTrivia),
+          CodebaseConfiguration.memberSelector(['key.name', 'key.value'], tsTrivia),
       ].join(', '),
       message: 'TypeScript 注释只由 TsSyntax 边界转换为 DTO。消费方不得直接读取或写入注释。',
     }
-    const namedFailure: object = {
-      selector: [
-        ':matches(NewExpression, CallExpression)' +
-          CodebaseConfiguration.attributes(['callee.name'], bareErrors),
-        'MemberExpression' +
-          CodebaseConfiguration.attributes(
-            ['object.name'],
-            ['globalThis', 'global', 'window', 'self'],
-          ) +
-          CodebaseConfiguration.attributes(['property.name', 'property.value'], bareErrors),
-        'VariableDeclarator' + CodebaseConfiguration.attributes(['init.name'], bareErrors),
-      ].join(', '),
-      message: '使用可按类型或代码识别的具名异常，并将诊断信息、上下文及原始原因分字段保存。',
-    }
-    const namedFailureAndTrivia: Linter.RuleSeverityAndOptions<object[]> = [
-      ...restrictedSyntax,
-      namedFailure,
-      triviaBoundary,
-    ]
     const strictEquality: Linter.RuleEntry = ['error', 'always']
     const rules: Linter.RulesRecord = {
-      'no-var': 'error',
-      'eslint-comments/no-use': ['error', { allow: ['eslint-disable-next-line'] }],
       'eslint-comments/no-restricted-disable': [
         'error',
         '*',
@@ -195,78 +147,8 @@ export class CodebaseConfiguration {
         'toolkit-test-regex/*',
         '!toolkit-test-regex/usage',
       ],
-      'eslint-comments/require-description': 'error',
-      'no-param-reassign': ['error', { props: true }],
-      '@typescript-eslint/prefer-readonly': 'error',
-      '@typescript-eslint/no-unused-vars': 'off',
-      'no-eval': 'error',
-      'no-constant-binary-expression': 'error',
-      'no-duplicate-case': 'error',
-      'no-fallthrough': 'error',
-      'no-unsafe-finally': 'error',
-      'no-unreachable': 'error',
-      'no-unreachable-loop': 'error',
-      'no-unsafe-negation': 'error',
-      'no-self-assign': 'error',
-      'no-self-compare': 'error',
-      'no-sequences': 'error',
-      'no-implicit-coercion': ['error', { boolean: false }],
-      'no-new-wrappers': 'error',
-      'no-promise-executor-return': 'error',
-      'array-callback-return': 'error',
-      'no-loss-of-precision': 'error',
-      'no-compare-neg-zero': 'error',
-      '@typescript-eslint/require-array-sort-compare': 'error',
-      '@typescript-eslint/switch-exhaustiveness-check': 'error',
-      '@typescript-eslint/no-unsafe-type-assertion': 'error',
-      '@typescript-eslint/ban-ts-comment': [
-        'error',
-        { 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true },
-      ],
-      'no-template-curly-in-string': 'error',
       eqeqeq: strictEquality,
-      '@typescript-eslint/explicit-member-accessibility': ['error', { accessibility: 'explicit' }],
-      '@typescript-eslint/explicit-function-return-type': [
-        'error',
-        { allowExpressions: false, allowTypedFunctionExpressions: false },
-      ],
-      '@typescript-eslint/typedef': [
-        'error',
-        {
-          parameter: true,
-          arrowParameter: true,
-          memberVariableDeclaration: true,
-          variableDeclaration: true,
-          arrayDestructuring: true,
-          objectDestructuring: true,
-        },
-      ],
-      '@typescript-eslint/no-extraneous-class': ['error', { allowStaticOnly: true }],
-      '@typescript-eslint/no-invalid-void-type': ['error', { allowAsThisParameter: true }],
       'no-restricted-globals': ['error', ...CodebaseConfiguration.restrictedGlobals],
-      '@typescript-eslint/strict-boolean-expressions': [
-        'error',
-        {
-          allowAny: false,
-          allowString: false,
-          allowNumber: false,
-          allowNullableObject: false,
-          allowNullableBoolean: false,
-          allowNullableString: false,
-          allowNullableNumber: false,
-        },
-      ],
-      '@typescript-eslint/no-unnecessary-condition': 'error',
-      '@typescript-eslint/no-non-null-assertion': 'error',
-      'unicorn/no-useless-collection-argument': 'error',
-      'unicorn/no-unnecessary-string-trim': 'error',
-      'unicorn/prefer-string-slice': 'error',
-      'unicorn/prefer-code-point': 'error',
-      'unicorn/no-hex-escape': 'error',
-      'unicorn/escape-case': 'error',
-      'unicorn/throw-new-error': 'error',
-      'unicorn/no-instanceof-array': 'error',
-      'no-restricted-syntax': restrictedSyntax,
     }
     const configuration: Linter.Config[] = [
       {
@@ -276,34 +158,18 @@ export class CodebaseConfiguration {
         },
       },
       ...tseslint.configs.strictTypeChecked,
-      {
-        languageOptions: {
-          parserOptions: {
-            tsconfigRootDir: CodebaseConfiguration.repositoryFullPath,
-            ...Option.getOrElse(typeInformation, (): Linter.ParserOptions => ({})),
-          },
-        },
-      },
+      ...CodebaseConfiguration.javaStyle(
+        implementationRelativePaths,
+        testRelativePaths,
+        typeInformation,
+        style,
+      ),
       {
         files: ['**/*.{ts,tsx}'],
-        plugins: { sonarjs, 'eslint-comments': eslintComments },
+        plugins: { sonarjs },
         rules,
       },
       CodebaseConfiguration.production(implementationRelativePaths),
-      ...(Option.isSome(typeInformation)
-        ? [
-            {
-              files: [...implementationRelativePaths],
-              plugins: {
-                'toolkit-structure': {
-                  meta: { name: 'toolkit-structure', version: '1' },
-                  rules: { 'list-subscript': UnionTypeRules.listSubscript },
-                },
-              },
-              rules: { 'toolkit-structure/list-subscript': 'error' },
-            } satisfies Linter.Config,
-          ]
-        : []),
       {
         files: ['tools/cli/checks/Check*.ts', 'tools/cli/format/FormatCommand.ts'],
         rules: {
@@ -333,7 +199,7 @@ export class CodebaseConfiguration {
       },
       {
         files: ['**/*.{ts,tsx,js,mjs,cjs}'],
-        plugins: { unicorn, 'toolkit-process': { rules: { background: BackgroundProcess.rule } } },
+        plugins: { 'toolkit-process': { rules: { background: BackgroundProcess.rule } } },
         rules: {
           'toolkit-process/background': 'error',
           'unicorn/prefer-structured-clone': 'error',
@@ -571,32 +437,24 @@ export class CodebaseConfiguration {
         },
       },
       {
-        files: ['*.config.ts'],
+        files: ['*.config.ts', 'src/preview/storybook/*.{ts,tsx}'],
         rules: {
-          'no-restricted-syntax': 'off',
-        },
-      },
-      {
-        files: ['src/preview/storybook/*.{ts,tsx}'],
-        rules: { 'no-restricted-syntax': 'off' },
-      },
-      {
-        files: [...implementationRelativePaths],
-        rules: {
-          'no-restricted-syntax': [...restrictedSyntax, namedFailure],
+          'java-style/declarations': 'off',
+          'java-style/named-exports': 'off',
+          'java-style/no-type-assertion': 'off',
         },
       },
       {
         files: [...implementationRelativePaths],
         ignores: ['tools/**', 'src/toolkit/script/language/format/ts_text/TsSyntax.ts'],
         rules: {
-          'no-restricted-syntax': [...restrictedSyntax, namedFailure, triviaBoundary],
+          'no-restricted-syntax': ['error', triviaBoundary],
         },
       },
       {
         files: [...testRelativePaths],
         rules: {
-          'no-restricted-syntax': [...restrictedSyntax, triviaBoundary],
+          'no-restricted-syntax': ['error', triviaBoundary],
         },
       },
       {
@@ -604,14 +462,8 @@ export class CodebaseConfiguration {
         files: ['src/toolkit/sdk_registry/sdk.ts'],
         rules: {
           '@typescript-eslint/typedef': 'off',
-          'no-restricted-syntax': [
-            severity,
-            ...syntaxSelectors.filter(
-              (rule: object): boolean => rule !== typeAssertion && rule !== exportedDeclarations,
-            ),
-            namedFailure,
-            triviaBoundary,
-          ],
+          'java-style/no-type-assertion': 'off',
+          'java-style/named-exports': 'off',
         },
       },
       {
@@ -661,13 +513,12 @@ export class CodebaseConfiguration {
         files: ['src/toolkit/foundation/hjson/**/*.ts', 'src/toolkit/canvas/CanvasHjson.ts'],
         rules: {
           'no-restricted-syntax': [
-            ...restrictedSyntax,
-            namedFailure,
+            'error',
             triviaBoundary,
             {
               selector:
                 'BinaryExpression[operator="+"], AssignmentExpression[operator="+="], TemplateLiteral[expressions.length>0]:not(NewExpression[callee.name="Failure"] > TemplateLiteral), MemberExpression' +
-                CodebaseConfiguration.attributes(
+                CodebaseConfiguration.memberSelector(
                   ['property.name', 'property.value'],
                   ['join', 'concat', 'repeat', 'padStart', 'padEnd', 'replace', 'replaceAll'],
                 ),
@@ -680,12 +531,7 @@ export class CodebaseConfiguration {
         files: ['src/toolkit/script/language/format/ts_conversion/**/*.ts'],
         ignores: ['src/toolkit/script/language/format/ts_conversion/TsViewStrings.ts'],
         rules: {
-          'no-restricted-syntax': [
-            ...restrictedSyntax,
-            namedFailure,
-            triviaBoundary,
-            staticConversion,
-          ],
+          'no-restricted-syntax': ['error', triviaBoundary, staticConversion],
         },
       },
       {
@@ -693,7 +539,8 @@ export class CodebaseConfiguration {
         ignores: ['src/toolkit/script/language/format/ts_text/TsSyntax.ts'],
         rules: {
           'no-restricted-syntax': [
-            ...namedFailureAndTrivia,
+            'error',
+            triviaBoundary,
             {
               selector:
                 ':matches(MemberExpression:matches([property.name="lift"], [property.value="lift"]), ObjectPattern > Property:matches([key.name="lift"], [key.value="lift"])):not(MethodDefinition:matches([key.name="parse"], [key.name="revise"]) *)',
@@ -709,19 +556,15 @@ export class CodebaseConfiguration {
         ],
         rules: {
           '@typescript-eslint/no-unsafe-type-assertion': 'off',
-          'no-restricted-syntax': [
-            severity,
-            ...syntaxSelectors.filter((rule: object): boolean => rule !== typeAssertion),
-            namedFailure,
-            triviaBoundary,
-          ],
+          'java-style/no-type-assertion': 'off',
         },
       },
       {
         files: ['src/toolkit/workspace/delivery/presentation/conversion/ts/TsViewConversion.ts'],
         rules: {
           'no-restricted-syntax': [
-            ...namedFailureAndTrivia,
+            'error',
+            triviaBoundary,
             {
               selector: 'ImportExpression, TSImportType, TSImportEqualsDeclaration',
               message: '视图写回禁止通过动态导入绕过 TS 文本与语义 DTO 边界。',
@@ -738,7 +581,8 @@ export class CodebaseConfiguration {
         files: ['src/toolkit/canvas/render/CpuSpine.ts'],
         rules: {
           'no-restricted-syntax': [
-            ...namedFailureAndTrivia,
+            'error',
+            triviaBoundary,
             {
               selector:
                 'MemberExpression:matches([property.name="uvs"], [property.value="uvs"]), CallExpression:matches([callee.property.name="setRegion"], [callee.property.value="setRegion"])',
@@ -755,8 +599,7 @@ export class CodebaseConfiguration {
         ],
         rules: {
           'no-restricted-syntax': [
-            ...restrictedSyntax,
-            namedFailure,
+            'error',
             triviaBoundary,
             {
               selector:
@@ -767,9 +610,7 @@ export class CodebaseConfiguration {
         },
       },
       ...Option.match(typeInformation, {
-        onNone: (): Linter.Config[] => [
-          { ...tseslint.configs.disableTypeChecked, files: ['**/*.{ts,tsx}'] },
-        ],
+        onNone: (): Linter.Config[] => [],
         onSome: (): Linter.Config[] => [
           {
             files: ['**/*.{ts,tsx}'],
@@ -839,18 +680,6 @@ export class CodebaseConfiguration {
     }
   }
 
-  private static attributes(paths: readonly string[], names: readonly string[]): string {
-    return (
-      ':matches(' +
-      paths
-        .flatMap((path: string): string[] =>
-          names.map((name: string): string => `[${path}=${JSON.stringify(name)}]`),
-        )
-        .join(', ') +
-      ')'
-    )
-  }
-
   /** @anchor view-data-flow-lint */
   private static viewConsumers(): Linter.Config {
     return {
@@ -895,19 +724,6 @@ export class CodebaseConfiguration {
           'error',
           { checkGlobalObject: true, globals: [...CodebaseConfiguration.staticOopGlobals] },
         ],
-        'no-empty': ['error', { allowEmptyCatch: false }],
-        'no-useless-catch': 'error',
-        'preserve-caught-error': [
-          'error',
-          {
-            requireCatchParameter: true,
-            errorClassNames: [
-              { name: 'Failure', argumentPosition: 4 },
-              { name: 'FailureGroup', argumentPosition: 4 },
-            ],
-          },
-        ],
-        'unicorn/no-useless-fallback-in-spread': 'error',
         'sonarjs/no-ignored-exceptions': 'error',
         'sonarjs/no-dead-store': 'error',
         'sonarjs/no-duplicated-branches': 'error',

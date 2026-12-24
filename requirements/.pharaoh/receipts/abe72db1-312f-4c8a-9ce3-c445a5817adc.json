@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "abe72db1-312f-4c8a-9ce3-c445a5817adc",
-    "token": "8cdee754c34272a46aabcb43f53fb016741c79728ff39b8cc9b9dfe3251823f1",
+    "token": "9bf5d9e68feb0c5da6bece2e074cc98ecd299ecdb06df5604f8e8ce2f7d47aca",
     "snapshot": {
-      "head": "a1396410f87bc148c3137c6ba0bafe81e2d605c0",
-      "index": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
-      "tree": "1850e26da3ca70fb967c75ccf64b9b57ec9d88e5",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "a1396410f87bc148c3137c6ba0bafe81e2d605c0"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "500bc0a44b4ca49dd766955cfebdc99d4d243271e700b18ef842402de56daed8",
+    "fingerprint": "7dee243f60df1b0428383e5ad3e6456d27dd0d456cd059044f839c0c167e9666",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "f34394c1fb6f4d6baec700ef7e98d690166bf1e33b00700ed7dd8b96d6aeca71",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "abe72db1-312f-4c8a-9ce3-c445a5817adc",
         "type": "design",
         "relation": "anchor",
-        "hash": "500bc0a44b4ca49dd766955cfebdc99d4d243271e700b18ef842402de56daed8"
+        "hash": "7dee243f60df1b0428383e5ad3e6456d27dd0d456cd059044f839c0c167e9666"
       },
       {
         "id": "e88e6dcd-50e7-4c94-8488-caae3d5bb814",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"目标与范围与直接上游一致；未发现偷换或漏项。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"主要推导可回溯；设计与实现选择已与用户要求区分。\",\n      \"suggestion\": \"按理由核对正文或绑定后复审该轴。\"\n    },\n    \"evidence\": {\n      \"score\": 4,\n      \"reason\": \"设计含 Gherkin；实现锚定依赖下游或 bindings。\",\n      \"suggestion\": \"链接 implements 实现 need。\"\n    }\n  },\n  \"summary\": \"包内相对、跨包 exports 的单一规则：检视通过，保留编辑性建议见各轴。\",\n  \"schema\": 2,\n  \"need\": \"abe72db1-312f-4c8a-9ce3-c445a5817adc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"500bc0a44b4ca49dd766955cfebdc99d4d243271e700b18ef842402de56daed8\"\n}\n",
-  "recordedAt": "2026-12-07T22:33:20.541Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"清单与 AST 共同确定导入方和实际目标。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"最长根识别嵌套子包，编译器负责 exports 解析。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"场景覆盖相对导入、类型自引用、动态导入和嵌套包。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"abe72db1-312f-4c8a-9ce3-c445a5817adc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7dee243f60df1b0428383e5ad3e6456d27dd0d456cd059044f839c0c167e9666\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:45.977Z"
 }

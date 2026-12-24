@@ -1659,7 +1659,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
       # language: zh-CN
       功能: 受管实现的具名异常
         场景: 拒绝直接构造原生异常
-          当 用根 ESLint 的 "no-restricted-syntax" 检查以下 "src/toolkit/canvas/render/CanvasDocumentValidator.ts" 内容
+          当 用根 ESLint 的 "java-style/named-errors" 检查以下 "src/toolkit/canvas/render/CanvasDocumentValidator.ts" 内容
             """
             export class Layout {
               public static validate(): never {
@@ -1670,7 +1670,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
           那么 该 ESLint 规则仅在第 3 行报告错误
 
         场景: 接受带分类和上下文的异常
-          当 用根 ESLint 的 "no-restricted-syntax" 检查以下 "src/toolkit/canvas/render/CanvasDocumentValidator.ts" 内容
+          当 用根 ESLint 的 "java-style/named-errors" 检查以下 "src/toolkit/canvas/render/CanvasDocumentValidator.ts" 内容
             """
             import { Failure } from '../../foundation/failures/Failure.ts'
             export class Layout {
@@ -2099,12 +2099,12 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
           例子:
             | 依赖        | 声明                                                | 诊断                                                                                |
-            | @demo/shared | import '../shared/Internal.ts'                     | src/feature/Entry.ts:1: TK041 跨包 import 必须使用目标包 exports：../shared/Internal.ts -> @demo/shared |
-            |             | type Local = import('@demo/feature/local').Local    | src/feature/Entry.ts:1: TK041 包内 import 必须使用相对路径：@demo/feature/local         |
-            |             | const loading = import('@demo/shared/api')          | src/feature/Entry.ts:1: TK041 跨包 import 必须在来源包声明直接依赖：@demo/shared       |
-            |             | import './nested/Internal.ts'                       | src/feature/Entry.ts:1: TK041 跨包 import 必须使用目标包 exports：./nested/Internal.ts -> @demo/nested |
+            | @demo/shared | import '../shared/Internal.ts'                     | src/feature/Entry.ts:1: package-imports 跨包 import 必须使用目标包 exports：../shared/Internal.ts -> @demo/shared |
+            |             | type Local = import('@demo/feature/local').Local    | src/feature/Entry.ts:1: package-imports 包内 import 必须使用相对路径：@demo/feature/local         |
+            |             | const loading = import('@demo/shared/api')          | src/feature/Entry.ts:1: package-imports 跨包 import 必须在来源包声明直接依赖：@demo/shared       |
+            |             | import './nested/Internal.ts'                       | src/feature/Entry.ts:1: package-imports 跨包 import 必须使用目标包 exports：./nested/Internal.ts -> @demo/nested |
 
-.. implementation:: 清除跨包相对路径并接入 TK041
+.. implementation:: 清除跨包相对路径并接入 package-imports
    :id: 2215898f-a024-4468-85cf-5690e00ab8d7
    :status: active
    :implements: abe72db1-312f-4c8a-9ce3-c445a5817adc
@@ -2116,7 +2116,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: 2215898f-a024-4468-85cf-5690e00ab8d7
 
-   结构测试验证包内相对引用和跨包 exports 通过，自身包名回引及跨包相对路径分别失败。根类型检查验证新增 exports 可解析，根 check 扫描全部现役实现并要求 TK041 零命中。
+   结构测试验证包内相对引用和跨包 exports 通过，自身包名回引及跨包相对路径分别失败。根类型检查验证新增 exports 可解析，根 check 扫描全部现役实现并要求 package-imports 零命中。
 
 静态 OOP 风格与单一 TypeScript 实现
 -----------------------------------
@@ -2144,7 +2144,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    全仓业务计算只保留 TypeScript 实现。删除 AssemblyScript 依赖、配置、编译命令、ToolkitKernel 产物、编译期注入和运行时双路径；VS Code、Worker、Pi 与测试调用同一 TypeScript 类和方法。CanvasKit 继续作为 Canvas 渲染后端资源，不属于业务计算内核。
 
-   静态 OOP 要求继续覆盖全部现役 TypeScript：``type`` 别名、any、条件类型、infer、映射类型和模板字面量类型直接失败；有限值域使用 enum，具名结构使用 interface 或 class；显式联合及联合投影继续由 TK023 按声明身份执行新增棘轮。仓库开发、编辑器与工具共用根 tsconfig.json。
+   静态 OOP 要求继续覆盖全部现役 TypeScript：``type`` 别名、any、条件类型、infer、映射类型和模板字面量类型直接失败；有限值域使用 enum，具名结构使用 interface 或 class；显式联合及联合投影继续由 java-style/no-union 按声明身份执行新增棘轮。仓库开发、编辑器与工具共用根 tsconfig.json。
 
    静态规则只有一个所有者，规则实现必须扫描自身源码。源码、根依赖和脚本中的业务 Wasm 禁令由同一所有者定义，配置检查只消费规则结果；禁止复制判断、另起扫描或在构建层维护第二套白名单。
 
@@ -2162,11 +2162,11 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    TypeScript AST 直接识别类型别名、动态类型计算、UnionTypeNode 和联合投影，以声明及写出的成员识别同一处欠账。汇总个数无法防止挪用已清偿额度。ESLint 对顶层声明、导出、状态可变性、集合输入和动态导入执行结构门禁。两者共同覆盖静态 OOP，不再借助第二编译器形成另一套语法和产物。
 
-   复用声明级 Git 棘轮登记运行时成员反射，保留已有命中并拒绝新增。用既有单文件 TypeScript 类型环境识别数值下标，ESLint 原生规则限制反射全局和字符串求值。
+   复用声明级 Git 棘轮登记运行时成员反射，保留已有命中并拒绝新增。当前文件使用解析器提供的 TypeScript 类型信息识别数值下标，历史源码使用单文件类型环境，ESLint 原生规则限制反射全局和字符串求值。
 
    根 tsconfig.json 是开发范围唯一 TypeScript 工程配置。前端日常与发布构建复用同一 esbuild 入口，发布只启用压缩；业务行为不按构建模式切换实现。
 
-   StructuralRules 统一拥有静态 OOP 与业务 Wasm 禁令。源码检查合并进既有语义 AST 遍历，根依赖和脚本检查由同一类暴露的配置规则完成；CheckConfiguration 只传入结构化清单并收集诊断。规则自身不按路径豁免，使用自身源码零违规和负例命中共同证明自举。
+   ESLint 预设统一启用静态 OOP 规则。StructuralRules 负责业务 Wasm 禁令，在语义 AST 遍历中检查源码，再由 CheckConfiguration 传入根依赖和脚本配置验证构建边界。规则源码与产品源码同样受检。
 
 .. design:: 源码门禁与业务构建共用单一 TypeScript 图
    :id: bb4f6ddc-4a71-48c1-bfee-f8f0fbc06804
@@ -2175,11 +2175,11 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    根检查用同一 Git 比较提交读取现役源码。联合按文件、声明路径、位置种类、成员及重复次数比对，不以绝对行号标识。当前树的类型别名和动态类型计算直接失败，历史显式联合只能减少。TypeScript、ESLint、依赖图、Stryker 和 CI 共用根 tsconfig.json，工作区门禁拒绝在开发范围另设 tsconfig。
 
-   TK047 按相同基线和声明路径比较运行时成员反射，覆盖非数值下标、计算成员名、``in`` 及属性存在性判断、``for…in``、``delete``、属性描述符与原型反射、计算模块路径。标准符号协议和固定动态导入路径保留。校验受检仓库自身的工具配置时，可在加载边界使用集中登记的 module-path-exempt，并指明配置来源与校验用途。ESLint 拒绝反射与代码生成全局的引用。
+   java-style/no-reflection 按相同基线和声明路径比较运行时成员反射，覆盖非数值下标、计算成员名、``in`` 及属性存在性判断、``for…in``、``delete``、属性描述符与原型反射、计算模块路径。标准符号协议和固定动态导入路径保留。校验受检仓库自身的工具配置时，可在加载边界使用集中登记的 module-path-exempt，并指明配置来源与校验用途。ESLint 拒绝反射与代码生成全局的引用。
 
    构建图不包含 AssemblyScript、业务 Wasm 或 ToolkitKernel。NodeBundles 只打包 TypeScript Host、Worker、Pi 和 Webview；ExtensionPackage 只装配这些产物及声明资源。业务模块不暴露仅供另一编译器消费的导出函数或专用数值类型。
 
-   LikeC4 的 tools.coding 是静态规则唯一架构所有者。StructuralRules 在一次语义遍历中执行 TK043，识别 AssemblyScript 模块导入、ToolkitKernel 产物路径和 ``import.meta.toolkitWasm*`` 选择器；同一类检查根清单中的 AssemblyScript 依赖与编译脚本。规则检测表达式按 AST 使用位置判断，使规则源码本身接受同一检查。
+   LikeC4 的 tools.coding 是静态规则唯一架构所有者。StructuralRules 在一次语义遍历中执行 no-business-wasm，识别 AssemblyScript 模块导入、ToolkitKernel 产物路径和 ``import.meta.toolkitWasm*`` 选择器；同一类检查根清单中的 AssemblyScript 依赖与编译脚本。规则检测表达式按 AST 使用位置判断，使规则源码本身接受同一检查。
 
    .. code-block:: gherkin
 
@@ -2206,24 +2206,24 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: bb4f6ddc-4a71-48c1-bfee-f8f0fbc06804
 
-   CheckTask 读取 Git 基线，StructuralRules 对当前树直接禁止 ``type`` 别名、any、条件类型、infer、映射类型和模板字面量类型；显式联合及联合投影继续按声明身份执行 TK023 新增棘轮。有限值域使用 enum，结构使用 interface 或 class。根 ESLint 对全部实现执行 OOP 结构门禁。提交检查与 CI 共用检查阶段，格式与治理检查通过后依次执行类型检查、死代码检查和 Lint。
+   CodebaseConfiguration 在根 ESLint 配置中展开一次 javaStyle 预设，禁止类型别名、any、条件类型、infer、映射类型和模板字面量类型。java-style/no-union 按声明身份比对显式联合及联合投影。CheckTask.sourceBaseline 从 Git 比较提交读取源码，并将改名前的文件内容关联到新路径。
 
    FileText 直接调用 TextNormalization，PatchMatcher 直接调用 PatchRanges，NineSlicePlacement 直接调用 NineSliceGeometry，CanvasBinary 直接调用 CanvasBinaryInput 与 CanvasBinaryOutput，脚本文本和转义直接调用各自 TypeScript 类。NodeBundles、ExtensionPackage、Cli、CheckConfiguration 和 CI 不再包含业务 Wasm 编译、注入、交付或缓存输入。
 
-   CheckTask 对全部现役实现调用 StructuralRules；CheckConfiguration 调用 StructuralRules.checkBusinessWasmConfiguration，不保留同义判断。static_oop.test.ts 读取 StructuralRules.ts 原文并要求 TK043 零命中，同时覆盖三类源码回流和根依赖、脚本回流的失败诊断。
+   CheckTask 对全部现役实现调用 StructuralRules；CheckConfiguration 调用 StructuralRules.checkBusinessWasmConfiguration，不保留同义判断。static_oop.test.ts 读取 StructuralRules.ts 原文并要求 no-business-wasm 零命中，同时覆盖三类源码回流和根依赖、脚本回流的失败诊断。
 
-   CheckTask 将同一文件与 Git 基线交给静态成员反射棘轮。扫描按 AST 语义位置识别反射，类型信息沿用 TypeScriptPrograms 的单文件检查器。
+   java-style/no-reflection 通过解析器提供的语法树和类型信息检查当前成员访问，与同一 Git 基线按声明和出现次数比较。
 
 .. verification:: 静态 OOP 门禁与单一业务实现
    :id: e457eea5-0648-435a-8f00-743582de26ca
    :status: active
    :implements: 9221021f-5763-4e22-98c4-e5a575cc4c26
 
-   静态 OOP 测试覆盖必填参数、嵌套泛型、字面量和不含语法节点的字符串。当前树用例要求不存在 ``type`` 别名及动态类型计算，有限值域不再使用联合或联合投影，内容完全相同的枚举直接失败；TK023 继续验证其他显式联合不能新增。
+   静态 OOP 测试覆盖必填参数、嵌套泛型、字面量和不含语法节点的字符串。当前树用例要求不存在 ``type`` 别名及动态类型计算，有限值域不再使用联合或联合投影，内容完全相同的枚举直接失败；java-style/no-union 继续验证其他显式联合不能新增。
 
    文本、补丁、Canvas、九宫格和脚本文本测试直接调用正式 TypeScript 入口，覆盖原有边界。日常与发布 VSIX 的解包集成测试执行相同 Worker、Host 和 MCP 行为。构建和包内容测试断言不生成、不引用、不交付 ToolkitKernel、AssemblyScript 配置或业务 Wasm 绑定。
 
-   自举用例对规则自身全文执行正式 StructuralRules.check 并要求 TK043 零违规；负例分别验证静态导入、动态选择器、产物路径、根依赖和根脚本均被同一所有者拒绝。架构检查验证 tools.coding 的文件所有权，Lint 验证规则实现和消费方无分裂入口。
+   自举用例对规则自身全文执行正式 StructuralRules.check 并要求 no-business-wasm 零违规；负例分别验证静态导入、动态选择器、产物路径、根依赖和根脚本均被同一所有者拒绝。架构检查验证 tools.coding 的文件所有权，Lint 验证规则实现和消费方无分裂入口。
 
    静态 OOP 回归执行运行时棘轮，核对属性访问和反射式分派的新增命中、旧违规保留、移动到新声明触发门禁，以及点号成员、数值下标和固定路径导入通过。
 
@@ -2451,7 +2451,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    CommitCheck、CLI 和测试工具装配共享快照，WorkspaceFiles 筛选显式提供的路径。CheckTask 向各语法消费者传入同一 SourceFile。代码锚点检查只解析架构声明的引用文件。根 ESLint 装配约束工具检查层对 ArchitectureProject 的值导入。
 
-   DuplicateKnowledge.scan 的输入为逐项迭代器，工作树入口在迭代时读取当前文件。CheckTask 的 TK044 使用现有 AST 校验拒绝在循环体和直接递归中创建 Zod 对象 schema。
+   DuplicateKnowledge.scan 的输入为逐项迭代器，工作树入口在迭代时读取当前文件。CheckTask 的 reuse-object-schema 使用现有 AST 校验拒绝在循环体和直接递归中创建 Zod 对象 schema。
 
 .. verification:: 核对输入隔离和禁止重新发现
    :id: 779e574b-a06b-4643-8c08-5b7925c82ebd
@@ -2720,20 +2720,23 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
 
    数值下标表示列表的位置。普通数据通过具名字段访问，动态键使用字典。对象枚举、属性探测和 undefined 比较由静态门禁定位。unknown 只在外部数据进入系统和原生异常捕获处保留，越过边界前须收窄。静态豁免标签集中登记。异常处理以项目 QuillKitException 为受检异常共同父类，通过 JSDoc 契约和类型继承静态追踪传播。异常分派必须区分已处理并消除的类型与继续上抛的类型。
 
+   类型、受检异常和可空检查共用一条 ESLint 配置。工程只声明作用范围、异常根类、Option 声明及检查基线。由 ESLint 控制规则开关、严重级别、位置和报告，消费方只需配置规则。严格检查须能检出存量动态访问、内部 unknown 和不合规捕获，以验证清偿结果。规则由独立仓库经 CI 发布，轻量可空实现和共享插件由规则包维护。
+
 .. decision:: 复用声明级棘轮和正式 ESLint 的类型信息
    :id: 45308121-d68d-4370-8942-bd3ca6c29bfa
    :status: active
    :implements: 9a8ddb99-070c-47dd-b8b3-3172495f155a, 525bd3b9-6409-4465-89b2-9b028c6dc05e
 
-   现有 TK047 已支持声明级棘轮，复用同一机制检查对象枚举、undefined 探测和 unknown。受检异常规则在项目内实现，正式类型化检查直接消费本次 TypeScript Program 和 TypeChecker，不增加外部异常分析依赖。QuillKitException 作为共同父类，Failure 与 FailureGroup 保留结构化字段并纳入该继承链。捕获链只使用异常类型分派；现有按 code 字符串选择异常分支的实现改为具名子类。
+   独立 MIT 包 ts-java-rules 将规则和共享插件组合成 ESLint flat config 预设。共享预设能直接使用 ESLint 的规则选择、禁用说明及格式化工具。检查通过 TypeScript 解析器取得现有 Program 和 TypeChecker。包内部用轻量 Boxed Option，按配置识别受检工程的 Option 声明，无需安装 Effect。异常根类型和构造参数位置由消费方声明，以便按继承追踪传播并保留结构化上下文及原始原因。按声明比较 Git 基线可定位新增的动态访问，严格模式检查存量。GitHub Actions 通过测试后发布同一份 npm 归档。
 
 .. design:: 静态访问和 catch 分派门禁
    :id: e23e5b0b-11aa-41e5-80af-6a714dba8e1b
    :status: active
    :implements: 45308121-d68d-4370-8942-bd3ca6c29bfa
 
-   TK047 拒绝对象枚举、in 和对 undefined 的相等或不等探测。根检查的 ``--strict-style`` 模式对受管实现执行无基线扫描，检出 TK047、TK048 或 TK050 的任一存量违规即失败。类型化门禁检查数值下标的接收者必须是数组、只读数组、元组或标准二进制数组。普通对象使用具名字段，动态字典使用 Map 或 ReadonlyMap。
-   TK048 拒绝新增内部显式 unknown。catch 绑定和带来源说明的输入边界保留。TK049 拒绝未登记的豁免标签。TK050 检查显式 unknown catch 及分派链末尾的原样重抛。
+   根 ESLint 配置用一条 javaStyle 声明启用类型、异常与可空约束。预设从解析器取得语法树和类型信息，按文件范围检查显式注解、成员权限、只读输入、具名类型、名义屏障、字典、列表访问和异常契约。规则通过 context.report 报告，ESLint 返回规则名、严重级别和行列。
+   java-style/no-reflection 拒绝对象枚举、in 和对 undefined 的相等或不等探测。根检查的 ``--strict-style`` 模式对受管实现执行无基线扫描，检出 java-style/no-reflection、java-style/no-internal-unknown 或 java-style/catch-dispatch 的任一存量违规即失败。类型化门禁检查数值下标的接收者必须是数组、只读数组、元组或标准二进制数组。普通对象使用具名字段，动态字典使用 Map 或 ReadonlyMap。
+   java-style/no-internal-unknown 拒绝新增内部显式 unknown。catch 绑定和带来源说明的输入边界保留。registered-exemption 拒绝未登记的豁免标签。java-style/catch-dispatch 检查显式 unknown catch 及分派链末尾的原样重抛。
    受检异常以 QuillKitException 为共同根类型。每个传播受检异常的函数、方法及回调使用具名 JSDoc ``@throws {异常类型}`` 声明契约。调用点将被调用声明的异常类型纳入当前函数契约；直接抛出的受检异常类型也纳入。已有捕获分支按 TypeChecker 类型关系消除已处理的类型，其他类型继续沿调用声明传播。声明类型必须能覆盖实际未处理类型，``@throws`` 类型本身必须继承 QuillKitException。
    捕获受检异常时使用 ``catch (cause: unknown)``，随后以单一 if、else if、else 链按派生类型到父类型排列。分支类型覆盖 try 体调用声明的受检异常。末尾 else 必须只执行 ``throw cause``，用于原样传播未声明或意外异常，即使此前已有分支匹配 QuillKitException 根类型也必须保留。
    以具名异常类型分支替代以 ``Failure.code`` 字符串识别异常的 catch 特判。FailureGroup 继承 Failure，并继续承载分组中的原始错误。
@@ -2751,7 +2754,7 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
             function copy(input: unknown): string { return String(input) }
             try { call() } catch (cause: unknown) { if (cause instanceof RangeError) recover() }
             """
-          那么 静态结构诊断按顺序出现在 "TK047@1 TK047@2 TK047@3 TK048@4 TK050@5"
+          那么 静态结构诊断按顺序出现在 "java-style/no-reflection@1 java-style/no-reflection@2 java-style/no-reflection@3 java-style/no-internal-unknown@4 java-style/catch-dispatch@5"
 
         场景: 调用传播、继承顺序、分支覆盖与最终重抛按真实 TypeScript 类型检查
         当 对下列同一 TypeScript Program 执行受检异常检查
@@ -2784,21 +2787,23 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
             }
           }
           """
-        那么 有效传播与消费无诊断，invalidOrder 和 missingElse 均报告 TK051
+        那么 有效传播与消费无诊断，invalidOrder 和 missingElse 均报告受检异常违规
 
 .. implementation:: 扩展结构检查和正式 ESLint
    :id: 443f40de-02fd-45e1-ad84-114faa56587e
    :status: active
    :implements: e23e5b0b-11aa-41e5-80af-6a714dba8e1b
 
-   UnionTypeRules 管理声明级棘轮和语法级结构规则。CheckedExceptionRules 使用正式类型化检查的同一 TypeScript Program 检查 JSDoc 契约传播、异常继承范围、if 链顺序、声明类型覆盖和末尾原样重抛。QuillKitException 是共同异常根，Failure 与 FailureGroup 承载结构化字段和分组错误，业务异常按需声明具名子类。ComputeWorker 在返回传输结果前收窄 Failure。一键配置的目标及文档 schema 使用 ReadonlyMap。
+   CodebaseConfiguration.create 通过 CodebaseConfiguration.javaStyle 加载 ts-java-rules 的 javaStyle 预设，声明 QuillKitException 所在文件与类名、Option 构造器以及适用文件。预设注册 Unicorn 和 ESLint Comments。workspace.mjs 为 ESLint 提供当前 TypeScript 工程和 Git 基线，TypedCheck.lint 调用 lintFiles 并输出 ESLint 报告。
+
+   Lysander972/ts-java-rules 仅从包根导出 ESLint 插件和预设。GitHub Actions 在 PR、主分支推送和版本标签上构建、测试和打包，标签与版本一致时通过 npm Trusted Publishing 发布。
 
 .. verification:: 验证新增结构诊断
    :id: 7040ecc8-e804-4566-a5a6-243bc397e8c8
    :status: active
    :implements: 443f40de-02fd-45e1-ad84-114faa56587e
 
-   ArchitectureBehaviorSteps 调用受检异常规则并通过真实 TypeScript Program 核对跨函数 JSDoc 传播、根父类过滤、具体类型先于父类型、所有已声明异常均被覆盖、处理后不再向上传播、最终 else 直接重抛及异常分组继承。正反行为由静态结构测试和类型化 ESLint 测试断言。``pnpm check`` 验证受管源码完整契约，``pnpm requirements:build`` 验证需求图。
+   包测试通过 ESLint Linter 验证受检异常传播、分派顺序、跨文件 Option 清空、声明级联合比较、规则级别和禁用行为。Toolkit 的 checked_exception_rules.test.ts、static_oop.test.ts、style_rules.test.ts 与 ArchitectureBehaviorSteps 通过 ESLint 验证真实 TypeScript 工程及规则诊断。
 
 空值兜底登记
 ------------
@@ -2823,14 +2828,14 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
    :status: active
    :implements: 7171f041-636b-43bf-ba82-9899209d3ea9
 
-   现有类型化规则可以拒绝多余的操作，但无法要求业务依据。根静态结构检查已接收 TypeScript 语法树，并定义 ``@fallback`` 标签。使用该入口检查运算符和 JSDoc 所属声明，无需新增解析器或登记文件。
+   现有类型化规则可以拒绝多余的操作，但无法要求业务依据。ESLint 预设复用 TypeScript 解析器的语法树及已有 ``@fallback`` 标签。按运算符和 JSDoc 的所属声明核对登记，无需新增解析器或登记文件。
 
 .. design:: 逐处检查空值运算符的登记
    :id: 003b228c-f81e-4378-af64-13f67e4c03c0
    :status: active
    :implements: 317992f7-e973-401f-b8ab-2fcaff739bb3
 
-   受管实现和测试源码中的每个 ``??`` 或 ``??=`` 都须在所属方法、构造器、访问器或函数声明登记一条有文字理由的 ``@fallback``。标签只供所属声明使用，每条登记只覆盖一个运算符。未登记的运算符与空理由或错位的标签均报告 TK056。
+   受管实现和测试源码中的每个 ``??`` 或 ``??=`` 都须在所属方法、构造器、访问器或函数声明登记一条有文字理由的 ``@fallback``。标签只供所属声明使用，每条登记只覆盖一个运算符。未登记的运算符与空理由或错位的标签均报告 java-style/require-fallback-reason。
 
    .. code-block:: gherkin
 
@@ -2844,21 +2849,21 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
             function registered(): string { return label ?? toolName }
             function assign(): void { value ??= standard }
             """
-          那么 静态结构诊断按顺序出现在 "TK056@1 TK056@4"
+          那么 静态结构诊断按顺序出现在 "java-style/require-fallback-reason@1 java-style/require-fallback-reason@4"
 
 .. implementation:: 根静态门禁检查空值兜底登记
    :id: 0da75073-a5de-4b9e-8e37-97a714a8747e
    :status: active
    :implements: 003b228c-f81e-4378-af64-13f67e4c03c0
 
-   StructuralRules 在实现和测试分流前检查 TypeScript 二元表达式及其声明上的 JSDoc，以运算符所在行和无效标签所在行报告诊断。
+   预设在实现和测试文件上启用 java-style/require-fallback-reason。ESLint 解析器保留 JSDoc，规则在运算符或无效标签所在位置报告。
 
 .. verification:: 检查未登记和错误登记的空值操作
    :id: d1ac0015-4bb5-433f-83ae-86168fb61792
    :status: active
    :implements: 0da75073-a5de-4b9e-8e37-97a714a8747e
 
-   ArchitectureBehaviorSteps 调用根静态结构规则并核对诊断位置。静态风格回归覆盖未登记、链式合并、复合赋值、空理由、登记不足、错位和字符串文字。
+   ArchitectureBehaviorSteps 通过 ESLint 核对规则名和诊断行。回归用例覆盖未登记、链式合并、复合赋值、空理由、登记不足、错位和字符串文字。
 
 字段可空性
 ----------
@@ -2875,14 +2880,14 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
    :status: active
    :implements: a6e937d5-4d1e-4f57-9413-cbb074364f10
 
-   Effect 的 some 返回宽类型 Option，消费处的冗余条件检查无法区分构造来源。单文件检查还会漏掉其他文件的清空操作。复用正式 TypeScript Program 的声明和调用签名补足写入分析，随全仓类型化检查执行，避免按字段名称猜测或受单文件缓存影响。
+   同一字段可能在其他文件中被清空。ESLint 规则在同一 TypeScript 工程内汇总受管实现的写入，以声明和调用签名识别有值构造。规则通过配置识别目标类型，无需引入 Effect 运行时。
 
 .. design:: 按声明汇总有值证据
    :id: 53a2e313-58d8-4f2b-a22c-77c5055edca9
    :status: active
    :implements: 1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba
 
-   TK057 检查受管实现的类字段和对象字段。按声明合并初始化、赋值及带上下文类型的对象字面量。追踪常量、条件两支、Some 收窄和 Effect 构造器。至少一次写入且每次都能证明有值时，在声明处报错。缺值或来源未明的写入保留可空性。
+   java-style/no-redundant-option 检查受管实现的类字段和对象字段。按声明合并初始化、赋值及带上下文类型的对象字面量。追踪常量、条件两支、Some 收窄和消费方登记的 Option 构造器。至少一次写入且每次都能证明有值时，在声明处报错。缺值或来源未明的写入保留可空性。
 
    .. code-block:: gherkin
 
@@ -2916,11 +2921,11 @@ VS Code 使用 ``code --inspect-extensions=9230 <工作区>`` 启动待诊断实
    :status: active
    :implements: 53a2e313-58d8-4f2b-a22c-77c5055edca9
 
-   TypedCheck 通过 checkProgram 交付 FieldPresence 的声明位置和字段名。方法起始位置和已生成的 SDK 声明直接传递值，来源或 SDK 缺失由外层表达。
+   java-style/no-redundant-option 通过 ESLint 解析器取得 TypeScript 工程，按字段声明所属文件报告始终有值的字段。CodebaseConfiguration.style 声明 Effect Option 类型及构造器。
 
 .. verification:: 核对字段诊断和实际消费
    :id: 8a7c4871-9cbd-4145-a93b-14ccd86cb0c4
    :status: active
    :implements: 7d21a148-766a-403f-8d09-a56ad015c2cc
 
-   ArchitectureBehaviorSteps 对真实 TypeScript 程序核对命中行，覆盖分支、常量、别名、同名字段、清空和查找。ts_text 与 sdk-document 回归分别核对语句位置和生成声明的解析结果。
+   包测试覆盖 Boxed Option 的完整值、空查找、清空赋值、跨文件写入和对象字段。ArchitectureBehaviorSteps 通过 ESLint 断言 Effect Option 的分支、常量、同名字段、清空和查找用例的命中行。

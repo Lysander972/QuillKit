@@ -7,7 +7,6 @@ import { EnvironmentScan } from '../../governance/boundaries/environment.ts'
 import { ManualArchitecturePaths } from '../../governance/architecture/architecture-files.ts'
 import {
   ModuleImportRules,
-  UnionTypeRules,
   StructuralRules,
   type SourcePackage,
 } from '../../governance/coding/eslint/StructuralRules.ts'
@@ -16,10 +15,7 @@ import { Git } from '../git/Git.ts'
 import { WorkspaceTree, type WorkspaceTreeEntry } from '../workspace/WorkspaceTree.ts'
 import { Option, Record as EffectRecord } from 'effect'
 import { z } from 'zod'
-import type {
-  ArchitectureDeclarations,
-  ArchitectureElement,
-} from '../../governance/architecture/derive-rules.ts'
+import type { ArchitectureDeclarations } from '../../governance/architecture/derive-rules.ts'
 import type { ReadonlyDeep } from 'type-fest'
 import { GitNexusBoundary } from '../../governance/boundaries/gitnexus-boundary.ts'
 import { ResourceBoundary } from '../../governance/boundaries/resource-boundary.ts'
@@ -46,25 +42,14 @@ export class CheckTask {
     model: ReadonlyDeep<ArchitectureDeclarations>,
     repositoryFullPath: string,
     workspaceFiles: readonly string[],
-    strictStyle: boolean = false,
   ): number {
     const implementation: ReadonlySet<string> = new Set(
       WorkspaceFiles.implementationTypeScript(model, workspaceFiles),
     )
     const tests: ReadonlySet<string> = new Set(WorkspaceFiles.testTypeScript(model, workspaceFiles))
-    const unionPaths: readonly string[] = WorkspaceFiles.select(
-      WorkspaceFiles.scope(model).flatMap(
-        (element: ReadonlyDeep<ArchitectureElement>): readonly string[] => element.files,
-      ),
-      workspaceFiles,
-    ).filter(
-      (relativePath: string): boolean =>
-        relativePath.endsWith('.ts') || relativePath.endsWith('.tsx'),
-    )
-    const baseline: ReadonlyMap<string, string> = CheckTask.sourceBaseline(
-      repositoryFullPath,
-      unionPaths,
-    )
+    const baseline: ReadonlyMap<string, string> = CheckTask.sourceBaseline(repositoryFullPath, [
+      ...implementation,
+    ])
     const environmentNames: ReadonlyMap<string, string> = new Map(
       EffectRecord.toEntries(EnvironmentVariables).map(
         ([key, name]: [string, EnvironmentVariables]): [string, string] => [
@@ -93,7 +78,7 @@ export class CheckTask {
       })
     const violations: string[] = []
     const complexity: CognitiveComplexity = new CognitiveComplexity()
-    const typeScriptScope: ReadonlySet<string> = new Set(unionPaths)
+    const typeScriptScope: ReadonlySet<string> = new Set([...implementation, ...tests])
     const resourcePaths: readonly string[] = WorkspaceFiles.select(
       [
         '*.{js,mjs,cjs,ts,tsx,mts,cts}',
@@ -102,7 +87,7 @@ export class CheckTask {
       ],
       workspaceFiles,
     )
-    for (const relativePath of new Set([...unionPaths, ...resourcePaths])) {
+    for (const relativePath of new Set([...typeScriptScope, ...resourcePaths])) {
       const text: string = readFileSync(join(repositoryFullPath, relativePath), 'utf8')
       const source: ts.SourceFile = TypeScriptSource.parse(text, relativePath)
       violations.push(...ResourceBoundary.check(source))
@@ -110,20 +95,16 @@ export class CheckTask {
       const before: Option.Option<string> = Option.fromUndefinedOr(baseline.get(relativePath))
       const previous: string = Option.getOrElse(before, (): string => '')
       const governed: boolean = implementation.has(relativePath)
-      const checkTests: boolean = tests.has(relativePath)
-      if (!governed && !checkTests && text === previous) continue
-      if (governed || checkTests) violations.push(...StructuralRules.check(source, governed))
+      violations.push(...StructuralRules.check(source, governed))
       if (governed) {
         violations.push(
           ...EnvironmentScan.check(source, [...environmentNames.values()], environmentNames),
           ...ManualArchitecturePaths.diagnose(model, source),
           ...ModuleImportRules.checkImports(source, packages),
-          ...UnionTypeRules.checkBoundaries(source, strictStyle ? '' : previous),
           ...GitNexusBoundary.check(source),
           ...complexity.check(source, previous),
         )
       }
-      violations.push(...UnionTypeRules.checkUnions(source, previous))
     }
     for (const violation of violations) {
       process.stderr.write(violation + '\n')
@@ -136,7 +117,7 @@ export class CheckTask {
    * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').Failure<"git", { object: string; }>} git cat-file 输出不符合 batch 协议。
    * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').Failure<"git", {}>} git cat-file 输出包含未消费内容。
    */
-  private static sourceBaseline(
+  public static sourceBaseline(
     repositoryFullPath: string,
     paths: readonly string[],
   ): ReadonlyMap<string, string> {

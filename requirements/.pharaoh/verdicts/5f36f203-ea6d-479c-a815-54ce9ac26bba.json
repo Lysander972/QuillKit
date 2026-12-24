@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "具名导入、启动选项、脚本解析及 Windows 预加载共同约束进程启动。"
+      "reason": "进程选项、脚本解析、预加载和平台入口形成完整检查范围。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "源码引用用作用域判定，根脚本由 Yarn 解析，直接执行 JS bin 避免解释器包装。"
+      "reason": "按导入身份与实参识别覆写及封装的解释器，脚本另按命令结构验证。"
     },
     "evidence": {
       "score": 5,
-      "reason": "BackgroundScripts 和 BackgroundProcess 分别检查命令和源码，隐藏选项正反例、封装 cmd 和配置漂移验证具体诊断。"
+      "reason": "BackgroundProcess.rule 与 BackgroundScripts 对应两层入口，真实 workspace hook 与后台进程规则回归通过。"
     }
   },
   "schema": 2,
   "need": "5f36f203-ea6d-479c-a815-54ce9ac26bba",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "46fed2c6dfe4a6d5c3122c83a4819a75c5268c8969de318c36f55a62f834dd01"
+  "reviewed_fingerprint": "7f95ee03d3cff5dfd1301b097ae8463b462ce07e1c821d7906cd0d5dc91676ab"
 }

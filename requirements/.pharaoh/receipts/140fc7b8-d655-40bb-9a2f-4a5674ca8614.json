@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "140fc7b8-d655-40bb-9a2f-4a5674ca8614",
-    "token": "eb239c2adf9dd58ff889d55187082bf24310f9225e886df8b893f3e7d5c04cf5",
+    "token": "11f963937153babc520fc798dcd794a53565fccedce5709fddbc5e72590f9e86",
     "snapshot": {
-      "head": "68dea5995fe34a80e0c6fe1c927d9582a3b34cba",
-      "index": "98e704c217e5d0a9494fe79faf1b90bb2c57d31f",
-      "tree": "98e704c217e5d0a9494fe79faf1b90bb2c57d31f",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "9bd8aa7d547eea557cce66c070414d26f7fb3579",
+      "tree": "9bd8aa7d547eea557cce66c070414d26f7fb3579",
       "parents": [
-        "68dea5995fe34a80e0c6fe1c927d9582a3b34cba"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "532bae8afec69234128d9c72417ee209bd833aa66d75489cba9594d527abae2d",
+    "fingerprint": "10ad318dc45217a0eecd71b76369e9350eece6dd9c8f5d2286a54e58bb2ad639",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "4818217cc01d7fe3f82e0243cf19a4d55c3f7f2ef67db733f362ec5d3c23424b",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "140fc7b8-d655-40bb-9a2f-4a5674ca8614",
         "type": "design",
         "relation": "anchor",
-        "hash": "532bae8afec69234128d9c72417ee209bd833aa66d75489cba9594d527abae2d"
+        "hash": "10ad318dc45217a0eecd71b76369e9350eece6dd9c8f5d2286a54e58bb2ad639"
       },
       {
         "id": "1d3cbda6-aae4-4c7a-bc07-ae70ae013aa5",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"载体识别仍由有效目录与 CarrierIndex 决定，索引有序成员及二进制结构读写均沿用原入口。普通资产伴生来源字段不改变载体声明、成员身份或结构候选。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"载体加载成功时仍使用索引字节和原有结构基准。新字段仅供未装配为载体的 GUID 资产解析图片切片，候选与结构写回不变。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"冷扫描真实工程同时包含两个索引载体和脚本、Canvas、图片资源。BDD 断言载体数量、普通资源身份、图片切片及索引文件读取路径。\"\n    }\n  },\n  \"summary\": \"扫描输入复用不改变载体结构模型、读取或写入行为。\",\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"schema\": 2,\n  \"need\": \"140fc7b8-d655-40bb-9a2f-4a5674ca8614\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"532bae8afec69234128d9c72417ee209bd833aa66d75489cba9594d527abae2d\"\n}\n",
-  "recordedAt": "2026-12-12T06:03:20.979Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"有序索引、基准和原生负载共同约束载体操作。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"ID 决定目录复用，粘连与入口检查防止悬挂。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CarrierIndex 和 CarrierStructure 对应解析、编码，结构操作及 carrierAuthorityViolations 限定写入边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"140fc7b8-d655-40bb-9a2f-4a5674ca8614\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"10ad318dc45217a0eecd71b76369e9350eece6dd9c8f5d2286a54e58bb2ad639\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:46.024Z"
 }

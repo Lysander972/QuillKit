@@ -58,10 +58,13 @@ import { LogicalEntityId, LogicalEntityKind } from '../../../../project/LogicalE
 
 /** @anchor logical-entity-operations */
 export class EntityOperations {
-  private constructor(
-    private readonly snapshot: LogicalEntitySnapshot,
-    private readonly change: EntityChange,
-  ) {}
+  private readonly snapshot: LogicalEntitySnapshot
+  private readonly change: EntityChange
+
+  private constructor(snapshot: LogicalEntitySnapshot, change: EntityChange) {
+    this.snapshot = snapshot
+    this.change = change
+  }
 
   /**
    * @anchor logical-entity-operations
@@ -130,15 +133,18 @@ export class EntityOperations {
    * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private apply(operation: LogicalEntityOperation, subject: LogicalEntity): void {
-    if (operation instanceof CreateContainer) this.createContainer(operation, subject)
-    else if (operation instanceof CreateFileEntity) this.createFile(operation, subject)
-    else if (operation instanceof CreateSpineGroup) {
-      const relativePath: string = subject.createRelativePath(
+    const change: EntityChange = this.change
+    if (operation instanceof CreateContainer || operation instanceof CreateFileEntity) {
+      const relativePath: string = this.vacantRelativePath(subject, operation.kind, operation.name)
+      if (operation instanceof CreateContainer) this.createContainer(operation, relativePath)
+      else this.createFile(operation, subject, relativePath)
+    } else if (operation instanceof CreateSpineGroup) {
+      const relativePath: string = this.vacantRelativePath(
+        subject,
         LogicalEntityKind.Spine,
         operation.name,
       )
-      this.snapshot.requireVacant(relativePath)
-      this.change.createDirectory(relativePath)
+      change.createDirectory(relativePath)
       for (const member of operation.members) {
         const memberRelativePath: string = posix.join(relativePath, member.name)
         this.createGuidFile(memberRelativePath, member.bytes, AssetGuid.allocate())
@@ -160,6 +166,7 @@ export class EntityOperations {
    * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private updateCarrier(operation: UpdateCarrierStructure, carrier: LogicalCarrier): void {
+    const change: EntityChange = this.change
     const output: UpdateCarrierStructure['output'] = operation.output
     const retained: LogicalEntity[] = [carrier]
     const existingIds: Set<number> = new Set()
@@ -171,17 +178,14 @@ export class EntityOperations {
       )
       if (Option.isNone(source)) this.remove(device)
       else {
-        this.change.write(device.deviceJsonRelativePath, source.value)
+        change.write(device.deviceJsonRelativePath, source.value)
         retained.push(...this.snapshot.subtree(device))
       }
     }
-    this.change.write(carrier.indexRelativePath, output.index)
+    change.write(carrier.indexRelativePath, output.index)
     if (Option.isSome(output.map))
-      this.change.write(
-        LogicalEntityPaths.carrierMap(carrier.primaryRelativePath),
-        output.map.value,
-      )
-    this.change.write(carrier.primaryRelativePath, output.bytes)
+      change.write(LogicalEntityPaths.carrierMap(carrier.primaryRelativePath), output.map.value)
+    change.write(carrier.primaryRelativePath, output.bytes)
     const parent: LogicalEntity = this.snapshot.entity(carrier.parentEntityId)
     const targetRelativePath: string = carrier.moveRelativePath(
       parent,
@@ -199,8 +203,8 @@ export class EntityOperations {
         String(id),
       )
       this.snapshot.requireVacant(deviceRelativePath)
-      this.change.createDirectory(deviceRelativePath)
-      this.change.create(LogicalEntityPaths.deviceMetadata(deviceRelativePath), source)
+      change.createDirectory(deviceRelativePath)
+      change.create(LogicalEntityPaths.deviceMetadata(deviceRelativePath), source)
     }
   }
 
@@ -220,13 +224,13 @@ export class EntityOperations {
    * @throws {Failure<string, object>} 工程相对路径或文本格式无效。
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
    */
-  private createContainer(operation: CreateContainer, parent: LogicalEntity): void {
-    const relativePath: string = this.vacantRelativePath(parent, operation.kind, operation.name)
+  private createContainer(operation: CreateContainer, relativePath: string): void {
+    const change: EntityChange = this.change
     if (operation.kind === LogicalEntityKind.ScriptGroup) {
       const baseline: string = HjsonDocument.stringify([])
       ScriptListSchema.read({ directoryName: operation.name, listText: baseline })
-      this.change.createDirectory(relativePath)
-      this.change.create(
+      change.createDirectory(relativePath)
+      change.create(
         LogicalEntityPaths.scriptList(relativePath),
         operation instanceof CreateScriptGroup
           ? this.scriptList(relativePath, baseline, operation.entries, operation.sources)
@@ -234,7 +238,7 @@ export class EntityOperations {
       )
       return
     }
-    this.change.createDirectory(relativePath)
+    change.createDirectory(relativePath)
   }
 
   /**
@@ -245,11 +249,15 @@ export class EntityOperations {
    * @throws {Failure<string, object>} 工程相对路径或文本格式无效。
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
    */
-  private createFile(operation: CreateFileEntity, parent: LogicalEntity): void {
-    const relativePath: string = this.vacantRelativePath(parent, operation.kind, operation.name)
+  private createFile(
+    operation: CreateFileEntity,
+    parent: LogicalEntity,
+    relativePath: string,
+  ): void {
+    const change: EntityChange = this.change
     if (operation.kind === LogicalEntityKind.InlineScript) {
       const group: LogicalScriptGroup = parent.require(LogicalScriptGroup)
-      this.change.create(relativePath, EntityOperations.script(FileText.decode(operation.bytes)))
+      change.create(relativePath, EntityOperations.script(FileText.decode(operation.bytes)))
       const entry: LogicalScriptEntry = {
         origin: ScriptOrigin.Inline,
         name: operation.name,
@@ -257,12 +265,12 @@ export class EntityOperations {
         private: false,
         relativePath: Option.some(relativePath),
       }
-      this.change.write(
+      change.write(
         group.listRelativePath,
         ScriptListSchema.update(
           [...group.entries, entry],
           group.primaryRelativePath,
-          this.change.readText(group.listRelativePath),
+          change.readText(group.listRelativePath),
         ),
       )
       return
@@ -294,10 +302,11 @@ export class EntityOperations {
       import('../../../../canvas/ImageSlice.ts').ImageSliceValues
     > = Option.none(),
   ): void {
+    const change: EntityChange = this.change
     this.snapshot.requireVacant(LogicalEntityPaths.guid(relativePath))
-    this.change.create(relativePath, contents)
+    change.create(relativePath, contents)
     const metadata: string = GuidMetadataParser.stringify(guid)
-    this.change.create(
+    change.create(
       LogicalEntityPaths.guid(relativePath),
       Option.match(slice, {
         onNone: (): string => metadata,
@@ -318,21 +327,22 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
    */
   private createCarrier(operation: CreateCarrier, parent: LogicalEntity): void {
+    const change: EntityChange = this.change
     const relativePath: string = parent.createRelativePath(operation.kind, operation.name)
     this.snapshot.requireVacant(relativePath)
     const output: CreateCarrier['output'] = operation.output
     const directoryRelativePath: string = relativePath + '_'
     this.snapshot.requireVacant(directoryRelativePath)
     this.createGuidFile(relativePath, output.bytes, AssetGuid.allocate())
-    this.change.createDirectory(directoryRelativePath)
-    this.change.create(LogicalEntityPaths.carrierIndex(relativePath), output.index)
+    change.createDirectory(directoryRelativePath)
+    change.create(LogicalEntityPaths.carrierIndex(relativePath), output.index)
     for (const [deviceId, source] of output.devices) {
       const deviceRelativePath: string = posix.join(directoryRelativePath, String(deviceId))
-      this.change.createDirectory(deviceRelativePath)
-      this.change.create(LogicalEntityPaths.deviceMetadata(deviceRelativePath), source)
+      change.createDirectory(deviceRelativePath)
+      change.create(LogicalEntityPaths.deviceMetadata(deviceRelativePath), source)
     }
     if (Option.isSome(output.map))
-      this.change.create(LogicalEntityPaths.carrierMap(relativePath), output.map.value)
+      change.create(LogicalEntityPaths.carrierMap(relativePath), output.map.value)
   }
 
   /**
@@ -345,6 +355,7 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
    */
   private update(operation: LogicalEntityOperation, subject: LogicalEntity): void {
+    const change: EntityChange = this.change
     if (operation instanceof UpdateImageSlice) {
       const asset: LogicalGuidAsset = subject.require(LogicalGuidAsset)
       // 切片元数据只属于共享渲染器已经支持的图片格式。
@@ -359,12 +370,9 @@ export class EntityOperations {
         throw new Failure('entity-operations', '九宫格切片目标必须是图片资源', {
           entityId: asset.id,
         })
-      this.change.write(
+      change.write(
         asset.guidRelativePath,
-        GuidMetadataParser.updateSlice(
-          this.change.readText(asset.guidRelativePath),
-          operation.slice,
-        ),
+        GuidMetadataParser.updateSlice(change.readText(asset.guidRelativePath), operation.slice),
       )
       return
     }
@@ -373,7 +381,7 @@ export class EntityOperations {
       return
     }
     if (operation instanceof UpdateSourceText) {
-      this.change.write(
+      change.write(
         operation.relativePath,
         TextNormalization.format(operation.text, FileText.policy(operation.relativePath)),
       )
@@ -393,10 +401,10 @@ export class EntityOperations {
     }
     if (operation instanceof UpdateDeviceFields) {
       const device: LogicalDevice = subject.require(LogicalDevice)
-      this.change.write(
+      change.write(
         device.deviceJsonRelativePath,
         DeviceMetadataSchema.update(
-          this.change.readText(device.deviceJsonRelativePath),
+          change.readText(device.deviceJsonRelativePath),
           operation.fields,
         ),
       )
@@ -404,10 +412,10 @@ export class EntityOperations {
     }
     if (operation instanceof UpdateSettings) {
       subject.require(LogicalRoot)
-      this.change.write(
+      change.write(
         LogicalEntityPaths.settingsRelativePath,
         ProjectSettingsParser.update(
-          this.change.readText(LogicalEntityPaths.settingsRelativePath),
+          change.readText(LogicalEntityPaths.settingsRelativePath),
           operation.name,
           operation.mainMap,
         ),
@@ -430,7 +438,8 @@ export class EntityOperations {
       subject.kind === LogicalEntityKind.CodeRepositoryScript
     )
       throw new Failure('entity-operations', '字节替换仅允许独立资产', {})
-    this.change.write(subject.primaryRelativePath, operation.bytes)
+    const change: EntityChange = this.change
+    change.write(subject.primaryRelativePath, operation.bytes)
   }
 
   /**
@@ -446,7 +455,8 @@ export class EntityOperations {
       subject.kind !== LogicalEntityKind.CodeRepositoryScript
     )
       throw new Failure('entity-operations', '源码修改仅允许脚本实体', {})
-    this.change.write(subject.primaryRelativePath, EntityOperations.script(operation.source))
+    const change: EntityChange = this.change
+    change.write(subject.primaryRelativePath, EntityOperations.script(operation.source))
   }
 
   /**
@@ -467,9 +477,10 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
    */
   private updateScriptList(operation: UpdateScriptList, group: LogicalScriptGroup): void {
+    const change: EntityChange = this.change
     const source: string = this.scriptList(
       group.primaryRelativePath,
-      this.change.readText(group.listRelativePath),
+      change.readText(group.listRelativePath),
       operation.entries,
       operation.sources,
     )
@@ -485,9 +496,9 @@ export class EntityOperations {
       const inline: LogicalEntity = this.snapshot.entity(
         LogicalEntityId.fromPath(LogicalEntityKind.InlineScript, relativePath),
       )
-      for (const file of inline.files) this.change.delete(file.relativePath)
+      for (const file of inline.files) change.delete(file.relativePath)
     }
-    this.change.write(group.listRelativePath, source)
+    change.write(group.listRelativePath, source)
   }
 
   /**
@@ -497,20 +508,21 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
    */
   private updateVariables(operation: UpdateVariables, device: LogicalDevice): void {
+    const change: EntityChange = this.change
     const relativePath: string = device.variablesRelativePath
     const exists: boolean = device.files.some(
       (file: EntityFileDeclaration): boolean => file.relativePath === relativePath,
     )
     if (Option.isNone(operation.variables)) {
-      if (exists) this.change.delete(relativePath)
+      if (exists) change.delete(relativePath)
       return
     }
     const source: string = GlobalVariableSchema.write(
       operation.variables.value,
-      exists ? Option.some(this.change.readText(relativePath)) : Option.none(),
+      exists ? Option.some(change.readText(relativePath)) : Option.none(),
     )
-    if (exists) this.change.write(relativePath, source)
-    else this.change.create(relativePath, source)
+    if (exists) change.write(relativePath, source)
+    else change.create(relativePath, source)
   }
 
   /**
@@ -526,6 +538,7 @@ export class EntityOperations {
     entries: readonly LogicalScriptEntry[],
     sources: ReadonlyMap<string, Uint8Array>,
   ): string {
+    const change: EntityChange = this.change
     const list: string = ScriptListSchema.update(entries, groupRelativePath, original)
     for (const entry of entries) {
       if (Option.isNone(entry.relativePath)) continue
@@ -533,7 +546,7 @@ export class EntityOperations {
       const added: Option.Option<Uint8Array> = Option.fromUndefinedOr(sources.get(relativePath))
       if (Option.isSome(added)) {
         this.snapshot.requireVacant(relativePath)
-        this.change.create(relativePath, EntityOperations.script(FileText.decode(added.value)))
+        change.create(relativePath, EntityOperations.script(FileText.decode(added.value)))
       } else if (
         Option.isNone(
           this.snapshot.findEntity(
@@ -555,16 +568,17 @@ export class EntityOperations {
    * @throws {import('../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
    */
   private remove(subject: LogicalEntity): void {
+    const change: EntityChange = this.change
     if (subject instanceof LogicalCarrier) {
       this.assertCarrierUnreferenced(subject)
       for (const sidecar of this.snapshot.carrierSidecars(subject))
-        for (const file of sidecar.files) this.change.delete(file.relativePath)
+        for (const file of sidecar.files) change.delete(file.relativePath)
     }
     if (subject instanceof LogicalInlineScript) {
       const group: LogicalScriptGroup = this.snapshot
         .entity(subject.parentEntityId)
         .require(LogicalScriptGroup)
-      this.change.write(
+      change.write(
         group.listRelativePath,
         ScriptListSchema.update(
           group.entries.filter(
@@ -573,14 +587,13 @@ export class EntityOperations {
               entry.relativePath.value !== subject.primaryRelativePath,
           ),
           group.primaryRelativePath,
-          this.change.readText(group.listRelativePath),
+          change.readText(group.listRelativePath),
         ),
       )
     }
     for (const entity of this.snapshot.subtree(subject)) {
-      for (const file of entity.files) this.change.delete(file.relativePath)
-      for (const directory of entity.directories)
-        this.change.deleteDirectory(directory.relativePath)
+      for (const file of entity.files) change.delete(file.relativePath)
+      for (const directory of entity.directories) change.deleteDirectory(directory.relativePath)
     }
   }
 
@@ -615,6 +628,7 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
    */
   private move(operation: MoveEntity, subject: LogicalEntity): void {
+    const change: EntityChange = this.change
     if (subject instanceof LogicalCarrier)
       throw new Failure('entity-operations', '载体改名须通过结构视图', {})
     const parent: LogicalEntity = this.snapshot.entity(operation.parentId)
@@ -626,7 +640,7 @@ export class EntityOperations {
     this.snapshot.requireVacant(targetRelativePath)
     if (subject instanceof LogicalInlineScript) {
       const group: LogicalScriptGroup = parent.require(LogicalScriptGroup)
-      this.change.rename(subject.primaryRelativePath, targetRelativePath)
+      change.rename(subject.primaryRelativePath, targetRelativePath)
       const entries: LogicalScriptEntry[] = group.entries.map(
         (entry: LogicalScriptEntry): LogicalScriptEntry =>
           Option.isSome(entry.relativePath) &&
@@ -634,12 +648,12 @@ export class EntityOperations {
             ? { ...entry, name: operation.name, relativePath: Option.some(targetRelativePath) }
             : entry,
       )
-      this.change.write(
+      change.write(
         group.listRelativePath,
         ScriptListSchema.update(
           entries,
           group.primaryRelativePath,
-          this.change.readText(group.listRelativePath),
+          change.readText(group.listRelativePath),
         ),
       )
       return
@@ -652,11 +666,11 @@ export class EntityOperations {
           targetRelativePath,
           posix.relative(subject.primaryRelativePath, directory.relativePath),
         )
-        this.change.createDirectory(nextRelativePath)
-        this.change.deleteDirectory(directory.relativePath)
+        change.createDirectory(nextRelativePath)
+        change.deleteDirectory(directory.relativePath)
       }
       for (const file of entity.files)
-        this.change.rename(
+        change.rename(
           file.relativePath,
           subject instanceof LogicalGuidAsset
             ? file.relativePath === subject.guidRelativePath
@@ -685,16 +699,17 @@ export class EntityOperations {
     const guidRelativePath: string = LogicalEntityPaths.guid(targetRelativePath)
     this.snapshot.requireVacant(directoryRelativePath)
     this.snapshot.requireVacant(guidRelativePath)
+    const change: EntityChange = this.change
     this.moveMapSidecars(carrier, targetRelativePath)
     for (const entity of entities) {
       for (const directory of entity.directories) {
-        this.change.createDirectory(
+        change.createDirectory(
           posix.join(
             directoryRelativePath,
             posix.relative(carrier.derivedDirectoryRelativePath, directory.relativePath),
           ),
         )
-        this.change.deleteDirectory(directory.relativePath)
+        change.deleteDirectory(directory.relativePath)
       }
       for (const file of entity.files) {
         const relativePath: string = file.relativePath
@@ -707,7 +722,7 @@ export class EntityOperations {
                   directoryRelativePath,
                   posix.relative(carrier.derivedDirectoryRelativePath, relativePath),
                 )
-        this.change.rename(relativePath, target)
+        change.rename(relativePath, target)
       }
     }
   }
@@ -719,6 +734,7 @@ export class EntityOperations {
    * @throws {Failure<"entity-change", { relativePath: string; }>} 候选路径超出实体范围。
    */
   private moveMapSidecars(carrier: LogicalCarrier, targetRelativePath: string): void {
+    const change: EntityChange = this.change
     for (const sidecar of this.snapshot.carrierSidecars(carrier)) {
       const stemLength: number = carrier.primaryRelativePath.length - '.map'.length
       const targetStemRelativePath: string = targetRelativePath.slice(0, -'.map'.length)
@@ -726,7 +742,7 @@ export class EntityOperations {
         const sidecarRelativePath: string =
           targetStemRelativePath + file.relativePath.slice(stemLength)
         this.snapshot.requireVacant(sidecarRelativePath)
-        this.change.rename(file.relativePath, sidecarRelativePath)
+        change.rename(file.relativePath, sidecarRelativePath)
       }
     }
   }

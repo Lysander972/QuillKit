@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "3a5d9f83-cbc9-4db4-85be-d3edf9b95a34",
-    "token": "770bd43d70eeaaafbd624498c1e2794038c5999f26440a561284a424d6458fb2",
+    "token": "072e40f99a7098e474a401fae1a0773908efbd6b9c936f1c26f4af4690ff369a",
     "snapshot": {
-      "head": "ab5c5d1c52bfc77e22fca7d1244e194ba9ed89ea",
-      "index": "bb1300f2416ae0dbf21d70ab3d44a619480241ab",
-      "tree": "bb1300f2416ae0dbf21d70ab3d44a619480241ab",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "ab5c5d1c52bfc77e22fca7d1244e194ba9ed89ea"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "47e77c4d75c93faa76d9f8d561e1d1492823b02c783dc68a2b6302d5d1519b56",
+    "fingerprint": "4a3abecc12527276d7e0dd08a6293239657633f0ad993011e5408adcd662d6cf",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "b8754e1b76b7a81efd8ca414c75b27d24032fdb7d15e3e7c1974f51ce06dcd96",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "3a5d9f83-cbc9-4db4-85be-d3edf9b95a34",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "47e77c4d75c93faa76d9f8d561e1d1492823b02c783dc68a2b6302d5d1519b56"
+        "hash": "4a3abecc12527276d7e0dd08a6293239657633f0ad993011e5408adcd662d6cf"
       },
       {
         "id": "46457770-4452-4c88-87d1-16f09f54f6cc",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"上游要求按所选架构快照传入共享清单，在 CheckTask 逐文件解析并把实例分给后续规则。实现以 WorkspaceFiles 筛选显式输入、将配置装配留在入口并保持 TypeScript AST 单文件生命周期。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"扫描范围由现有声明和清单确定，源码随迭代读取以避免跨任务聚集，静态导入规则保护装配与消费的职责。TK044 将构造移至重复执行范围外，和复用已有输入的上游原则一致。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"最新架构场景从同一临时仓库读取 Git tree 与工作树，验证新文件和新元素只在后者出现且只有后者被 TK043 拒绝；style_rules 的真实 AST 示例覆盖循环、直接递归失败，及外部 schema 和循环入口一次性解析通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3a5d9f83-cbc9-4db4-85be-d3edf9b95a34\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"47e77c4d75c93faa76d9f8d561e1d1492823b02c783dc68a2b6302d5d1519b56\"\n}\n",
-  "recordedAt": "2026-12-07T09:43:25.887Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"快照装配和语法消费分开承担。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"复用语法树及对象 schema 分别减少解析和重复构造。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 在同一循环交付 SourceFile，结构规则定位循环体和直接递归。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3a5d9f83-cbc9-4db4-85be-d3edf9b95a34\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"4a3abecc12527276d7e0dd08a6293239657633f0ad993011e5408adcd662d6cf\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:46.002Z"
 }

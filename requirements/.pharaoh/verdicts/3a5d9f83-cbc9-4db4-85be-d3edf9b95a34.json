@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "上游要求按所选架构快照传入共享清单，在 CheckTask 逐文件解析并把实例分给后续规则。实现以 WorkspaceFiles 筛选显式输入、将配置装配留在入口并保持 TypeScript AST 单文件生命周期。"
+      "reason": "快照装配和语法消费分开承担。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "扫描范围由现有声明和清单确定，源码随迭代读取以避免跨任务聚集，静态导入规则保护装配与消费的职责。TK044 将构造移至重复执行范围外，和复用已有输入的上游原则一致。"
+      "reason": "复用语法树及对象 schema 分别减少解析和重复构造。"
     },
     "evidence": {
       "score": 5,
-      "reason": "最新架构场景从同一临时仓库读取 Git tree 与工作树，验证新文件和新元素只在后者出现且只有后者被 TK043 拒绝；style_rules 的真实 AST 示例覆盖循环、直接递归失败，及外部 schema 和循环入口一次性解析通过。"
+      "reason": "CheckTask 在同一循环交付 SourceFile，结构规则定位循环体和直接递归。"
     }
   },
   "schema": 2,
   "need": "3a5d9f83-cbc9-4db4-85be-d3edf9b95a34",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "47e77c4d75c93faa76d9f8d561e1d1492823b02c783dc68a2b6302d5d1519b56"
+  "reviewed_fingerprint": "4a3abecc12527276d7e0dd08a6293239657633f0ad993011e5408adcd662d6cf"
 }

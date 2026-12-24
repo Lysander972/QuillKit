@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "前端通过 Host 包导出校验路径，实体和 MCP 继续使用设计规定的两个布局入口。"
+      "reason": "路径校验、逻辑布局和视图定位各归单独入口。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "前端声明 Host 依赖及具名包出口，TypeScript 和工作区解析提供实际导入，TK042 继续从业务输入识别布局复制。"
+      "reason": "统一实体路径计算消除消费端的重复公式。"
     },
     "evidence": {
       "score": 5,
-      "reason": "WorkspacePathBoundary、host 清单 exports、前端清单与 lockfile 相符，工程路径 BDD 和 Lint 测试已执行。"
+      "reason": "LogicalEntityPaths 及 entity-paths 行为用例覆盖中心与业务层。"
     }
   },
   "schema": 2,
   "need": "a4e87ac3-53ea-4417-a878-ed40125c6e06",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "793a40af8796f8b38b2a0a4502cb9920a897cefce239e5bbd3f673625a9e1a77"
+  "reviewed_fingerprint": "8778cf7364607fb24af74265ac83e11d800720028109efc71019ebe4d03d20b8"
 }

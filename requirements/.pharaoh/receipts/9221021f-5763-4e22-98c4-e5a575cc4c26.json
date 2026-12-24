@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "9221021f-5763-4e22-98c4-e5a575cc4c26",
-    "token": "40cda7e8ad33b6296a636c61b7fd94db693f1312a5a26734dc54ce9e4dd61ffe",
+    "token": "34476a0b344d9064448eb80d94a786a39035af1f29d1e446b1c886e1d018cbe5",
     "snapshot": {
-      "head": "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27",
-      "index": "8992c4b4748b37bbe825922bec8c469f5f591252",
-      "tree": "8992c4b4748b37bbe825922bec8c469f5f591252",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "d32e5c2ed2d30672113b2b47580f8d6c9fe13d27"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "086b7cbffa6009fbd5227b1804be409e1c2670dba238d8631719be9c494881f6",
+    "fingerprint": "8f9feb455da285a8e4f544eaab07ae8044a50b202fa19a4ed8670dcefdb7576e",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "bbb8d8f2bd43aacec36263ae277d852a234a51727871c4e7d6a6ef5b55c4fd65",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "9221021f-5763-4e22-98c4-e5a575cc4c26",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "086b7cbffa6009fbd5227b1804be409e1c2670dba238d8631719be9c494881f6"
+        "hash": "8f9feb455da285a8e4f544eaab07ae8044a50b202fa19a4ed8670dcefdb7576e"
       },
       {
         "id": "bb4f6ddc-4a71-48c1-bfee-f8f0fbc06804",
         "type": "design",
         "relation": "implements",
-        "hash": "e6182dedd3af936959484524a8bc55c704acfea7a81ac3e3387c9b03626a41a2"
+        "hash": "fb8a60f25d55ff442c38f4761f563485d26d0b96f811b598681075af872ae437"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现沿同一 Git Baseline、自举及 TypeScript 工具链执行新增运行时门禁。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 已读取同一基线，直接复用声明身份比较并调用现成单文件检查器。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"CheckTask 的调用接入经过根结构检查，static_oop.test.ts 对旧命中和新命中分别断言。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9221021f-5763-4e22-98c4-e5a575cc4c26\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"086b7cbffa6009fbd5227b1804be409e1c2670dba238d8631719be9c494881f6\"\n}\n",
-  "recordedAt": "2026-12-08T08:21:17.934Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"ESLint 处理静态访问，业务 Wasm 限制留在结构检查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"改名前源码与现路径关联保留原声明额度。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"改名测试只报告新增行，结构检查也识别配置负例。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9221021f-5763-4e22-98c4-e5a575cc4c26\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"8f9feb455da285a8e4f544eaab07ae8044a50b202fa19a4ed8670dcefdb7576e\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:45.942Z"
 }

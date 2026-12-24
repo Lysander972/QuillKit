@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "9346522a-56c8-44a1-b416-94c30c2c3573",
-    "token": "c7d6ea0af199ce9b5a706eefbf134bd0eaf63efbe0de26d4947d5de97dbc871a",
+    "token": "058d38cead0a28bbf453052fc0e423717692f007e9de40bbd7cf83f4c04e8ae6",
     "snapshot": {
-      "head": "e26862f821bdd839c65fef7eaf9a9cf27bed03f8",
-      "index": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
-      "tree": "4aad5e8782a83ee3a175c1dbae547187bd1ae4bb",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "e26862f821bdd839c65fef7eaf9a9cf27bed03f8"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "728c9f2642c0815ff88e89ddb02ea03d3a71df014c162a51e9aed01318bf31ca",
+    "fingerprint": "45485e31bc48275275501d242b46274deb58fba7f6b615b4cc8433a0de412e0e",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "8c3b686f4683196e69d1ba1a00517a6f6517d8dfcff7b09c8f2517086bf1e79c",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "9346522a-56c8-44a1-b416-94c30c2c3573",
         "type": "verification",
         "relation": "anchor",
-        "hash": "728c9f2642c0815ff88e89ddb02ea03d3a71df014c162a51e9aed01318bf31ca"
+        "hash": "45485e31bc48275275501d242b46274deb58fba7f6b615b4cc8433a0de412e0e"
       },
       {
         "id": "2215898f-a024-4468-85cf-5690e00ab8d7",
         "type": "implementation",
         "relation": "implements",
-        "hash": "ae3024457ae358f30de50039bc053087c427e016fbad8d618b1e6f3b7c62d9c3"
+        "hash": "dd2d3cf59410252ed354b428ade319035a728c9394d9bc5fbe054d03904693c1"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验收对应同包相对、跨包公共入口、跨包相对和自身包名回引四类行为。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"按实际模块声明分别输入来源依赖和相对路径，结果断言为成功或 TK041 的定位诊断。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"包导入 BDD 场景直接验证命名、依赖声明、嵌套包边界与错误输出。根检查已完成 TypeScript、Lint 和架构阶段。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9346522a-56c8-44a1-b416-94c30c2c3573\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"728c9f2642c0815ff88e89ddb02ea03d3a71df014c162a51e9aed01318bf31ca\"\n}\n",
-  "recordedAt": "2026-12-10T04:58:49.326Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"用例分别覆盖合法引用和错误包边界。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"类型解析和导入许可分别核对。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"模块边界回归通过，根类型检查未报导出路径错误。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9346522a-56c8-44a1-b416-94c30c2c3573\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"45485e31bc48275275501d242b46274deb58fba7f6b615b4cc8433a0de412e0e\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:45.986Z"
 }

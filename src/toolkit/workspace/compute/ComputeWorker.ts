@@ -14,6 +14,7 @@ import { TsViewDiff } from '../../script/language/format/ts_text/TsViewDiff.ts'
 import { CanvasPreviewBackend } from './CanvasPreviewBackend.ts'
 import type { ScriptGroup } from '../../script/language/format/device_context/ScriptList.ts'
 import type {
+  BescriptDeviceContext,
   DeviceFunction,
   PrintLocalAst,
 } from '../../script/language/format/device_context/DeviceContext.ts'
@@ -185,29 +186,35 @@ class ComputeWorker {
           JSON.stringify([group.kind, group.eventName, item.binding.name]),
         ),
     )
-    const { text, ...mappings }: TsViewOutput = TsViewPrinter.render(
-      DeviceTsConverter.print(
-        {
-          ...input.context,
-          scriptGroups: input.context.scriptGroups.map(
-            (group: ScriptGroup<PrintBinding>): ScriptGroup<DeviceFunction<PrintLocalAst>> => ({
-              ...group,
-              entries: group.entries.map(
-                ({ binding, astIndex }: PrintBinding): DeviceFunction<PrintLocalAst> => ({
-                  binding,
-                  ast: Option.getOrThrow(Option.fromUndefinedOr(input.scripts.at(astIndex))),
-                }),
-              ),
+    const context: BescriptDeviceContext<PrintLocalAst> = {
+      metadata: input.context.metadata,
+      globalVariables: input.context.globalVariables,
+      scriptGroups: input.context.scriptGroups.map(
+        (group: ScriptGroup<PrintBinding>): ScriptGroup<DeviceFunction<PrintLocalAst>> => ({
+          kind: group.kind,
+          eventName: group.eventName,
+          entries: group.entries.map(
+            ({ binding, astIndex }: PrintBinding): DeviceFunction<PrintLocalAst> => ({
+              binding,
+              ast: Option.getOrThrow(Option.fromUndefinedOr(input.scripts.at(astIndex))),
             }),
           ),
-        },
-        input.basis,
-        input.executionTarget,
+        }),
       ),
+    }
+    const printed: TsViewOutput = TsViewPrinter.render(
+      DeviceTsConverter.print(context, input.basis, input.executionTarget),
       input.references,
       methodIds,
     )
-    return { text, mappings: JSON.stringify(mappings) }
+    return {
+      text: printed.text,
+      mappings: JSON.stringify({
+        positions: printed.positions,
+        lineMap: printed.lineMap,
+        language: printed.language,
+      }),
+    }
   }
 
   /** @cache-lifecycle workspace */

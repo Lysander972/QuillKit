@@ -31,7 +31,7 @@ export class MatureRulesTest {
   private static replacements(this: void): void {
     const rejected: readonly [string, string][] = [
       ['const value = input!', '@typescript-eslint/no-non-null-assertion'],
-      ['const value: string | undefined = find()', 'no-restricted-syntax'],
+      ['const value: string | undefined = find()', 'java-style/declarations'],
       ['try { work() } catch {}', 'no-empty'],
       ['Reflect.get(input, key); Reflect["get"](input, key)', 'no-restricted-globals'],
       ['input.trim(); input["toUpperCase"]()', 'no-restricted-properties'],
@@ -216,7 +216,9 @@ export class MatureRulesTest {
         '{ other: globalThis["RegExp"]("^hjson") }',
       ]) {
         const source: string =
-          'class Sample { public static create(): object { return ' + expression + ' } }'
+          'class Sample { private constructor() {} public static create(): object { return ' +
+          expression +
+          ' } }'
         assert.equal(
           MatureRulesTest.diagnostics(source, path).filter(
             (message: Linter.LintMessage): boolean =>
@@ -226,11 +228,11 @@ export class MatureRulesTest {
         )
       }
       const scoped: string = [
-        'class Sample { public static create(): object {',
+        'class Sample { private constructor() {} public static create(): object {',
         '// eslint-disable-next-line toolkit-regex/configuration -- 仅用于验证规则接受逐行注明理由的豁免。',
         'return { selector: "Literal[value=/^one$/]" }',
         '} }',
-        'class Second { public static create(): object { return { selector: "Literal[value=/^two$/]" } } }',
+        'class Second { private constructor() {} public static create(): object { return { selector: "Literal[value=/^two$/]" } } }',
       ].join('\n')
       const result: readonly Linter.LintMessage[] = MatureRulesTest.diagnostics(scoped, path)
       assert.deepEqual(
@@ -242,7 +244,7 @@ export class MatureRulesTest {
       )
       assert.deepEqual(
         MatureRulesTest.diagnostics(
-          'class Sample { public static create(): object { return { selector: \'Literal[value="/text/"]\' } } }',
+          'class Sample { private constructor() {} public static create(): object { return { selector: \'Literal[value="/text/"]\' } } }',
           path,
         ),
         [],
@@ -326,7 +328,7 @@ export class MatureRulesTest {
       }
       assert.deepEqual(
         MatureRulesTest.diagnostics(
-          'import { HjsonDocument } from "@quillkit/host/hjson"; export class Sample { public static read(source: string): unknown { return HjsonDocument.parse(source) } }',
+          'import { HjsonDocument } from "@quillkit/host/hjson"; export class Sample { private constructor() {} public static read(source: string): object { return HjsonDocument.parse(source) } }',
           'src/toolkit/workspace/state/entities/transactions/EntityOperations.ts',
         ),
         [],
@@ -345,12 +347,12 @@ export class MatureRulesTest {
         'export class Sample { public static run(): void {\n' + source + '\n} }'
       assert.equal(
         MatureRulesTest.diagnostics(example, 'tools/sample.ts').filter(
-          (message: Linter.LintMessage): boolean => message.ruleId === 'no-restricted-syntax',
+          (message: Linter.LintMessage): boolean => message.ruleId === 'java-style/named-errors',
         ).length,
         6,
       )
       const typed: string =
-        'class SampleFailure extends Error {}\nexport class Sample { public static run(cause: unknown): Error { return cause instanceof Error ? cause : new SampleFailure("failure", { cause }) } }'
+        'class SampleFailure extends Error { declare private readonly brand: never }\nexport class Sample { private constructor() {} public static run(cause: object): Error { return cause instanceof Error ? cause : new SampleFailure("failure", { cause }) } }'
       assert.deepEqual(MatureRulesTest.diagnostics(typed, 'tools/sample.ts'), [])
       const caught: string =
         'export class Sample { public static run(): void { try { work() } catch (cause) { throw new Failure("example", "处理失败", {}) } } }'

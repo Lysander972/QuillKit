@@ -21,7 +21,7 @@ interface ConstructionDiagnostic {
 export class ServiceConstruction {
   private static readonly serviceFactoryTag: string = StaticExemptionTag.ServiceFactory
   public static readonly rule: Rule.RuleModule = {
-    meta: { schema: [], messages: { construction: 'TK045 {{message}}' } },
+    meta: { schema: [], messages: { construction: '{{message}}' } },
     create(context: Rule.RuleContext): Rule.RuleListener {
       const { program, source }: ESLintTypeSource = TypeScriptPrograms.fromParser(context)
       return {
@@ -61,7 +61,7 @@ export class ServiceConstruction {
       )
       return ServiceConstruction.checkSource(source, checker).map(
         ({ line, column, message }: ConstructionDiagnostic): string =>
-          `${relativePath}:${String(line)}:${String(column + 1)}: TK045 ${message}`,
+          `${relativePath}:${String(line)}:${String(column + 1)}: service-construction ${message}`,
       )
     })
   }

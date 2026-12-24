@@ -2,15 +2,15 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "验证覆盖所属实现的文件版本、链接、失败隔离和源变化。"
+      "reason": "文件验证覆盖版本、屏蔽项、字节副本和提交失败边界。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "通过写入、重读及可见诊断观察稳定快照，避免用内部调用次数替代功能证据。"
+      "reason": "真实目录与外部变更可检验内存代和磁盘的不同生命周期。"
     },
     "evidence": {
       "score": 5,
-      "reason": "files、entity_runtime、Host 和静态规则回归使用实际目录及行为断言，完整套件通过。"
+      "reason": "files 与 entity_runtime 回归已经通过，检查更新和独立副本，导入越界由 style_rules 实际输入核对。"
     }
   },
   "schema": 2,

@@ -51,9 +51,6 @@ importers:
       '@earendil-works/pi-coding-agent':
         specifier: 1.7.0
         version: 1.7.0(@modelcontextprotocol/sdk@1.31.0(zod@4.6.4))(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1)(ws@8.23.1)(zod@4.6.4)
-      '@eslint-community/eslint-plugin-eslint-comments':
-        specifier: 4.8.1
-        version: 4.8.1(eslint@10.10.0(jiti@2.7.0))
       '@eslint-community/eslint-utils':
         specifier: 4.10.1
         version: 4.10.1(eslint@10.10.0(jiti@2.7.0))
@@ -144,9 +141,6 @@ importers:
       eslint-plugin-sonarjs:
         specifier: 4.2.2
         version: 4.2.2(eslint@10.10.0(jiti@2.7.0))
-      eslint-plugin-unicorn:
-        specifier: 74.0.0
-        version: 74.0.0(eslint@10.10.0(jiti@2.7.0))
       esquery:
         specifier: 1.7.0
         version: 1.7.0
@@ -234,6 +228,9 @@ importers:
       ts-api-utils:
         specifier: 2.5.0
         version: 2.5.0(typescript@6.0.3)
+      ts-java-rules:
+        specifier: 0.2.1
+        version: 0.2.1(eslint@10.10.0(jiti@2.7.0))(typescript-eslint@8.69.0(eslint@10.10.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3)
       tsx:
         specifier: 4.23.13
         version: 4.23.13
@@ -1132,6 +1129,14 @@ packages:
   '@bcoe/v8-coverage@1.0.2':
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
+
+  '@bloodyowl/boxed@3.5.0':
+    resolution: {integrity: sha512-0Gg5yu4vehHlgPxe7SRjPAKPd8t1lKtiIGAyUYfbnbPpywZIaUrt0iMQnHvw25fiaONchQtTwbtfqAPsRlE8RA==}
+    peerDependencies:
+      typescript: '>=5.0.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
@@ -5687,7 +5692,6 @@ packages:
   node-domexception@1.0.0:
     resolution: {integrity: sha512-/jKZoMpw0F8GRwl4/eLROPA3cfcXtLApP0QzLmUT/HuPCZWyB7IY9ZrMeKw2O/nFIqPQB3PVM9aYm0F312AXDQ==}
     engines: {node: '>=10.5.0'}
-    deprecated: Use your platform's native DOMException instead
 
   node-fetch-native@1.6.7:
     resolution: {integrity: sha512-g9yhqoedzIUm0nTnTqAQvueMPVOuIY16bqgAJJC8XOOubYFNwz6IER9qs0Gq2Xd0+CecCKFjtdDTMA4u4xG06Q==}
@@ -6742,6 +6746,13 @@ packages:
   ts-graphviz@3.0.7:
     resolution: {integrity: sha512-aGAjNs7IA+d3ZAflF9QluxWWtKCo8Ehrv0MziCY5Vi6hedugeZYfedq2cIIHX4be3ovGEDq+4D8/y9RrkdNFqw==}
     engines: {node: '>=20'}
+
+  ts-java-rules@0.2.1:
+    resolution: {integrity: sha512-Dp2RP6YsGvpoaVSZbrJcGOIPiuFN6AEbEqUzSSL7hRV0BI5SSY8VSyRN5WhYQqGFjMq0/V67MHlP3apdo2lcXA==}
+    peerDependencies:
+      eslint: ^10.10.0
+      typescript: ^6.0.3
+      typescript-eslint: ^8.69.0
 
   tsconfig-paths-webpack-plugin@4.2.0:
     resolution: {integrity: sha512-zbem3rfRS8BgeNK50Zz5SIQgXzLafiHjOwUAvk/38/o1jHn/V5QAgVUcz884or7WYcPaH3N2CIfUc2u0ul7UcA==}
@@ -8146,6 +8157,10 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
+  '@bloodyowl/boxed@3.5.0(typescript@6.0.3)':
+    optionalDependencies:
+      typescript: 6.0.3
+
   '@borewit/text-codec@0.2.3': {}
 
   '@cacheable/memory@2.2.0':
@@ -8529,7 +8544,7 @@ snapshots:
     dependencies:
       escape-string-regexp: 4.0.0
       eslint: 10.10.0(jiti@2.7.0)
-      ignore: 7.0.6
+      ignore: 7.0.8
 
   '@eslint-community/eslint-utils@4.10.1(eslint@10.10.0(jiti@2.7.0))':
     dependencies:
@@ -13748,6 +13763,15 @@ snapshots:
       '@ts-graphviz/ast': 3.0.6
       '@ts-graphviz/common': 3.0.5
       '@ts-graphviz/core': 3.0.7
+
+  ts-java-rules@0.2.1(eslint@10.10.0(jiti@2.7.0))(typescript-eslint@8.69.0(eslint@10.10.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3):
+    dependencies:
+      '@bloodyowl/boxed': 3.5.0(typescript@6.0.3)
+      '@eslint-community/eslint-plugin-eslint-comments': 4.8.1(eslint@10.10.0(jiti@2.7.0))
+      eslint: 10.10.0(jiti@2.7.0)
+      eslint-plugin-unicorn: 74.0.0(eslint@10.10.0(jiti@2.7.0))
+      typescript: 6.0.3
+      typescript-eslint: 8.69.0(eslint@10.10.0(jiti@2.7.0))(typescript@6.0.3)
 
   tsconfig-paths-webpack-plugin@4.2.0:
     dependencies:

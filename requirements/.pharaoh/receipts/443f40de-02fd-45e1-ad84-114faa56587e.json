@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "443f40de-02fd-45e1-ad84-114faa56587e",
-    "token": "ef90d29aef7037a127ac434c04080135d952ccd15f604c9032b95ba7962f5e3c",
+    "token": "d3e0d0e00bab53c5c9f1d3c89b073de0a66ffb1bdd20af1a6925d8001fde2c54",
     "snapshot": {
-      "head": "30977e470134f0ee40a1ef5e028bde75afc4ea88",
-      "index": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
-      "tree": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "9bd8aa7d547eea557cce66c070414d26f7fb3579",
+      "tree": "9bd8aa7d547eea557cce66c070414d26f7fb3579",
       "parents": [
-        "30977e470134f0ee40a1ef5e028bde75afc4ea88"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "78ab5986c592ec6ecbd2b23a27d8c5b19dade3a41abd6cb3c385250490c04db8",
+    "fingerprint": "dc3107d3a39774d3daec6797003b5f5eee2fab5671ab920cce88513e884ccd02",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "e2cc96dd16be597e928cef25d3f089ea4893beb9d4a735b8381fe845e5c92d8b",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "443f40de-02fd-45e1-ad84-114faa56587e",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "78ab5986c592ec6ecbd2b23a27d8c5b19dade3a41abd6cb3c385250490c04db8"
+        "hash": "dc3107d3a39774d3daec6797003b5f5eee2fab5671ab920cce88513e884ccd02"
       },
       {
         "id": "e23e5b0b-11aa-41e5-80af-6a714dba8e1b",
         "type": "design",
         "relation": "implements",
-        "hash": "75fe306aaaae3c850e151968353b75f34f145d81512a9d486a8741d87983705f"
+        "hash": "3abb7c570e3d9c8193f55706edf858808a2d9345737109e01769453a22b1f17d"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 4,\n      \"reason\": \"实现覆盖设计的主要行为，规则和调用方均已接入统一入口。\",\n      \"suggestion\": \"补充所有剩余受管异常边界的迁移记录。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"UnionTypeRules、TypeScriptPrograms、CodebaseConfiguration 和 StaticExemptionTag 的职责清晰。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"根 check、类型检查、格式、查重、BDD 和 26 项定向回归均完成。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"443f40de-02fd-45e1-ad84-114faa56587e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"78ab5986c592ec6ecbd2b23a27d8c5b19dade3a41abd6cb3c385250490c04db8\"\n}\n",
-  "recordedAt": "2026-12-11T14:56:40.467Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"预设负责规则和插件，工作区声明根异常、Option 及文件范围，与设计对应。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"复用已有 Program 和 Git 基线，报告直接走 lintFiles 和格式化器。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"生产接入只在配置工厂导入包，标签 CI 已由验证作业输出归档并公开发布。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"443f40de-02fd-45e1-ad84-114faa56587e\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dc3107d3a39774d3daec6797003b5f5eee2fab5671ab920cce88513e884ccd02\"\n}\n",
+  "recordedAt": "2026-12-24T10:36:10.962Z"
 }

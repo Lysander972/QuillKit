@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "53a2e313-58d8-4f2b-a22c-77c5055edca9",
-    "token": "541bf8917de3fe22b6aa4c6c6e1d1be2f593e4dfde87f14c019eb63bb7d86a3e",
+    "token": "c4e4324696752db347b736d26b0e1a58e8020403111b20140088058b113378e4",
     "snapshot": {
-      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
-      "index": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
-      "tree": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "c141f99c59f7e80817848052e3981a39a69f1d647c48e0ecd5e7c79f5fdcb049",
+    "fingerprint": "f85e71cb7923e9ce7c9b0738e22d9991326d1f123857ad217e93187741e8afd4",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "fb72626cdb46448e391e60726373694d8dd13789f95f65de3b7a49ddeff0eb14",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "53a2e313-58d8-4f2b-a22c-77c5055edca9",
         "type": "design",
         "relation": "anchor",
-        "hash": "c141f99c59f7e80817848052e3981a39a69f1d647c48e0ecd5e7c79f5fdcb049"
+        "hash": "f85e71cb7923e9ce7c9b0738e22d9991326d1f123857ad217e93187741e8afd4"
       },
       {
         "id": "1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba",
         "type": "decision",
         "relation": "implements",
-        "hash": "28d5217a677cf1b6788f93c108d0e253471f93754786ea7c4b20fe3674c05da2"
+        "hash": "5715f4b5ba535563d9dcbc5ba58af1af1e4c78233c39d78c5f0ecd5a873fde63"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"TK057 把声明归并和构造签名识别落实到类及对象。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"至少一次写入排除空集合，未知来源保留可空性，分支合取符合全路径判据。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"场景逐行验证常量与构造分支命中，清空及查找路径保留。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"53a2e313-58d8-4f2b-a22c-77c5055edca9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"c141f99c59f7e80817848052e3981a39a69f1d647c48e0ecd5e7c79f5fdcb049\"\n}\n",
-  "recordedAt": "2026-12-17T18:42:42.161Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"汇总类字段、赋值和对象字面量，以声明区分同名字段。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"只在有写入且均已证明有值时报告，条件和查找结果分别判定。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"实际场景只在第 3、13 行报告，清空赋值和可能缺值的查找均未误报。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"53a2e313-58d8-4f2b-a22c-77c5055edca9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f85e71cb7923e9ce7c9b0738e22d9991326d1f123857ad217e93187741e8afd4\"\n}\n",
+  "recordedAt": "2026-12-24T10:36:10.997Z"
 }

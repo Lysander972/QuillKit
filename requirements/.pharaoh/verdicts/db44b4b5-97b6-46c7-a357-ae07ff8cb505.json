@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "保留式脚本、显式绑定与官方 TS 语法分层对应上游。原视图继续携带全部位置，修订只传参与语句移动的来源、起点和末端，方法身份和当前上下文保持独立。"
+      "reason": "三层转换及工作区入口按原文布局、绑定、语义与打印文本分工。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "同一块可由官方 scanner 在各间隙重设范围，避免逐条重新构造。变量声明已有 TS 标识符，直接交给映射恢复变量，避免中间解码后再编码。两项都不引入中间树缓存或第二套语法。"
+      "reason": "映射依据签名和压缩表，来源只保留拼写与位置。视图编辑通过原映射还原，避免重新解释生成文本。"
     },
     "evidence": {
       "score": 5,
-      "reason": "文本层和工作线程投影保留语法提升、修订绑定及官方整树打印。实际解析两份不同注释的代码验证块内同一扫描器和跨解析隔离。文本、两组转换与 Host 共四十二项通过，涵盖重排、控制块和尾部写回。"
+      "reason": "DeviceTsConverter、TsSyntax、TsLineMap 和工作线程投影对应转换链。双轮字节场景以及共享 AST、位置和写回回归通过。"
     }
   },
   "schema": 2,
   "need": "db44b4b5-97b6-46c7-a357-ae07ff8cb505",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "893979fd54d91391ea3e31ae71790d9c34d722d30634968d339e14f682aee5fa"
+  "reviewed_fingerprint": "738f122d2be530a3796e22def0c8a4c443c07b9c56d995570c131704d313c4e8"
 }

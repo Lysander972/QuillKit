@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
-    "token": "def25a86acc201b57ba8ff0339480221e47d7e1a7efa7524490fc35e70f88a22",
+    "token": "cf7cbef5847b2a56f9d286ec5cd354206b8f0cae4f7e61b7f8bea622762241e9",
     "snapshot": {
-      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
-      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
-      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "52f6fdd348273c165744a5a6fd827a3e55a48eedb76cf053583f9e8304026044",
+    "fingerprint": "bb6801128605616462ef3bcdea128643877bfaf78769836a445619c2a18ceb70",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "1b58f5ac0368beb741aca1b9fd0fb188dd45714b56e3d5ca22254be0067a4e93",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
         "type": "design",
         "relation": "anchor",
-        "hash": "52f6fdd348273c165744a5a6fd827a3e55a48eedb76cf053583f9e8304026044"
+        "hash": "bb6801128605616462ef3bcdea128643877bfaf78769836a445619c2a18ceb70"
       },
       {
         "id": "3da92cd6-2ef6-4144-b699-40863a19078a",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Semgrep 负责读取来源和局部传播，SonarJS 负责恒真断言。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"分开检查来源和常量语义，保留业务返回集合的比较。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"根检查扫描 125 个文件，场景分别核对 Node、Vitest、常量变量和实际渲染集合。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b03e388f-d09a-4c1d-859d-f1c1828c3711\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"52f6fdd348273c165744a5a6fd827a3e55a48eedb76cf053583f9e8304026044\"\n}\n",
-  "recordedAt": "2026-12-17T18:45:33.815Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"Semgrep 补文件读取数据流，SonarJS 判断恒真断言。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"输入来源和断言常量由两类工具分别判别，结构结果可以正常断言。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正式脚本扫描测试，根 ESLint 场景覆盖 Node、Vitest、变量常量和真实集合结果。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b03e388f-d09a-4c1d-859d-f1c1828c3711\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"bb6801128605616462ef3bcdea128643877bfaf78769836a445619c2a18ceb70\"\n}\n",
+  "recordedAt": "2026-12-24T10:51:15.506Z"
 }

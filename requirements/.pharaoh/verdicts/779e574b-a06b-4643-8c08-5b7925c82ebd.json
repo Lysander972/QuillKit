@@ -2,20 +2,17 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "与直接上游目标、范围及验收一致：架构/ESLint/结构规则用例覆盖共享 AST 与禁止循环内重建 schema。"
+      "reason": "核对版本隔离、别名导入和重复构造。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "推导与结论可回溯，设计选择与用户要求区分明确"
+      "reason": "通过类型与值导入、循环内外对照限制误报。"
     },
     "evidence": {
       "score": 5,
-      "reason": "主张可由正文、Gherkin 或测试声明核对"
+      "reason": "architecture_project 和 style_rules 均通过，改名后保留历史输入。"
     }
   },
-  "summary": "架构/ESLint/结构规则用例覆盖共享 AST 与禁止循环内重建 schema。",
-  "agent": "cursor-subagent",
-  "model": "composer-2.5",
   "schema": 2,
   "need": "779e574b-a06b-4643-8c08-5b7925c82ebd",
   "criteria": "quality",

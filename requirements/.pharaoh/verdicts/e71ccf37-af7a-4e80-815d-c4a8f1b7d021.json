@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "设计沿用 Host 的同次终态、单调时钟及最近五百条留存。新增三个数值工作量由现有调用作用域采集，阶段与会话统计边界一致。"
+      "reason": "单调时钟、阶段工作量和会话统计分别定义。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "阶段可嵌套且并行，无法以耗时相加识别重复。按请求通过 AsyncLocalStorage 关联实际计算点，未执行的工作报告零，计时与线程回复沿用原协议。"
+      "reason": "按异步上下文记录工作，限定 500 个终态样本，避免影响会话累计。"
     },
     "evidence": {
       "score": 5,
-      "reason": "RuntimePerformance 的计数和快照、RuntimeObservation 的捕获与测量、ComputeReply 时间和 InvocationState 汇总相互对应。Host 终态测试及逐次补丁断言验证隔离、实际写入量及计算次数。"
+      "reason": "RuntimePerformance.snapshot、ComputeReply 及 InvocationState.summarize 对应计时、队列和汇总，501 次样本场景校验分位数。"
     }
   },
   "schema": 2,
   "need": "e71ccf37-af7a-4e80-815d-c4a8f1b7d021",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "e32c4d65924f8fcee26c3f829f01b1960782b8becd97c3a17e34f624136addf0"
+  "reviewed_fingerprint": "adb7753762455bb23f24317548a8f4b748cf989aa9dca1374a221aa55d26fd71"
 }

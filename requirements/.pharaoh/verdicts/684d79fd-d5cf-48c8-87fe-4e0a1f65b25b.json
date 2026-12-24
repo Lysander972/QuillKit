@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "按阶段监控整棵树并隔离本地模拟与远端，符合决策中的系统采样和原生程序共享。"
+      "reason": "按阶段监督进程树，并让类型诊断和 ESLint 共用增量工程。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "CPU 计时按间隔换算，RSS 合计按堆预算比较，阶段内复用程序以抑制额外占用。"
+      "reason": "分开 CPU 时间和常驻内存，阶段退出释放资源，超限停止后续工作。"
     },
     "evidence": {
       "score": 5,
-      "reason": "LocalCiMonitor.run 接收预算和取消信号，RepositoryTypeScript.open 返回增量构建器，场景区分内存、CPU 越界和正常工作。"
+      "reason": "LocalCiMonitor.run 的预算和信号参数、TypedCheck.run 与 RepositoryTypeScript.open 支持场景中的三种负载判定。"
     }
   },
   "schema": 2,
   "need": "684d79fd-d5cf-48c8-87fe-4e0a1f65b25b",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "cb80ac5c3009ec599f09c38f1d64966dc7d83ae7f664d3e781067bd4f74ea5e4"
+  "reviewed_fingerprint": "97393305deda62aeb8c6556de52873fab8a6b364684a8ac93c1ef7ab70ff5ba6"
 }

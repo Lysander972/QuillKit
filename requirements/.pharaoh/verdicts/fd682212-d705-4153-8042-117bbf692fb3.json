@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "保留静态结构检查的统一所有权，并落实具名成员解读要求的运行时禁用场景。"
+      "reason": "禁止动态访问和第二编译链均有对应决策。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "复用 AST、现成类型检查器与 ESLint 区别于另建编译链，且无需总额度。"
+      "reason": "声明身份防止移动旧额度，数值位置与协议键单独辨认。"
     },
     "evidence": {
       "score": 5,
-      "reason": "CheckTask 与规则的源码调用可直接定位，静态样本运行证明检查对新增违规生效。"
+      "reason": "静态访问场景和 Wasm 配置负例分别验证两条约束。"
     }
   },
   "schema": 2,
   "need": "fd682212-d705-4153-8042-117bbf692fb3",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "419c693208b740bc5d201ae2db8a3af1a3a95f895a5ab789a1d7c56fea88d14e"
+  "reviewed_fingerprint": "f5110acd5fb1fe944280923a747a44c566aa40a7fc1c949103ed396ec7cc3ebd"
 }

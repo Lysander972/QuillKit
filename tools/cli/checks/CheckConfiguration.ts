@@ -277,9 +277,9 @@ export class CheckConfiguration {
     ],
     [
       'check:typed',
-      'node tools/workspace.mjs exec -- pnpm run check:test-evidence && NODE_OPTIONS="$' +
+      'node tools/workspace.mjs exec -- pnpm run check:test-evidence && node tools/workspace.mjs exec -- pnpm run check:duplication && NODE_OPTIONS="$' +
         '{NODE_OPTIONS:-} --max-old-space-size=$' +
-        '{TOOLKIT_LOCAL_CI_HEAP_MIB:-3072}" TSX_DISABLE_CACHE=1 node --optimize-for-size --import=tsx tools/cli/main.ts check:typed && node tools/workspace.mjs exec -- pnpm run check:duplication',
+        '{TOOLKIT_LOCAL_CI_HEAP_MIB:-3072}" TSX_DISABLE_CACHE=1 node --optimize-for-size --import=tsx tools/cli/main.ts check:typed',
     ],
     [
       'check:test-evidence',

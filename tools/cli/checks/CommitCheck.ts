@@ -64,25 +64,22 @@ export class CommitCheck {
     repositoryFullPath: string,
     strictStyle: boolean = false,
   ): Promise<number> {
-    const governance: number = await CommitCheck.worktreeGovernance(repositoryFullPath, strictStyle)
+    const governance: number = await CommitCheck.worktreeGovernance(repositoryFullPath)
     if (governance !== 0) return governance
-    return await CommitCheck.tools(repositoryFullPath)
+    return await CommitCheck.tools(repositoryFullPath, strictStyle)
   }
 
   /**
    * @throws {Failure<string, object>} 治理检查失败。
    * @throws {CommandDiagnosticsFailure} 治理诊断失败。
    */
-  public static async worktreeGovernance(
-    repositoryFullPath: string,
-    strictStyle: boolean = false,
-  ): Promise<number> {
+  public static async worktreeGovernance(repositoryFullPath: string): Promise<number> {
     const revision: string = Git.indexTree(repositoryFullPath)
     const [workspace, staged]: readonly [ArchitectureSnapshot, ArchitectureSnapshot] =
       await ArchitectureProject.compare(repositoryFullPath, revision)
     const frozen: number = CheckLegacyFreeze.check(staged.model, repositoryFullPath, revision)
     if (frozen !== 0) return frozen
-    return CommitCheck.formatAndGovernance(workspace, repositoryFullPath, strictStyle)
+    return CommitCheck.formatAndGovernance(workspace, repositoryFullPath)
   }
 
   /**
@@ -136,23 +133,25 @@ export class CommitCheck {
   private static async formatAndGovernance(
     workspace: ArchitectureSnapshot,
     repositoryFullPath: string,
-    strictStyle: boolean = false,
   ): Promise<number> {
     const [format, governance]: readonly [number, number] = await Promise.all([
       FormatCommand.run(workspace.model, repositoryFullPath, workspace.files, false),
-      CommitCheck.governance(workspace, repositoryFullPath, strictStyle),
+      CommitCheck.governance(workspace, repositoryFullPath),
     ])
     return format === 0 && governance === 0 ? 0 : 1
   }
 
   /** @anchor selfcheck-gate */
-  public static async tools(repositoryFullPath: string): Promise<number> {
+  public static async tools(
+    repositoryFullPath: string,
+    strictStyle: boolean = false,
+  ): Promise<number> {
     const deadCode: number = await CommitCheck.script(repositoryFullPath, 'check:dead-code')
     if (deadCode !== 0) return 1
     const lint: number = await CommitCheck.script(
       repositoryFullPath,
       'check:typed',
-      [],
+      strictStyle ? ['--strict-style'] : [],
       Option.some(CommitCheck.lintPeakRssKiB),
     )
     return lint === 0 ? 0 : 1
@@ -193,12 +192,11 @@ export class CommitCheck {
   private static async governance(
     { model, files }: ArchitectureSnapshot,
     repositoryFullPath: string,
-    strictStyle: boolean,
   ): Promise<number> {
     const results: readonly number[] = [
       CheckArchitectureFiles.run(model, repositoryFullPath, files),
       CheckWorkspaceHygiene.check(model, repositoryFullPath, files),
-      CheckTask.run(model, repositoryFullPath, files, strictStyle),
+      CheckTask.run(model, repositoryFullPath, files),
       CheckSdkMocks.run(repositoryFullPath),
       ...(await Promise.all([
         CheckConfiguration.run(model, repositoryFullPath, files),

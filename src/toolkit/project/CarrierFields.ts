@@ -1,4 +1,4 @@
-import { Buffer } from 'node:buffer'
+import { Buffer as NodeBuffer } from 'node:buffer'
 import { Option } from 'effect'
 import { Failure } from '../foundation/failures/Failure.ts'
 import { HjsonDocument } from '../foundation/hjson/HjsonDocument.ts'
@@ -108,9 +108,13 @@ export class CarrierFields {
           Option.some(node),
           { deviceType: Option.none(), path: '' },
         )
-        return Buffer.from(CarrierBinary.write(expected)).equals(CarrierBinary.write(node))
-          ? []
-          : [name]
+        const expectedBytes: Uint8Array = CarrierBinary.write(expected)
+        const actualBytes: Uint8Array = CarrierBinary.write(node)
+        if (expectedBytes.length !== actualBytes.length) return [name]
+        for (let index: number = 0; index < expectedBytes.length; index += 1) {
+          if (expectedBytes[index] !== actualBytes[index]) return [name]
+        }
+        return []
       } catch (error: unknown) {
         if (error instanceof Failure || error instanceof RangeError) return [name]
         throw error
@@ -251,16 +255,16 @@ export class CarrierFields {
     name: string,
     type: CarrierValue,
     value: z.output<z.ZodJSONSchema>,
-  ): Buffer {
+  ): NodeBuffer {
     if (type === CarrierValue.Bool && typeof value === 'boolean')
-      return Buffer.from([Number(value)])
+      return NodeBuffer.from([Number(value)])
     if (type === CarrierValue.Guid && typeof value === 'string' && GuidFormat.validate(value))
-      return Buffer.from(value, 'hex')
+      return NodeBuffer.from(value, 'hex')
     if (type === CarrierValue.String && typeof value === 'string') {
-      const contents: Buffer = Buffer.from(value, 'utf16le')
-      const size: Buffer = Buffer.alloc(4)
+      const contents: NodeBuffer = NodeBuffer.from(value, 'utf16le')
+      const size: NodeBuffer = NodeBuffer.alloc(4)
       size.writeUInt32LE(contents.length)
-      return Buffer.concat([size, contents])
+      return NodeBuffer.concat([size, contents])
     }
     if (typeof value === 'number' && Number.isFinite(value))
       return CarrierFields.numberPayload(name, type, value)
@@ -268,8 +272,8 @@ export class CarrierFields {
     throw CarrierFields.typeError(name, type)
   }
 
-  private static numberPayload(name: string, type: CarrierValue, value: number): Buffer {
-    const payload: Buffer = Buffer.alloc(4)
+  private static numberPayload(name: string, type: CarrierValue, value: number): NodeBuffer {
+    const payload: NodeBuffer = NodeBuffer.alloc(4)
     if (type === CarrierValue.Int32 && Number.isInteger(value)) payload.writeInt32LE(value)
     else if (type === CarrierValue.Float32 && Number.isFinite(Math.fround(value)))
       payload.writeFloatLE(value)
@@ -281,10 +285,10 @@ export class CarrierFields {
     name: string,
     type: CarrierValue,
     values: readonly z.output<z.ZodJSONSchema>[],
-  ): Buffer {
+  ): NodeBuffer {
     const width: number = type === CarrierValue.Vector3 ? 3 : type === CarrierValue.Vector4 ? 4 : 0
     if (width === 0 || values.length !== width) throw CarrierFields.typeError(name, type)
-    const payload: Buffer = Buffer.alloc(width * 4)
+    const payload: NodeBuffer = NodeBuffer.alloc(width * 4)
     for (const [index, value] of values.entries()) {
       if (typeof value !== 'number' || !Number.isFinite(Math.fround(value)))
         throw CarrierFields.typeError(name, type)
@@ -310,7 +314,11 @@ export class CarrierNodeRead {
     const node: CarrierBinaryNode = CarrierNodeRead.child(parent, name)
     if (node.type !== CarrierValue.Int32)
       throw new Failure('carrier-fields', '原生节点需要 Int32', { name: node.name })
-    return Buffer.from(node.payload).readInt32LE()
+    return new DataView(
+      node.payload.buffer,
+      node.payload.byteOffset,
+      node.payload.byteLength,
+    ).getInt32(0, true)
   }
 
   /**

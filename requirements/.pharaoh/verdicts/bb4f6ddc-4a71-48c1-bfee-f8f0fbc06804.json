@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "设计保留统一 tsconfig、单一 TypeScript 业务实现及结构门禁。"
+      "reason": "同一类型配置下比较声明和访问身份。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "把类型联合与运行时反射比较放进同一源码读取，构建遵守明确入口。"
+      "reason": "区分绝对禁令与基线增量，业务产物集中检查。"
     },
     "evidence": {
       "score": 5,
-      "reason": "CheckTask 和 StructuralRules 投影显示受检入口，BDD 执行独立配置、Wasm 和反射失败场景。"
+      "reason": "CheckTask 提供基线，根配置接入 ESLint，两个业务构建和反射场景均通过。"
     }
   },
   "schema": 2,
   "need": "bb4f6ddc-4a71-48c1-bfee-f8f0fbc06804",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "50b88ef4f65ae0b630300bce8041a6b45170f015f9ea1b1cf36a8d4f502a9606"
+  "reviewed_fingerprint": "5b9beebeaf9f62167adf395b56146e9941011481ec8029af881c6cc9f409b3e0"
 }

@@ -217,10 +217,13 @@ export class Cli {
         await import('./runtime/LocalCi.ts')
       return LocalCi.run(repositoryFullPath, actions)
     }
-    if (args.length !== 0) throw new Failure('cli', command + ' 不接受额外参数', { command })
+    const strict: boolean =
+      command === CliCommand.CheckTyped && args.length === 1 && args[0] === '--strict-style'
+    if (!strict && args.length !== 0)
+      throw new Failure('cli', command + ' 不接受额外参数', { command })
     const { TypedCheck, TypedCheckMode }: typeof import('./checks/TypedCheck.ts') =
       await import('./checks/TypedCheck.ts')
-    return TypedCheck.run(repositoryFullPath, z.enum(TypedCheckMode).parse(command))
+    return TypedCheck.run(repositoryFullPath, z.enum(TypedCheckMode).parse(command), strict)
   }
 
   /**

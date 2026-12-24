@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "使用原生 Error/AggregateError 保存栈及原因，业务入口由具名失败传递代码和详情。"
+      "reason": "具名构造和原生继承、识别保持区分，保留错误分类、上下文及原因。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "语法门禁拒绝构造原生错误，保留外部错误识别与类型用途，协议层区分公开提示与原始诊断。"
+      "reason": "ESLint 选择器检查构造与直接引用，异常对象独立持有业务字段。"
     },
     "evidence": {
       "score": 5,
-      "reason": "正式 ESLint 场景实际拒绝 new Error，并接受带具名分类和上下文的 Failure。"
+      "reason": "修正后 java-style/named-errors 场景精确命中第 3 行，结构化失败通过，六种裸构造与引用回归通过。"
     }
   },
   "schema": 2,
   "need": "eead4ab2-293a-4f3b-9361-6fbe15345b76",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "61ddaff95ea8919f4060134c1ff49414dc43ef32455a120675b6de2548eb85e4"
+  "reviewed_fingerprint": "f05cba659caca550a8d5cf195be12eebc2330aa6668ca5c4ee75c65d24187090"
 }

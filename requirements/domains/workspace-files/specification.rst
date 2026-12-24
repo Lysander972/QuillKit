@@ -57,7 +57,7 @@
 
    原生替换失败时直接报告错误。暂存文件在全部退出路径释放。
 
-   验收观察真实加载、刷新及提交结果，检查屏蔽范围、失败隔离、版本复用、同内容零写入与监听释放。TK051 按职责登记原生文件系统的唯一读写边界，检查导入、转导出和动态加载。TK052 限制磁盘服务的取得范围，禁止工作区其他层持有第二份正文缓存。
+   验收观察真实加载、刷新及提交结果，检查屏蔽范围、失败隔离、版本复用、同内容零写入与监听释放。filesystem-boundary 按职责登记原生文件系统的唯一读写边界，检查导入、转导出和动态加载。file-tree-ownership 限制磁盘服务的取得范围，禁止工作区其他层持有第二份正文缓存。
 
    .. code-block:: gherkin
 
@@ -152,7 +152,7 @@
    :status: active
    :implements: 976673c6-1d75-4617-8cda-8bf80dbbfd36
 
-   前端的工程路径边界通过 ``@quillkit/host/project-model/paths`` 校验相对路径，前端 package 与锁文件登记 Host 工作区依赖。实体模型、来源装配、编辑、转换和脚本清单写出共用 LogicalEntityPaths。MCP 视图读写使用 DerivedViewPaths.fromView。StructuralRules 的 TK042 对 ``src/toolkit`` 业务源码中的固定布局拼接和扩展名判断报告错误，规则测试覆盖违规、合法中心实现与路径合同回归。
+   前端的工程路径边界通过 ``@quillkit/host/project-model/paths`` 校验相对路径，前端 package 与锁文件登记 Host 工作区依赖。实体模型、来源装配、编辑、转换和脚本清单写出共用 LogicalEntityPaths。MCP 视图读写使用 DerivedViewPaths.fromView。StructuralRules 的 entity-paths 对 ``src/toolkit`` 业务源码中的固定布局拼接和扩展名判断报告错误，规则测试覆盖违规、合法中心实现与路径合同回归。
 
 .. verification:: 路径合同和旁路门禁的真实验证
    :id: 21824129-db1b-49c3-a246-51e7e34759e4
@@ -161,5 +161,5 @@
 
    1. TypeScript 检查核对前端、实体和 MCP 之间的路径类型合同。
    2. 路径合同测试覆盖合法 [工程相对路径]，以及绝对路径、反斜杠、点段和空段输入。
-   3. Lint 行为测试核对 TK042 拒绝业务层复制固定文件名和 ``.guid`` 公式，并接受中心布局入口。
+   3. Lint 行为测试核对 entity-paths 拒绝业务层复制固定文件名和 ``.guid`` 公式，并接受中心布局入口。
 

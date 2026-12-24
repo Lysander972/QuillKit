@@ -2,20 +2,21 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "在共享 Program 上继续按真实类型身份校验工厂、别名及静态类。"
+      "reason": "构造规则共享工程，依赖使用受组合根约束。"
     },
     "reasoning": {
-      "score": 5,
-      "reason": "规则审核与类型化 Lint 同一解析器结果，保留 TK045 和不同文件的符号识别。"
+      "score": 4,
+      "reason": "容器和实例构造各有检查。",
+      "suggestion": "可分段说明两项职责。"
     },
     "evidence": {
       "score": 5,
-      "reason": "构造规则的真实跨模块测试与全仓 ESLint 同时通过。"
+      "reason": "ServiceConstruction.rule 已注册，别名和静态类用例通过。"
     }
   },
   "schema": 2,
   "need": "8922d1fc-90d9-4a50-9c08-87d24a7b7729",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "ce1d513596601ae194bbe2799afec283a835012c9e1e0d2a0a35e5d114847920"
+  "reviewed_fingerprint": "656837aa9da8c79b186cc73e7d16fe81d0f37418697b58ba3e37bfb2da3d6c66"
 }

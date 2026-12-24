@@ -88,11 +88,17 @@ export class CanvasStencil {
       const alpha: number = session.color(effective.outlineColor.value, nodeIndices).a
       const offset: number = distance(Option.getOrThrow(effective.outlineDistance).x)
       if (alpha > 0 && offset !== 0) {
-        const mesh: readonly StencilFragment[] = [...copies]
+        const snapshotLength: number = copies.length
         for (const x of [offset, -offset])
           for (const y of [offset, -offset])
-            for (const part of mesh)
-              copies.push({ x: part.x + x, y: part.y + y, opacity: part.opacity * alpha })
+            for (let index: number = 0; index < snapshotLength; index += 1) {
+              const part: StencilFragment = Option.getOrThrow(Option.fromUndefinedOr(copies[index]))
+              copies.push({
+                x: part.x + x,
+                y: part.y + y,
+                opacity: part.opacity * alpha,
+              })
+            }
       }
     }
     const fragments: readonly StencilFragment[] = copies.map(

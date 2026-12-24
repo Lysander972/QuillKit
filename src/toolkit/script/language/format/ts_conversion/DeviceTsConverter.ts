@@ -89,57 +89,76 @@ export class DevicePrintInput {
     const methods: Set<PlatformMethod> = new Set()
     const scripts: PrintLocalAst[] = []
     const indices: Map<DeviceFunction['ast'], number> = new Map()
+    const scriptGroups: readonly ScriptGroup<PrintBinding>[] = context.scriptGroups.map(
+      (group: ScriptGroup<DeviceFunction>): ScriptGroup<PrintBinding> => ({
+        kind: group.kind,
+        eventName: group.eventName,
+        entries: group.entries.map(({ binding, ast }: DeviceFunction): PrintBinding => {
+          const existing: Option.Option<number> = Option.fromUndefinedOr(indices.get(ast))
+          if (Option.isSome(existing)) return { binding, astIndex: existing.value }
+          const astIndex: number = scripts.length
+          indices.set(ast, astIndex)
+          for (const { call } of LocalAstNodes.callsByLevel(ast.nodes)) {
+            const method: Option.Option<PlatformMethod> = compression.forward(
+              call.kind,
+              call.ownerType,
+              call.functionName,
+            )
+            if (Option.isSome(method)) methods.add(method.value)
+          }
+          scripts.push({
+            header: ast.header,
+            nodes: DevicePrintInput.nodes(ast.nodes),
+            source: Option.map(ast.source, ({ nodes }: ScriptSource): PrintSource => ({
+              nodes: nodes.map(
+                ({
+                  id,
+                  openingRange,
+                  closingRange,
+                }: NodeSourceCoordinates): NodeSourceCoordinates => ({
+                  id,
+                  openingRange,
+                  closingRange,
+                }),
+              ),
+            })),
+          })
+          return { binding, astIndex }
+        }),
+      }),
+    )
+    const methodList: PlatformMethod[] = []
+    for (const method of methods) methodList.push(method)
     return {
       context: {
-        ...context,
-        scriptGroups: context.scriptGroups.map(
-          (group: ScriptGroup<DeviceFunction>): ScriptGroup<PrintBinding> => ({
-            ...group,
-            entries: group.entries.map(({ binding, ast }: DeviceFunction): PrintBinding => {
-              const existing: Option.Option<number> = Option.fromUndefinedOr(indices.get(ast))
-              if (Option.isSome(existing)) return { binding, astIndex: existing.value }
-              const astIndex: number = scripts.length
-              indices.set(ast, astIndex)
-              for (const { call } of LocalAstNodes.callsByLevel(ast.nodes)) {
-                const method: Option.Option<PlatformMethod> = compression.forward(
-                  call.kind,
-                  call.ownerType,
-                  call.functionName,
-                )
-                if (Option.isSome(method)) methods.add(method.value)
-              }
-              scripts.push({
-                header: ast.header,
-                nodes: DevicePrintInput.nodes(ast.nodes),
-                source: Option.map(ast.source, ({ nodes }: ScriptSource): PrintSource => ({
-                  nodes: nodes.map(
-                    ({
-                      id,
-                      openingRange,
-                      closingRange,
-                    }: NodeSourceCoordinates): NodeSourceCoordinates => ({
-                      id,
-                      openingRange,
-                      closingRange,
-                    }),
-                  ),
-                })),
-              })
-              return { binding, astIndex }
-            }),
-          }),
-        ),
+        metadata: context.metadata,
+        globalVariables: context.globalVariables,
+        scriptGroups,
       },
       scripts,
-      basis: { ...basis, methods: [...methods] },
+      basis: {
+        identity: basis.identity,
+        targets: basis.targets,
+        types: basis.types,
+        methods: methodList,
+        events: basis.events,
+        enums: basis.enums,
+        canvasReferences: basis.canvasReferences,
+        imageSlices: basis.imageSlices,
+      },
     }
   }
 
   private static nodes(nodes: readonly LocalAstNode[]): readonly LocalAstNode[] {
     return nodes.map((node: LocalAstNode): LocalAstNode => ({
-      ...node,
+      sourceRef: node.sourceRef,
+      kind: node.kind,
+      line: node.line,
+      depth: node.depth,
+      disabled: node.disabled,
       text: Option.isSome(node.call) ? '' : node.text,
       children: DevicePrintInput.nodes(node.children),
+      call: node.call,
     }))
   }
 }
@@ -308,7 +327,8 @@ export class DeviceTsConverter {
     }
     const scriptGroups: readonly ScriptGroup<DeviceFunction>[] = groups
       .map((group: ScriptGroup<DeviceFunction>, index: number): ScriptGroup<DeviceFunction> => ({
-        ...group,
+        kind: group.kind,
+        eventName: group.eventName,
         entries: Option.getOrThrow(Option.fromUndefinedOr(entries.get(index))),
       }))
       .filter(

@@ -22,13 +22,11 @@ import { CheckGitlink } from '../../../tools/cli/checks/CheckGitlink.ts'
 import { CheckTask } from '../../../tools/cli/checks/CheckTask.ts'
 import { CheckWorkspaceHygiene } from '../../../tools/cli/checks/CheckWorkspaceHygiene.ts'
 import { Git } from '../../../tools/cli/git/Git.ts'
-import {
-  StructuralRules,
-  UnionTypeRules,
-} from '../../../tools/governance/coding/eslint/StructuralRules.ts'
+import { StructuralRules } from '../../../tools/governance/coding/eslint/StructuralRules.ts'
 import ts from 'typescript'
-import { CheckedExceptionRules } from '../../../tools/governance/coding/eslint/CheckedExceptionRules.ts'
-import { FieldPresence } from '../../../tools/governance/coding/eslint/FieldPresence.ts'
+import { Linter } from 'eslint'
+import { javaStyle } from 'ts-java-rules'
+import { CodebaseConfiguration } from '../../../tools/governance/coding/eslint/CodebaseConfiguration.ts'
 import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
 import {
   WorkspaceTree,
@@ -96,6 +94,19 @@ export class ArchitectureBehaviorSteps {
   `
 
   private constructor() {}
+
+  private static lint(source: string, rules: readonly string[]): string[] {
+    const result: Linter.LintMessage[] = new Linter().verify(
+      source,
+      javaStyle({ ...CodebaseConfiguration.style, typed: false }),
+      'src/example/entry.ts',
+    )
+    return result.flatMap((item: Linter.LintMessage): string[] =>
+      item.ruleId !== null && rules.includes(item.ruleId)
+        ? [item.ruleId + '@' + String(item.line)]
+        : [],
+    )
+  }
 
   public static register(steps: ArchitectureStepRegistration): void {
     steps.When(
@@ -516,49 +527,39 @@ export class ArchitectureBehaviorSteps {
           'src/example/tsconfig.build.json: TypeScript 工程只使用根 tsconfig.json',
         ])
         assert.deepEqual(this.source, [
-          'src/example/entry.ts:1: TK043 业务计算只保留 TypeScript 实现，禁止恢复 AssemblyScript、ToolkitKernel 或 toolkitWasm 双路径。',
+          'src/example/entry.ts:1: no-business-wasm 业务计算只保留 TypeScript 实现，禁止恢复 AssemblyScript、ToolkitKernel 或 toolkitWasm 双路径。',
         ])
       },
     )
     steps.When(
       '以空基线检查下列 TypeScript 成员访问',
       function (this: TypeScriptGraphWorld, source: string): void {
-        this.source = UnionTypeRules.checkBoundaries(
-          TypeScriptSource.parse(source, 'src/example/entry.ts'),
-          '',
-        )
+        this.source = ArchitectureBehaviorSteps.lint(source, ['java-style/no-reflection'])
       },
     )
     steps.Then('新增的两处成员反射被拒绝', function (this: TypeScriptGraphWorld): void {
-      assert.deepEqual(this.source, [
-        'src/example/entry.ts:1: TK047 禁止以计算键、属性存在性或反射绕过静态结构；使用具名成员、显式判别或具名集合。',
-        'src/example/entry.ts:2: TK047 禁止以计算键、属性存在性或反射绕过静态结构；使用具名成员、显式判别或具名集合。',
-      ])
+      assert.deepEqual(this.source, ['java-style/no-reflection@1', 'java-style/no-reflection@2'])
     })
     steps.When(
       '执行静态结构规则检查下列 TypeScript 的空值兜底',
       function (this: TypeScriptGraphWorld, source: string): void {
-        this.source = StructuralRules.check(TypeScriptSource.parse(source, 'src/example/entry.ts'))
+        this.source = ArchitectureBehaviorSteps.lint(source, ['java-style/require-fallback-reason'])
       },
     )
     steps.When(
       '以空基线执行静态结构规则检查下列 TypeScript',
       function (this: TypeScriptGraphWorld, source: string): void {
-        const file: ts.SourceFile = TypeScriptSource.parse(source, 'src/example/entry.ts')
-        this.source = UnionTypeRules.checkBoundaries(file, '')
+        this.source = ArchitectureBehaviorSteps.lint(source, [
+          'java-style/no-reflection',
+          'java-style/no-internal-unknown',
+          'java-style/catch-dispatch',
+        ])
       },
     )
     steps.Then(
       '静态结构诊断按顺序出现在 {string}',
       function (this: TypeScriptGraphWorld, expected: string): void {
-        assert.deepEqual(
-          this.source.map((diagnostic: string): string => {
-            const [, line, message]: string[] = diagnostic.split(':')
-            const code: Option.Option<string> = Option.fromUndefinedOr(message?.split(' ').at(1))
-            return Option.getOrThrow(code) + '@' + String(line)
-          }),
-          expected.split(' '),
-        )
+        assert.deepEqual(this.source, expected.split(' '))
       },
     )
     steps.When(
@@ -585,7 +586,24 @@ export class ArchitectureBehaviorSteps {
               ? ts.createSourceFile(fileName, text, languageVersion, true)
               : original.getSourceFile(fileName, languageVersion),
         }
-        const program: ts.Program = ts.createProgram([sampleFullPath], options, host)
+        const program: ts.Program = ts.createProgram(
+          [sampleFullPath, resolve('src/toolkit/foundation/failures/Failure.ts')],
+          options,
+          host,
+        )
+        const messages: Linter.LintMessage[] = new Linter().verify(
+          text,
+          CodebaseConfiguration.javaStyle(
+            ['src/checked-exception-scenario.ts'],
+            [],
+            Option.some({ programs: [program] }),
+          ),
+          sampleFullPath,
+        )
+        assert.deepEqual(
+          messages.filter((item: Linter.LintMessage): boolean => item.fatal === true),
+          [],
+        )
         const source: ts.SourceFile = Option.getOrThrow(
           Option.fromUndefinedOr(program.getSourceFile(sampleFullPath)),
         )
@@ -596,14 +614,16 @@ export class ArchitectureBehaviorSteps {
               .map((issue: ts.Diagnostic): ts.Diagnostic['messageText'] => issue.messageText),
             [],
           )
-          this.source = FieldPresence.check(program, [source]).map(
-            (field: ts.Declaration): string =>
-              String(source.getLineAndCharacterOfPosition(field.getStart()).line + 1),
-          )
+          this.source = messages
+            .filter(
+              (item: Linter.LintMessage): boolean =>
+                item.ruleId === 'java-style/no-redundant-option',
+            )
+            .map((item: Linter.LintMessage): string => String(item.line))
           return
         }
-        this.source = CheckedExceptionRules.check(program, source).map(
-          (finding: { readonly message: string }): string => finding.message,
+        this.source = messages.flatMap((item: Linter.LintMessage): string[] =>
+          item.ruleId === 'java-style/checked-exceptions' ? [item.ruleId + ' ' + item.message] : [],
         )
       },
     )
@@ -614,12 +634,12 @@ export class ArchitectureBehaviorSteps {
       },
     )
     steps.Then(
-      '有效传播与消费无诊断，invalidOrder 和 missingElse 均报告 TK051',
+      '有效传播与消费无诊断，invalidOrder 和 missingElse 均报告受检异常违规',
       function (this: TypeScriptGraphWorld): void {
         assert.deepEqual(this.source, [
-          'TK051 异常分支必须按具体派生类型到父类型排列。',
-          'TK051 受检异常捕获必须使用按类型分派并以直接重抛收尾的 if 链。',
-          'TK051 缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
+          'java-style/checked-exceptions 异常分支必须按具体派生类型到父类型排列。',
+          'java-style/checked-exceptions 缺少覆盖 DetailedDataFailure 的 JSDoc @throws 契约。',
+          'java-style/checked-exceptions 受检异常捕获必须使用按类型分派并以直接重抛收尾的 if 链。',
         ])
       },
     )

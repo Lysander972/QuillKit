@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "哈希登记按方法与算法约束，保留 SDK 的 MD5 和内容 SHA-256 分工。"
+      "reason": "哈希白名单以声明为粒度，区分检视和绘制身份。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "整文件放行会漏掉同文件其他方法，引入声明范围能精确划界。"
+      "reason": "同文件其他调用不能代替登记点，缓存及候选仍使用既有身份。"
     },
     "evidence": {
       "score": 5,
-      "reason": "review_binding 与渲染入口分别登记 digest 和 render，HashComputation 的 missingSites 和同文件第七行用例核对两端。"
+      "reason": "ArchitectureRules、HashComputation.missingSites 和根配置共享声明，MatureRulesTest 已核对同文件越界计算。"
     }
   },
   "schema": 2,
   "need": "0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "e1ede8cda8062239acb6c66bd5a8e545e93ddd1c5b237f0431ed71d15ba8c909"
+  "reviewed_fingerprint": "8ed680777127e736d25dedc6a58a304491fa00c6a082b4a4e4856ec8e48f547a"
 }

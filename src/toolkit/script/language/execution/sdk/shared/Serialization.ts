@@ -1,4 +1,3 @@
-import { Buffer } from 'node:buffer'
 import { Option } from 'effect'
 import { GameTestObject } from '../../GameTestObjects.ts'
 import {
@@ -96,7 +95,7 @@ export class GameTestSerialization {
     depth: number,
   ): GameTestValue {
     if (depth > 40) return call.fail('序列化嵌套超过 40 层')
-    const code: number = GameTestSerialization.take(bytes, 1, call).readUInt8(0)
+    const code: number = GameTestSerialization.take(bytes, 1, call).getUint8(0)
     const type: string = Option.getOrElse(
       Option.fromUndefinedOr(
         [...GameTestSerialization.codes].find(
@@ -107,7 +106,7 @@ export class GameTestSerialization {
     )[0]
     if (['BeList', 'BeDict', 'BeStruct'].includes(type)) {
       const object: GameTestObject = new GameTestObject(type)
-      const count: number = GameTestSerialization.take(bytes, 2, call).readUInt16LE(0)
+      const count: number = GameTestSerialization.take(bytes, 2, call).getUint16(0, true)
       for (let index: number = 0; index < count; index += 1) {
         const name: string =
           type === 'BeList'
@@ -123,15 +122,15 @@ export class GameTestSerialization {
       return object
     }
     if (type === 'BeCurve') {
-      const count: number = GameTestSerialization.take(bytes, 2, call).readUInt16LE(0)
+      const count: number = GameTestSerialization.take(bytes, 2, call).getUint16(0, true)
       const points: CurvePoint[] = []
       for (let index: number = 0; index < count; index += 1) {
-        const point: Buffer = GameTestSerialization.take(bytes, 16, call)
+        const point: DataView = GameTestSerialization.take(bytes, 16, call)
         points.push({
-          time: point.readFloatLE(0),
-          value: point.readFloatLE(4),
-          inTangent: point.readFloatLE(8),
-          outTangent: point.readFloatLE(12),
+          time: point.getFloat32(0, true),
+          value: point.getFloat32(4, true),
+          inTangent: point.getFloat32(8, true),
+          outTangent: point.getFloat32(12, true),
         })
       }
       return new GameTestCurve(points)
@@ -140,16 +139,16 @@ export class GameTestSerialization {
   }
 
   private static writeCount(bytes: GameTestBytes, count: number): void {
-    const buffer: Buffer = Buffer.alloc(2)
-    buffer.writeUInt16LE(count)
-    bytes.appendBytes(buffer)
+    const payload: Uint8Array = new Uint8Array(2)
+    new DataView(payload.buffer).setUint16(0, count, true)
+    bytes.appendBytes(payload)
   }
 
-  private static take(bytes: GameTestBytes, size: number, call: GameTestMemberCall): Buffer {
+  private static take(bytes: GameTestBytes, size: number, call: GameTestMemberCall): DataView {
     const end: number = bytes.offset + size
     if (end > bytes.bytes.length) return call.fail('序列化数据被截断')
-    const result: Buffer = Buffer.from(bytes.bytes.slice(bytes.offset, end))
+    const payload: Uint8Array = Uint8Array.from(bytes.bytes.slice(bytes.offset, end))
     bytes.setReadPosition(end)
-    return result
+    return new DataView(payload.buffer, payload.byteOffset, payload.byteLength)
   }
 }

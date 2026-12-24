@@ -1,14 +1,13 @@
 {
   "ticket": {
     "id": "d11bb092-f62f-43f0-abc2-13bca5391b7f",
-    "token": "ef7d89e5a9fa9a171bc322b21ce309db8dadb9c3a6f124050a94167a428789a5",
+    "token": "c30459df0842128d3beec2de4114cf82200fe3f8fadc565ce2d35d7ee052c726",
     "snapshot": {
-      "head": "dc75dfcc3928d4b53a3e2797457321d637262c46",
-      "index": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
-      "tree": "c7dbe6a381b618bf6e2a87afd8b97950f0bcc6ac",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "fd013949e8181b608e12cb7e2812065c83a93a53",
+      "tree": "fd013949e8181b608e12cb7e2812065c83a93a53",
       "parents": [
-        "dc75dfcc3928d4b53a3e2797457321d637262c46",
-        "fd9789fb63a283c09955ce617f68ca2228a32550"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
     "fingerprint": "b41150bf39ecd6e1a4c64bfa4ba1a566b5e371bd0a7e617abe92ab4d52c12b96",
@@ -25,10 +24,10 @@
         "id": "eead4ab2-293a-4f3b-9361-6fbe15345b76",
         "type": "design",
         "relation": "implements",
-        "hash": "7075e1d08829eab2435c090991c0c902947895c96f6090d7b35b5428eba2c670"
+        "hash": "b069ff0787fcb23f574443a659c7dbbd5bf69f0e5505c1fb28043fdb6e96cc56"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现以 Failure 和 FailureGroup 持有稳定分类、上下文及原生原因，正式 Lint 拒绝裸构造。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"LikeC4 界定适用实现，CodebaseConfiguration 迁入治理模块仍使用现有 ESLint 执行。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"BDD 实际校验 Error 实例化失败及具名异常允许，正式 CLI 的嵌套原因验证仍使用同一入口。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d11bb092-f62f-43f0-abc2-13bca5391b7f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b41150bf39ecd6e1a4c64bfa4ba1a566b5e371bd0a7e617abe92ab4d52c12b96\"\n}\n",
-  "recordedAt": "2026-12-11T05:08:07.291Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"受管实现使用 Failure 和 FailureGroup，错误原因与分类分别保留。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"根配置提供统一约束，领域层选择具体诊断字段。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"具名异常 BDD 和 mature_rules 覆盖原生构造、别名及合法子类，配置通过声明传入自定义构造参数位置。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"d11bb092-f62f-43f0-abc2-13bca5391b7f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"b41150bf39ecd6e1a4c64bfa4ba1a566b5e371bd0a7e617abe92ab4d52c12b96\"\n}\n",
+  "recordedAt": "2026-12-24T10:51:15.524Z"
 }

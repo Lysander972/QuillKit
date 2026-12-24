@@ -153,6 +153,17 @@ export class TsViewConversionAdapter implements TsViewConversionPort {
     )
   }
 
+  private static mapGroups(
+    groups: BescriptDeviceContext['scriptGroups'],
+    convert: (entry: DeviceFunction) => DeviceFunction,
+  ): BescriptDeviceContext['scriptGroups'] {
+    return groups.map((group: ScriptGroup<DeviceFunction>): ScriptGroup<DeviceFunction> => ({
+      kind: group.kind,
+      eventName: group.eventName,
+      entries: group.entries.map(convert),
+    }))
+  }
+
   /**
    * @anchor ts-service-contract
    * @throws {import('../../../../../foundation/failures/Failure.ts').QuillKitException} 工作区失败。
@@ -166,21 +177,39 @@ export class TsViewConversionAdapter implements TsViewConversionPort {
     if (updatedText === view.text) return baseline
     const sources: Map<string, DeviceFunction['ast']> = new Map()
     const context: BescriptDeviceContext = {
-      ...baseline.context,
-      scriptGroups: baseline.context.scriptGroups.map(
-        (group: ScriptGroup<DeviceFunction>): ScriptGroup<DeviceFunction> => ({
-          ...group,
-          entries: group.entries.map(({ binding, ast }: DeviceFunction): DeviceFunction => {
-            sources.set(binding.sourceRelativePath, ast)
-            return { binding, ast: { ...ast, sourceText: '', source: Option.none() } }
-          }),
-        }),
+      metadata: baseline.context.metadata,
+      globalVariables: baseline.context.globalVariables,
+      scriptGroups: TsViewConversionAdapter.mapGroups(
+        baseline.context.scriptGroups,
+        ({ binding, ast }: DeviceFunction): DeviceFunction => {
+          sources.set(binding.sourceRelativePath, ast)
+          return {
+            binding,
+            ast: {
+              header: ast.header,
+              nodes: ast.nodes,
+              source: Option.none(),
+              version: ast.version,
+              sourceText: '',
+            },
+          }
+        },
       ),
     }
     const output: string = await this.compute.run(
       ComputePayload.tsRevise,
       (): TsRevisionMessage => {
-        const { methods, ...basis }: ConversionBasisData = baseline.conversionBasis
+        const conversion: ConversionBasisData = baseline.conversionBasis
+        const methods: ConversionBasisData['methods'] = conversion.methods
+        const basis: TsRevisionInput['basis'] = {
+          identity: conversion.identity,
+          targets: conversion.targets,
+          types: conversion.types,
+          events: conversion.events,
+          enums: conversion.enums,
+          canvasReferences: conversion.canvasReferences,
+          imageSlices: conversion.imageSlices,
+        }
         const input: TsRevisionInput = {
           original: {
             text: view.text,
@@ -209,20 +238,26 @@ export class TsViewConversionAdapter implements TsViewConversionPort {
     )
     return baseline.withContext(
       {
-        ...result.context,
         metadata: baseline.context.metadata,
-        scriptGroups: result.context.scriptGroups.map(
-          (group: ScriptGroup<DeviceFunction>): ScriptGroup<DeviceFunction> => ({
-            ...group,
-            entries: group.entries.map((item: DeviceFunction): DeviceFunction => {
-              const original: Option.Option<DeviceFunction['ast']> = Option.fromUndefinedOr(
-                sources.get(item.binding.sourceRelativePath),
-              )
-              if (Option.isNone(original)) return item
-              const { source, sourceText }: DeviceFunction['ast'] = original.value
-              return { ...item, ast: { ...item.ast, source, sourceText } }
-            }),
-          }),
+        globalVariables: result.context.globalVariables,
+        scriptGroups: TsViewConversionAdapter.mapGroups(
+          result.context.scriptGroups,
+          (item: DeviceFunction): DeviceFunction => {
+            const original: Option.Option<DeviceFunction['ast']> = Option.fromUndefinedOr(
+              sources.get(item.binding.sourceRelativePath),
+            )
+            if (Option.isNone(original)) return item
+            return {
+              binding: item.binding,
+              ast: {
+                header: item.ast.header,
+                nodes: item.ast.nodes,
+                source: original.value.source,
+                version: item.ast.version,
+                sourceText: original.value.sourceText,
+              },
+            }
+          },
         ),
       },
       result.imageSliceEdits,

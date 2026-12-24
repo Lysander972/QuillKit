@@ -640,7 +640,7 @@ Toolkit 运行时
 
    主流水线按 AST 指纹复用第一阶段的反向转换结果，按零件共享第二阶段 Context。Lint 用同一 Context 构建并复用整张调用图，LSP 每代固定计算局部变量和全局变量的差异着色。内联和独立 Canvas 在 Context 生成后交付 TSX 片段。扩展 TS AST 和标准 TS AST 两阶段无缓存。官方打印所得文本由读取和落盘共享。这些结果随文件代一起撤下。调度按 CPU 与 IO 资源上限并发推进，TS 和 TSX 分别就绪后可写，预览 PNG 在对应渲染完成后可写，独立任务无需等待其他分支。
 
-   TK037 要求每处持久缓存登记生命周期、所有者与淘汰机制。持久缓存的创建语句位于所属服务的具名静态工厂中，由 NestJS 模块注册该服务，由组合根登记到唯一 AsyncDisposableStack，NestJS 的工作区资源所有者在 onModuleDestroy 中统一逆序等待 Symbol.asyncDispose。文件代内的语义结果归 EntityGeneration 持有，视图和语言索引只引用同代结果。请求级缓存随请求结束释放。
+   cache-lifecycle 要求每处持久缓存登记生命周期、所有者与淘汰机制。持久缓存的创建语句位于所属服务的具名静态工厂中，由 NestJS 模块注册该服务，由组合根登记到唯一 AsyncDisposableStack，NestJS 的工作区资源所有者在 onModuleDestroy 中统一逆序等待 Symbol.asyncDispose。文件代内的语义结果归 EntityGeneration 持有，视图和语言索引只引用同代结果。请求级缓存随请求结束释放。
 
    .. code-block:: gherkin
 
@@ -657,7 +657,7 @@ Toolkit 运行时
    :status: active
    :implements: 09f7a994-2096-4997-89fe-39f57cebe8aa
 
-   ProjectFiles.capture 统一扫描。ProjectFileTree.reference 封装原始字节、按需解码与内容比较，CandidateSourceFiles 从写副本读取变更，ChangePlan 按原引用比较。LogicalEntitySnapshot 构造时随实体索引收集切片。ProjectEntities.publish 在串行许可内装配并切换同代读者。语义按逻辑快照和 SDK 修订复用。StructuralRules 的 TK037 检查缓存归属，TK051 限制原生写入入口。
+   ProjectFiles.capture 统一扫描。ProjectFileTree.reference 封装原始字节、按需解码与内容比较，CandidateSourceFiles 从写副本读取变更，ChangePlan 按原引用比较。LogicalEntitySnapshot 构造时随实体索引收集切片。ProjectEntities.publish 在串行许可内装配并切换同代读者。语义按逻辑快照和 SDK 修订复用。StructuralRules 的 cache-lifecycle 检查缓存归属，filesystem-boundary 限制原生写入入口。
 
 .. verification:: 缓存浪费失败后修复且生命周期受 Lint 约束
    :id: 366d939f-0a2b-4f44-8bdf-64a96bb82714
@@ -687,14 +687,14 @@ Toolkit 运行时
 
    采用 NestJS 独立应用上下文管理每个 [运行时工作区] 的对象图。模块只导出业务端口，依赖通过构造器注入。组合根负责启动和关闭，文件代拥有不可变快照、候选签发权和同代计算结果。使用 Spring 风格的具名服务、方法和显式返回类型。同步领域行为直接返回领域值，异步操作使用 Promise、AbortSignal 和明确的资源释放方法。禁止生成器、yield 和并存的容器。可选语义统一为 Option，迁移服务不改变空值合同。
 
-   LikeC4 metadata 是生命周期声明的唯一架构来源。架构解析器校验正式枚举、纯函数与 Scope 互斥、直接与聚合包含关系；源码检查从原生 p-limit 队列、LRUCache 缓存、NestFactory.createApplicationContext 与工作区资源销毁钩子的创建点确定有状态事实及已登记缓存 Scope，拒绝源码事实与 ``directLifecycle`` 不一致。现有 TK037 继续负责每个缓存创建点的精确生命周期和 IOC owner，架构检查负责模块级汇总与子级聚合。
+   LikeC4 metadata 是生命周期声明的唯一架构来源。架构解析器校验正式枚举、纯函数与 Scope 互斥、直接与聚合包含关系；源码检查从原生 p-limit 队列、LRUCache 缓存、NestFactory.createApplicationContext 与工作区资源销毁钩子的创建点确定有状态事实及已登记缓存 Scope，拒绝源码事实与 ``directLifecycle`` 不一致。现有 cache-lifecycle 继续负责每个缓存创建点的精确生命周期和 IOC owner，架构检查负责模块级汇总与子级聚合。
 
 .. design:: directLifecycle 与 aggregateLifecycle 双字段
    :id: f8b4069b-aa92-466b-aa49-eab89257d2d4
    :status: active
    :implements: a4b15da9-4a80-49d4-90e8-95b765cd3834
 
-   产品容器的 boundedContext 和 domainLayer 定义依赖边界。状态分类固定为 sourceTree、index、draft、resultCache、taskQueue、subscription、resource、journal。各分类依次登记作用域、内容、职责、淘汰机制。检查器核对状态和直接作用域，拒绝第二文件正文树、越层提交以及领域反向依赖。TK037 逐个检查缓存声明，TK053 拒绝产品中的生成器及 yield。
+   产品容器的 boundedContext 和 domainLayer 定义依赖边界。状态分类固定为 sourceTree、index、draft、resultCache、taskQueue、subscription、resource、journal。各分类依次登记作用域、内容、职责、淘汰机制。检查器核对状态和直接作用域，拒绝第二文件正文树、越层提交以及领域反向依赖。cache-lifecycle 逐个检查缓存声明，no-generators 拒绝产品中的生成器及 yield。
 
    ``ArchitectureElement`` 保存两个生命周期字段。``ArchitectureLifecycleValidation.lifecycleViolations`` 检查字段存在、合法组合及聚合覆盖；``lifecycleFactViolations`` 对源码容器的 TypeScript 文件做静态事实扫描并与直接字段比较。``CheckArchitectureFiles.run`` 在文件归属、代码锚点和哈希检查同一入口执行生命周期门禁。架构源中的模块只使用正式标识，缓存注释与需求正文使用同一英文标识。
 
@@ -761,14 +761,14 @@ IOC 服务构造边界
    :status: active
    :implements: 3bfd7285-7f2f-4f87-9def-21103aa20021
 
-   现有私有令牌构造器拦截令牌实例化，TK037 拦截缓存构造违规，模块生命周期门禁汇总 Scope。服务实现可能公开构造器或在私有构造器所属类内另开入口。以 TypeScript 项目配置及类型检查器解析构造目标，通过实现声明上的工厂登记明确所有者，避免按名称匹配或把整个 pure 模块中的构造视为违规。
+   现有私有令牌构造器拦截令牌实例化，cache-lifecycle 拦截缓存构造违规，模块生命周期门禁汇总 Scope。服务实现可能公开构造器或在私有构造器所属类内另开入口。以 TypeScript 项目配置及类型检查器解析构造目标，通过实现声明上的工厂登记明确所有者，避免按名称匹配或把整个 pure 模块中的构造视为违规。
 
 .. design:: 构造目标与唯一工厂匹配
    :id: df38b342-1f1e-47d8-9034-eceda1160841
    :status: active
    :implements: 05f2944b-9678-4913-b373-72527a082e19
 
-   通过 ``@ioc-factory 类.静态成员`` 登记服务自己的静态工厂或 Nest 组合根的提供者工厂。TK045 以 TypeScript 类型符号核对 ``new`` 的实际类声明、静态成员和所属源文件。跨文件构造只允许发生在受管组合根的相应 Nest 提供者内。只有静态成员和空构造器的类禁止实例化。无状态贴图处理直接引用静态实现。
+   通过 ``@ioc-factory 类.静态成员`` 登记服务自己的静态工厂或 Nest 组合根的提供者工厂。service-construction 以 TypeScript 类型符号核对 ``new`` 的实际类声明、静态成员和所属源文件。跨文件构造只允许发生在受管组合根的相应 Nest 提供者内。只有静态成员和空构造器的类禁止实例化。无状态贴图处理直接引用静态实现。
 
    .. code-block:: gherkin
 
@@ -797,8 +797,8 @@ IOC 服务构造边界
             """
           那么 构造门禁只报告
             """
-            service.ts:4:27: TK045 Managed 只能在登记的 IOC 工厂 Services.layer 中构造。
-            consumer.ts:3:1: TK045 Managed 只能在登记的 IOC 工厂 Services.layer 中构造。
+            service.ts:4:27: service-construction Managed 只能在登记的 IOC 工厂 Services.layer 中构造。
+            consumer.ts:3:1: service-construction Managed 只能在登记的 IOC 工厂 Services.layer 中构造。
             """
 
         场景: 静态类的私有构造器也禁止类内自我实例化
@@ -817,7 +817,7 @@ IOC 服务构造边界
             """
           那么 构造门禁只报告
             """
-            service.ts:3:25: TK045 StaticOperations 是静态类，禁止实例化。
+            service.ts:3:25: service-construction StaticOperations 是静态类，禁止实例化。
             """
 
 .. implementation:: 项目自检约束 IOC 构造
@@ -825,7 +825,7 @@ IOC 服务构造边界
    :status: active
    :implements: df38b342-1f1e-47d8-9034-eceda1160841
 
-   ServiceConstruction 复用类型化 Lint 的 Program 检查构造表达式。TK055 禁止产品重新引入 Effect 运行时、容器、队列和缓存，NestJS 依赖和上下文创建限于工作区组合根。
+   ServiceConstruction 复用类型化 Lint 的 Program 检查构造表达式。service-boundary 禁止产品重新引入 Effect 运行时、容器、队列和缓存，NestJS 依赖和上下文创建限于工作区组合根。
 
 .. verification:: 验证别名构造、静态类和派生文件边界
    :id: 4820d033-44b6-4a56-bc2c-609766d75dac

@@ -2,20 +2,21 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "统一来源迁移沿用 CLI 与 Git 版本边界，钩子只负责转发，冻结区遵循当前架构。"
+      "reason": "根 CLI、架构、构建和钩子同属现行治理链，迁移以原始正文和真实 Git 树验收。"
     },
     "reasoning": {
-      "score": 5,
-      "reason": "来源迁移与业务验证分开，Git 树提供原文，需求图保留有效解释，检查只读取受管文件。"
+      "score": 4,
+      "reason": "区分结构化绑定与只提及的配置，历史参考单独归档。",
+      "suggestion": "可在来源段列出四个能力域的导航名称。"
     },
     "evidence": {
       "score": 5,
-      "reason": "tools.hooks 指向 tools.cli，CheckLegacyFreeze 和 CheckTask 覆盖版本输入。原文场景逐字保留缩进及末尾空行，当前 TestMetrics 仍按 measuredFiles 取全量范围。"
+      "reason": "C4 给出工具、构建及 Git 关系，CheckTask、CodebaseConfiguration 和 CommitMessageGuard 对应执行入口，实际工作区钩子回归已通过。"
     }
   },
   "schema": 2,
   "need": "9ff69cc3-830a-4517-a9db-ae9a137d4ab9",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "442fd9bc3a5b25f29aff8eea32028706e7322dd589d2e951cc1c4626e68d00e8"
+  "reviewed_fingerprint": "d3bb32f7fb432867eb9503a6b907e4123d9c63c9a1a01df3f7e248d149f5b65b"
 }

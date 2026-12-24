@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "684d79fd-d5cf-48c8-87fe-4e0a1f65b25b",
-    "token": "bdb5e7883715db0615c353523cfea8aeae851fe8bbf1965f7de16f91bb36463b",
+    "token": "d155e3b1113cacc1153160afd47312445ea30d4daba48e53a5336db2a3ff976d",
     "snapshot": {
-      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
-      "index": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
-      "tree": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "cb80ac5c3009ec599f09c38f1d64966dc7d83ae7f664d3e781067bd4f74ea5e4",
+    "fingerprint": "97393305deda62aeb8c6556de52873fab8a6b364684a8ac93c1ef7ab70ff5ba6",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "6b09d39258a671482abc73afd2f75885dd3fc7917f63afe7fc1efb1f950a6141",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "684d79fd-d5cf-48c8-87fe-4e0a1f65b25b",
         "type": "design",
         "relation": "anchor",
-        "hash": "cb80ac5c3009ec599f09c38f1d64966dc7d83ae7f664d3e781067bd4f74ea5e4"
+        "hash": "97393305deda62aeb8c6556de52873fab8a6b364684a8ac93c1ef7ab70ff5ba6"
       },
       {
         "id": "b70028f6-c181-4dd1-af72-468e33cf7561",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"按阶段监控整棵树并隔离本地模拟与远端，符合决策中的系统采样和原生程序共享。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"CPU 计时按间隔换算，RSS 合计按堆预算比较，阶段内复用程序以抑制额外占用。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"LocalCiMonitor.run 接收预算和取消信号，RepositoryTypeScript.open 返回增量构建器，场景区分内存、CPU 越界和正常工作。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"684d79fd-d5cf-48c8-87fe-4e0a1f65b25b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cb80ac5c3009ec599f09c38f1d64966dc7d83ae7f664d3e781067bd4f74ea5e4\"\n}\n",
-  "recordedAt": "2026-12-17T13:09:55.474Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"按阶段监督进程树，并让类型诊断和 ESLint 共用增量工程。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"分开 CPU 时间和常驻内存，阶段退出释放资源，超限停止后续工作。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"LocalCiMonitor.run 的预算和信号参数、TypedCheck.run 与 RepositoryTypeScript.open 支持场景中的三种负载判定。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"684d79fd-d5cf-48c8-87fe-4e0a1f65b25b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"97393305deda62aeb8c6556de52873fab8a6b364684a8ac93c1ef7ab70ff5ba6\"\n}\n",
+  "recordedAt": "2026-12-24T10:51:15.464Z"
 }

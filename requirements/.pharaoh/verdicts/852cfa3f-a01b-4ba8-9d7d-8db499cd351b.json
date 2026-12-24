@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "路径过滤、稳定文件树与单一原生监听均由文件边界持有，业务层使用相对路径和版本。"
+      "reason": "稳定树、单一监听、按修订复用与排他写入均有清楚边界。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "文件节点按原生修订复用，批次提供变化路径和核对标识，定时唤醒与监听共用取出及关闭流程。"
+      "reason": "真实磁盘与不可变读取代隔开，替换与删除前再次检查实际版本。"
     },
     "evidence": {
       "score": 5,
-      "reason": "PlatformFiles、ProjectFiles、ProjectFileTree 和 ProjectWatcher 的投影对应 IO、根切换、节点引用和订阅。真实工作区回归验证无通知重读、故障重建及关闭。"
+      "reason": "PlatformFiles 的 requireRevision、ProjectFileTree.capture、ProjectWatcher.take 和释放方法与文件测试的读写及屏蔽场景相符。"
     }
   },
   "schema": 2,
   "need": "852cfa3f-a01b-4ba8-9d7d-8db499cd351b",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "33d1eaac88f509a61f403e9dc6e65a2b02ac541eab737ebd3997fbde7a31322b"
+  "reviewed_fingerprint": "8f21fcd8d9ec7a2b2fdc9c47887d08c97a2cbf89d00beb763fed3b67552f675f"
 }

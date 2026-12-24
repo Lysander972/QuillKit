@@ -1,0 +1,27 @@
+{
+  "ticket": {
+    "id": "8fde2825-52e3-4dc8-a3ee-f9d5ea70acc3",
+    "token": "7adf7fbf716198506599e06f435361a0d5da63678e6be3eb8805087558b54373",
+    "snapshot": {
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "parents": [
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
+      ]
+    },
+    "fingerprint": "335a9aacbd75077b65383322b98b32c30057e4511db2a9f6dfc8c0ddc5bf86be",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "d8193b10b3ccd50be0209cb0fcfaea58b610cb006d4a775545bb3c1729dbf72f",
+    "subjects": [
+      {
+        "id": "8fde2825-52e3-4dc8-a3ee-f9d5ea70acc3",
+        "type": "source",
+        "relation": "anchor",
+        "hash": "335a9aacbd75077b65383322b98b32c30057e4511db2a9f6dfc8c0ddc5bf86be"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"一项配置同时覆盖类型、受检异常与可空性，并要求共享依赖和独立 CI 发布。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"把共同根、传播、捕获覆盖与末尾重抛逐项拆开，可直接对照原始要求。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"原文明确排除项目编号和单独入口，分包、轻量依赖与发布均有可核对的验收对象。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"8fde2825-52e3-4dc8-a3ee-f9d5ea70acc3\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"335a9aacbd75077b65383322b98b32c30057e4511db2a9f6dfc8c0ddc5bf86be\"\n}\n",
+  "recordedAt": "2026-12-24T10:36:10.929Z"
+}

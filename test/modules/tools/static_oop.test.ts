@@ -1,13 +1,14 @@
 import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
 import assert from 'node:assert/strict'
-import { Option } from 'effect'
+import { Linter } from 'eslint'
+import { javaStyle } from 'ts-java-rules'
+import { CodebaseConfiguration } from '../../../tools/governance/coding/eslint/CodebaseConfiguration.ts'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { test } from 'vitest'
 import type ts from 'typescript'
 import {
   ModuleImportRules,
-  UnionTypeRules,
   StructuralRules,
   type SourcePackage,
 } from '../../../tools/governance/coding/eslint/StructuralRules.ts'
@@ -15,26 +16,55 @@ import {
 export class StaticOopTest {
   private constructor() {}
 
+  private static lint(
+    rules: readonly string[],
+    source: ts.SourceFile,
+    previous: string,
+  ): Linter.LintMessage[] {
+    const baseline: ReadonlyMap<string, string> = new Map([[source.fileName, previous]])
+    const messages: Linter.LintMessage[] = new Linter().verify(
+      source.text,
+      javaStyle({ ...CodebaseConfiguration.style, typed: false, baseline }),
+      source.fileName,
+    )
+    assert.deepEqual(
+      messages.filter((item: Linter.LintMessage): boolean => item.fatal === true),
+      [],
+    )
+    return messages.filter(
+      (item: Linter.LintMessage): boolean => item.ruleId !== null && rules.includes(item.ruleId),
+    )
+  }
+
+  private static readonly boundaries: readonly string[] = [
+    'java-style/no-reflection',
+    'java-style/no-internal-unknown',
+    'java-style/catch-dispatch',
+  ]
+
   static {
     test('联合棘轮区分声明、参数及嵌套泛型，允许删除历史违规', (): void => {
       const relativePath: string = 'sample.ts'
       const before: string = 'interface Requests { load(value: Left.Input | Box<Right>): void }'
       assert.deepEqual(
-        UnionTypeRules.checkUnions(
+        StaticOopTest.lint(
+          ['java-style/no-union'],
           TypeScriptSource.parse('// 注释\n' + before, relativePath),
           before,
         ),
         [],
       )
       assert.deepEqual(
-        UnionTypeRules.checkUnions(
+        StaticOopTest.lint(
+          ['java-style/no-union'],
           TypeScriptSource.parse('interface Requests {}', relativePath),
           before,
         ),
         [],
       )
       assert.deepEqual(
-        UnionTypeRules.checkUnions(
+        StaticOopTest.lint(
+          ['java-style/no-union'],
           TypeScriptSource.parse('type Text = "A | B"', relativePath),
           before,
         ),
@@ -47,7 +77,11 @@ export class StaticOopTest {
         "type Mode = 'build' | 'test'",
       ]) {
         assert.equal(
-          UnionTypeRules.checkUnions(TypeScriptSource.parse(changed, relativePath), before).length,
+          StaticOopTest.lint(
+            ['java-style/no-union'],
+            TypeScriptSource.parse(changed, relativePath),
+            before,
+          ).length,
           1,
         )
       }
@@ -64,38 +98,64 @@ export class StaticOopTest {
       const indexed: string =
         'interface Modes { build: "build"; test: "test" }\ntype Choice = Modes[keyof Modes]'
       assert.deepEqual(
-        UnionTypeRules.checkUnions(TypeScriptSource.parse(direct, 'sample.ts'), projected),
+        StaticOopTest.lint(
+          ['java-style/no-union'],
+          TypeScriptSource.parse(direct, 'sample.ts'),
+          projected,
+        ),
         [],
       )
       assert.deepEqual(
-        UnionTypeRules.checkUnions(TypeScriptSource.parse(projected, 'sample.ts'), projected),
+        StaticOopTest.lint(
+          ['java-style/no-union'],
+          TypeScriptSource.parse(projected, 'sample.ts'),
+          projected,
+        ),
         [],
       )
       assert.equal(
-        UnionTypeRules.checkUnions(TypeScriptSource.parse(projected, 'sample.ts'), direct).length,
+        StaticOopTest.lint(
+          ['java-style/no-union'],
+          TypeScriptSource.parse(projected, 'sample.ts'),
+          direct,
+        ).length,
         1,
       )
       assert.equal(
-        UnionTypeRules.checkUnions(TypeScriptSource.parse(nested, 'sample.ts'), projected).length,
+        StaticOopTest.lint(
+          ['java-style/no-union'],
+          TypeScriptSource.parse(nested, 'sample.ts'),
+          projected,
+        ).length,
         1,
       )
       assert.equal(
-        UnionTypeRules.checkUnions(TypeScriptSource.parse(imported, 'sample.ts'), '').length,
+        StaticOopTest.lint(
+          ['java-style/no-union'],
+          TypeScriptSource.parse(imported, 'sample.ts'),
+          '',
+        ).length,
         1,
       )
       assert.equal(
-        UnionTypeRules.checkUnions(TypeScriptSource.parse(indexed, 'sample.ts'), '').length,
+        StaticOopTest.lint(
+          ['java-style/no-union'],
+          TypeScriptSource.parse(indexed, 'sample.ts'),
+          '',
+        ).length,
         1,
       )
       assert.equal(
-        UnionTypeRules.checkUnions(
+        StaticOopTest.lint(
+          ['java-style/no-union'],
           TypeScriptSource.parse(indexed.replace('keyof Modes', '(keyof Modes)'), 'sample.ts'),
           '',
         ).length,
         1,
       )
       assert.equal(
-        UnionTypeRules.checkUnions(
+        StaticOopTest.lint(
+          ['java-style/no-union'],
           TypeScriptSource.parse(projected.replace('`', '`prefix:'), 'sample.ts'),
           '',
         ).length,
@@ -112,11 +172,16 @@ export class StaticOopTest {
         "type Choice = readonly ['build', 'test'][number]",
       ]) {
         assert.equal(
-          UnionTypeRules.checkUnions(TypeScriptSource.parse(projection, 'sample.ts'), '').length,
+          StaticOopTest.lint(
+            ['java-style/no-union'],
+            TypeScriptSource.parse(projection, 'sample.ts'),
+            '',
+          ).length,
           1,
         )
         assert.deepEqual(
-          UnionTypeRules.checkUnions(
+          StaticOopTest.lint(
+            ['java-style/no-union'],
             TypeScriptSource.parse('// 注释\n' + projection, 'sample.ts'),
             projection,
           ),
@@ -124,7 +189,8 @@ export class StaticOopTest {
         )
       }
       assert.deepEqual(
-        UnionTypeRules.checkUnions(
+        StaticOopTest.lint(
+          ['java-style/no-union'],
           TypeScriptSource.parse(
             members + 'type Build = Modes[("build")]\ntype First = ["build", "test"][0]',
             'sample.ts',
@@ -142,7 +208,14 @@ export class StaticOopTest {
         'interface State { value: any }',
         'interface State { value: `state:$' + '{string}` }',
       ]) {
-        assert.equal(StructuralRules.check(TypeScriptSource.parse(source, 'sample.ts')).length, 1)
+        assert.equal(
+          StaticOopTest.lint(
+            ['java-style/no-type-alias', 'java-style/no-any', 'java-style/no-computed-type'],
+            TypeScriptSource.parse(source, 'sample.ts'),
+            '',
+          ).length,
+          1,
+        )
       }
     })
 
@@ -171,12 +244,17 @@ export class StaticOopTest {
       ]) {
         const source: string = 'const key: string = "run"\n' + expression
         assert.equal(
-          UnionTypeRules.checkBoundaries(TypeScriptSource.parse(source, relativePath), '').length,
+          StaticOopTest.lint(
+            StaticOopTest.boundaries,
+            TypeScriptSource.parse(source, relativePath),
+            '',
+          ).length,
           1,
           expression,
         )
         assert.deepEqual(
-          UnionTypeRules.checkBoundaries(
+          StaticOopTest.lint(
+            StaticOopTest.boundaries,
             TypeScriptSource.parse('// 注释\n' + source, relativePath),
             source,
           ),
@@ -185,7 +263,8 @@ export class StaticOopTest {
       }
       const before: string = "class Access { public read(value: Value): void { value['run'] } }"
       assert.equal(
-        UnionTypeRules.checkBoundaries(
+        StaticOopTest.lint(
+          StaticOopTest.boundaries,
           TypeScriptSource.parse(before.replace('read', 'write'), relativePath),
           before,
         ).length,
@@ -194,7 +273,11 @@ export class StaticOopTest {
       const valid: string =
         'const index: number = 1\nconst items = [1, 2]\nitems[index]; items[0]; value.run; value[Symbol.iterator]; import("./value.ts")'
       assert.deepEqual(
-        UnionTypeRules.checkBoundaries(TypeScriptSource.parse(valid, relativePath), ''),
+        StaticOopTest.lint(
+          StaticOopTest.boundaries,
+          TypeScriptSource.parse(valid, relativePath),
+          '',
+        ),
         [],
       )
     })
@@ -206,15 +289,14 @@ export class StaticOopTest {
         'function copy(value: unknown): unknown { return value }',
         'try { call() } catch (error: unknown) { report(error) }',
       ].join('\n')
-      const result: string[] = UnionTypeRules.checkBoundaries(
+      const result: Linter.LintMessage[] = StaticOopTest.lint(
+        StaticOopTest.boundaries,
         TypeScriptSource.parse(impacted, 'sample.ts'),
         '',
       )
       assert.deepEqual(
-        result.map((line: string): string =>
-          Option.getOrThrow(Option.fromUndefinedOr(line.split(':').at(1))),
-        ),
-        ['3', '3'],
+        result.map((issue: Linter.LintMessage): number => issue.line),
+        [3, 3],
       )
     })
 
@@ -223,14 +305,15 @@ export class StaticOopTest {
         '/** @temporary-exempt 一次性临时标记。 */\nclass Sample { private constructor() {} }'
       const result: string[] = StructuralRules.check(TypeScriptSource.parse(file, 'sample.ts'))
       assert.deepEqual(result, [
-        'sample.ts:1: TK049 静态检查豁免标签必须在 StaticExemptionTag 登记。',
+        'sample.ts:1: registered-exemption 静态检查豁免标签必须在 StaticExemptionTag 登记。',
       ])
     })
 
     test('catch 类型分派保留未匹配异常', (): void => {
       const parse: (body: string) => ts.SourceFile = (body: string): ts.SourceFile =>
         TypeScriptSource.parse(body, 'sample.ts')
-      const result: string[] = UnionTypeRules.checkBoundaries(
+      const result: Linter.LintMessage[] = StaticOopTest.lint(
+        StaticOopTest.boundaries,
         parse(
           'try { call() } catch (cause: unknown) { if (cause instanceof RangeError) recover() }',
         ),
@@ -238,7 +321,8 @@ export class StaticOopTest {
       )
       assert.equal(result.length, 1)
       assert.deepEqual(
-        UnionTypeRules.checkBoundaries(
+        StaticOopTest.lint(
+          StaticOopTest.boundaries,
           parse(
             'try { call() } catch (cause: unknown) { if (cause instanceof RangeError) { return recover() } else { throw cause } }',
           ),
@@ -247,7 +331,8 @@ export class StaticOopTest {
         [],
       )
       assert.deepEqual(
-        UnionTypeRules.checkBoundaries(
+        StaticOopTest.lint(
+          StaticOopTest.boundaries,
           parse(
             'try { call() } catch (cause: unknown) { if (cause instanceof RangeError) { recover() } else { throw cause } }',
           ),
@@ -265,7 +350,7 @@ export class StaticOopTest {
       assert.ok(
         StructuralRules.check(
           TypeScriptSource.parse(self, 'tools/governance/coding/eslint/StructuralRules.ts'),
-        ).every((message: string): boolean => !message.includes('TK043')),
+        ).every((message: string): boolean => !message.includes('no-business-wasm')),
       )
       for (const source of [
         "import { main } from 'assemblyscript/asc'; class Sample {}",
@@ -274,7 +359,7 @@ export class StaticOopTest {
       ]) {
         assert.ok(
           StructuralRules.check(TypeScriptSource.parse(source, 'src/sample.ts')).some(
-            (message: string): boolean => message.includes('TK043'),
+            (message: string): boolean => message.includes('no-business-wasm'),
           ),
         )
       }
@@ -284,7 +369,7 @@ export class StaticOopTest {
             "import CanvasKit from 'canvaskit-wasm'; class Sample { public value(): unknown { return CanvasKit } }",
             'src/sample.ts',
           ),
-        ).every((message: string): boolean => !message.includes('TK043')),
+        ).every((message: string): boolean => !message.includes('no-business-wasm')),
       )
       assert.deepEqual(StructuralRules.checkBusinessWasmConfiguration({}, {}), [])
       assert.deepEqual(

@@ -55,7 +55,7 @@
 
    mech.json 决定成员、类型、顺序和分组，map.json 决定地图设置，device.json 决定零件字段。写回重建二进制成员树，裁掉索引外的成员和不再声明的地图设置及通用零件属性，用可编辑值纠正重复表示。删除 ext 中声明的字段时保留其中独立的二进制载荷。基准包含原生文件与 GUID，语义对象和读写事务共享同一份 TS 声明。
 
-   CarrierIndex 唯一解析 mech.json 的有序成员树，扁平成员列表是该树的只读派生。CarrierStructure 根据成员树解码 StructureView，并依据同一读取基准编码完整原生输出。CreateCarrier 与 UpdateCarrierStructure 只接受逻辑结构及所需读取基准，EntityOperations 从输出统一建立或替换索引、二进制和伴生文件。候选准备拒绝独立删除零件与移动载体；结构编辑同时负责增删零件和载体改名。零件视图只更新其非身份元数据。TK046 约束索引消费者和写入位置。
+   CarrierIndex 唯一解析 mech.json 的有序成员树，扁平成员列表是该树的只读派生。CarrierStructure 根据成员树解码 StructureView，并依据同一读取基准编码完整原生输出。CreateCarrier 与 UpdateCarrierStructure 只接受逻辑结构及所需读取基准，EntityOperations 从输出统一建立或替换索引、二进制和伴生文件。候选准备拒绝独立删除零件与移动载体；结构编辑同时负责增删零件和载体改名。零件视图只更新其非身份元数据。carrier-ownership 约束索引消费者和写入位置。
 
    载体 TS 的 ``DeviceMethods`` 按零件 ID 引用对应零件 TS 的类。导入机械的产生器以顶部三斜线引用指向目标机械级视图，其内部类继承该视图的核心入口。产生器内部的转换基准收录整个导入机械的零件，支持通过 patch 首次引用。Registry 的 ``BirthBuilding.InjectScripts`` 以真实核心作为注入脚本的所有者，``BEScriptStatement.LoadFromBinary`` 按所有者检查私有方法。因而内部类可通过 ``this`` 调用真实核心的私有方法，跨零件调用限于公开方法。产生器自身的同名方法优先。外部类公开产生器固有 Act。
 
@@ -97,7 +97,7 @@
 
    CarrierBinary 读取和写出 V1 节点树并逐节点保留原始负载。CarrierFields 对 Bool、Int32、Float32、String、Vector3、Vector4 和 GUID 写入原生值，按字段路径及有样件依据的零件类型编译新增属性。保留其他已识别布局的原始节点负载，未经编辑时原样写回。CarrierStructure 合并伴生记录及修改，核对粘连目标仍属于同一载体。CarrierTs 生成与解析静态结构。ProjectEntities 读取实体基准，ProjectViews 声明产物，EditingService 经 EntityOperations 交付候选。EntityOperations 依据零件数字身份保留或删除原目录，拒绝删除正在使用的入口地图和机械，地图的同名侧车文件与主体共用提交。
 
-   CarrierIndex 解析并校验完整分组树，LogicalEntitySources 消费其派生成员列表。CarrierViewEntity 保存解码后的逻辑结构及原生基准。CreateCarrier 和 UpdateCarrierStructure 调用 CarrierStructure 生成统一输出。LogicalEntitySnapshot.scope 拒绝独立零件删除，EntityOperations 拒绝独立载体移动，并根据结构操作输出写入索引和变更目录。StructuralRules 的 TK046 检查索引消费者和写入方法。
+   CarrierIndex 解析并校验完整分组树，LogicalEntitySources 消费其派生成员列表。CarrierViewEntity 保存解码后的逻辑结构及原生基准。CreateCarrier 和 UpdateCarrierStructure 调用 CarrierStructure 生成统一输出。LogicalEntitySnapshot.scope 拒绝独立零件删除，EntityOperations 拒绝独立载体移动，并根据结构操作输出写入索引和变更目录。StructuralRules 的 carrier-ownership 检查索引消费者和写入方法。
 
    ScriptReferences 以载体实体的路径和类型声明命名空间元数据，按同次语义结果写入各零件的公开方法。ProjectViews 直接从已发布语义计算公开索引。
 

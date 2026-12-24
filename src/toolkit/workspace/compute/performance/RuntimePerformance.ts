@@ -1,6 +1,6 @@
 import { performance } from 'node:perf_hooks'
 import { AsyncLocalStorage } from 'node:async_hooks'
-import { Option } from 'effect'
+import { Option, Record as EffectRecord } from 'effect'
 import type { LimitFunction } from 'p-limit'
 
 export enum RuntimeStage {
@@ -59,15 +59,25 @@ export interface RuntimePerformanceSnapshot {
 export class RuntimePerformance {
   private readonly started: number = performance.now()
   private readonly stages: Map<RuntimeStage, RuntimeStageTiming> = new Map()
-  private readonly work: Map<keyof RuntimeWork, number> = new Map()
-
-  /** @fallback 尚未发生的工作计数为零，快照也必须报告这些字段。 */
-  private count(key: keyof RuntimeWork): number {
-    return Option.getOrElse(Option.fromUndefinedOr(this.work.get(key)), (): number => 0)
+  private work: RuntimeWork = {
+    canvasCacheHit: 0,
+    canvasCacheMiss: 0,
+    canvasFirstFrameCount: 0,
+    writtenBytes: 0,
+    entityCount: 0,
+    scriptCount: 0,
+    canvasCount: 0,
+    viewCount: 0,
+    computedViewCount: 0,
+    scriptParseCount: 0,
+    symbolTableCount: 0,
+    callGraphCount: 0,
   }
 
   public add(key: keyof RuntimeWork, value: number): void {
-    this.work.set(key, this.count(key) + value)
+    this.work = Option.getOrThrow(
+      EffectRecord.modify(this.work, key, (total: number): number => total + value),
+    )
   }
 
   public record(stage: RuntimeStage, durationMs: number): void {
@@ -83,30 +93,15 @@ export class RuntimePerformance {
   }
 
   public snapshot(): RuntimePerformanceSnapshot {
-    return Object.freeze({
+    const stages: RuntimeStageTiming[] = Array.from(
+      this.stages.values(),
+      (stage: RuntimeStageTiming): RuntimeStageTiming => ({ ...stage }),
+    )
+    return {
       durationMs: performance.now() - this.started,
-      stages: Object.freeze(
-        [...this.stages.values()].map((stage: RuntimeStageTiming): RuntimeStageTiming =>
-          Object.freeze(stage),
-        ),
-      ),
-      // jscpd:ignore-start — 各计数器分别映射到公开快照的具名字段。
-      work: Object.freeze({
-        canvasCacheHit: this.count('canvasCacheHit'),
-        canvasCacheMiss: this.count('canvasCacheMiss'),
-        canvasFirstFrameCount: this.count('canvasFirstFrameCount'),
-        writtenBytes: this.count('writtenBytes'),
-        entityCount: this.count('entityCount'),
-        scriptCount: this.count('scriptCount'),
-        canvasCount: this.count('canvasCount'),
-        viewCount: this.count('viewCount'),
-        computedViewCount: this.count('computedViewCount'),
-        scriptParseCount: this.count('scriptParseCount'),
-        symbolTableCount: this.count('symbolTableCount'),
-        callGraphCount: this.count('callGraphCount'),
-      }),
-      // jscpd:ignore-end
-    })
+      stages,
+      work: { ...this.work },
+    }
   }
 }
 

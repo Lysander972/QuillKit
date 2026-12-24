@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba",
-    "token": "3750b2d55007394fee6436176cd7f2cc672b510d09fbd055d73b26f8b9dd1776",
+    "token": "a10db7c9944405e4c46ee2f4c14297999c711f5e2fd983ab4d7abea5a179d388",
     "snapshot": {
-      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
-      "index": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
-      "tree": "1c73aa68087c9656e1bd66a4c63d9027262228e1",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "9bd8aa7d547eea557cce66c070414d26f7fb3579",
+      "tree": "9bd8aa7d547eea557cce66c070414d26f7fb3579",
       "parents": [
-        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "28d5217a677cf1b6788f93c108d0e253471f93754786ea7c4b20fe3674c05da2",
+    "fingerprint": "5715f4b5ba535563d9dcbc5ba58af1af1e4c78233c39d78c5f0ecd5a873fde63",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "b303561752a0e5b716d53c3b9736d1f98bc57e081ce02bbe654d33d2e3f5cbf2",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba",
         "type": "decision",
         "relation": "anchor",
-        "hash": "28d5217a677cf1b6788f93c108d0e253471f93754786ea7c4b20fe3674c05da2"
+        "hash": "5715f4b5ba535563d9dcbc5ba58af1af1e4c78233c39d78c5f0ecd5a873fde63"
       },
       {
         "id": "a6e937d5-4d1e-4f57-9413-cbb074364f10",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"按声明跨文件汇总与上游要求的同一字段所有写入对应。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"some 的返回类型会丢失必有值事实，单文件缓存又看不到其他文件变化，故使用现有 Program。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"Effect 声明的 some 返回 Option，TypedCheck 在 ESLint 缓存前传入整个 Program。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"28d5217a677cf1b6788f93c108d0e253471f93754786ea7c4b20fe3674c05da2\"\n}\n",
-  "recordedAt": "2026-12-17T18:42:42.157Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"使用所有写入决定可空性，保留不确定及真实清空路径。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"跨文件清空要求按工程汇总，类型声明能避免同名误判。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"writer.ts 对声明文件以外的字段写入 None，包测试确认该字段不再被报告。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"1dfe575c-4f44-4e91-9d7d-b9d1fd3b0aba\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"5715f4b5ba535563d9dcbc5ba58af1af1e4c78233c39d78c5f0ecd5a873fde63\"\n}\n",
+  "recordedAt": "2026-12-24T10:36:10.992Z"
 }

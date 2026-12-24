@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "与上游的稳定树、原生递归监听、排他创建和写入边界一致，并补齐 TK052。"
+      "reason": "稳定文件树、递归监听和实际修订各由所属文件入口负责，读写及缓存归属已直接表述。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "以文件层原语、实体发布和 Host 消费分权推导了唯一共享文件树及监听路径。"
+      "reason": "用修订复用未变节点，按批去重交付变化，实体发布完整文件代。"
     },
     "evidence": {
       "score": 5,
-      "reason": "ProjectWatcher、PlatformFiles、ProjectFiles.capture 和真实 Host 恢复用例覆盖实现陈述。"
+      "reason": "PlatformFiles、ProjectFiles.capture 和 ProjectWatcher.take 分别对应 IO、捕获、通知。StructuralRules 限制磁盘服务获取与额外正文缓存。"
     }
   },
   "schema": 2,
   "need": "02740e9c-4f23-4bf2-a7e3-0e2089167b8a",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "5e640574326816e109b12a7fd89b7c013be376e0189c422305e838fc5a84d499"
+  "reviewed_fingerprint": "8aaf2a1a14548a4954fe8d28a72708660c519bf1ec5a4cadfbdd56bdad6332af"
 }

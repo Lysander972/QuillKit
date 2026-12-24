@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "列表、字典、对象枚举、存在性判断、边界 unknown、豁免登记和异常传播均对应原文。"
+      "reason": "把列表访问、外部输入、异常消除和独立规则包的范围对应到两份原文。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "从运行时形状、输入边界和异常传播推导静态门禁，结论与要求分开。"
+      "reason": "数值位置和具名契约分别约束不同访问，异常继承决定剩余传播，严格模式承担存量复核。"
     },
     "evidence": {
       "score": 5,
-      "reason": "解释与新增设计、实现和回归场景直接衔接。"
+      "reason": "列明工程提供的根类、声明与基线，ESLint 控制报告的入口可与配置直接比对。"
     }
   },
   "schema": 2,
   "need": "9a8ddb99-070c-47dd-b8b3-3172495f155a",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "d1fa88cbc91f66791882a3133f0d8210d7fd46610a49d3e3cfc15fc4215b6453"
+  "reviewed_fingerprint": "76b3da1daee333f00f085dd019abc143aefcd66506f60c7dad4072986f8b5165"
 }

@@ -317,7 +317,9 @@ class BinaryReader {
    * @throws {Failure<string, object>} 二进制数据不完整。
    */
   public word(): number {
-    const word: Option.Option<number> = Option.fromUndefinedOr(this.words[this.offset++])
+    if (this.offset >= this.words.length) this.fail()
+    const word: Option.Option<number> = Option.fromUndefinedOr(this.words[this.offset])
+    this.offset += 1
     if (Option.isNone(word)) this.fail()
     return word.value
   }
@@ -431,7 +433,6 @@ class BinaryReader {
 
 /** @anchor canvas-binary */
 class BinaryWriter {
-  private static readonly encoder: TextEncoder = new TextEncoder()
   private readonly words: number[] = []
   private readonly strings: Uint8Array[] = []
   private byteLength: number = 0
@@ -455,7 +456,7 @@ class BinaryWriter {
 
   /** @anchor canvas-binary */
   public writeString(value: string): void {
-    const encoded: Uint8Array = BinaryWriter.encoder.encode(value)
+    const encoded: Uint8Array = new TextEncoder().encode(value)
     this.strings.push(encoded)
     this.stringLength += encoded.length
     this.words.push(CanvasBinaryWord.String, encoded.length)

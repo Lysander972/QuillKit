@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "9ff69cc3-830a-4517-a9db-ae9a137d4ab9",
-    "token": "6dcd45f9e52acb1ba576924d6e7c520e0b329172ca5639360ff0e5aeae53b4f2",
+    "token": "c7695a0f4899ec730db09175870165ddb7ec9c9ef17c740a77b5cc24d8f78415",
     "snapshot": {
-      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
-      "index": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
-      "tree": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "88e10e9b5e0f8a5a396c2d503ee6acb9bcdec1bb",
+      "tree": "88e10e9b5e0f8a5a396c2d503ee6acb9bcdec1bb",
       "parents": [
-        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "442fd9bc3a5b25f29aff8eea32028706e7322dd589d2e951cc1c4626e68d00e8",
+    "fingerprint": "d3bb32f7fb432867eb9503a6b907e4123d9c63c9a1a01df3f7e248d149f5b65b",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "d3524f8447b8bc7ad96741caeb5301b46c962b4cca2d2c33f1723cadaebbda93",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "9ff69cc3-830a-4517-a9db-ae9a137d4ab9",
         "type": "design",
         "relation": "anchor",
-        "hash": "442fd9bc3a5b25f29aff8eea32028706e7322dd589d2e951cc1c4626e68d00e8"
+        "hash": "d3bb32f7fb432867eb9503a6b907e4123d9c63c9a1a01df3f7e248d149f5b65b"
       },
       {
         "id": "d1a844b7-4ccd-4768-bacf-4bb6e6b2fb26",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"统一来源迁移沿用 CLI 与 Git 版本边界，钩子只负责转发，冻结区遵循当前架构。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"来源迁移与业务验证分开，Git 树提供原文，需求图保留有效解释，检查只读取受管文件。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"tools.hooks 指向 tools.cli，CheckLegacyFreeze 和 CheckTask 覆盖版本输入。原文场景逐字保留缩进及末尾空行，当前 TestMetrics 仍按 measuredFiles 取全量范围。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9ff69cc3-830a-4517-a9db-ae9a137d4ab9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"442fd9bc3a5b25f29aff8eea32028706e7322dd589d2e951cc1c4626e68d00e8\"\n}\n",
-  "recordedAt": "2026-12-17T13:09:55.482Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"根 CLI、架构、构建和钩子同属现行治理链，迁移以原始正文和真实 Git 树验收。\"\n    },\n    \"reasoning\": {\n      \"score\": 4,\n      \"reason\": \"区分结构化绑定与只提及的配置，历史参考单独归档。\",\n      \"suggestion\": \"可在来源段列出四个能力域的导航名称。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"C4 给出工具、构建及 Git 关系，CheckTask、CodebaseConfiguration 和 CommitMessageGuard 对应执行入口，实际工作区钩子回归已通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9ff69cc3-830a-4517-a9db-ae9a137d4ab9\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"d3bb32f7fb432867eb9503a6b907e4123d9c63c9a1a01df3f7e248d149f5b65b\"\n}\n",
+  "recordedAt": "2026-12-24T10:58:20.280Z"
 }

@@ -1,3 +1,5 @@
+import { Linter } from 'eslint'
+import { javaStyle } from 'ts-java-rules'
 import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import {
@@ -10,14 +12,13 @@ import { join, resolve } from 'node:path'
 import { GitFixture } from '../../support/GitFixture.ts'
 import { Git } from '../../../tools/cli/git/Git.ts'
 import { CheckTask } from '../../../tools/cli/checks/CheckTask.ts'
-import { Option } from 'effect'
 
 /** @anchor architecture-project */
 export class ArchitectureProjectTest {
   private constructor() {}
 
   static {
-    test('源码搬迁继承 Git 基线，搬迁后新增违规仍失败', async (): Promise<void> => {
+    test('源码搬迁继承 Git 基线，搬迁后新增违规仍失败', (): void => {
       mkdirSync(resolve('_build/tests'), { recursive: true })
       const repositoryFullPath: string = mkdtempSync(
         resolve('_build/tests', 'architecture-rename-'),
@@ -40,16 +41,21 @@ export class ArchitectureProjectTest {
           join(repositoryFullPath, 'tools/code/moved.ts'),
         )
         Git.run(repositoryFullPath, ['add', '-A'])
-        const { model, files }: ArchitectureSnapshot = await ArchitectureProject.load(
-          repositoryFullPath,
-          Option.none(),
+        const moved: string = 'tools/code/moved.ts'
+        const baseline: ReadonlyMap<string, string> = CheckTask.sourceBaseline(repositoryFullPath, [
+          moved,
+        ])
+        const linter: Linter = new Linter({ cwd: repositoryFullPath })
+        const unions: (source: string) => number[] = (source: string): number[] =>
+          linter
+            .verify(source, javaStyle({ typed: false, baseline }), join(repositoryFullPath, moved))
+            .filter((item: Linter.LintMessage): boolean => item.ruleId === 'java-style/no-union')
+            .map((item: Linter.LintMessage): number => item.line)
+        assert.deepEqual(unions(original), [])
+        assert.deepEqual(
+          unions(original + 'export interface Added { readonly input: number | boolean }\n'),
+          [2],
         )
-        assert.equal(CheckTask.run(model, repositoryFullPath, files), 0)
-        writeFileSync(
-          join(repositoryFullPath, 'tools/code/moved.ts'),
-          original + 'export interface Added { readonly input: number | boolean }\n',
-        )
-        assert.equal(CheckTask.run(model, repositoryFullPath, files), 1)
       } finally {
         rmSync(repositoryFullPath, { recursive: true })
       }

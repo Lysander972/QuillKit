@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "7040ecc8-e804-4566-a5a6-243bc397e8c8",
-    "token": "26c16352077dc6610822ac3fee40ab4ddd448aa3620cf664d6dc4e2cbc4018f1",
+    "token": "117a294b0d245eecce590f4e10a2841d6d526c632db618a926b1724a1bdd123f",
     "snapshot": {
-      "head": "30977e470134f0ee40a1ef5e028bde75afc4ea88",
-      "index": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
-      "tree": "2d78509d4dadd33679d1c99b633b38ebf52aea52",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "9bd8aa7d547eea557cce66c070414d26f7fb3579",
+      "tree": "9bd8aa7d547eea557cce66c070414d26f7fb3579",
       "parents": [
-        "30977e470134f0ee40a1ef5e028bde75afc4ea88"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "f293b9a6c78c7ac1d233661d86e8b728feb1ace65feba8cc9bf9315819b91cc4",
+    "fingerprint": "2e7af96be29b920b56a3f34dd3b81217e7116cb14f9b52f230a00691b577ab04",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "2a23da38757bb3744eb4144329567d04fd12f68487fb309dd5621ceadb1df136",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "7040ecc8-e804-4566-a5a6-243bc397e8c8",
         "type": "verification",
         "relation": "anchor",
-        "hash": "f293b9a6c78c7ac1d233661d86e8b728feb1ace65feba8cc9bf9315819b91cc4"
+        "hash": "2e7af96be29b920b56a3f34dd3b81217e7116cb14f9b52f230a00691b577ab04"
       },
       {
         "id": "443f40de-02fd-45e1-ad84-114faa56587e",
         "type": "implementation",
         "relation": "implements",
-        "hash": "78ab5986c592ec6ecbd2b23a27d8c5b19dade3a41abd6cb3c385250490c04db8"
+        "hash": "dc3107d3a39774d3daec6797003b5f5eee2fab5671ab920cce88513e884ccd02"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证正文覆盖结构诊断、棘轮、标签登记、catch 和类型化列表判断。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"验证场景使用真实规则入口和共享 ESLint 配置，边界输入可复查。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"BDD 通过，static_oop 11 项、style_rules 15 项及配置回归通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7040ecc8-e804-4566-a5a6-243bc397e8c8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"f293b9a6c78c7ac1d233661d86e8b728feb1ace65feba8cc9bf9315819b91cc4\"\n}\n",
-  "recordedAt": "2026-12-11T14:56:40.471Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"异常、动态访问、类型和字段分析的观察点均使用实际 ESLint 诊断。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"独立包验证规则行为，消费方检查项目声明和真实类型信息的组合。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"异常传播用例、改名后的基线、跨文件清空与 Effect 字段场景分别覆盖这些边界。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"7040ecc8-e804-4566-a5a6-243bc397e8c8\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"2e7af96be29b920b56a3f34dd3b81217e7116cb14f9b52f230a00691b577ab04\"\n}\n",
+  "recordedAt": "2026-12-24T10:36:10.967Z"
 }

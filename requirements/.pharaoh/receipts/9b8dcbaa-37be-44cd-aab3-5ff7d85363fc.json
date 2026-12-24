@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "9b8dcbaa-37be-44cd-aab3-5ff7d85363fc",
-    "token": "019639b9f2f6ebb85a03349676e4ef9272a376c67bed6847ca0843a95654c8b2",
+    "token": "2dade46e0bab4ad27865434eeb2aecd2c7734da5eb5d15751bbcb98ce880953d",
     "snapshot": {
-      "head": "2636c153fe1e23273a21ae7a9242d07114ab1ef4",
-      "index": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
-      "tree": "6ce1c0740238f0949f3d897fac92c0d42dbdaf88",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "2636c153fe1e23273a21ae7a9242d07114ab1ef4"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "7387ec73ee1005b9a474c925506c0cb861526c65a82fc23c3d63da49709d1988",
+    "fingerprint": "dd94aad813783851f79fdd5ab61211f3d0917feb3154ba207f27ad55c313916c",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "7afd019de4f32744286972e1fae9e15613edf365044a0497354bd88ccd977840",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "9b8dcbaa-37be-44cd-aab3-5ff7d85363fc",
         "type": "design",
         "relation": "anchor",
-        "hash": "7387ec73ee1005b9a474c925506c0cb861526c65a82fc23c3d63da49709d1988"
+        "hash": "dd94aad813783851f79fdd5ab61211f3d0917feb3154ba207f27ad55c313916c"
       },
       {
         "id": "369b7aa1-32b9-466b-ab6c-c963695104e5",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"文件模块别名、工程打开、共享 mock 和独占目录都纳入同一测试规则。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"用例内分配才能隔离并发，套件共享临时目录仍有冲突。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"TestFileIsolation 的 isolatedPath 和 checkMockConcurrency 对应共享目录、并发 spy 与局部分配正反场景。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9b8dcbaa-37be-44cd-aab3-5ff7d85363fc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"7387ec73ee1005b9a474c925506c0cb861526c65a82fc23c3d63da49709d1988\"\n}\n",
-  "recordedAt": "2026-12-17T18:45:33.808Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖固定路径、共享替身和显式并发，保留用例自己的独占目录。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"追溯绑定与临时目录创建位置能区分套件共享及单次分配。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"TestFileIsolation 的 checkPaths、isolatedPath 和共享 spy 检查对应别名、套件、并发选项及完全替换场景。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"9b8dcbaa-37be-44cd-aab3-5ff7d85363fc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"dd94aad813783851f79fdd5ab61211f3d0917feb3154ba207f27ad55c313916c\"\n}\n",
+  "recordedAt": "2026-12-24T10:51:15.501Z"
 }

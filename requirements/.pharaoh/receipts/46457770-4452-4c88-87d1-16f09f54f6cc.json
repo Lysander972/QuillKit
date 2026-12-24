@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "46457770-4452-4c88-87d1-16f09f54f6cc",
-    "token": "4f74d56011820ee1ab4e2d59bdc3e970d8d427218bf88bf568ea5958bb6f4565",
+    "token": "390fbfa96597092cc7230655a45ad89e33fde022e488eba12be1bf7e8cf8f407",
     "snapshot": {
-      "head": "011ce1f56bbe4bb6773abde338fcc5862b029b33",
-      "index": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
-      "tree": "7df3f8167842c0e4ea9025bb5a14c268db81f0e3",
+      "head": "017fdfb59d9039fdfdad32a60de82140d9897949",
+      "index": "2e216e96c5316dc9cb16719aada212503bc99020",
+      "tree": "2e216e96c5316dc9cb16719aada212503bc99020",
       "parents": [
-        "011ce1f56bbe4bb6773abde338fcc5862b029b33"
+        "017fdfb59d9039fdfdad32a60de82140d9897949"
       ]
     },
-    "fingerprint": "3d8659026756dfe890420ac7c8aaca5610a9d8e873891e9b05a0f9e1e2391aaa",
+    "fingerprint": "579e37296eccf7b81ba3d30581676b64081cfd8b430d4fa96060393b301bb528",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "a84188fa8c092c1b0361e71620e8ab8a057a3f9a5abaea4a1ad77ed421a6e2e2",
     "subjects": [
@@ -18,7 +18,7 @@
         "id": "46457770-4452-4c88-87d1-16f09f54f6cc",
         "type": "design",
         "relation": "anchor",
-        "hash": "3d8659026756dfe890420ac7c8aaca5610a9d8e873891e9b05a0f9e1e2391aaa"
+        "hash": "579e37296eccf7b81ba3d30581676b64081cfd8b430d4fa96060393b301bb528"
       },
       {
         "id": "68298001-a485-4d15-9ef3-4f16c4d5dfc6",
@@ -28,6 +28,6 @@
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"架构快照独立选树，配置及逐文件规则使用入口传入的只读清单和语法树。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"逐文件释放避免全仓 AST 滞留，按版本传入清单防止跨树误读。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ArchitectureProject.load、CheckTask.run、CodebaseConfiguration.create 体现输入边界，场景仅在工作树看到新增违规。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"46457770-4452-4c88-87d1-16f09f54f6cc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3d8659026756dfe890420ac7c8aaca5610a9d8e873891e9b05a0f9e1e2391aaa\"\n}\n",
-  "recordedAt": "2026-12-17T13:09:55.464Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"各检查显式消费同一版本的模型及源码。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"逐文件解析和延迟消费控制驻留量。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ArchitectureProject.load 和 CheckTask.run 的声明与未暂存模块场景一致。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"46457770-4452-4c88-87d1-16f09f54f6cc\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"579e37296eccf7b81ba3d30581676b64081cfd8b430d4fa96060393b301bb528\"\n}\n",
+  "recordedAt": "2026-12-24T10:45:45.998Z"
 }
