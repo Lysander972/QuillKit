@@ -441,7 +441,7 @@ rectangle "==脚本与 Canvas 行为验证步骤\\n\\n通过真实领域入口�
 rectangle "==前端行为验证步骤\\n\\n通过真实前端入口验证配置计划、日志、工具统计和预览场景，由根 BDD 执行器统一注册。" <<ToolsFrontend_bdd>> as ToolsFrontend_bdd
 rectangle "==工作区运行时行为验证步骤\\n\\n用真实工作区及 Host 组合根验证生命周期、编辑候选、持久化结果和工作区计算池。" <<ToolsRuntime_bdd>> as ToolsRuntime_bdd
 rectangle "==CLI 与进程边界\\n\\n装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。" <<ToolsCli>> as ToolsCli
-rectangle "==Java 风格规则\\n\\n装配 ESLint 编码纪律、Failure 受检异常契约、静态 OOP 和业务 Wasm 禁令，执行源码复杂度和重复知识检查。" <<ToolsCoding>> as ToolsCoding
+rectangle "==Java 风格规则\\n\\n根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用 ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。" <<ToolsCoding>> as ToolsCoding
 rectangle "==架构模型解析\\n\\n解析聚合 C4 和 TypeScript 源码，提供文件归属、模块依赖、工具链边界与检视投影。" <<ToolsArchitecture>> as ToolsArchitecture
 rectangle "==新版需求图与文档环境\\n\\n原文、解读、决策及关系共用 Sphinx-Needs TOML；uv 锁定正式文档环境。" <<ToolsRequirement_documents>> as ToolsRequirement_documents
 rectangle "==模块测试指标基线\\n\\n显式 record 写入的官方覆盖率与变异实测基线，check 只读比较。" <<ToolsTest_metrics>> as ToolsTest_metrics

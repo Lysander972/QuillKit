@@ -749,7 +749,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         likec4_id="5qyg9",
         style=dashed];
     coding [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Java 风格规则</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">装配 ESLint 编码纪律、Failure 受检异常契约、静态 OOP 和业务 Wasm<BR/>禁令，执行源码复杂度和重复知识检查。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Java 风格规则</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用<BR/>ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。</FONT></TD></TR></TABLE>>,
         likec4_id="tools.coding",
         likec4_level=0,
         margin="0.223,0.223",
@@ -9582,29 +9582,29 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- cli -->
 <g id="node6" class="node">
 <title>cli</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2515.35,-782 1987.64,-782 1987.64,-602 2515.35,-602 2515.35,-782"/>
-<text xml:space="preserve" text-anchor="start" x="2191.48" y="-731" font-family="Arial" font-size="20.00" fill="#eff6ff">CLI 与进程边界</text>
-<text xml:space="preserve" text-anchor="start" x="2008.94" y="-708" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部</text>
-<text xml:space="preserve" text-anchor="start" x="2075.59" y="-690" font-family="Arial" font-size="15.00" fill="#bfdbfe">CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node</text>
-<text xml:space="preserve" text-anchor="start" x="2187.73" y="-672" font-family="Arial" font-size="15.00" fill="#bfdbfe">API 打包，GitNexus</text>
-<text xml:space="preserve" text-anchor="start" x="2007.7" y="-654" font-family="Arial" font-size="15.00" fill="#bfdbfe">只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由</text>
-<text xml:space="preserve" text-anchor="start" x="2066.45" y="-636" font-family="Arial" font-size="15.00" fill="#bfdbfe">Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2516.35,-782 1988.64,-782 1988.64,-602 2516.35,-602 2516.35,-782"/>
+<text xml:space="preserve" text-anchor="start" x="2192.48" y="-731" font-family="Arial" font-size="20.00" fill="#eff6ff">CLI 与进程边界</text>
+<text xml:space="preserve" text-anchor="start" x="2009.94" y="-708" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部</text>
+<text xml:space="preserve" text-anchor="start" x="2076.59" y="-690" font-family="Arial" font-size="15.00" fill="#bfdbfe">CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node</text>
+<text xml:space="preserve" text-anchor="start" x="2188.73" y="-672" font-family="Arial" font-size="15.00" fill="#bfdbfe">API 打包，GitNexus</text>
+<text xml:space="preserve" text-anchor="start" x="2008.7" y="-654" font-family="Arial" font-size="15.00" fill="#bfdbfe">只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由</text>
+<text xml:space="preserve" text-anchor="start" x="2067.45" y="-636" font-family="Arial" font-size="15.00" fill="#bfdbfe">Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。</text>
 </g>
 <!-- coding -->
 <g id="node7" class="node">
 <title>coding</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2932.77,-481 2464.23,-481 2464.23,-301 2932.77,-301 2932.77,-481"/>
-<text xml:space="preserve" text-anchor="start" x="2641.26" y="-403" font-family="Arial" font-size="20.00" fill="#eff6ff">Java 风格规则</text>
-<text xml:space="preserve" text-anchor="start" x="2484.28" y="-380" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配 ESLint 编码纪律、Failure 受检异常契约、静态 OOP 和业务 Wasm</text>
-<text xml:space="preserve" text-anchor="start" x="2585.98" y="-362" font-family="Arial" font-size="15.00" fill="#bfdbfe">禁令，执行源码复杂度和重复知识检查。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2928.45,-481 2466.55,-481 2466.55,-301 2928.45,-301 2928.45,-481"/>
+<text xml:space="preserve" text-anchor="start" x="2640.26" y="-403" font-family="Arial" font-size="20.00" fill="#eff6ff">Java 风格规则</text>
+<text xml:space="preserve" text-anchor="start" x="2486.6" y="-380" font-family="Arial" font-size="15.00" fill="#bfdbfe">根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用</text>
+<text xml:space="preserve" text-anchor="start" x="2510.38" y="-362" font-family="Arial" font-size="15.00" fill="#bfdbfe">ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。</text>
 </g>
 <!-- architecture -->
 <g id="node8" class="node">
 <title>architecture</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2703.09,-180 2337.91,-180 2337.91,0 2703.09,0 2703.09,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2470.49" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">架构模型解析</text>
-<text xml:space="preserve" text-anchor="start" x="2437.56" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析聚合 C4 和 TypeScript</text>
-<text xml:space="preserve" text-anchor="start" x="2357.97" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">源码，提供文件归属、模块依赖、工具链边界与检视投影。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2705.09,-180 2339.91,-180 2339.91,0 2705.09,0 2705.09,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2472.49" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">架构模型解析</text>
+<text xml:space="preserve" text-anchor="start" x="2439.56" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析聚合 C4 和 TypeScript</text>
+<text xml:space="preserve" text-anchor="start" x="2359.97" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">源码，提供文件归属、模块依赖、工具链边界与检视投影。</text>
 </g>
 <!-- hooks -->
 <g id="node9" class="node">
@@ -9667,20 +9667,20 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- tests&#45;&gt;cli -->
 <g id="edge5" class="edge">
 <title>tests&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2586.75,-1893.5C2576.14,-1706.89 2536.41,-1263.06 2391.5,-924.8 2371.75,-878.7 2344.15,-830.77 2318.67,-790.54"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2320.98,-789.28 2314.73,-784.37 2316.55,-792.1 2320.98,-789.28"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2586.8,-1893.52C2576.31,-1706.96 2536.89,-1263.21 2392.5,-924.8 2372.82,-878.67 2345.23,-830.74 2319.74,-790.51"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2322.05,-789.25 2315.8,-784.34 2317.62,-792.07 2322.05,-789.25"/>
 </g>
 <!-- tests&#45;&gt;coding -->
 <g id="edge6" class="edge">
 <title>tests&#45;&gt;coding</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2776.07,-1971.18C2974.67,-1948.17 3261.5,-1877.52 3261.5,-1661.4 3261.5,-1661.4 3261.5,-1661.4 3261.5,-691 3261.5,-536.68 3094.47,-461.76 2942.36,-425.54"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2943.22,-423.04 2935.32,-423.89 2942.03,-428.15 2943.22,-423.04"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2776.07,-1971.18C2974.67,-1948.17 3261.5,-1877.52 3261.5,-1661.4 3261.5,-1661.4 3261.5,-1661.4 3261.5,-691 3261.5,-535.25 3091.52,-460.39 2938.19,-424.55"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2938.97,-422.04 2931.07,-422.92 2937.8,-427.16 2938.97,-422.04"/>
 </g>
 <!-- tests&#45;&gt;architecture -->
 <g id="edge7" class="edge">
 <title>tests&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2776.06,-1965.71C2918.22,-1947.52 3116.19,-1909.92 3274.5,-1833.2 3382.71,-1780.76 3483.5,-1781.64 3483.5,-1661.4 3483.5,-1661.4 3483.5,-1661.4 3483.5,-390 3483.5,-230.32 2994.45,-146.38 2713.37,-111.32"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2713.82,-108.73 2706.05,-110.42 2713.17,-113.94 2713.82,-108.73"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2776.06,-1965.71C2918.22,-1947.52 3116.19,-1909.92 3274.5,-1833.2 3382.71,-1780.76 3483.5,-1781.64 3483.5,-1661.4 3483.5,-1661.4 3483.5,-1661.4 3483.5,-390 3483.5,-230.67 2995.79,-146.61 2715.25,-111.43"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2715.72,-108.85 2707.95,-110.53 2715.07,-114.06 2715.72,-108.85"/>
 </g>
 <!-- tooling_bdd&#45;&gt;script_bdd -->
 <g id="edge9" class="edge">
@@ -9701,24 +9701,24 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- tooling_bdd&#45;&gt;cli -->
 <g id="edge12" class="edge">
 <title>tooling_bdd&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1388.87,-1630.38C1276.13,-1601.22 1146.18,-1543.08 1100.5,-1427.6 1017.24,-1217.12 1012.44,-1075.31 1181.5,-924.8 1297.36,-821.65 1700.5,-755.8 1977.46,-721.62"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1977.54,-724.25 1984.66,-720.73 1976.9,-719.04 1977.54,-724.25"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1045.26,-1164.8 1045.26,-1187.6 1121.28,-1187.6 1121.28,-1164.8 1045.26,-1164.8"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1388.87,-1630.38C1276.13,-1601.22 1146.18,-1543.08 1100.5,-1427.6 1017.24,-1217.12 1012.43,-1075.29 1181.5,-924.8 1297.52,-821.53 1701.29,-755.69 1978.52,-721.55"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1978.61,-724.18 1985.73,-720.66 1977.97,-718.97 1978.61,-724.18"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1045.26,-1164.8 1045.26,-1187.6 1121.27,-1187.6 1121.27,-1164.8 1045.26,-1164.8"/>
 <text xml:space="preserve" text-anchor="start" x="1048.26" y="-1170.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行工具命令</text>
 </g>
 <!-- tooling_bdd&#45;&gt;coding -->
 <g id="edge13" class="edge">
 <title>tooling_bdd&#45;&gt;coding</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1766.13,-1632.43C1998.94,-1595.59 2376.72,-1523.05 2479.5,-1427.6 2745.34,-1180.73 2731.4,-698.75 2711.11,-491.09"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2713.74,-491.02 2710.38,-483.82 2708.51,-491.55 2713.74,-491.02"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2705.37,-1003.4 2705.37,-1026.2 2781.38,-1026.2 2781.38,-1003.4 2705.37,-1003.4"/>
-<text xml:space="preserve" text-anchor="start" x="2708.37" y="-1009.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证代码规则</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1766.33,-1632.33C1999.1,-1595.41 2376.58,-1522.82 2479.5,-1427.6 2745.75,-1181.27 2731,-699 2710.3,-491.18"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2712.93,-491.09 2709.56,-483.9 2707.71,-491.63 2712.93,-491.09"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2705.38,-1003.4 2705.38,-1026.2 2781.4,-1026.2 2781.4,-1003.4 2705.38,-1003.4"/>
+<text xml:space="preserve" text-anchor="start" x="2708.38" y="-1009.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证代码规则</text>
 </g>
 <!-- tooling_bdd&#45;&gt;architecture -->
 <g id="edge14" class="edge">
 <title>tooling_bdd&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1388.81,-1647.79C1052.06,-1621.86 382.5,-1544.42 382.5,-1338.6 382.5,-1338.6 382.5,-1338.6 382.5,-390 382.5,-194.53 1802.28,-119.08 2327.87,-97.85"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2327.8,-100.48 2335.19,-97.55 2327.59,-95.23 2327.8,-100.48"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1388.81,-1647.79C1052.06,-1621.86 382.5,-1544.42 382.5,-1338.6 382.5,-1338.6 382.5,-1338.6 382.5,-390 382.5,-194.35 1803.61,-119.02 2329.69,-97.83"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2329.63,-100.46 2337.02,-97.54 2329.42,-95.21 2329.63,-100.46"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="382.5,-842 382.5,-864.8 458.51,-864.8 458.51,-842 382.5,-842"/>
 <text xml:space="preserve" text-anchor="start" x="385.5" y="-847.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证架构规则</text>
 </g>
@@ -9733,8 +9733,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- testing&#45;&gt;cli -->
 <g id="edge15" class="edge">
 <title>testing&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2952.41,-1570.64C2990.19,-1421.41 3041.58,-1117.66 2900.5,-924.8 2813.75,-806.22 2660.89,-748.06 2525.3,-719.65"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2526,-717.11 2518.12,-718.18 2524.94,-722.25 2526,-717.11"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2952.39,-1570.65C2990.16,-1421.43 3041.53,-1117.7 2900.5,-924.8 2813.98,-806.47 2661.58,-748.32 2526.3,-719.85"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2527.01,-717.31 2519.14,-718.37 2525.95,-722.46 2527.01,-717.31"/>
 </g>
 <!-- script_bdd&#45;&gt;runtime_bdd -->
 <g id="edge16" class="edge">
@@ -9747,42 +9747,42 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- script_bdd&#45;&gt;cli -->
 <g id="edge17" class="edge">
 <title>script_bdd&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2202.36,-1247.79C2212.94,-1128.38 2231.68,-916.73 2242.71,-792.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2245.31,-792.65 2243.35,-784.95 2240.08,-792.19 2245.31,-792.65"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2230.52,-1003.4 2230.52,-1026.2 2364.88,-1026.2 2364.88,-1003.4 2230.52,-1003.4"/>
-<text xml:space="preserve" text-anchor="start" x="2233.52" y="-1009.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用可执行场景步骤合同</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2202.5,-1247.79C2213.26,-1128.38 2232.34,-916.73 2243.56,-792.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2246.15,-792.66 2244.21,-784.95 2240.92,-792.18 2246.15,-792.66"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2231.15,-1003.4 2231.15,-1026.2 2365.51,-1026.2 2365.51,-1003.4 2231.15,-1003.4"/>
+<text xml:space="preserve" text-anchor="start" x="2234.15" y="-1009.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用可执行场景步骤合同</text>
 </g>
 <!-- runtime_bdd&#45;&gt;cli -->
 <g id="edge18" class="edge">
 <title>runtime_bdd&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1704.36,-924.87C1806.3,-881.66 1928.76,-829.77 2031.95,-786.04"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2032.89,-788.49 2038.77,-783.15 2030.84,-783.66 2032.89,-788.49"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1895.7,-842 1895.7,-864.8 2030.05,-864.8 2030.05,-842 1895.7,-842"/>
-<text xml:space="preserve" text-anchor="start" x="1898.7" y="-847.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用可执行场景步骤合同</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1704.64,-924.87C1806.71,-881.66 1929.33,-829.77 2032.66,-786.04"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2033.61,-788.49 2039.49,-783.15 2031.56,-783.65 2033.61,-788.49"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1896.23,-842 1896.23,-864.8 2030.58,-864.8 2030.58,-842 1896.23,-842"/>
+<text xml:space="preserve" text-anchor="start" x="1899.23" y="-847.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用可执行场景步骤合同</text>
 </g>
 <!-- cli&#45;&gt;coding -->
 <g id="edge19" class="edge">
 <title>cli&#45;&gt;coding</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2384.4,-602.1C2438.87,-565.67 2501.97,-523.46 2557.27,-486.47"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2558.43,-488.85 2563.2,-482.5 2555.51,-484.49 2558.43,-488.85"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2384.81,-602.1C2439.03,-565.67 2501.85,-523.46 2556.9,-486.47"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2558.04,-488.87 2562.8,-482.5 2555.11,-484.51 2558.04,-488.87"/>
 </g>
 <!-- cli&#45;&gt;architecture -->
 <g id="edge20" class="edge">
 <title>cli&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2284.6,-602.01C2314.96,-522.24 2362.26,-402.5 2409.5,-301 2426.75,-263.93 2447.28,-224.08 2465.98,-189.16"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2468.27,-190.44 2469.51,-182.59 2463.64,-187.95 2468.27,-190.44"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2285.88,-602.02C2316.48,-522.27 2364.11,-402.54 2411.5,-301 2428.79,-263.95 2449.33,-224.11 2468.02,-189.18"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2470.31,-190.46 2471.55,-182.61 2465.69,-187.98 2470.31,-190.46"/>
 </g>
 <!-- coding&#45;&gt;architecture -->
 <g id="edge21" class="edge">
 <title>coding&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2645.57,-301.1C2624.46,-265.64 2600.1,-224.71 2578.51,-188.44"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2581.01,-187.52 2574.92,-182.42 2576.5,-190.2 2581.01,-187.52"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2645.47,-301.1C2624.71,-265.64 2600.75,-224.71 2579.53,-188.44"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2582.06,-187.58 2576.01,-182.43 2577.53,-190.23 2582.06,-187.58"/>
 </g>
 <!-- hooks&#45;&gt;cli -->
 <g id="edge8" class="edge">
 <title>hooks&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M160.5,-1893.35C160.5,-1828.95 160.5,-1739.79 160.5,-1661.4 160.5,-1661.4 160.5,-1661.4 160.5,-1013.8 160.5,-928.61 174.84,-889.59 245.5,-842 385.73,-747.55 1461.68,-710.73 1977.45,-698.4"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1977.19,-701.03 1984.62,-698.23 1977.06,-695.79 1977.19,-701.03"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M160.5,-1893.35C160.5,-1828.95 160.5,-1739.79 160.5,-1661.4 160.5,-1661.4 160.5,-1661.4 160.5,-1013.8 160.5,-928.61 174.84,-889.59 245.5,-842 385.84,-747.48 1462.98,-710.69 1978.81,-698.38"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1978.55,-701.01 1985.98,-698.21 1978.42,-695.77 1978.55,-701.01"/>
 </g>
 <!-- requirement_documents&#45;&gt;test_metrics -->
 </g>
