@@ -8,6 +8,7 @@ import { HostProcessRunner, PnpmLaunch } from '../../../tools/cli/runtime/HostPr
 import type { HostLaunch } from '../../../tools/cli/runtime/HostProcess.ts'
 import type { CommitGateWork } from '../../../tools/cli/checks/CommitCheck.ts'
 import { Git } from '@lilysandros/requirements-trace/Git'
+import { RequirementsFixture } from '../../bdd/tooling/RequirementsFixture.ts'
 import { GitFixture } from '../../support/GitFixture.ts'
 import {
   LintFixtureProject,
@@ -285,11 +286,20 @@ export class CommitCheckRulesTest {
       )
     })
 
-    test('检查失败不写 index，检查期间重新暂存则拒绝', async (): Promise<void> => {
+    test('关闭强制暂存允许草稿，检查失败不写 index，检查期间重新暂存仍拒绝', async (): Promise<void> => {
       mkdirSync(resolve('_build/tests'), { recursive: true })
       const rootFullPath: string = mkdtempSync(resolve('_build/tests/commit-gate-'))
       try {
         GitFixture.create(rootFullPath)
+        mkdirSync(join(rootFullPath, 'requirements'))
+        RequirementsFixture.install(rootFullPath, 'on', true, true)
+        Git.run(rootFullPath, ['add', 'requirements'])
+        writeFileSync(join(rootFullPath, 'tools/code/draft.ts'), 'export const draft = 1\n')
+        await expect(CommitCheck.gate(rootFullPath, Option.some(new RefuseWork()))).rejects.toThrow(
+          '治理输入尚未全部暂存',
+        )
+        RequirementsFixture.install(rootFullPath, 'on', true, false)
+        Git.run(rootFullPath, ['add', 'requirements/ubproject.toml'])
         const initial: string = Git.run(rootFullPath, ['write-tree'])
         assert.equal(await CommitCheck.gate(rootFullPath, Option.some(new RefuseWork())), 1)
         assert.equal(Git.run(rootFullPath, ['write-tree']), initial)

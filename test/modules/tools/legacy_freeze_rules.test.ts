@@ -124,7 +124,7 @@ export class LegacyFreezeRulesTest {
         rmSync(rootFullPath, { recursive: true })
       }
     })
-    test('提交门禁拦截 staged legacy 正文变化', async (): Promise<void> => {
+    test('工作树移除冻结声明后，提交门禁仍按暂存模型拦截参考区变化', async (): Promise<void> => {
       const rootFullPath: string = mkdtempSync(join(tmpdir(), 'toolkit-legacy-gate-'))
       try {
         GitFixture.create(rootFullPath)
@@ -148,6 +148,10 @@ export class LegacyFreezeRulesTest {
           'export const changed = 1\n',
         )
         Git.run(rootFullPath, ['add', 'legacy'])
+        writeFileSync(
+          join(rootFullPath, 'tools/architecture/model.c4'),
+          LegacyFreezeRulesTest.fixtureModel(''),
+        )
         const [code, diagnostic]: readonly [number, string] = await LegacyFreezeRulesTest.stderrOf(
           async (): Promise<number> => CommitCheck.index(rootFullPath),
         )

@@ -100,6 +100,39 @@ export class RequirementsTreeSteps {
       },
     )
     When(
+      '在暂存区设置强制全部暂存为 {string} 后保留源码修改和未跟踪文件',
+      { timeout: 60_000 },
+      async function (this: RequirementsDebtWorld, setting: string): Promise<void> {
+        using fixture: ReturnType<typeof mkdtempDisposableSync> =
+          RequirementsTreeSteps.committedProject('需求夹具\n========\n')
+        const required: boolean = z.enum(['true', 'false']).parse(setting) === 'true'
+        RequirementsFixture.install(fixture.path, 'on', false, required)
+        Git.run(fixture.path, ['add', 'requirements/ubproject.toml'], false)
+        RequirementsFixture.install(fixture.path, 'on', false, !required)
+        writeFileSync(join(fixture.path, 'tools/scenario/entry.ts'), 'export const actual = 2\n')
+        writeFileSync(join(fixture.path, 'tools/scenario/draft.ts'), 'export const draft = 3\n')
+        const before: string = Git.run(fixture.path, ['status', '--porcelain'], false)
+        const [result]: [PromiseSettledResult<string>] = await Promise.allSettled([
+          RequirementsTreeSteps.requirements(fixture.path, ['verify', 'index']),
+        ])
+        assert.equal(Git.run(fixture.path, ['status', '--porcelain'], false), before)
+        this.result = result
+      },
+    )
+    Then(
+      '暂存区验证结果为 {string} 且保留工作树草稿',
+      function (this: RequirementsDebtWorld, outcome: string): void {
+        assert.equal(this.result.status, outcome)
+        if (this.result.status === 'rejected') {
+          const failure: unknown = this.result.reason
+          assert.ok(failure instanceof Error, String(failure))
+          assert.ok(failure.message.includes('治理输入尚未全部暂存'), failure.message)
+          assert.ok(failure.message.includes('tools/scenario/entry.ts'), failure.message)
+          assert.ok(failure.message.includes('tools/scenario/draft.ts'), failure.message)
+        }
+      },
+    )
+    When(
       '从无依赖的检出经根入口领取并登记需求检视',
       { timeout: 180_000 },
       function (this: ColdReviewWorld): void {

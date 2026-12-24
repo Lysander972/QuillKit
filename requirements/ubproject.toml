@@ -70,6 +70,7 @@ default = ""
 audit = "on"
 # 控制 Gherkin 提取、语法检查、覆盖率和场景执行。
 bdd = true
+require_all_staged = false
 exempt_status = ["retired"]
 release_disallow_status = ["draft"]
 orphan_exempt_types = ["verification"]

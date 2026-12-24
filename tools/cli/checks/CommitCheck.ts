@@ -20,10 +20,8 @@ import { CheckWorkspaceHygiene } from './CheckWorkspaceHygiene.ts'
 import { FormatCommand } from '../format/FormatCommand.ts'
 import { Git } from '@lilysandros/requirements-trace/Git'
 import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
-import { WorkspaceTree } from '@lilysandros/requirements-trace/WorkspaceTree'
 import { ArchitectureFiles } from '@lilysandros/requirements-trace/ArchitectureFiles'
 import type { ArchitectureDeclarations } from '@lilysandros/requirements-trace/ArchitectureRules'
-import type { WorkspaceTreeEntry } from '@lilysandros/requirements-trace/WorkspaceTree'
 import type { ReadonlyDeep } from 'type-fest'
 
 /** @anchor selfcheck-gate */
@@ -96,21 +94,15 @@ export class CommitCheck {
     repositoryFullPath: string,
     work: Option.Option<CommitGateWork> = Option.none(),
   ): Promise<number> {
-    const workspace: ArchitectureSnapshot = await ArchitectureProject.load(
-      repositoryFullPath,
-      Option.none(),
-    )
-    WorkspaceFiles.requireStaged(workspace.model, repositoryFullPath)
     const fingerprint: string = Git.indexTree(repositoryFullPath)
+    const [workspace, staged]: readonly [ArchitectureSnapshot, ArchitectureSnapshot] =
+      await ArchitectureProject.compare(repositoryFullPath, fingerprint)
+    WorkspaceFiles.requireStaged(staged.model, repositoryFullPath, fingerprint)
     const outcome: number = Option.isSome(work)
       ? await work.value.run(workspace.model)
       : await CommitCheck.checks(workspace, repositoryFullPath)
     if (outcome !== 0) return outcome
-    WorkspaceFiles.requireStaged(workspace.model, repositoryFullPath)
-    if (Git.indexTree(repositoryFullPath) !== fingerprint) {
-      throw new Failure('commit-check', '检查期间受检 index 已变化', {})
-    }
-    return CommitCheck.index(repositoryFullPath, Option.some(workspace.model))
+    return CommitCheck.verifyIndex(repositoryFullPath, fingerprint, staged)
   }
 
   /**
@@ -214,31 +206,35 @@ export class CommitCheck {
 
   /**
    * @anchor selfcheck-gate
-   * @fallback 单独的 index 入口没有前置模型时再加载工作树模型；门禁已加载时复用。
    * @throws {CommandDiagnosticsFailure} index 文件归属检查失败。
    * @throws {Failure<string, object>} index 检查失败。
    * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} index 检查失败。
    */
-  public static async index(
+  public static async index(repositoryFullPath: string): Promise<number> {
+    const revision: string = Git.indexTree(repositoryFullPath)
+    const staged: ArchitectureSnapshot = await ArchitectureProject.load(
+      repositoryFullPath,
+      Option.some(revision),
+    )
+    return CommitCheck.verifyIndex(repositoryFullPath, revision, staged)
+  }
+
+  /**
+   * @anchor selfcheck-gate
+   * @throws {CommandDiagnosticsFailure} index 文件归属检查失败。
+   * @throws {Failure<string, object>} index 检查失败。
+   * @throws {import('../../../src/toolkit/foundation/failures/Failure.ts').QuillKitException} index 检查失败。
+   */
+  private static async verifyIndex(
     repositoryFullPath: string,
-    supplied: Option.Option<ReadonlyDeep<ArchitectureDeclarations>> = Option.none(),
+    revision: string,
+    staged: ArchitectureSnapshot,
   ): Promise<number> {
-    const alternate: boolean = Git.alternateIndex(repositoryFullPath)
-    const worktree: ReadonlyDeep<ArchitectureDeclarations> = Option.isSome(supplied)
-      ? supplied.value
-      : (await ArchitectureProject.load(repositoryFullPath, Option.none())).model
-    WorkspaceFiles.requireStaged(worktree, repositoryFullPath)
+    if (Git.indexTree(repositoryFullPath) !== revision) {
+      throw new Failure('commit-check', '检查期间受检 index 已变化', {})
+    }
     const gitlink: number = CheckGitlink.maintain(repositoryFullPath)
     if (gitlink !== 0) return gitlink
-    const revision: string = Git.indexTree(repositoryFullPath)
-    const staged: ReadonlyDeep<ArchitectureSnapshot> = alternate
-      ? await ArchitectureProject.load(repositoryFullPath, Option.some(revision))
-      : {
-          model: worktree,
-          files: WorkspaceTree.list(repositoryFullPath, revision, []).map(
-            (entry: WorkspaceTreeEntry): string => entry.relativePath,
-          ),
-        }
     const violations: readonly string[] = ArchitectureFiles.check(
       staged.model,
       staged.files,

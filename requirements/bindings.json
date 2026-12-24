@@ -491,7 +491,7 @@
             "96840b50-0dbe-41d9-8805-e7613236017f",
             "0b07fac4-9c91-41e8-b7f0-247a45890dbe"
           ],
-          "content": "独立包按选定的 Git 树读取配置、RST、绑定和证明，使用独占 index 副本执行 write-tree。每次从受检输入构图，同一 UUID 在导入和作者正文间迁移后只保留当前定义。检视通过 audit 和 record 领取及登记。"
+          "content": "独立包按选定的 Git 树读取配置、RST、绑定和证明，使用独占 index 副本执行 write-tree。每次从受检输入构图，同一 UUID 在导入和作者正文间迁移后只保留当前定义。检视通过 audit 和 record 领取及登记。CommitCheck 将受检暂存树和对应模型传给独立包，由包统一读取强制全部暂存开关并检查治理输入。"
         },
         "d6e795d1-4de2-4998-97d3-6e14b591a65f": {
           "id": "d6e795d1-4de2-4998-97d3-6e14b591a65f",
@@ -553,7 +553,7 @@
             "0e304048-d922-4b0c-9fc7-c2e7ab6f7802",
             "745a2cc8-783b-4d62-ad13-3924173cae4b"
           ],
-          "content": "需求集成测试与正式构图检查断链、非法设计目标、真实历史输入及 CLI 退出码；requirements_sources 回归补充双向节点迁移、重复构建、独立 HEAD/index 和并发 index 副本释放。在新 worktree 中验证构图和场景检查。RequirementsTreeSteps 在隔离工程切换审计和 BDD，核对待审条目、关闭提示与错误方言诊断。 独立包使用真实 Git 工程验证架构关系、TypeScript 方法与检视投影同树，检查依赖缺边、归属缺失和失效锚点。"
+          "content": "需求集成测试与正式构图检查断链、非法设计目标、真实历史输入及 CLI 退出码；requirements_sources 回归补充双向节点迁移、重复构建、独立 HEAD/index 和并发 index 副本释放。在新 worktree 中验证构图和场景检查。RequirementsTreeSteps 在隔离工程切换审计和 BDD，核对待审条目、关闭提示与错误方言诊断。另在工作树配置与暂存区相反时验证部分暂存的放行、拒绝和草稿保留。独立包使用真实 Git 工程验证架构关系、TypeScript 方法与检视投影同树，检查依赖缺边、归属缺失和失效锚点。"
         },
         "efd394fc-3ca1-496a-aba9-43920cb7e87d": {
           "id": "efd394fc-3ca1-496a-aba9-43920cb7e87d",
@@ -5590,6 +5590,16 @@
             "kind": "typescript",
             "relativePath": "tools/cli/requirements/RequirementsCli.ts",
             "selector": "RequirementsCli/run"
+          },
+          {
+            "kind": "typescript",
+            "relativePath": "tools/cli/checks/CommitCheck.ts",
+            "selector": "CommitCheck/gate"
+          },
+          {
+            "kind": "typescript",
+            "relativePath": "tools/cli/checks/CommitCheck.ts",
+            "selector": "CommitCheck/verifyIndex"
           }
         ],
         "e0be7742-fd1d-45bd-9c7f-7bb129150adb": [
