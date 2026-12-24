@@ -1,5 +1,5 @@
 import { javaStyle, type JavaStyleOptions } from 'ts-java-rules'
-import { StaticExemptionTag } from '../../source/typescript-source.ts'
+import { StaticExemptionTag } from '@lilysandros/requirements-trace/typescript-source'
 import tseslint from 'typescript-eslint'
 import sonarjs from 'eslint-plugin-sonarjs'
 import { resolve } from 'node:path'
@@ -178,7 +178,7 @@ export class CodebaseConfiguration {
             {
               patterns: [
                 {
-                  group: ['**/ArchitectureProject', '**/ArchitectureProject.ts'],
+                  group: ['@lilysandros/requirements-trace/ArchitectureProject'],
                   allowTypeImports: true,
                   message: '检查消费入口注入的架构模型和文件清单，禁止重新枚举工作树或构建模型。',
                 },

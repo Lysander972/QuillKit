@@ -4,7 +4,7 @@ import type { MockInstance } from 'vitest'
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { CheckGitlink } from '../../../tools/cli/checks/CheckGitlink.ts'
 
 /** @anchor submodule-gate */

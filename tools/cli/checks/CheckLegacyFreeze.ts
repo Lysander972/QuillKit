@@ -1,11 +1,11 @@
 import { Option } from 'effect'
 import { z } from 'zod'
 import type { ReadonlyDeep } from 'type-fest'
-import { Git } from '../git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import type {
   ArchitectureDeclarations,
   LegacyFreeze,
-} from '../../governance/architecture/derive-rules.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
 
 /** @anchor legacy-freeze */
 enum FreezeStatus {

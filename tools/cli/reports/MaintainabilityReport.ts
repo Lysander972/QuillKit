@@ -5,14 +5,14 @@ import { ESLint } from 'eslint'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tseslint from 'typescript-eslint'
 import { Option } from 'effect'
-import type { ArchitectureContainer } from '../../governance/architecture/derive-rules.ts'
+import type { ArchitectureContainer } from '@lilysandros/requirements-trace/ArchitectureRules'
 import { Failure } from '../../../src/toolkit/foundation/failures/Failure.ts'
 import {
   ArchitectureProject,
   type ArchitectureSnapshot,
-} from '../architecture/ArchitectureProject.ts'
+} from '@lilysandros/requirements-trace/ArchitectureProject'
 import { HostProcess } from '../runtime/HostProcess.ts'
-import { Git } from '../git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { z } from 'zod'
 
 export class MaintainabilityReport {

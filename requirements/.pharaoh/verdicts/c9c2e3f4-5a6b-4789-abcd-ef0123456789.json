@@ -1,24 +1,21 @@
 {
   "axes": {
     "parent_fit": {
-      "score": 3,
-      "reason": "与上游并存但正文较短，可能未逐条覆盖上游全部验收语。",
-      "suggestion": "对照上游全文补全遗漏的 MUST/场景。"
+      "score": 5,
+      "reason": "覆盖来源、方言、真实路径步骤和拒绝错误预期。"
     },
     "reasoning": {
-      "score": 3,
-      "reason": "正文偏概括，关键假设或条件未充分展开。",
-      "suggestion": "补足出发点、条件与验收推导。"
+      "score": 5,
+      "reason": "区分编译失败与执行失败，CRLF 和嵌套验证行号没有丢失。"
     },
     "evidence": {
       "score": 5,
-      "reason": "verification 正文含可定位测试文件/场景与数值断言。"
+      "reason": "executable_requirements 测试及正式 BDD 运行验证路径场景，覆盖合法和非法分支。"
     }
   },
-  "summary": "可执行规范入口行为验证：发现必需项偏差，须按各轴建议纠偏后复审。",
   "schema": 2,
   "need": "c9c2e3f4-5a6b-4789-abcd-ef0123456789",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "9ed0691ccb59842474edde8debf9f3ef08cbb7a65779953b6af15354c78e48aa"
+  "reviewed_fingerprint": "484066bd224f0054e1c477b2238b50753402f3f00223a7bb42c8a6858ee5a68d"
 }

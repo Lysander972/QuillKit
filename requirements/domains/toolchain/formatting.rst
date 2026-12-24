@@ -90,14 +90,14 @@
    3. 重组需求保留目标、范围、条件和验收语义。重复条目合并后更新直接依据，Git 保存被替代的表达。
    4. 按各层职责组织正文，推导和设计选择保持可核对，静态检查与 [需求检视] 共同维护一致性。
 
-.. decision:: 复用根配置检查与 Sphinx 文档结构
+.. decision:: 复用根配置检查与需求文档结构
    :id: 8826fbc3-f1c5-4d58-9208-8fb965f697db
    :status: active
    :implements: ff3bec75-2aa0-4794-82c7-52e10ce6cd82
 
-   1. 已有 smol-toml、Zod、Sphinx 和 DOMParser，可直接读取单一术语表及生成文档。
-   2. CheckConfiguration 统一校验 GLOSSARY.toml 的字段和名称，requirements:build 完成 Sphinx 构建后复用该检查器核对正文引用。
-   3. RST 由 Sphinx 解析，HTML 由 DOMParser 解析，方括号仅承担单行名称标记。代码和行内代码按结构隔离。
+   1. 已有 smol-toml、Zod、独立需求追踪包和 DOMParser，可直接读取单一术语表及生成文档。
+   2. CheckConfiguration 统一校验 GLOSSARY.toml 的字段和名称，requirements:build 生成 HTML 后复用该检查器核对正文引用。
+   3. RST 由 tree-sitter-rst 解析，HTML 由 DOMParser 解析，方括号仅承担单行名称标记。代码和行内代码按结构隔离。
    4. 文档在原能力域内修订和合并，沿现有 UUID 与 implements 更新关系。
 
 .. design:: 术语字段和正文引用的静态一致性
@@ -131,7 +131,7 @@
    :implements: a4fcfc8b-a7ec-45fa-9944-17b22614194f
 
    1. CheckConfiguration.glossary 使用 smol-toml 和 Zod 校验结构，以名称表核对唯一性。glossaryReferences 通过 DOMParser 遍历文档正文并识别显式引用。
-   2. CheckConfiguration.run 执行字段检查，RequirementsCli.build 在成功构建后检查全部作者文档的生成 HTML。
+   2. CheckConfiguration.run 执行字段检查，独立包构建后通过项目的 glossary 接口检查全部作者文档的生成 HTML。
    3. 规范、组织指南和工作流按 [需求记录] 原则统一改写，重复来源合并并更新 implements。
 
 .. verification:: 术语结构与正文标记的行为回归

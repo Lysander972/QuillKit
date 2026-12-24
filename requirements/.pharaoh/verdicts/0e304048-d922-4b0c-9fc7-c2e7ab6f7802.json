@@ -1,22 +1,21 @@
 {
-  "agent": "Codex",
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "统一 CLI、独立 Git 树、同树验证及正式审计分别对应两个上游的调度和输入合同。"
+      "reason": "同树读取、UUID 迁移和领取登记覆盖两项设计要求。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "先固定 Git 快照并由选定树读取配置，登记输入通过校验后才生成投影，同一树用于后续 Sphinx 和登记。"
+      "reason": "每次按 Git 输入构图，独占副本避免 write-tree 修改主 index。"
     },
     "evidence": {
       "score": 5,
-      "reason": "RequirementsCli.run 固定受检树并在结束复查，review 部分通过延迟加载图衔接 stdin 校验。真实 CLI 综合用例验证 HEAD/index、暂存源码失效和同树证明。"
+      "reason": "requirements_sources 的历史版本、双向迁移和三种树输入测试均通过。"
     }
   },
   "schema": 2,
   "need": "0e304048-d922-4b0c-9fc7-c2e7ab6f7802",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "cf781bf1ac4cd01d814dd9994c9a094ade477a906a51674ae132292006bcb8bf"
+  "reviewed_fingerprint": "c50dfee9f6288bc155ea223ca7012ba7bbf157499f4fd89ee32568cb6db4186a"
 }

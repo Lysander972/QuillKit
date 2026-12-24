@@ -19,18 +19,18 @@ import type {
   CommandLine,
   ShellLine,
 } from '@yarnpkg/parsers'
-import { ArchitectureFiles } from '../../governance/architecture/architecture-files.ts'
+import { ArchitectureFiles } from '@lilysandros/requirements-trace/ArchitectureFiles'
 import { BackgroundScripts } from '../../governance/boundaries/background-scripts.ts'
 import { TypeScriptProjectConfiguration } from '../../governance/source/TypeScriptPrograms.ts'
 import { LintFixtureProject } from '../../governance/boundaries/resource-boundary.ts'
 import { StructuralRules } from '../../governance/coding/eslint/StructuralRules.ts'
 import { CodebaseConfiguration } from '../../governance/coding/eslint/CodebaseConfiguration.ts'
-import { WorkspaceFiles } from '../workspace/WorkspaceFiles.ts'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
 import { FormatCommand } from '../format/FormatCommand.ts'
 import type {
   ArchitectureDeclarations,
   ArchitectureElement,
-} from '../../governance/architecture/derive-rules.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { ReadonlyDeep } from 'type-fest'
 
 /** @anchor configuration-model */
@@ -71,7 +71,6 @@ interface MiseSettings {
 interface MiseTools {
   readonly node: string
   readonly 'npm:pnpm': string
-  readonly 'http:uv': MiseDownload
 }
 
 interface MiseTask<T> {
@@ -260,12 +259,11 @@ export class CheckConfiguration {
   private static readonly scripts: ReadonlyMap<string, string> = new Map([
     ['prepare', 'node tools/workspace.mjs exec -- pnpm run workspace:install'],
     ['workspace:install', 'TSX_DISABLE_CACHE=1 node --import=tsx tools/cli/main.ts install'],
-    ['requirements:prepare', 'node tools/workspace.mjs exec -- pnpm run requirements prepare'],
     ['check:format', 'TSX_DISABLE_CACHE=1 node --import=tsx tools/cli/main.ts format-check'],
     ['format', 'TSX_DISABLE_CACHE=1 node --import=tsx tools/cli/main.ts format'],
     [
       'check:lint',
-      'node tools/workspace.mjs exec -- pnpm run check:test-evidence && NODE_OPTIONS="$' +
+      'NODE_OPTIONS="$' +
         '{NODE_OPTIONS:-} --max-old-space-size=$' +
         '{TOOLKIT_LOCAL_CI_HEAP_MIB:-3072}" TSX_DISABLE_CACHE=1 node --import=tsx tools/cli/main.ts check:lint && node tools/workspace.mjs exec -- pnpm run check:duplication',
     ],
@@ -277,17 +275,9 @@ export class CheckConfiguration {
     ],
     [
       'check:typed',
-      'node tools/workspace.mjs exec -- pnpm run check:test-evidence && node tools/workspace.mjs exec -- pnpm run check:duplication && NODE_OPTIONS="$' +
+      'node tools/workspace.mjs exec -- pnpm run check:duplication && NODE_OPTIONS="$' +
         '{NODE_OPTIONS:-} --max-old-space-size=$' +
         '{TOOLKIT_LOCAL_CI_HEAP_MIB:-3072}" TSX_DISABLE_CACHE=1 node --optimize-for-size --import=tsx tools/cli/main.ts check:typed',
-    ],
-    [
-      'check:test-evidence',
-      'uv run --locked --project requirements --managed-python --group test-evidence semgrep scan --error --strict --metrics=off --disable-version-check --disable-nosem --no-git-ignore --project-root test/modules --config tools/governance/coding/eslint/test-evidence.yml test/modules',
-    ],
-    [
-      'test:semgrep',
-      'uv run --locked --project requirements --managed-python --group test-evidence semgrep scan --metrics=off --disable-version-check --test --config tools/governance/coding/eslint/test-evidence.yml test/data/semgrep/test-evidence.js',
     ],
     [
       'check:dead-code',
@@ -702,9 +692,6 @@ export class CheckConfiguration {
         readFileSync(documentFullPath, 'utf8'),
         'text/html',
       )
-      // Sphinx-Needs 元数据包含源码投影，方括号术语标记属于作者正文。
-      for (const metadata of Array.from(html.getElementsByTagName('span')))
-        if (metadata.getAttribute('class') === 'needs_data') metadata.textContent = ''
       for (const body of Array.from(html.getElementsByTagName('body'))) {
         const text: string = CheckConfiguration.glossaryText(body)
         const references: IterableIterator<RegExpMatchArray> = text.matchAll(/\[([^\[\]\n]+)\]/gu)
@@ -927,7 +914,6 @@ export class CheckConfiguration {
         tools: z.object({
           node: z.string(),
           'npm:pnpm': z.string(),
-          'http:uv': download,
         }),
         tasks: z.object({
           prepare: z.object({ run: z.string() }),
@@ -955,12 +941,7 @@ export class CheckConfiguration {
     if (config.env.NODE_OPTIONS !== CheckConfiguration.pnpmNodeOptions)
       violations.push('mise.toml: NODE_OPTIONS 必须预加载 pnpm Windows 隐藏启动配置')
     const environment: ReadonlyMap<string, string> = new Map(EffectRecord.toEntries(config.env))
-    for (const sourceName of [
-      'NPM_CONFIG_REGISTRY',
-      'UV_DEFAULT_INDEX',
-      'UV_PYTHON_INSTALL_MIRROR',
-      'PLAYWRIGHT_DOWNLOAD_HOST',
-    ]) {
+    for (const sourceName of ['NPM_CONFIG_REGISTRY', 'PLAYWRIGHT_DOWNLOAD_HOST']) {
       const sourceUrl: Option.Option<string> = Option.fromUndefinedOr(environment.get(sourceName))
       if (
         !Option.exists(
@@ -979,7 +960,6 @@ export class CheckConfiguration {
       ...CheckConfiguration.equal('mise.toml: 变异沙箱准备步骤', sandbox.run, [
         'git init --quiet',
         'node tools/workspace.mjs exec -- pnpm install --offline --frozen-lockfile --ignore-scripts',
-        'node tools/workspace.mjs exec -- pnpm requirements:prepare',
         'node tools/workspace.mjs run build:test-artifacts',
       ]),
     )
@@ -994,7 +974,6 @@ export class CheckConfiguration {
       (command[offset] === 'pnpm' &&
         command[offset + 1] === 'install' &&
         !command.includes('--offline')) ||
-      (command[offset] === 'uv' && command[offset + 1] === 'sync') ||
       (command[offset] === 'playwright' && command[offset + 1]?.startsWith('install') === true)
     )
   }

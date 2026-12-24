@@ -1,0 +1,33 @@
+{
+  "ticket": {
+    "id": "f1050879-e529-4c66-897c-4aa3af033e3f",
+    "token": "7f050cc0d30005f8900bd7ee1b7b2cc756d61f0a84325119fa8d4dc567b55167",
+    "snapshot": {
+      "head": "4305bcd04b7b161964e72f3108e3b46f444272f4",
+      "index": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
+      "tree": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
+      "parents": [
+        "4305bcd04b7b161964e72f3108e3b46f444272f4"
+      ]
+    },
+    "fingerprint": "40fe258a5fd82bb9dbda81ff63ac2a40e0370d42358e81523f0a6079fdb00444",
+    "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
+    "coverage": "f2a7c2c26be6628b6202a0a11cafcfcc15e75254f9d8140e91c9ea933f64d70e",
+    "subjects": [
+      {
+        "id": "f1050879-e529-4c66-897c-4aa3af033e3f",
+        "type": "interpretation",
+        "relation": "anchor",
+        "hash": "40fe258a5fd82bb9dbda81ff63ac2a40e0370d42358e81523f0a6079fdb00444"
+      },
+      {
+        "id": "0b5a5972-7e7e-4371-92a2-bc9d12cfe976",
+        "type": "source",
+        "relation": "implements",
+        "hash": "d7bae0364ed646ae8452ab62fe6dc4f922e229625e50f26b6a70889d8517b9fc"
+      }
+    ]
+  },
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"覆盖上游的独立安装、发布包消费和单一实现约束。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"从共享正文推导出构图、检视、欠账与场景共用一个包，区分项目特有的架构及步骤。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"明确把开发检查与 Git 隔离纳入等价验收，便于检查迁移是否完整。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"f1050879-e529-4c66-897c-4aa3af033e3f\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"40fe258a5fd82bb9dbda81ff63ac2a40e0370d42358e81523f0a6079fdb00444\"\n}\n",
+  "recordedAt": "2026-12-24T12:04:13.579Z"
+}

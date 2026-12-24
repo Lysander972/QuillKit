@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "行为验证覆盖实现中的标签传播和两种框架的恒真诊断，并覆盖保留的行为断言。"
+      "reason": "同时验证作用域、赋值、源码匹配和常量断言。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "规则源与夹具用原生测试比对报错行，Gherkin 调用真实 ESLint 配置比对规则标识和错误位置。"
+      "reason": "区分读取源码、解析后的结构以及完整字节比较，覆盖诊断与放行。"
     },
     "evidence": {
       "score": 5,
-      "reason": "Semgrep 正反例通过，SonarJS 用 Node、Vitest、恒定变量和集合结果分别验证输出。"
+      "reason": "真实 ESLint 正反例核对行号，style_rules 通过，既有恒真断言场景也执行到位。"
     }
   },
   "schema": 2,
   "need": "10b10e37-87bf-495b-b073-c27ff330c7b1",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "f316185d444208ade55ca7ce275d3b0c6230078c651e07e6772780d68fcfb63d"
+  "reviewed_fingerprint": "bdbe326cda7b5e78236f58489d8ab05ee270441e0f76596c09779f1f14e802a1"
 }

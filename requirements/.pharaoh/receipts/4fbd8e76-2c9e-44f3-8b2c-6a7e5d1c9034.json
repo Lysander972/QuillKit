@@ -1,13 +1,13 @@
 {
   "ticket": {
     "id": "4fbd8e76-2c9e-44f3-8b2c-6a7e5d1c9034",
-    "token": "a8e1eb01a1e471f950fa24b8bb4cd566ce7977fba240150797951bb5a4b535b5",
+    "token": "0920fe14e3e1e2db63a886dd102bddc59884b06d657a3eebdbe1eec550c8b132",
     "snapshot": {
-      "head": "cfe505fae410b2bbf3768d93134453e56b4288cd",
-      "index": "37938759941caefe7960fb32b2d4c463b02c6a2f",
-      "tree": "37938759941caefe7960fb32b2d4c463b02c6a2f",
+      "head": "4305bcd04b7b161964e72f3108e3b46f444272f4",
+      "index": "2ab2b91ebee51404b8700dbe337eff0b40610210",
+      "tree": "2ab2b91ebee51404b8700dbe337eff0b40610210",
       "parents": [
-        "cfe505fae410b2bbf3768d93134453e56b4288cd"
+        "4305bcd04b7b161964e72f3108e3b46f444272f4"
       ]
     },
     "fingerprint": "93179dd15031fde9431ec18f7c6723b260d9adc6516e048476fb18e7f90317d7",
@@ -24,10 +24,10 @@
         "id": "b8b1d2e3-4f5a-4678-9abc-def012345678",
         "type": "implementation",
         "relation": "implements",
-        "hash": "cfabe33c0956b0c02bd42a9c5f1d546d04f5b5d5f2eaac1ba655cbedbe80ef80"
+        "hash": "84090237a3683f9503cbd7618bde7c6cdd8ee730c38c098f06d74779d560520d"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证覆盖 toolchain 可执行规范门禁。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"识别/执行/定位错误三层验收合理。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"正文指向正式入口与 bdd 执行链。\"\n    }\n  },\n  \"summary\": \"可执行规范识别与执行验收。\",\n  \"schema\": 2,\n  \"need\": \"4fbd8e76-2c9e-44f3-8b2c-6a7e5d1c9034\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"93179dd15031fde9431ec18f7c6723b260d9adc6516e048476fb18e7f90317d7\"\n}\n",
-  "recordedAt": "2026-12-07T20:44:55.814Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"验证范围对应代码块提取、Cucumber 执行及位置报告。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"输入从表格、Examples 到零场景和未定义步骤，分别覆盖语法和运行边界。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"测试实际运行 Doc String、表格和错误步骤并断言 RST 行号与失败状态。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"4fbd8e76-2c9e-44f3-8b2c-6a7e5d1c9034\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"93179dd15031fde9431ec18f7c6723b260d9adc6516e048476fb18e7f90317d7\"\n}\n",
+  "recordedAt": "2026-12-24T12:08:33.703Z"
 }

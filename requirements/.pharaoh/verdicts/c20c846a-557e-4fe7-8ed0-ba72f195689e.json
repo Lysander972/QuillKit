@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "解读同时保留 Issue #179 的原文、唯一解读、关系两侧全文和逐轴评分，并将最新要求具体落实为偏差登记、修复和复审。"
+      "reason": "两份上游分别要求唯一解读、内容绑定和按差异纠偏，本文逐项关联。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "正文从断章取义仍能过形式门禁推导到逐项对照，区分了用户要求和评分阈值等设计选择，纠偏修改指向实际失配的层级。"
+      "reason": "从授权可纠偏推导出 UUID 稳定、Git 留痕、内容改变后重新检视。"
     },
     "evidence": {
       "score": 5,
-      "reason": "两个直接来源分别给出追踪所需的完整依据和审计之后的纠偏目标，下游设计及实际 CLI 回归覆盖低分登记到复审清偿。"
+      "reason": "把阈值、RST 和协议标明为技术选型，原文授权与设计分开可查。"
     }
   },
   "schema": 2,
   "need": "c20c846a-557e-4fe7-8ed0-ba72f195689e",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "1f710b70b1e182fb98a0e5362c19a22718ba087d90887702d83b32657aaaf002"
+  "reviewed_fingerprint": "afa0c223ab38be39bd9f1c727f26872c6f9542e27fe7edb91bda764385adda92"
 }

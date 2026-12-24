@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "2bc177e3-b91f-46d2-8dc0-b62ec08b6125",
-    "token": "9a7ac8844507e06fad75c66b227c4bb06d989c7dfc62f47d4bc8d69d2561c833",
+    "token": "67a29602c76cfad7fbd2b1804d4163c1e929444acf457046d8c3e97930349113",
     "snapshot": {
-      "head": "3d462506559a18f0f75ee0ced89dbbe59f00574c",
-      "index": "53c80de4e449fb81428704f0749ae7592a0685a5",
-      "tree": "53c80de4e449fb81428704f0749ae7592a0685a5",
+      "head": "4305bcd04b7b161964e72f3108e3b46f444272f4",
+      "index": "2ab2b91ebee51404b8700dbe337eff0b40610210",
+      "tree": "2ab2b91ebee51404b8700dbe337eff0b40610210",
       "parents": [
-        "3d462506559a18f0f75ee0ced89dbbe59f00574c"
+        "4305bcd04b7b161964e72f3108e3b46f444272f4"
       ]
     },
-    "fingerprint": "54183089231df17d3e5957135858dbe859abeacb565a4efb05cf09710b325585",
+    "fingerprint": "bef279c99cafff24206c34f67b14647c04f13f4d1ecb2d64957b07efa332ada2",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "c1740371b821cd8f4edc90c7e24a6548a42373bd82bd01cf7bb299f46f2f4b8a",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "2bc177e3-b91f-46d2-8dc0-b62ec08b6125",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "54183089231df17d3e5957135858dbe859abeacb565a4efb05cf09710b325585"
+        "hash": "bef279c99cafff24206c34f67b14647c04f13f4d1ecb2d64957b07efa332ada2"
       },
       {
         "id": "d6418ea2-cb52-4ad3-a819-6e46412a639d",
         "type": "design",
         "relation": "implements",
-        "hash": "b3cbd3abdbb223ebc0bf0c48cf171aeb9b7abb9d51728bbed780b13fbd19a9df"
+        "hash": "5583298ed6876343176762205640978271bac4dd40f40b0efc1f6cdce763cfe9"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 3,\n      \"reason\": \"概括 Vite/Vitest/Storybook/Stryker 原生缓存进 _build、关闭 tsx/Jiti 磁盘缓存及 uv 默认布局，与上游主脉络一致。\",\n      \"suggestion\": \"补 Storybook CACHE_DIR、Stryker cleanTempDir、受控子进程与 Gherkin 清理场景等同上游逐条落点。\"\n    },\n    \"reasoning\": {\n      \"score\": 3,\n      \"reason\": \"选型结论（不转发、不二套失效）有依据，但未按设计分段说明各工具配置落点。\",\n      \"suggestion\": \"按工具分小段对应设计章节，避免读者回查长设计才能映射实现。\"\n    },\n    \"evidence\": {\n      \"score\": 2,\n      \"reason\": \"正文未指向 vitest.config、mise、stryker 配置或 18857121 验证；bindings 虽与摘录一致，实现条目自身不可直接复查细节。\",\n      \"suggestion\": \"点名 CheckConfiguration、EnvironmentVariables 白名单及开发工具测试中缓存核对用例。\"\n    }\n  },\n  \"summary\": \"缓存与临时目录走原生 _build 布局，转译磁盘缓存关闭。\",\n  \"schema\": 2,\n  \"need\": \"2bc177e3-b91f-46d2-8dc0-b62ec08b6125\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"54183089231df17d3e5957135858dbe859abeacb565a4efb05cf09710b325585\"\n}\n",
-  "recordedAt": "2026-12-07T20:13:37.721Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"逐项说明前端和预览缓存、测试沙箱、临时场景与开关归属。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分根目录的工具缓存和任务结束释放的输入，说明原生配置落点。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"对照 vite、vitest、stryker 配置、根命令和环境登记，场景成功与失败均有清理断言。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2bc177e3-b91f-46d2-8dc0-b62ec08b6125\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"bef279c99cafff24206c34f67b14647c04f13f4d1ecb2d64957b07efa332ada2\"\n}\n",
+  "recordedAt": "2026-12-24T12:08:33.711Z"
 }

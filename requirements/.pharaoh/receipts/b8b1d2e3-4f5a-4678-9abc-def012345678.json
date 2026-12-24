@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "b8b1d2e3-4f5a-4678-9abc-def012345678",
-    "token": "ea5734c0ddd7c8da17d04c2bf9c4ce1bac9664b4b6fe9210d1b7d4d14f7ba374",
+    "token": "3e33e32f689e28b365d53ee58e182429b31bac838609ebfa5a95bca3927fb3b2",
     "snapshot": {
-      "head": "7cb2aed9158a158bd905ff22f5cefa9fc366c9c6",
-      "index": "42c23faa115b05c2619765dd60fe4bbf99728372",
-      "tree": "42c23faa115b05c2619765dd60fe4bbf99728372",
+      "head": "4305bcd04b7b161964e72f3108e3b46f444272f4",
+      "index": "2ab2b91ebee51404b8700dbe337eff0b40610210",
+      "tree": "2ab2b91ebee51404b8700dbe337eff0b40610210",
       "parents": [
-        "7cb2aed9158a158bd905ff22f5cefa9fc366c9c6"
+        "4305bcd04b7b161964e72f3108e3b46f444272f4"
       ]
     },
-    "fingerprint": "cfabe33c0956b0c02bd42a9c5f1d546d04f5b5d5f2eaac1ba655cbedbe80ef80",
+    "fingerprint": "84090237a3683f9503cbd7618bde7c6cdd8ee730c38c098f06d74779d560520d",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "ef4aba19e345cd97aecdcf2f9fe4640af17786731be5d754f64d8ac7d9144cd0",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "b8b1d2e3-4f5a-4678-9abc-def012345678",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "cfabe33c0956b0c02bd42a9c5f1d546d04f5b5d5f2eaac1ba655cbedbe80ef80"
+        "hash": "84090237a3683f9503cbd7618bde7c6cdd8ee730c38c098f06d74779d560520d"
       },
       {
         "id": "8dd6f4e1-0b9c-4bdf-8f5e-23c7d6a12459",
         "type": "design",
         "relation": "implements",
-        "hash": "3ea8955ff67198c9eba6fab851023992bef057672bbe0f33251b53dd7c7aabe5"
+        "hash": "271f863a842e3d14552c129f1693e4937179576173a34212983c2535f7c04a10"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现条目对应可执行规范设计的受控 AST 提取、统一步骤绑定、真实路径边界和原文来源保留，职责范围完整明确。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"结构化提取保留 RST 行号，官方 Gherkin 消息进入 Cucumber，失败报告回溯到原步骤，执行时按需加载避免提取阶段承担执行器成本。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"ExecutableRequirements 中的提取、执行、失败映射和释放路径可直接核对。真实 CLI 与执行测试验证语言过滤、路径拒绝、全部执行失败状态、Git 树及提交基线，并在合并解析后继续断言每类输入结果。\"\n    }\n  },\n  \"agent\": \"Codex\",\n  \"schema\": 2,\n  \"need\": \"b8b1d2e3-4f5a-4678-9abc-def012345678\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"cfabe33c0956b0c02bd42a9c5f1d546d04f5b5d5f2eaac1ba655cbedbe80ef80\"\n}\n",
-  "recordedAt": "2026-12-10T11:46:12.065Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"明确把 RST 来源位置、编译和运行分别绑定到包及领域入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"区分 RequirementsBddRunner 装配与 ConversionBehaviorSteps 注册，原归属错误已修正。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"核对路径步骤调用 WorkspacePaths.require，并校验返回值、错误码和路径详情，134 个场景块执行通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"b8b1d2e3-4f5a-4678-9abc-def012345678\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"84090237a3683f9503cbd7618bde7c6cdd8ee730c38c098f06d74779d560520d\"\n}\n",
+  "recordedAt": "2026-12-24T12:08:33.693Z"
 }

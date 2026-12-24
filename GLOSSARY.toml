@@ -318,7 +318,7 @@ description = "使用 run_game_tests 执行的工程脚本用例，范围以 SDK
 group = "需求追踪"
 zh = "需求图"
 en = "requirements graph"
-description = "由 Sphinx-Needs 管理的需求正文和追踪关系。"
+description = "由独立需求追踪包从作者正文、设计投影和直接依据关系构建的图。"
 
 [[terms]]
 group = "需求追踪"

@@ -33,7 +33,7 @@ import { PlatformFiles } from '../../../src/toolkit/workspace/state/files/Platfo
 import { ProjectFiles } from '../../../src/toolkit/workspace/state/files/ProjectFiles.ts'
 import { EntityChange } from '../../../src/toolkit/workspace/state/entities/transactions/EntityChange.ts'
 import type { ProjectFileTree } from '../../../src/toolkit/workspace/state/files/ProjectFileTree.ts'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
 interface PatchWorld {
   result: Result.Result<string, unknown>
 }

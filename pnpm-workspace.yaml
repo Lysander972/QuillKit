@@ -14,7 +14,8 @@ allowBuilds:
   gitnexus: true
   koffi: false
   protobufjs: false
-  tree-sitter: true
+  tree-sitter@0.21.1: true
+  tree-sitter@0.22.4: false
   '@scarf/scarf': false
   onnxruntime-node: true
   tree-sitter-c-sharp: true
@@ -25,6 +26,7 @@ allowBuilds:
   tree-sitter-php: true
   tree-sitter-python: true
   tree-sitter-ruby: true
+  tree-sitter-rst: false
   tree-sitter-rust: true
   tree-sitter-typescript: true
 patchedDependencies:

@@ -1,4 +1,4 @@
-import { Git } from '../git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 
 /** @anchor workspace-tools */
 export class WorkspaceInstall {

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { Option } from 'effect'
-import { Git } from './Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 
 /** @anchor hook-boundary */
 export class CommitMessageGuard {

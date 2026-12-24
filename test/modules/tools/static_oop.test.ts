@@ -1,4 +1,4 @@
-import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import assert from 'node:assert/strict'
 import { Linter } from 'eslint'
 import { javaStyle } from 'ts-java-rules'

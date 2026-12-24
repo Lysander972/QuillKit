@@ -1,39 +1,39 @@
 {
   "ticket": {
     "id": "745a2cc8-783b-4d62-ad13-3924173cae4b",
-    "token": "9c969f0844e5ae32a1f77999d8de7f5f7fab52b899d3fd3c1d965e262b7230cd",
+    "token": "3d010f38da3ae147574f8d8f9c45a9ffe847f76690a58cc8022ba6274694a672",
     "snapshot": {
-      "head": "ffa9d634ead470c2a6f9fa89aeb88f98df535b01",
-      "index": "9ba2ef2307501f02ae93546f9a92b995be58bfdc",
-      "tree": "9ba2ef2307501f02ae93546f9a92b995be58bfdc",
+      "head": "4305bcd04b7b161964e72f3108e3b46f444272f4",
+      "index": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
+      "tree": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
       "parents": [
-        "ffa9d634ead470c2a6f9fa89aeb88f98df535b01"
+        "4305bcd04b7b161964e72f3108e3b46f444272f4"
       ]
     },
-    "fingerprint": "05f170d4edf858d1fbd620e02d0e0997405dd326dcac8dacdb32a9b0b42df8fb",
+    "fingerprint": "145a80578a44b459eb2f9bf16641dea149a945f137143435c3a66fa1de24ef34",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-    "coverage": "63326bdfc89eeddb07971b728d54c7e7850b811fcaf710e98eee0604630f5ca5",
+    "coverage": "3c3f374109ded274f660b0c312748b34b516a944e3c02175d2cedefd77274552",
     "subjects": [
       {
         "id": "745a2cc8-783b-4d62-ad13-3924173cae4b",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "05f170d4edf858d1fbd620e02d0e0997405dd326dcac8dacdb32a9b0b42df8fb"
+        "hash": "145a80578a44b459eb2f9bf16641dea149a945f137143435c3a66fa1de24ef34"
       },
       {
         "id": "1f643127-49d9-4f3a-825c-e550ab7763c7",
         "type": "design",
         "relation": "implements",
-        "hash": "6a9ddfa99c7ea0c93d729104d6a49441dd123f831881c9901234e0e33e3b070b"
+        "hash": "0de555926b04397cb27c05796d3cf801265a096b4387bfc88447ee866b2efc05"
       },
       {
         "id": "96840b50-0dbe-41d9-8805-e7613236017f",
         "type": "design",
         "relation": "implements",
-        "hash": "477d1b30ce7cb84170fbea060616edef0514a88221b4d1b2f0acc29b725b373b"
+        "hash": "d3876e18a8ae3bc293339f842c2ac825722a533239e44820674b0fe3789a1fae"
       }
     ]
   },
-  "verdict": "{\n  \"agent\": \"Codex\",\n  \"model\": \"GPT-6\",\n  \"summary\": \"Sphinx 构图使用正式锁定环境入口。\",\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时落实唯一 Sphinx-Needs 图生产者和 uv 原生补齐。环境路径可以复用，文档和导入路径取自同一所选树。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsSphinx 将相同项目配置与锁文件的快照路由到已有环境，内容有差异时把快照路径交给同一 uv 入口。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"需求图构建交付 needs.json，损坏工作树锁时 HEAD 仍构图成功，暂存损坏锁则收到实际解析错误。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"745a2cc8-783b-4d62-ad13-3924173cae4b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"05f170d4edf858d1fbd620e02d0e0997405dd326dcac8dacdb32a9b0b42df8fb\"\n}\n",
-  "recordedAt": "2026-12-13T10:08:22.739Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"入口覆盖 Node 构图、项目配置和真实步骤执行的接口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"包负责构图和投影，项目提供模型、术语与执行器，职责可分辨。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"核对已安装包、入口和 needs.json，正式构建成功并生成页面及反向关系。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"745a2cc8-783b-4d62-ad13-3924173cae4b\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"145a80578a44b459eb2f9bf16641dea149a945f137143435c3a66fa1de24ef34\"\n}\n",
+  "recordedAt": "2026-12-24T12:04:13.635Z"
 }

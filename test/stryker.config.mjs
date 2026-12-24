@@ -1,10 +1,7 @@
 import { tsImport } from 'tsx/esm/api'
 import { Option } from 'effect'
 
-const { ArchitectureProject } = await tsImport(
-  '../tools/cli/architecture/ArchitectureProject.ts',
-  import.meta.url,
-)
+import { ArchitectureProject } from '@lilysandros/requirements-trace/ArchitectureProject'
 const { TestMetrics } = await tsImport('../tools/cli/reports/TestMetrics.ts', import.meta.url)
 const { EnvironmentVariables } = await tsImport(
   '../tools/cli/runtime/EnvironmentVariables.ts',
@@ -23,7 +20,7 @@ export default {
   tsconfigFile: 'tsconfig.json',
   vitest: { configFile: 'vitest.config.mjs', related: false },
   mutate: TestMetrics.measuredFiles(model, files),
-  ignorePatterns: ['requirements/.venv', '.gitnexus', '_build/**'],
+  ignorePatterns: ['.gitnexus', '_build/**'],
   dryRunTimeoutMinutes: 30,
   incremental: true,
   incrementalFile: '_build/testing/mutation/stryker-incremental.json',

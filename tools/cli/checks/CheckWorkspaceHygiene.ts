@@ -7,11 +7,11 @@ import { Option, Record as EffectRecord } from 'effect'
 import { z } from 'zod'
 import { PnpmLaunch } from '../runtime/HostProcess.ts'
 import type { HostLaunch } from '../runtime/HostProcess.ts'
-import { ArchitectureFiles } from '../../governance/architecture/architecture-files.ts'
+import { ArchitectureFiles } from '@lilysandros/requirements-trace/ArchitectureFiles'
 import {
   type ArchitectureDeclarations,
   ArchitecturePurpose,
-} from '../../governance/architecture/derive-rules.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { ReadonlyDeep } from 'type-fest'
 
 /** @anchor deps-config-inheritance */
@@ -292,7 +292,6 @@ export class CheckWorkspaceHygiene {
       if (
         name === '.git' ||
         name === '_build' ||
-        name === '.venv' ||
         name === '.gitnexus' ||
         (relativePath === 'docs' && name === 'reference')
       )

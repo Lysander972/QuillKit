@@ -1,5 +1,5 @@
 import { Option } from 'effect'
-import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import { expect, test } from 'vitest'
 import assert from 'node:assert/strict'
 import { EnvironmentScan } from '../../../tools/governance/boundaries/environment.ts'

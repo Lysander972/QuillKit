@@ -34,7 +34,7 @@ import { CanvasPreviewFont } from '../../../src/toolkit/workspace/delivery/inspe
 import type { CanvasFont } from '../../../src/toolkit/canvas/render/RenderContracts.ts'
 import type { StartupReport } from '../../../src/toolkit/workspace/host/composition/StartupPhase.ts'
 import type { ViewProgress } from '../../../src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
 import { RuntimeWorkspace } from '../runtime/RuntimeWorkspace.ts'
 
 interface CanvasEditingWorld {

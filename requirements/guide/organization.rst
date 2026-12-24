@@ -4,7 +4,7 @@
 目录职责
 --------
 
-``index.rst`` 是 Sphinx 唯一导航根及源码 ``needimport`` 入口；根目录其余文件仅为原生工具配置、Schema、绑定与锁文件。
+``index.rst`` 是唯一导航根及源码 ``needimport`` 入口；根目录其余文件仅为原生工具配置、Schema、绑定与锁文件。
 ``guide/`` 保存跨能力域的编写和迁移规则；``domains/<domain>/`` 按 LikeC4 已声明的规范能力域保存现行正文。
 同一域的用户和 Issue [需求记录] 进入 ``sources.rst``，[解读]、[决策] 和 [设计] 进入 ``specification.rst``。篇幅需要拆分时按稳定主题命名并纳入 toctree。
 Issue 编号、PR 编号和日期只作为来源信息，不再决定正文所在目录。跨域条目按承担控制权的能力域归属，使用 UUID 和原生 ``implements`` 关联，避免复制正文。
@@ -20,7 +20,7 @@ Issue 编号、PR 编号和日期只作为来源信息，不再决定正文所�
 
 按 [需求记录]、[解读]、[决策]、[设计]、[实现]、[验证] 分清职责。UUID 随节点保留，文件搬迁不重建身份。正文中的稳定概念使用仓库根目录 ``GLOSSARY.toml`` 中的中文名称或登记的英文名称、缩写，并用半角方括号标出，例如 [派生视图] 和 [MCP]。
 
-``GLOSSARY.toml`` 的每个 ``terms`` 条目包含 ``group``（场景）、``zh``（中文名称）、``en``（英文名称）和 ``description``（描述），有英文缩写时填写 ``abbreviation``。根 ``check`` 校验字段与名称唯一性，``requirements:build`` 在 Sphinx 解析后核对正文的方括号引用，代码和行内代码沿用各自语法。
+``GLOSSARY.toml`` 的每个 ``terms`` 条目包含 ``group``（场景）、``zh``（中文名称）、``en``（英文名称）和 ``description``（描述），有英文缩写时填写 ``abbreviation``。根 ``check`` 校验字段与名称唯一性，``requirements:build`` 在独立包生成 HTML 后核对正文的方括号引用，代码和行内代码沿用各自语法。
 
 需求来源先整理为中性的需求记录，再进入解读和设计。需求记录保留持续有效的目标、范围、成立条件、约束和验收语义，按主题和优先级组织成有序列表。情绪、催办、重复表达、临时操作指令和过程性授权不进入需求正文。原文可以改写，改写后的记录仍保留原条目 UUID 和来源字段，Git diff 保存历史。
 
@@ -28,9 +28,21 @@ Issue 编号、PR 编号和日期只作为来源信息，不再决定正文所�
 
 解读写明出发点、角度、推导和明确结论，逐项核对已登记记录及必要语境，区分用户要求与设计选择；覆盖表只辅助查漏，不重复维护原文或代替推导。仅设计层锚定代码与架构；上下文只收集直接对象的必要结构化片段，不通过跨层关系或整个文件扩张审计范围。
 新正文先确认 C4 能力归属，补充该域导航及 C4 文件登记。``ubproject.toml`` 中全局路由默认指向 toolchain；其他能力域通过所属目录编写，使用同一 schema、关系和评分标准。
-解释和设计使用 Sphinx-Needs 原生节点；可执行行为与自然语言同处 design，Gherkin 由统一 BDD 入口扫描全部作者目录。
-新增可执行设计随正文提供 Gherkin 场景，使用真实行为入口验证动作和可观察结果。BDD 覆盖、自然语言适用范围与棘轮见 :doc:`../domains/toolchain/executable-specifications`。
-工具原生布局与依据：`Sphinx toctree <https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-toctree>`_、`Sphinx-Needs needimport <https://sphinx-needs.readthedocs.io/en/latest/directives/needimport.html>`_；V-model 缺口由项目层直接计算。
+解释和设计使用 RST 指令；可执行行为与自然语言同处 design，启用 BDD 时，Gherkin 由统一 BDD 入口扫描全部作者目录。
+启用 BDD 时，新增可执行设计随正文提供 Gherkin 场景，使用真实行为入口验证动作和可观察结果。BDD 覆盖、自然语言适用范围与棘轮见 :doc:`../domains/toolchain/executable-specifications`。
+独立包使用 ``toctree`` 组织文档，使用 ``needimport`` 读取本次生成的投影。项目从同一 [需求图] 查询 V-model 缺口。
+
+工作流开关
+----------
+
+在 ``requirements/ubproject.toml`` 的 ``[workflow]`` 中独立设置审计和 BDD。工作树、暂存树和提交分别读取自己的配置。
+
+* ``audit = "off"`` 关闭审计，跳过评分、领取、登记与证明清理。
+* ``audit = "on"`` 开启检视，``debt status`` 在 ``audit.findings`` 中列出审计问题，验证只提示。
+* ``audit = "required"`` 强制审计，检视欠账按下文规则参与验证。
+* ``bdd = true`` 启用场景提取、语法检查、覆盖比较与执行。设为 ``false`` 时跳过这些步骤，文档保留代码块。
+
+图结构和声明的锚定目标始终校验。下文中与检视、评分和证明相关的阻断条件只适用于强制审计。
 
 欠账棘轮
 --------
@@ -38,7 +50,7 @@ Issue 编号、PR 编号和日期只作为来源信息，不再决定正文所�
 ``pnpm requirements verify`` 阻止新增欠账及正文或关联变化后仍未清偿的欠账，警告未变存量；``verify index`` 和 ``verify HEAD`` 分别读取暂存树及已提交树。
 ``pnpm requirements verify --strict`` 保留全量诊断，存量缺口同样失败。
 基线直接从当前 HEAD 的正文、关系、标准和正式证明计算；没有 HEAD 时历史欠账为空。检查不读取或写入独立欠账账本，不需要手动初始化、更新基线。
-``pnpm requirements debt status`` 复用本地需求环境和已安装的 Node 依赖，直接只读列出存量条目的 ID、标题和当前缺口、已清偿条目、新增欠账及未迁移范围。选取条目后通过 ``review audit --id <UUID>`` 领取完整上下文，再通过 ``review record --stdin`` 登记真实检视；结构缺口按所属规范修复。
+``pnpm requirements debt status`` 复用本地需求环境和已安装的 Node 依赖，直接只读列出存量条目的 ID、标题和当前缺口、已清偿条目、新增欠账及未迁移范围。启用审计并选取条目后通过 ``review audit --id <UUID>`` 领取完整上下文，再通过 ``review record --stdin`` 登记真实检视；结构缺口按所属规范修复。
 正文和关联未变时可以先偿还同一条目的部分义务；正文或关联变化则必须全部清偿。还债结果随正文和正式证明进入 Git，后续检查直接以 HEAD 的状态判断回归。全部合格的新条目允许通过。
 
 结构比较使用项目 V-model 缺口引擎的条目键和实际 have 值；同一缺口的 have 值下降属于增债。正文及标准指纹、正式意见与领取证明、旧规范和未绑定源码身份均从所选 Git 输入读取。

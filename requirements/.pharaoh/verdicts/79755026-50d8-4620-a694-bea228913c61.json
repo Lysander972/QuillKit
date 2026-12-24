@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "原文保留靠源码文本杀变异与行为仍脆弱的因果语境，另保留用户点名两个工具和可复现的验收。"
+      "reason": "保留了成熟分析工具、变异测试与行为验证的组合约束。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "两段摘录分别保留反例和实际动作，规则操作在第二段由用户直接指定。"
+      "reason": "统一到已装配的 ESLint 和 SonarJS 后仍要求检测无效断言。"
     },
     "evidence": {
       "score": 5,
-      "reason": "两段文字可回对当前会话，对第一段保留具体失败机制及其后果。"
+      "reason": "明确源码文字仅可作为静态规则自身的样例，能据此选取正反例。"
     }
   },
   "schema": 2,
   "need": "79755026-50d8-4620-a694-bea228913c61",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "4721c2c4d69e09ace4d0bab0f6a34fc3bb98131b9c455557bcc30c23894f8ab4"
+  "reviewed_fingerprint": "ae979aa97e2ef39b8f3cbec0ba530d6e688fefc2efde8a1735029cf270256f58"
 }

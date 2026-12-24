@@ -1,18 +1,17 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { spawn } from 'node:child_process'
 import type { ChildProcess } from 'node:child_process'
 import { Option } from 'effect'
 import { expect, afterEach, test } from 'vitest'
-import { Git } from '../../../tools/cli/git/Git.ts'
-import { RequirementsReviewStore } from '../../../tools/cli/requirements/RequirementsReviewStore.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
+import { RequirementsReviewStore } from '@lilysandros/requirements-trace/RequirementsReviewStore'
 import type {
   ReviewPublication,
   ReviewSnapshot,
   ReviewTicket,
-} from '../../../tools/cli/requirements/RequirementsReviewStore.ts'
+} from '@lilysandros/requirements-trace/RequirementsReviewStore'
 
 export class RequirementsReviewStoreTest {
   private static readonly projects: string[] = []
@@ -257,13 +256,10 @@ export class RequirementsReviewStoreTest {
                 const child: ChildProcess = spawn(
                   process.execPath,
                   [
-                    '--import',
-                    pathToFileURL(resolve('node_modules/tsx/dist/loader.mjs')).href,
                     '--input-type=module',
                     '-e',
                     source,
-                    pathToFileURL(resolve('tools/cli/requirements/RequirementsReviewStore.ts'))
-                      .href,
+                    '@lilysandros/requirements-trace/RequirementsReviewStore',
                     rootFullPath,
                     JSON.stringify(publication),
                   ],

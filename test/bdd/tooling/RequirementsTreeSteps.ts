@@ -2,16 +2,22 @@ import assert from 'node:assert/strict'
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import type { mkdtempDisposableSync } from 'node:fs'
-import { join, posix } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
+import { RequirementsFixture } from './RequirementsFixture.ts'
 import { BddGitFixture } from './BddGitFixture.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { HostProcess } from '../../../tools/cli/runtime/HostProcess.ts'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
 
 interface RequirementsTreeWorld {
   result: RequirementsTreeResult
+}
+
+interface WorkflowSwitchWorld {
+  pending: readonly string[]
+  lint: PromiseSettledResult<string>
 }
 
 interface RequirementsDebtWorld {
@@ -43,6 +49,56 @@ export class RequirementsTreeSteps {
   private constructor() {}
 
   public static register({ When, Then }: RequirementSteps): void {
+    When(
+      '在隔离工程设置审计为 {string} 和 BDD 为 {string} 后检查错误方言',
+      { timeout: 60_000 },
+      async function (this: WorkflowSwitchWorld, audit: string, bdd: string): Promise<void> {
+        const document: string = [
+          '.. design:: 工作流开关',
+          '   :id: ' + RequirementsTreeSteps.changedDesign,
+          '   :status: active',
+          '',
+          '   .. code-block:: gherkin',
+          '',
+          '      # language: en',
+          '      Feature: dialect',
+        ].join('\n')
+        using fixture: ReturnType<typeof mkdtempDisposableSync> =
+          RequirementsTreeSteps.committedProject(document)
+        RequirementsFixture.install(
+          fixture.path,
+          z.enum(['off', 'on', 'required']).parse(audit),
+          z.enum(['true', 'false']).parse(bdd) === 'true',
+        )
+        Git.run(fixture.path, ['add', 'requirements/ubproject.toml'], false)
+        const status: string = await RequirementsTreeSteps.requirements(fixture.path, [
+          'review',
+          'status',
+          '--pending',
+        ])
+        this.pending = z
+          .array(z.object({ id: z.string() }))
+          .parse(JSON.parse(status))
+          .map((entry: { id: string }): string => entry.id)
+        const [lint]: [PromiseSettledResult<string>] = await Promise.allSettled([
+          RequirementsTreeSteps.requirements(fixture.path, ['bdd', 'lint', 'index']),
+        ])
+        this.lint = lint
+      },
+    )
+    Then(
+      '待审条目为 {int} 项且方言检查结果为 {string}',
+      function (this: WorkflowSwitchWorld, count: number, outcome: string): void {
+        assert.deepEqual(this.pending, count === 0 ? [] : [RequirementsTreeSteps.changedDesign])
+        assert.equal(this.lint.status, outcome)
+        if (this.lint.status === 'rejected') {
+          const failure: unknown = this.lint.reason
+          assert.ok(
+            failure instanceof Error && failure.message.includes('必须使用 # language: zh-CN'),
+          )
+        } else assert.ok(this.lint.value.includes('BDD 已关闭'))
+      },
+    )
     When(
       '从无依赖的检出经根入口领取并登记需求检视',
       { timeout: 180_000 },
@@ -112,11 +168,11 @@ export class RequirementsTreeSteps {
       },
     )
     Then(
-      'Sphinx 构图和 Gherkin AST 检查成功且需求环境已建立',
+      '需求构图和 Gherkin 检查成功且未创建虚拟环境',
       function (this: RequirementsEnvironmentWorld): void {
         assert.equal(this.graphResult.status, 'fulfilled', JSON.stringify(this.graphResult))
         assert.equal(this.astResult.status, 'fulfilled', JSON.stringify(this.astResult))
-        assert.equal(this.environmentCreated, true)
+        assert.equal(this.environmentCreated, false)
       },
     )
     When(
@@ -307,19 +363,8 @@ export class RequirementsTreeSteps {
       new Map([
         ...sources,
         ['GLOSSARY.toml', readFileSync('GLOSSARY.toml', 'utf8')],
-        ...[
-          'conf.py',
-          'gherkin_extract.py',
-          'pyproject.toml',
-          'uv.lock',
-          'ubproject.toml',
-          'quality.toml',
-        ].map((name: string): [string, string] => {
-          // @non-manual-path 将正式项目配置复制到隔离的验收夹具。
-          const relativePath: string = posix.join('requirements', name)
-          return [relativePath, readFileSync(relativePath, 'utf8')]
-        }),
-        ['.gitignore', '_build/\nnode_modules/\nrequirements/.venv/\n'],
+        ...RequirementsFixture.files(),
+        ['.gitignore', '_build/\nnode_modules/\n'],
         [
           'tools/architecture/model.c4',
           `specification { element system

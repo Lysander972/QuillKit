@@ -2,9 +2,9 @@ import type {} from '../../../src/toolkit/foundation/failures/Failure.ts'
 import { CommandDiagnosticsFailure } from '../CommandDiagnosticsFailure.ts'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { Git } from '../git/Git.ts'
-import { WorkspaceTree } from '../workspace/WorkspaceTree.ts'
-import type { WorkspaceTreeEntry } from '../workspace/WorkspaceTree.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
+import { WorkspaceTree } from '@lilysandros/requirements-trace/WorkspaceTree'
+import type { WorkspaceTreeEntry } from '@lilysandros/requirements-trace/WorkspaceTree'
 import { z } from 'zod'
 
 /** @anchor submodule-gate */

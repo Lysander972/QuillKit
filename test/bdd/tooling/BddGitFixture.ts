@@ -1,6 +1,6 @@
 import { mkdirSync, mkdtempDisposableSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 
 export class BddGitFixture {
   private constructor() {}

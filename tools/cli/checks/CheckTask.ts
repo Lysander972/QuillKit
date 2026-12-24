@@ -1,25 +1,28 @@
 import type {} from '../../../src/toolkit/foundation/failures/Failure.ts'
 import { readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
-import { WorkspaceFiles } from '../workspace/WorkspaceFiles.ts'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
 import { EnvironmentVariables } from '../runtime/EnvironmentVariables.ts'
 import { EnvironmentScan } from '../../governance/boundaries/environment.ts'
-import { ManualArchitecturePaths } from '../../governance/architecture/architecture-files.ts'
+import { ManualArchitecturePaths } from '@lilysandros/requirements-trace/ArchitectureFiles'
 import {
   ModuleImportRules,
   StructuralRules,
   type SourcePackage,
 } from '../../governance/coding/eslint/StructuralRules.ts'
 import { CognitiveComplexity } from '../../governance/coding/source/CognitiveComplexity.ts'
-import { Git } from '../git/Git.ts'
-import { WorkspaceTree, type WorkspaceTreeEntry } from '../workspace/WorkspaceTree.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
+import {
+  WorkspaceTree,
+  type WorkspaceTreeEntry,
+} from '@lilysandros/requirements-trace/WorkspaceTree'
 import { Option, Record as EffectRecord } from 'effect'
 import { z } from 'zod'
-import type { ArchitectureDeclarations } from '../../governance/architecture/derive-rules.ts'
+import type { ArchitectureDeclarations } from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { ReadonlyDeep } from 'type-fest'
 import { GitNexusBoundary } from '../../governance/boundaries/gitnexus-boundary.ts'
 import { ResourceBoundary } from '../../governance/boundaries/resource-boundary.ts'
-import { TypeScriptSource } from '../../governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import type ts from 'typescript'
 
 interface SourcePackageManifest {
@@ -121,7 +124,9 @@ export class CheckTask {
     repositoryFullPath: string,
     paths: readonly string[],
   ): ReadonlyMap<string, string> {
-    const configured: Option.Option<string> = Git.sourceComparisonBase()
+    const configured: Option.Option<string> = Option.fromUndefinedOr(
+      process.env.TOOLKIT_DUPLICATION_BASE,
+    )
     if (
       Option.isNone(configured) &&
       !Git.succeeds(repositoryFullPath, ['rev-parse', '--verify', '--quiet', 'HEAD'])

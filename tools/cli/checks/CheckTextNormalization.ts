@@ -1,8 +1,8 @@
 import type {} from '../../../src/toolkit/foundation/failures/Failure.ts'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { WorkspaceFiles } from '../workspace/WorkspaceFiles.ts'
-import type { ArchitectureDeclarations } from '../../governance/architecture/derive-rules.ts'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
+import type { ArchitectureDeclarations } from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { ReadonlyDeep } from 'type-fest'
 import { BomPolicy, FileText } from '../../../src/toolkit/foundation/text/FileText.ts'
 import {

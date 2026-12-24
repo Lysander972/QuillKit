@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import assert from 'node:assert/strict'
-import { ArchitectureRules } from '../../../tools/governance/architecture/derive-rules.ts'
+import { ArchitectureRules } from '@lilysandros/requirements-trace/ArchitectureRules'
 import { CheckTextNormalization } from '../../../tools/cli/checks/CheckTextNormalization.ts'
 import { FileText } from '../../../src/toolkit/foundation/text/FileText.ts'
 import {
@@ -8,7 +8,7 @@ import {
   TextPolicy,
   type TextFormatIssue,
 } from '../../../src/toolkit/foundation/text/TextNormalization.ts'
-import type { ArchitectureDeclarations } from '../../../tools/governance/architecture/derive-rules.ts'
+import type { ArchitectureDeclarations } from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { TextViolation } from '../../../tools/cli/checks/CheckTextNormalization.ts'
 
 /** @anchor text-convergence */

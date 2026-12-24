@@ -1,3 +1,4 @@
+import { ArchitectureLifecycleValidation } from '../../../tools/governance/architecture/ArchitectureLifecycleValidation.ts'
 import assert from 'node:assert/strict'
 import {
   mkdirSync,
@@ -15,7 +16,7 @@ import { ESLint, type Linter } from 'eslint'
 import { z } from 'zod'
 import { Failure } from '../../../src/toolkit/foundation/failures/Failure.ts'
 import { FileText } from '../../../src/toolkit/foundation/text/FileText.ts'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
 import { ExtensionPackagingSteps } from './ExtensionPackagingSteps.ts'
 import { ArchitectureBehaviorSteps } from './ArchitectureBehaviorSteps.ts'
 import { ConfigurationLanguageSteps } from './ConfigurationLanguageSteps.ts'
@@ -25,37 +26,37 @@ import { RequirementsTreeSteps } from './RequirementsTreeSteps.ts'
 import {
   RequirementsGraph,
   type GraphNeed,
-} from '../../../tools/cli/requirements/RequirementsGraph.ts'
+} from '@lilysandros/requirements-trace/RequirementsGraph'
 import {
   RequirementsReviewBrief,
   RequirementsReviewContext,
   type NativeBrief,
   type RelatedNeed,
-} from '../../../tools/cli/requirements/RequirementsReviewBrief.ts'
+} from '@lilysandros/requirements-trace/RequirementsReviewBrief'
 import {
   RequirementsConfig,
   type RequirementsQuality,
-} from '../../../tools/cli/requirements/RequirementsConfig.ts'
-import { RequirementsReview } from '../../../tools/cli/requirements/RequirementsReviewProtocol.ts'
+} from '@lilysandros/requirements-trace/RequirementsConfig'
+import { RequirementsReview } from '@lilysandros/requirements-trace/RequirementsReviewProtocol'
 import {
   RequirementsReviewStore,
   type ReviewPublication,
   type ReviewSnapshot,
   type ReviewTicket,
-} from '../../../tools/cli/requirements/RequirementsReviewStore.ts'
+} from '@lilysandros/requirements-trace/RequirementsReviewStore'
 import { WorkspaceInstall } from '../../../tools/cli/workspace/WorkspaceInstall.ts'
 import {
   BddDesign,
   RequirementsBddCoverage,
-} from '../../../tools/cli/requirements/RequirementsBddCoverage.ts'
+} from '@lilysandros/requirements-trace/RequirementsBddCoverage'
 import { CommitMessageGuard } from '../../../tools/cli/git/HookGuards.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { TestConcurrency } from '../../../tools/cli/runtime/TestConcurrency.ts'
 import { MutationWorkers, type WorkerGroup } from '../../../tools/cli/runtime/MutationWorkers.ts'
 import { TestMetrics } from '../../../tools/cli/reports/TestMetrics.ts'
 import { LocalCiMonitor } from '../../../tools/cli/runtime/LocalCiMonitor.ts'
 import { CodebaseConfiguration } from '../../../tools/governance/coding/eslint/CodebaseConfiguration.ts'
-import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import { BackgroundScripts } from '../../../tools/governance/boundaries/background-scripts.ts'
 import { CognitiveComplexity } from '../../../tools/governance/coding/source/CognitiveComplexity.ts'
 import { ServiceConstruction } from '../../../tools/governance/coding/eslint/ServiceConstruction.ts'
@@ -72,12 +73,11 @@ import { HostProcess, PnpmLaunch, type HostLaunch } from '../../../tools/cli/run
 import {
   ArchitectureProject,
   type ArchitectureSnapshot,
-} from '../../../tools/cli/architecture/ArchitectureProject.ts'
+} from '@lilysandros/requirements-trace/ArchitectureProject'
 import {
-  ArchitectureLifecycleValidation,
   ArchitectureRules,
   type ArchitectureDeclarations,
-} from '../../../tools/governance/architecture/derive-rules.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
 interface BddCoverageWorld {
   violations: readonly string[]
 }

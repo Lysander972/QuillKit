@@ -1,3 +1,4 @@
+import { CheckArchitecture } from '@lilysandros/requirements-trace/CheckArchitecture'
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempDisposableSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -6,32 +7,29 @@ import {
   ArchitectureRules,
   type ArchitectureElement,
   type ArchitectureDeclarations,
-} from '../../../tools/governance/architecture/derive-rules.ts'
-import { ArchitectureFiles } from '../../../tools/governance/architecture/architecture-files.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
+import { ArchitectureFiles } from '@lilysandros/requirements-trace/ArchitectureFiles'
 import { Option } from 'effect'
 import {
   ArchitectureProject,
   type ArchitectureSnapshot,
-} from '../../../tools/cli/architecture/ArchitectureProject.ts'
+} from '@lilysandros/requirements-trace/ArchitectureProject'
 import { BddGitFixture } from './BddGitFixture.ts'
-import {
-  CheckArchitecture,
-  CheckArchitectureFiles,
-} from '../../../tools/cli/architecture/CheckArchitecture.ts'
+import { CheckArchitectureFiles } from '../../../tools/cli/architecture/CheckArchitecture.ts'
 import { CheckGitlink } from '../../../tools/cli/checks/CheckGitlink.ts'
 import { CheckTask } from '../../../tools/cli/checks/CheckTask.ts'
 import { CheckWorkspaceHygiene } from '../../../tools/cli/checks/CheckWorkspaceHygiene.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { StructuralRules } from '../../../tools/governance/coding/eslint/StructuralRules.ts'
 import ts from 'typescript'
 import { Linter } from 'eslint'
 import { javaStyle } from 'ts-java-rules'
 import { CodebaseConfiguration } from '../../../tools/governance/coding/eslint/CodebaseConfiguration.ts'
-import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import {
   WorkspaceTree,
   type WorkspaceTreeEntry,
-} from '../../../tools/cli/workspace/WorkspaceTree.ts'
+} from '@lilysandros/requirements-trace/WorkspaceTree'
 
 interface ArchitectureStepRegistration {
   readonly When: typeof supportCodeLibraryBuilder.methods.When
@@ -445,7 +443,16 @@ export class ArchitectureBehaviorSteps {
             fixture.path,
             Option.none(),
           )
-          statuses.push(await CheckArchitecture.run(model, fixture.path, files))
+          statuses.push(
+            await CheckArchitecture.run(
+              model,
+              fixture.path,
+              files,
+              false,
+              false,
+              Option.some(CheckArchitectureFiles.solverRoot),
+            ),
+          )
         }
         this.statuses = statuses
       },

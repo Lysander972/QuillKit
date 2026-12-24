@@ -96,7 +96,6 @@ export class TypeScriptPrograms {
     noResolve: true,
     types: [],
   }
-  private static syntaxProgram: Option.Option<ts.Program> = Option.none()
   private static readonly sourceCheckers: WeakMap<ts.SourceFile, ts.TypeChecker> = new WeakMap()
 
   private constructor() {}
@@ -127,14 +126,5 @@ export class TypeScriptPrograms {
       .getTypeChecker()
     TypeScriptPrograms.sourceCheckers.set(source, checker)
     return checker
-  }
-
-  public static syntax(source: ts.SourceFile): readonly ts.Diagnostic[] {
-    if (Option.isNone(TypeScriptPrograms.syntaxProgram)) {
-      TypeScriptPrograms.syntaxProgram = Option.some(
-        ts.createProgram([], TypeScriptPrograms.isolatedOptions),
-      )
-    }
-    return Option.getOrThrow(TypeScriptPrograms.syntaxProgram).getSyntacticDiagnostics(source)
   }
 }

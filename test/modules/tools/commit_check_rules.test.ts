@@ -7,14 +7,14 @@ import { CommitCheck } from '../../../tools/cli/checks/CommitCheck.ts'
 import { HostProcessRunner, PnpmLaunch } from '../../../tools/cli/runtime/HostProcess.ts'
 import type { HostLaunch } from '../../../tools/cli/runtime/HostProcess.ts'
 import type { CommitGateWork } from '../../../tools/cli/checks/CommitCheck.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { GitFixture } from '../../support/GitFixture.ts'
 import {
   LintFixtureProject,
   ResourceBoundary,
 } from '../../../tools/governance/boundaries/resource-boundary.ts'
 import { TestConcurrency } from '../../../tools/cli/runtime/TestConcurrency.ts'
-import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import { TypeScriptPrograms } from '../../../tools/governance/source/TypeScriptPrograms.ts'
 
 /** @anchor selfcheck-gate */

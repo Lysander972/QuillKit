@@ -2,20 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "验证覆盖 Git 输入选择、正式图调度和 Sphinx 构建，并核对托管 Python 与锁定依赖的恢复行为。"
+      "reason": "覆盖两个实现中的隔离输入、重复构图和无虚拟环境执行。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "在无需求虚拟环境的临时 worktree 中使用正式 context 和 bdd lint HEAD 入口，直接验证缺失环境可在消费时补齐并交付图与 AST。"
+      "reason": "比较不同 Git 树内容和同 UUID 迁移，能发现使用错误快照或残留旧节点。"
     },
     "evidence": {
       "score": 5,
-      "reason": "冷环境 Gherkin 场景通过，context 返回图上下文，bdd lint HEAD 成功；需求构建和关系验证也通过。"
+      "reason": "独立包断链测试、Toolkit 非设计绑定拒绝、历史读取和 worktree 构图均通过。"
     }
   },
   "schema": 2,
   "need": "30782fb3-42e2-46b0-baf0-6a45be6b043e",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "ddc10b1266f6443888d62e4a3b5924fc349542390c20c958be74cf50cd6225b8"
+  "reviewed_fingerprint": "fe74dfc04e0d57f45a0e34e0b577121dc09e3e92817e947c0f603c8d5a70cb54"
 }

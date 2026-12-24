@@ -1,32 +1,29 @@
-import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
+import { ArchitectureLifecycleValidation } from '../../../tools/governance/architecture/ArchitectureLifecycleValidation.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import { expect, test, vi } from 'vitest'
 import type { MockInstance } from 'vitest'
 import assert from 'node:assert/strict'
 import { Option } from 'effect'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import {
-  CodeRole,
-  ArchitectureLifecycleValidation,
-  ArchitectureRules,
-} from '../../../tools/governance/architecture/derive-rules.ts'
+import { CodeRole, ArchitectureRules } from '@lilysandros/requirements-trace/ArchitectureRules'
 import {
   ArchitectureFiles,
   ManualArchitecturePaths,
-} from '../../../tools/governance/architecture/architecture-files.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
-import { WorkspaceFiles } from '../../../tools/cli/workspace/WorkspaceFiles.ts'
+} from '@lilysandros/requirements-trace/ArchitectureFiles'
+import { Git } from '@lilysandros/requirements-trace/Git'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
 import { CheckArchitectureFiles } from '../../../tools/cli/architecture/CheckArchitecture.ts'
-import { ArchitectureProject } from '../../../tools/cli/architecture/ArchitectureProject.ts'
+import { ArchitectureProject } from '@lilysandros/requirements-trace/ArchitectureProject'
 import { HashComputation } from '../../../tools/governance/coding/eslint/HashComputation.ts'
-import { SourceText } from '../../../tools/governance/source/source-text.ts'
+import { SourceText } from '@lilysandros/requirements-trace/source-text'
 import type {
   ArchitectureDeclarations,
   ArchitectureContainer,
   ArchitectureElement,
   ArchitectureReviewTarget,
-} from '../../../tools/governance/architecture/derive-rules.ts'
-import type { ArchitectureFileReport } from '../../../tools/governance/architecture/architecture-files.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
+import type { ArchitectureFileReport } from '@lilysandros/requirements-trace/ArchitectureFiles'
 
 /** @anchor architecture-files */
 export class ArchitectureFilesTest {

@@ -1,6 +1,6 @@
+import { RequirementsFixture } from '../../bdd/tooling/RequirementsFixture.ts'
 import assert from 'node:assert/strict'
 import {
-  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -8,7 +8,6 @@ import {
   renameSync,
   rmSync,
   unlinkSync,
-  symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -19,9 +18,9 @@ import { expect, test, vi } from 'vitest'
 import type { MockInstance } from 'vitest'
 import { z } from 'zod'
 import { Option } from 'effect'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { RequirementsCli } from '../../../tools/cli/requirements/RequirementsCli.ts'
-import { RequirementsReviewStore } from '../../../tools/cli/requirements/RequirementsReviewStore.ts'
+import { RequirementsReviewStore } from '@lilysandros/requirements-trace/RequirementsReviewStore'
 import { CommandDiagnosticsFailure } from '../../../tools/cli/CommandDiagnosticsFailure.ts'
 
 interface FixtureTicket {
@@ -81,21 +80,8 @@ export class RequirementsDebtTest {
     mkdirSync(join(rootFullPath, 'tools'))
     mkdirSync(join(rootFullPath, 'tools/architecture'))
     mkdirSync(join(rootFullPath, '_build/requirements'), { recursive: true })
-    for (const name of [
-      'ubproject.toml',
-      'quality.toml',
-      'conf.py',
-      'gherkin_extract.py',
-      'pyproject.toml',
-      'uv.lock',
-    ])
-      copyFileSync(join('requirements', name), join(rootFullPath, 'requirements', name))
-    symlinkSync(
-      resolve('requirements/.venv'),
-      join(rootFullPath, 'requirements/.venv'),
-      process.platform === 'win32' ? 'junction' : 'dir',
-    )
-    writeFileSync(join(rootFullPath, '.gitignore'), '_build/\nrequirements/.venv/\n')
+    RequirementsFixture.install(rootFullPath)
+    writeFileSync(join(rootFullPath, '.gitignore'), '_build/\n')
     writeFileSync(
       join(rootFullPath, 'tools/architecture/model.c4'),
       "specification { element system\n element container\n tag tool\n tag doc }\nmodel { app = system 'App' { description 'Root' metadata { sourcePath 'tools' checks 'selfcheck' }\n code = container 'Code' { #tool description 'Code' metadata { sourcePath 'tools' files ['tools/*.ts'] } }\n contract = container 'Contract' { #doc description 'Contract' metadata { specPath 'requirements/sources/fixture' files ['requirements/sources/fixture/spec.md'] } } }\n app.code -> app.contract }\n",
@@ -312,13 +298,15 @@ export class RequirementsDebtTest {
         assert.equal(await RequirementsCli.run(rootFullPath, ['verify']), 1)
         assert.equal(await RequirementsCli.run(rootFullPath, ['verify', 'index']), 0)
         assert.equal(await RequirementsCli.run(rootFullPath, ['verify', 'HEAD']), 0)
-        const lockFullPath: string = join(rootFullPath, 'requirements/uv.lock')
-        const lock: Buffer = readFileSync(lockFullPath)
-        writeFileSync(lockFullPath, 'invalid lock file')
+        const configFullPath: string = join(rootFullPath, 'requirements/ubproject.toml')
+        const config: Buffer = readFileSync(configFullPath)
+        writeFileSync(configFullPath, 'invalid = [')
         assert.equal(await RequirementsCli.run(rootFullPath, ['verify', 'HEAD']), 0)
-        Git.run(rootFullPath, ['add', 'requirements/uv.lock'])
-        assert.equal(await RequirementsCli.run(rootFullPath, ['verify', 'index']), 2)
-        writeFileSync(lockFullPath, lock)
+        Git.run(rootFullPath, ['add', 'requirements/ubproject.toml'])
+        await expect(RequirementsCli.run(rootFullPath, ['verify', 'index'])).rejects.toThrow(
+          'Invalid TOML document',
+        )
+        writeFileSync(configFullPath, config)
         writeFileSync(
           documentFullPath,
           RequirementsDebtTest.document(false, 'Original debt.') +

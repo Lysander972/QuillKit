@@ -1,4 +1,4 @@
-import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import { Option } from 'effect'
@@ -334,6 +334,41 @@ new Managed(3)`,
       overrideConfig: CodebaseConfiguration.create([], ['test/modules/**/*.ts']),
     })
     const cases: readonly (readonly [string, readonly number[]])[] = [
+      [
+        [
+          "import * as files from 'node:fs'",
+          "import asyncFiles from 'node:fs/promises'",
+          "const text = files.readFileSync('src/entry.ts', 'utf8')",
+          "let assigned = ''",
+          'assigned = text',
+          "expect(assigned).not.toContain('drawSprite')",
+          "const found = assigned.includes('drawSprite')",
+          'assert.ok(found)',
+          'assert.equal(assigned, expectedBytes)',
+          "expect(parse(assigned).commands).toContain('draw')",
+          "const source = await asyncFiles.readFile(new URL('../../../tools/entry.ts', import.meta.url), 'utf8')",
+          'assert.match(source, /drawSprite/)',
+          "assigned = files.readFileSync('test/data/example.ts', 'utf8')",
+          "expect(assigned).toContain('drawSprite')",
+          "const other = await files.promises.readFile('tools/entry.mjs', 'utf8')",
+          "expect(other.indexOf('draw')).toBeGreaterThan(-1)",
+          "function fixture(files) { expect(files.readFileSync('src/entry.ts')).toContain('text') }",
+          "expect(render().visibleNodes).toContain('sprite')",
+        ].join('\n'),
+        [6, 8, 12, 16],
+      ],
+      [
+        [
+          "import {readFileSync as readSource} from 'node:fs'",
+          "const text = readSource('tools/entry.ts','utf8')",
+          'let found = false',
+          "found = text.startsWith('export')",
+          'expect(found).toBe(true)',
+          'expect(text).toBe(expectedBytes)',
+          'assert.doesNotMatch(text, /import/)',
+        ].join('\n'),
+        [5, 7],
+      ],
       [
         [
           'const view = await host.readView("CodeRepo.ts");',

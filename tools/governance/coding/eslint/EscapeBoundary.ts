@@ -2,8 +2,8 @@ import { relative } from 'node:path'
 import { Option } from 'effect'
 import type { Rule } from 'eslint'
 import ts from 'typescript'
-import { StaticExemptionTag } from '../../source/typescript-source.ts'
-import { TypeScriptSource } from '../../source/typescript-source.ts'
+import { StaticExemptionTag } from '@lilysandros/requirements-trace/typescript-source'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 
 /** @anchor bescript-escape-boundary */
 export class EscapeBoundary {

@@ -1,11 +1,11 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { ArchitectureRules } from '../../../tools/governance/architecture/derive-rules.ts'
-import { WorkspaceFiles } from '../../../tools/cli/workspace/WorkspaceFiles.ts'
+import { ArchitectureRules } from '@lilysandros/requirements-trace/ArchitectureRules'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
 import type {
   ArchitectureDeclarations,
   ArchitectureElement,
-} from '../../../tools/governance/architecture/derive-rules.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { ReadonlyDeep } from 'type-fest'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'

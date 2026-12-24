@@ -5,18 +5,18 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node
 import { Option } from 'effect'
 import { dirname, join, resolve } from 'node:path'
 import { cruise } from 'dependency-cruiser'
-import { ArchitectureRules } from '../../../tools/governance/architecture/derive-rules.ts'
-import { CheckArchitecture } from '../../../tools/cli/architecture/CheckArchitecture.ts'
-import { ArchitectureProject } from '../../../tools/cli/architecture/ArchitectureProject.ts'
-import { WorkspaceFiles } from '../../../tools/cli/workspace/WorkspaceFiles.ts'
+import { ArchitectureRules } from '@lilysandros/requirements-trace/ArchitectureRules'
+import { CheckArchitecture } from '@lilysandros/requirements-trace/CheckArchitecture'
+import { ArchitectureProject } from '@lilysandros/requirements-trace/ArchitectureProject'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
 import { spawnSync } from 'node:child_process'
 import type { SpawnSyncReturns } from 'node:child_process'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { CommitMessageGuard } from '../../../tools/cli/git/HookGuards.ts'
 import type {
   ArchitectureDeclarations,
   ArchitectureElement,
-} from '../../../tools/governance/architecture/derive-rules.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { IReporterOutput, IForbiddenRuleType } from 'dependency-cruiser'
 
 /** @anchor selfcheck-gate */

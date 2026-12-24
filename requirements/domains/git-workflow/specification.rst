@@ -45,7 +45,7 @@ Git 协作
    本地 ``pnpm test`` 和 ``pnpm test:coverage`` 运行所有项目，专项通过 ``pnpm test --project=项目名`` 执行。手动全量覆盖率采集后，对受检提交的模块基线比较 lines、statements、functions 和 branches，下降或缺少应测文件和模块时失败。全量变异保留本地入口。
 
    PR 的 tools 作业通过 check:ci 对合并树执行一次 verify HEAD --base，保持基线比较。独立 audit 作业针对 PR 提交树，主分支推送由该作业验证当前提交。audit 的 verify 同时承担需求配置、结构和 BDD 检查。工作区的 pnpm check 继续验证工作树。
-   CI 的需求检查使用 Sphinx needs 构建器。本地阅读使用 pnpm requirements:build 生成 HTML。
+   CI 的需求检查使用根锁文件指定的独立 TypeScript 追踪包。本地阅读使用 pnpm requirements:build 生成 HTML。
 
    .. code-block:: gherkin
 

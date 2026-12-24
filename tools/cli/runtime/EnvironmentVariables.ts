@@ -26,8 +26,6 @@ export enum EnvironmentVariables {
   javaCommand = 'JAVA_CMD',
   codeMaat = 'TOOLKIT_CODE_MAAT',
   npmRegistry = 'NPM_CONFIG_REGISTRY',
-  uvDefaultIndex = 'UV_DEFAULT_INDEX',
-  uvPythonMirror = 'UV_PYTHON_INSTALL_MIRROR',
   playwrightDownloadHost = 'PLAYWRIGHT_DOWNLOAD_HOST',
   playwrightDownloadTimeout = 'PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT',
   duplicationBase = 'TOOLKIT_DUPLICATION_BASE',

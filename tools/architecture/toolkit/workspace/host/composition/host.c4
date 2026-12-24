@@ -93,7 +93,6 @@ model {
   toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.presentation.tsx '验证完整 TSX 正向装配、反向转换与真实文件写回'
   toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.presentation.service
   toolkit.workspace.host.composition.tests -> toolkit.workspace.compute.compute
-  toolkit.workspace.host.composition.tests -> tools.cli '解析 LikeC4 函数线程声明并与真实执行核对'
   toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.inspection.diagnostics '真实 Host 验证诊断输入依赖与业务分派'
   toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.authoring.editing '验证编辑与重构候选、过期基准拒绝及提交后的实际重读'
   toolkit.workspace.host.composition.tests -> toolkit.workspace.delivery.inspection.preview '真实工程验证资源变更刷新面板与 TSX' {

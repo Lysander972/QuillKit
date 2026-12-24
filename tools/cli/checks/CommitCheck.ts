@@ -7,9 +7,10 @@ import { z } from 'zod'
 import {
   ArchitectureProject,
   type ArchitectureSnapshot,
-} from '../architecture/ArchitectureProject.ts'
+} from '@lilysandros/requirements-trace/ArchitectureProject'
 import { HostProcessRunner, PnpmLaunch, type HostLaunch } from '../runtime/HostProcess.ts'
-import { CheckArchitecture, CheckArchitectureFiles } from '../architecture/CheckArchitecture.ts'
+import { CheckArchitecture } from '@lilysandros/requirements-trace/CheckArchitecture'
+import { CheckArchitectureFiles } from '../architecture/CheckArchitecture.ts'
 import { CheckConfiguration } from './CheckConfiguration.ts'
 import { CheckGitlink } from './CheckGitlink.ts'
 import { CheckLegacyFreeze } from './CheckLegacyFreeze.ts'
@@ -17,12 +18,12 @@ import { CheckTask } from './CheckTask.ts'
 import { CheckSdkMocks } from './CheckSdkMocks.ts'
 import { CheckWorkspaceHygiene } from './CheckWorkspaceHygiene.ts'
 import { FormatCommand } from '../format/FormatCommand.ts'
-import { Git } from '../git/Git.ts'
-import { WorkspaceFiles } from '../workspace/WorkspaceFiles.ts'
-import { WorkspaceTree } from '../workspace/WorkspaceTree.ts'
-import { ArchitectureFiles } from '../../governance/architecture/architecture-files.ts'
-import type { ArchitectureDeclarations } from '../../governance/architecture/derive-rules.ts'
-import type { WorkspaceTreeEntry } from '../workspace/WorkspaceTree.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
+import { WorkspaceTree } from '@lilysandros/requirements-trace/WorkspaceTree'
+import { ArchitectureFiles } from '@lilysandros/requirements-trace/ArchitectureFiles'
+import type { ArchitectureDeclarations } from '@lilysandros/requirements-trace/ArchitectureRules'
+import type { WorkspaceTreeEntry } from '@lilysandros/requirements-trace/WorkspaceTree'
 import type { ReadonlyDeep } from 'type-fest'
 
 /** @anchor selfcheck-gate */
@@ -168,8 +169,6 @@ export class CommitCheck {
     )
     const worktree: number = await CommitCheck.worktree(repositoryFullPath)
     if (worktree !== 0) return worktree
-    const semgrep: number = await CommitCheck.script(repositoryFullPath, 'test:semgrep')
-    if (semgrep !== 0) return semgrep
     const submodules: number = await CommitCheck.script(repositoryFullPath, 'check:submodules')
     if (submodules !== 0) return submodules
     if (Option.isSome(base)) {
@@ -200,7 +199,14 @@ export class CommitCheck {
       CheckSdkMocks.run(repositoryFullPath),
       ...(await Promise.all([
         CheckConfiguration.run(model, repositoryFullPath, files),
-        CheckArchitecture.run(model, repositoryFullPath, files),
+        CheckArchitecture.run(
+          model,
+          repositoryFullPath,
+          files,
+          false,
+          false,
+          Option.some(CheckArchitectureFiles.solverRoot),
+        ),
       ])),
     ]
     return results.some((code: number): boolean => code !== 0) ? 1 : 0

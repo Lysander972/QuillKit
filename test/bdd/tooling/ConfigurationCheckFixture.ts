@@ -5,8 +5,8 @@ import { z } from 'zod'
 import {
   ArchitectureRules,
   type ArchitectureDeclarations,
-} from '../../../tools/governance/architecture/derive-rules.ts'
-import { ArchitectureProject } from '../../../tools/cli/architecture/ArchitectureProject.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
+import { ArchitectureProject } from '@lilysandros/requirements-trace/ArchitectureProject'
 import { BddGitFixture } from './BddGitFixture.ts'
 import { CheckConfiguration } from '../../../tools/cli/checks/CheckConfiguration.ts'
 

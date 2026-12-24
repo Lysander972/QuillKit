@@ -189,9 +189,9 @@ export class MatureRulesTest {
     test('检查层由入口注入文件清单与架构模型', (): void => {
       const path: string = 'tools/cli/checks/CheckSample.ts'
       const prohibited: string =
-        "import { ArchitectureProject as Project } from '../architecture/ArchitectureProject.ts'"
+        "import { ArchitectureProject as Project } from '@lilysandros/requirements-trace/ArchitectureProject'"
       const injected: string =
-        "import type { ArchitectureSnapshot } from '../architecture/ArchitectureProject.ts'"
+        "import type { ArchitectureSnapshot } from '@lilysandros/requirements-trace/ArchitectureProject'"
       assert.equal(
         MatureRulesTest.diagnostics(prohibited, path).filter(
           (message: Linter.LintMessage): boolean => message.ruleId === 'no-restricted-imports',

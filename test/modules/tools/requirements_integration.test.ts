@@ -1,31 +1,24 @@
-import { CommandDiagnosticsFailure } from '../../../tools/cli/CommandDiagnosticsFailure.ts'
+import { RequirementsFixture } from '../../bdd/tooling/RequirementsFixture.ts'
+import { CommandDiagnosticsFailure } from '@lilysandros/requirements-trace/CommandDiagnosticsFailure'
 import assert from 'node:assert/strict'
 import { Option } from 'effect'
-import {
-  copyFileSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, relative, resolve } from 'node:path'
 import { expect, afterEach, test } from 'vitest'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { RequirementsCli } from '../../../tools/cli/requirements/RequirementsCli.ts'
-import { RequirementsConfig } from '../../../tools/cli/requirements/RequirementsConfig.ts'
-import type { RequirementsConfiguration } from '../../../tools/cli/requirements/RequirementsConfig.ts'
-import { RequirementsGaps } from '../../../tools/cli/requirements/RequirementsGaps.ts'
+import { RequirementsConfig } from '@lilysandros/requirements-trace/RequirementsConfig'
+import type { RequirementsConfiguration } from '@lilysandros/requirements-trace/RequirementsConfig'
+import { RequirementsGaps } from '@lilysandros/requirements-trace/RequirementsGaps'
 import {
   RequirementsGraphReader,
   type RequirementsGraph,
-} from '../../../tools/cli/requirements/RequirementsGraph.ts'
-import { RequirementsReview } from '../../../tools/cli/requirements/RequirementsReviewProtocol.ts'
-import { RequirementsReviewContext } from '../../../tools/cli/requirements/RequirementsReviewBrief.ts'
-import type { NativeContext } from '../../../tools/cli/requirements/RequirementsReviewBrief.ts'
-import { RequirementsSphinx } from '../../../tools/cli/requirements/RequirementsSphinx.ts'
-import type { RequirementsGraphBuild } from '../../../tools/cli/requirements/RequirementsSphinx.ts'
+} from '@lilysandros/requirements-trace/RequirementsGraph'
+import { RequirementsReview } from '@lilysandros/requirements-trace/RequirementsReviewProtocol'
+import { RequirementsReviewContext } from '@lilysandros/requirements-trace/RequirementsReviewBrief'
+import type { NativeContext } from '@lilysandros/requirements-trace/RequirementsReviewBrief'
+import { RequirementsBuilder } from '@lilysandros/requirements-trace/RequirementsBuilder'
+import type { RequirementsGraphBuild } from '@lilysandros/requirements-trace/RequirementsBuilder'
 
 /** @anchor cli-boundary */
 export class RequirementsIntegrationTest {
@@ -41,15 +34,7 @@ export class RequirementsIntegrationTest {
     RequirementsIntegrationTest.projects.push(projectFullPath)
     const requirementsFullPath: string = join(projectFullPath, 'requirements')
     mkdirSync(requirementsFullPath)
-    for (const name of [
-      'ubproject.toml',
-      'quality.toml',
-      'conf.py',
-      'gherkin_extract.py',
-      'pyproject.toml',
-      'uv.lock',
-    ])
-      copyFileSync(join('requirements', name), join(requirementsFullPath, name))
+    RequirementsFixture.install(projectFullPath)
     mkdirSync(join(projectFullPath, '_build/requirements'), { recursive: true })
     writeFileSync(
       join(projectFullPath, '_build/requirements/sources.json'),
@@ -59,7 +44,7 @@ export class RequirementsIntegrationTest {
       join(requirementsFullPath, 'index.rst'),
       `Fixture\n=======\n\n.. source:: Original\n   :id: ${RequirementsIntegrationTest.sourceId}\n   :status: active\n\n   Original complete body.\n\n.. interpretation:: Interpretation\n   :id: ${RequirementsIntegrationTest.interpretationId}\n   :status: active\n   :implements: ${RequirementsIntegrationTest.sourceId}\n\n   Interpretation complete body.\n`,
     )
-    writeFileSync(join(projectFullPath, '.gitignore'), '_build/\nrequirements/.venv/\n')
+    writeFileSync(join(projectFullPath, '.gitignore'), '_build/\n')
     Git.run(projectFullPath, ['init', '--initial-branch=main'])
     Git.run(projectFullPath, ['config', 'user.name', 'Requirements Fixture'])
     Git.run(projectFullPath, ['config', 'user.email', 'requirements@example.invalid'])
@@ -72,7 +57,7 @@ export class RequirementsIntegrationTest {
   private static async graph(projectFullPath: string): Promise<RequirementsGraph> {
     const slot: string = mkdtempSync(resolve('_build/requirements/tests/graph-'))
     try {
-      const build: RequirementsGraphBuild = await RequirementsSphinx.graph(
+      const build: RequirementsGraphBuild = await RequirementsBuilder.graph(
         Git.repositoryRoot(),
         projectFullPath,
         relative(
@@ -96,7 +81,7 @@ export class RequirementsIntegrationTest {
 
     test('仓库需求文档在严格模式下生成 HTML 和需求图', async (): Promise<void> => {
       const repositoryFullPath: string = resolve('.')
-      const buildsFullPath: string = join(repositoryFullPath, '_build/requirements/sphinx')
+      const buildsFullPath: string = join(repositoryFullPath, '_build/requirements')
       mkdirSync(buildsFullPath, { recursive: true })
       const buildFullPath: string = mkdtempSync(join(buildsFullPath, 'integration-'))
       try {
@@ -105,8 +90,8 @@ export class RequirementsIntegrationTest {
           basename(buildFullPath),
         ])
         assert.equal(code, 0)
-        assert.ok(statSync(join(buildFullPath, 'html/index.html')).isFile())
-        assert.ok(statSync(join(buildFullPath, 'html/needs.json')).isFile())
+        assert.ok(statSync(join(buildFullPath, 'graph/output/index.html')).isFile())
+        assert.ok(statSync(join(buildFullPath, 'graph/output/needs.json')).isFile())
       } finally {
         rmSync(buildFullPath, { recursive: true })
       }

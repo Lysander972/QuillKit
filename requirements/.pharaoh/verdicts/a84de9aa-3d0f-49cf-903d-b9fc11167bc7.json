@@ -2,23 +2,20 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "目标与范围与直接上游一致；未发现偷换或漏项。"
+      "reason": "限定在原文件、关系与同树输入，符合上游迁移设计。"
     },
     "reasoning": {
-      "score": 4,
-      "reason": "主要推导可回溯；设计与实现选择已与用户要求区分。",
-      "suggestion": "按理由核对正文或绑定后复审该轴。"
+      "score": 5,
+      "reason": "把来源字节比较和图关系校验分开，逐项核对原文保真与 UUID 唯一性。"
     },
     "evidence": {
-      "score": 3,
-      "reason": "主张有部分依据，仍缺可定位的验收或实现锚点。",
-      "suggestion": "链接 verification 或实现类/测试。"
+      "score": 5,
+      "reason": "RequirementsSteps 比较两个树的缩进及末尾空行，集成测试拒绝重复解读。"
     }
   },
-  "summary": "追踪载体完整性验证：发现必需项偏差，须按各轴建议纠偏后复审。",
   "schema": 2,
   "need": "a84de9aa-3d0f-49cf-903d-b9fc11167bc7",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "4ec775decdfb69527c9dc8e6daef0a285497c2592f5c7633b2f500dcece51da0"
+  "reviewed_fingerprint": "34d8fe48b91fff82463e91e028d95bd96b801e43b45617acf56ec02d14d1da32"
 }

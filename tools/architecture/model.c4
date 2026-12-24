@@ -57,20 +57,13 @@ model {
     }
     cli = container 'CLI 与进程边界' {
       #tool
-      description '装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。'
+      description '接入独立 TypeScript 需求追踪包的 LikeC4 解析、架构对齐和代码锚定，提供术语校验和项目步骤执行。装配项目检查、格式修复、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。'
       metadata {
         sourcePath 'tools/cli'
         directLifecycle 'pure'
         aggregateLifecycle 'pure'
         testStrategy 'high'
         files ['tools/cli/**/*.ts']
-      }
-      review_binding = container '检视正文绑定' {
-        description '把检视条目正文、评分标准与关系覆盖绑定成 SHA-256 指纹，领取和登记用同一摘要核对受审输入未变。Git tree 只锁定仓库快照，不能表达图节点正文。'
-        metadata {
-          hash 'sha256'
-          privateStaticMethods ['tools/cli/requirements/RequirementsFingerprint.ts#RequirementsFingerprint.digest']
-        }
       }
     }
     tooling_bdd = container '工具行为验证步骤' {
@@ -116,9 +109,9 @@ model {
         files ['test/bdd/runtime/*.ts']
       }
     }
-    architecture = container '架构模型解析' {
+    architecture = container '项目架构与工具链约束' {
       #common
-      description '解析聚合 C4 和 TypeScript 源码，提供文件归属、模块依赖、工具链边界与检视投影。'
+      description '使用独立需求追踪包的 LikeC4 模型和代码锚定，检查项目领域、生命周期与工具资源边界。'
       metadata {
         sourcePath 'tools/governance'
         directLifecycle 'pure'
@@ -135,7 +128,7 @@ model {
         directLifecycle 'pure'
         aggregateLifecycle 'pure'
         testStrategy 'high'
-        files ['tools/governance/coding/eslint/*.ts', 'tools/governance/coding/source/*.ts', 'tools/governance/coding/eslint/test-evidence.yml']
+        files ['tools/governance/coding/eslint/*.ts', 'tools/governance/coding/source/*.ts']
       }
     }
     tests = container '自身回归测试' {
@@ -165,8 +158,8 @@ model {
     }
     requirement_documents = document '新版需求图与文档环境' {
       #doc
-      description '原文、解读、决策及关系共用 Sphinx-Needs TOML；uv 锁定正式文档环境。'
-      metadata { files ['requirements/index.rst', 'requirements/guide/*.rst', 'requirements/*.toml', 'requirements/*.json', 'requirements/conf.py', 'requirements/gherkin_extract.py', 'requirements/uv.lock', 'requirements/.pharaoh/verdicts/*.json', 'requirements/.pharaoh/receipts/*.json'] }
+      description '独立需求追踪包从 RST 与 TOML 构图，读取随 Git 同树传输的检视意见和领取证明。'
+      metadata { files ['requirements/index.rst', 'requirements/guide/*.rst', 'requirements/*.toml', 'requirements/*.json', 'requirements/.pharaoh/verdicts/*.json', 'requirements/.pharaoh/receipts/*.json'] }
     }
     test_metrics = document '模块测试指标基线' {
       #doc
@@ -350,7 +343,7 @@ model {
     #test
     description '保存只读真实工程与配置输入；测试在独占资源中写入。'
     metadata {
-      files ['test/data/projects/', 'test/data/toolkitconfig/', 'test/data/legacy-view/', 'test/data/canvas-render/', 'test/data/lint/tsconfig.json', 'test/data/semgrep/test-evidence.js']
+      files ['test/data/projects/', 'test/data/toolkitconfig/', 'test/data/legacy-view/', 'test/data/canvas-render/', 'test/data/lint/tsconfig.json']
       textExempt '夹具保留真实工程原始字节'
     }
     workspace = container '共享工程测试夹具' {
@@ -454,10 +447,8 @@ model {
   tools.runtime_bdd -> toolkit.workspace.host.composition.invocations '验证调用终态及订阅'
   tools.runtime_bdd -> toolkit.workspace.compute.performance '验证统计采样窗口'
   tools.runtime_bdd -> toolkit.workspace.state.entities.service '验证工程设置与实体快照各自交付'
-  tools.runtime_bdd -> tools.cli '使用可执行场景步骤合同'
   tools.script_bdd -> toolkit.foundation.failures '验证转换诊断'
   tools.script_bdd -> toolkit.foundation.hjson '验证 Hjson 读写'
-  tools.script_bdd -> tools.cli '使用可执行场景步骤合同'
   tools.script_bdd -> toolkit.script.analysis.logic '验证共享脚本的符号和调用图'
   tools.script_bdd -> toolkit.project.logic '装配脚本绑定的工程实体'
   tools.script_bdd -> toolkit.script.language.format.first '用第一层解析器读取分析输入'
@@ -514,7 +505,6 @@ model {
   tools.tests -> tools.testing
   tools.tests -> tools.runtime_bdd '执行 SDK 模拟的真实 MCP 行为场景'
   tools.tests -> toolkit.workspace.delivery.presentation.service '验证文件和内存视图模式'
-  tools.testing -> tools.cli
   tools.hooks -> tools.cli
   tools -> repository.build
   tools -> specifications.tooling

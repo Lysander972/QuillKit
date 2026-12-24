@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { availableParallelism } from 'node:os'
 import { Option } from 'effect'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
 import { EntityScanTrace, type EntityScanTraceResult } from './EntityScanTrace.ts'
 
 interface EntityScanWorld {

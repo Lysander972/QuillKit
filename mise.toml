@@ -19,18 +19,12 @@ package_manager = "npm"
 NODE_OPTIONS = '--require="{{ config_root | replace(from="\\", to="/") }}/tools/pnpm-windows-process.mjs" {{ get_env(name="NODE_OPTIONS", default="") }}'
 PATHEXT = ".COM;.EXE;.BAT;.CMD"
 NPM_CONFIG_REGISTRY = "https://registry.npmmirror.com/"
-UV_DEFAULT_INDEX = "https://mirrors.aliyun.com/pypi/simple"
-UV_PYTHON_INSTALL_MIRROR = "https://registry.npmmirror.com/-/binary/python-build-standalone"
 PLAYWRIGHT_DOWNLOAD_HOST = "https://registry.npmmirror.com/-/binary/playwright"
 PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT = "30000"
 
 [tools]
 node = "24.23.0"
 "npm:pnpm" = "11.1.2"
-
-[tools."http:uv"]
-version = "0.11.8"
-url = 'https://gh-proxy.com/https://github.com/astral-sh/uv/releases/download/{{ version }}/uv-{{ arch(x64="x86_64", arm64="aarch64") }}-{{ os(linux="unknown-linux-gnu.tar.gz", macos="apple-darwin.tar.gz", windows="pc-windows-msvc.zip") }}'
 
 [vars]
 code_maat_version = "1.0.4"
@@ -41,7 +35,6 @@ run = "node tools/workspace.mjs exec -- pnpm install --frozen-lockfile --prefer-
 
 [tasks."prepare:requirements"]
 depends = ["prepare"]
-run = "uv sync --project requirements --locked --managed-python"
 
 [tasks."prepare:browser"]
 depends = ["prepare"]
@@ -77,7 +70,6 @@ run = "node tools/workspace.mjs exec -- pnpm test:mutation"
 run = [
   "git init --quiet",
   "node tools/workspace.mjs exec -- pnpm install --offline --frozen-lockfile --ignore-scripts",
-  "node tools/workspace.mjs exec -- pnpm requirements:prepare",
   "node tools/workspace.mjs run build:test-artifacts",
 ]
 

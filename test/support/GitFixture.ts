@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { Git } from '../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 
 export interface GitResult {
   readonly status: number

@@ -11,10 +11,13 @@ import { Lang, parse } from '@ast-grep/napi'
 import { Option, Record as EffectRecord } from 'effect'
 import { z } from 'zod'
 import esquery from 'esquery'
-import { StaticExemptionTag, TypeScriptSource } from '../../source/typescript-source.ts'
+import {
+  StaticExemptionTag,
+  TypeScriptSource,
+} from '@lilysandros/requirements-trace/typescript-source'
 import type { Rule, SgNode } from '@ast-grep/napi'
 import type { Rule as ESLintRule, Scope } from 'eslint'
-import type { SourceRange as ReviewRange } from '../../source/source-text.ts'
+import type { SourceRange as ReviewRange } from '@lilysandros/requirements-trace/source-text'
 
 /** @anchor structural-rules */
 interface FormatRule {
@@ -1204,23 +1207,36 @@ export class TestEvidenceRules {
     sourceFile: ts.SourceFile,
     bindings: ReadonlyMap<number, Scope.Variable>,
     addSourceReaders: (value: Scope.Variable) => void,
+    addModule: (value: Scope.Variable) => void,
   ): void {
     for (const statement of sourceFile.statements) {
       if (
-        ts.isImportDeclaration(statement) &&
-        ts.isStringLiteral(statement.moduleSpecifier) &&
-        ['node:fs', 'node:fs/promises'].includes(statement.moduleSpecifier.text)
-      ) {
-        for (const binding of TypeScriptSource.namedImports(statement)) {
-          const variable: Option.Option<Scope.Variable> = Option.fromUndefinedOr(
-            bindings.get(binding.name.getStart(sourceFile)),
-          )
-          if (
-            Option.isSome(variable) &&
-            ['readFile', 'readFileSync'].includes(TypeScriptSource.importedName(binding))
-          )
-            addSourceReaders(variable.value)
-        }
+        !ts.isImportDeclaration(statement) ||
+        !ts.isStringLiteral(statement.moduleSpecifier) ||
+        !['node:fs', 'node:fs/promises'].includes(statement.moduleSpecifier.text)
+      )
+        continue
+      const register: (
+        identifier: ts.Identifier,
+        add: (variable: Scope.Variable) => void,
+      ) => void = (identifier: ts.Identifier, add: (variable: Scope.Variable) => void): void => {
+        const variable: Option.Option<Scope.Variable> = Option.fromUndefinedOr(
+          bindings.get(identifier.getStart(sourceFile)),
+        )
+        if (Option.isSome(variable)) add(variable.value)
+      }
+      const clause: Option.Option<ts.ImportClause> = Option.fromUndefinedOr(statement.importClause)
+      if (Option.isNone(clause)) continue
+      const named: Option.Option<ts.NamedImportBindings> = Option.fromUndefinedOr(
+        clause.value.namedBindings,
+      )
+      const identifiers: ts.Identifier[] = Option.toArray(Option.fromUndefinedOr(clause.value.name))
+      if (Option.isSome(named) && ts.isNamespaceImport(named.value))
+        identifiers.push(named.value.name)
+      for (const identifier of identifiers) register(identifier, addModule)
+      for (const binding of TypeScriptSource.namedImports(statement)) {
+        if (['readFile', 'readFileSync'].includes(TypeScriptSource.importedName(binding)))
+          register(binding.name, addSourceReaders)
       }
     }
   }
@@ -1254,14 +1270,16 @@ export class TestEvidenceRules {
     }
     const bindings: ReadonlyMap<number, Scope.Variable> = TestEvidenceRules.testBindings(context)
     const sourceReaders: Set<Scope.Variable> = new Set()
-    const sourceVariables: Set<Scope.Variable> = new Set()
-    const evidenceVariables: Set<Scope.Variable> = new Set()
-    const sourcePathVariables: Set<Scope.Variable> = new Set()
+    const modules: Set<Scope.Variable> = new Set()
     TestEvidenceRules.collectTestReaders(
       sourceFile,
       bindings,
       sourceReaders.add.bind(sourceReaders),
+      modules.add.bind(modules),
     )
+    const sourceVariables: Set<Scope.Variable> = new Set()
+    const evidenceVariables: Set<Scope.Variable> = new Set()
+    const sourcePathVariables: Set<Scope.Variable> = new Set()
     const hasBinding: (node: ts.Identifier, variables: ReadonlySet<Scope.Variable>) => boolean = (
       node: ts.Identifier,
       variables: ReadonlySet<Scope.Variable>,
@@ -1271,10 +1289,17 @@ export class TestEvidenceRules {
         (variable: Scope.Variable): boolean => variables.has(variable),
       )
     const hasSourcePath: (node: ts.Node) => boolean = (node: ts.Node): boolean => {
-      if (ts.isStringLiteralLike(node))
+      if (ts.isStringLiteralLike(node)) {
+        const parts: string[] = posix.normalize(node.text).split('/')
+        const first: Option.Option<string> = Option.fromUndefinedOr(
+          parts.find((part: string): boolean => part !== '..'),
+        )
+        if (Option.contains(first, 'test')) return false
         return [
           '.ts',
           '.tsx',
+          '.cts',
+          '.mts',
           '.js',
           '.jsx',
           '.cjs',
@@ -1284,6 +1309,7 @@ export class TestEvidenceRules {
           '.code',
           '.html',
         ].includes(extname(node.text))
+      }
       if (ts.isIdentifier(node)) return hasBinding(node, sourcePathVariables)
       return node.getChildren(sourceFile).some(hasSourcePath)
     }
@@ -1293,21 +1319,30 @@ export class TestEvidenceRules {
         return readsSource(node.expression)
       if (ts.isPropertyAccessExpression(node)) return readsSource(node.expression)
       if (ts.isElementAccessExpression(node)) return readsSource(node.expression)
-      if (ts.isCallExpression(node)) {
-        if (ts.isIdentifier(node.expression) && hasBinding(node.expression, sourceReaders))
-          return Option.exists(Option.fromUndefinedOr(node.arguments[0]), hasSourcePath)
-        if (ts.isPropertyAccessExpression(node.expression)) {
-          const member: string = node.expression.name.text
-          return (
-            ['readView', 'readTs', 'readCanvas', 'printFile', 'printNode', 'getText'].includes(
-              member,
-            ) ||
-            (['replace', 'replaceAll', 'slice', 'split', 'trim', 'toString'].includes(member) &&
-              readsSource(node.expression.expression))
-          )
-        }
+      if (!ts.isCallExpression(node)) return false
+      if (ts.isIdentifier(node.expression) && hasBinding(node.expression, sourceReaders))
+        return Option.exists(Option.fromUndefinedOr(node.arguments[0]), hasSourcePath)
+      if (!ts.isPropertyAccessExpression(node.expression)) return false
+      const member: string = node.expression.name.text
+      if (member === 'readFile' || member === 'readFileSync') {
+        const receiver: ts.Expression = node.expression.expression
+        const owner: ts.Expression =
+          ts.isPropertyAccessExpression(receiver) && receiver.name.text === 'promises'
+            ? receiver.expression
+            : receiver
+        return (
+          ts.isIdentifier(owner) &&
+          hasBinding(owner, modules) &&
+          Option.exists(Option.fromUndefinedOr(node.arguments[0]), hasSourcePath)
+        )
       }
-      return false
+      return (
+        ['readView', 'readTs', 'readCanvas', 'printFile', 'printNode', 'getText'].includes(
+          member,
+        ) ||
+        (['replace', 'replaceAll', 'slice', 'split', 'trim', 'toString'].includes(member) &&
+          readsSource(node.expression.expression))
+      )
     }
     const inspectsSource: (node: ts.Node) => boolean = (node: ts.Node): boolean => {
       if (ts.isIdentifier(node)) return hasBinding(node, evidenceVariables)
@@ -1364,36 +1399,37 @@ export class TestEvidenceRules {
         report(node, 'TKTEST002 实际值和预期值是同一表达式；预期须独立于被测实现。')
     }
     const bindValue: (node: ts.Node) => void = (node: ts.Node): void => {
-      if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
-        const initializer: Option.Option<ts.Expression> = Option.fromUndefinedOr(node.initializer)
-        if (Option.isNone(initializer)) return
-        const variable: Option.Option<Scope.Variable> = Option.fromUndefinedOr(
-          bindings.get(node.name.getStart(sourceFile)),
-        )
-        if (Option.isSome(variable)) {
-          if (hasSourcePath(initializer.value)) sourcePathVariables.add(variable.value)
-          if (readsSource(initializer.value)) sourceVariables.add(variable.value)
-          if (inspectsSource(initializer.value)) evidenceVariables.add(variable.value)
-        }
-      }
+      let target: ts.Node
+      let value: Option.Option<ts.Expression>
+      if (ts.isVariableDeclaration(node)) {
+        target = node.name
+        value = Option.fromUndefinedOr(node.initializer)
+      } else if (
+        ts.isBinaryExpression(node) &&
+        node.operatorToken.kind === ts.SyntaxKind.EqualsToken
+      ) {
+        target = node.left
+        value = Option.some(node.right)
+      } else return
+      if (!ts.isIdentifier(target)) return
+      const variable: Option.Option<Scope.Variable> = Option.fromUndefinedOr(
+        bindings.get(target.getStart(sourceFile)),
+      )
+      if (Option.isNone(variable) || Option.isNone(value)) return
+      const path: boolean = hasSourcePath(value.value)
+      const text: boolean = readsSource(value.value)
+      const match: boolean = inspectsSource(value.value)
+      if (path) sourcePathVariables.add(variable.value)
+      else sourcePathVariables.delete(variable.value)
+      if (text) sourceVariables.add(variable.value)
+      else sourceVariables.delete(variable.value)
+      if (match) evidenceVariables.add(variable.value)
+      else evidenceVariables.delete(variable.value)
     }
     const checkExpectation: (node: ts.CallExpression) => void = (node: ts.CallExpression): void => {
       const expression: ts.Expression = node.expression
       if (!ts.isPropertyAccessExpression(expression)) return
       const name: string = expression.name.text
-      if (
-        ![
-          'toBe',
-          'toEqual',
-          'toStrictEqual',
-          'toBeTruthy',
-          'toBeFalsy',
-          'toContain',
-          'toMatch',
-          'toHaveLength',
-        ].includes(name)
-      )
-        return
       let receiver: ts.Expression = expression.expression
       while (ts.isPropertyAccessExpression(receiver)) receiver = receiver.expression
       if (
@@ -1444,16 +1480,7 @@ export class TestEvidenceRules {
     return (
       ts.isPropertyAccessExpression(node) &&
       ts.isIdentifier(node.expression) &&
-      node.expression.text === 'assert' &&
-      [
-        'ok',
-        'equal',
-        'strictEqual',
-        'deepEqual',
-        'deepStrictEqual',
-        'match',
-        'doesNotMatch',
-      ].includes(node.name.text)
+      node.expression.text === 'assert'
     )
   }
 }

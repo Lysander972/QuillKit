@@ -6,10 +6,10 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
 import { CommitMessageGuard } from './git/HookGuards.ts'
-import { Git } from './git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { HostProcessRunner } from './runtime/HostProcess.ts'
 import { WorkspaceInstall } from './workspace/WorkspaceInstall.ts'
-import type { ArchitectureSnapshot } from './architecture/ArchitectureProject.ts'
+import type { ArchitectureSnapshot } from '@lilysandros/requirements-trace/ArchitectureProject'
 
 interface ArgumentCommand {
   run(repositoryFullPath: string, args: readonly string[]): Promise<number>
@@ -303,8 +303,10 @@ export class Cli {
     repositoryFullPath: string,
     report: Option.Option<ArchitectureReport> = Option.none(),
   ): Promise<number> {
-    const { ArchitectureProject }: typeof import('./architecture/ArchitectureProject.ts') =
-      await import('./architecture/ArchitectureProject.ts')
+    const {
+      ArchitectureProject,
+    }: typeof import('@lilysandros/requirements-trace/ArchitectureProject') =
+      await import('@lilysandros/requirements-trace/ArchitectureProject')
     const { model, files }: ArchitectureSnapshot = await ArchitectureProject.load(
       repositoryFullPath,
       Option.none(),
@@ -322,11 +324,12 @@ export class Cli {
     if (command !== CliCommand.Architecture)
       throw new Failure('cli', '未知架构命令：' + command, { command })
 
+    const { CheckArchitectureFiles }: typeof import('./architecture/CheckArchitecture.ts') =
+      await import('./architecture/CheckArchitecture.ts')
     const {
       CheckArchitecture,
-      CheckArchitectureFiles,
-    }: typeof import('./architecture/CheckArchitecture.ts') =
-      await import('./architecture/CheckArchitecture.ts')
+    }: typeof import('@lilysandros/requirements-trace/CheckArchitecture') =
+      await import('@lilysandros/requirements-trace/CheckArchitecture')
     const ownership: number = CheckArchitectureFiles.run(model, repositoryFullPath, files)
     const dependencies: number = await CheckArchitecture.run(
       model,
@@ -334,6 +337,7 @@ export class Cli {
       files,
       Option.contains(report, ArchitectureReport.Metrics),
       Option.contains(report, ArchitectureReport.Solve),
+      Option.some(CheckArchitectureFiles.solverRoot),
     )
     return ownership === 0 && dependencies === 0 ? 0 : 1
   }

@@ -66,6 +66,10 @@ schema = {type = "string"}
 default = ""
 
 [workflow]
+# off 关闭审计，on 仅提示，required 强制执行审计检查。
+audit = "on"
+# 控制 Gherkin 提取、语法检查、覆盖率和场景执行。
+bdd = true
 exempt_status = ["retired"]
 release_disallow_status = ["draft"]
 orphan_exempt_types = ["verification"]
@@ -128,7 +132,6 @@ link = "implements"
 direction = "both"
 
 [quality]
-enabled = true
 criteria_file = "quality.toml"
 
 [quality.required]

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
 import { HostProcessRunner } from '../runtime/HostProcess.ts'
 import { CheckTextNormalization } from '../checks/CheckTextNormalization.ts'
-import type { ArchitectureDeclarations } from '../../governance/architecture/derive-rules.ts'
+import type { ArchitectureDeclarations } from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { ReadonlyDeep } from 'type-fest'
 
 interface LikeC4Binary {

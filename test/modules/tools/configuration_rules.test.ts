@@ -82,7 +82,7 @@ export class ConfigurationRulesTest {
       writeFileSync(glossaryFullPath, valid)
       writeFileSync(
         documentFullPath,
-        '<html><body><p>[Host] <code>[code]</code></p><pre>[source]</pre><span class="needs_data">[projection]</span></body></html>',
+        '<html><body><p>[Host] <code>[code]</code></p><pre>[source]</pre><details><summary>Host</summary><pre>[projection]</pre></details></body></html>',
       )
       assert.deepEqual(
         CheckConfiguration.glossary(fixture.repositoryFullPath, [documentFullPath]),

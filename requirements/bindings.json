@@ -115,13 +115,13 @@
         "745a2cc8-783b-4d62-ad13-3924173cae4b": {
           "id": "745a2cc8-783b-4d62-ad13-3924173cae4b",
           "type": "implementation",
-          "title": "Sphinx 需求图构建入口实现",
+          "title": "独立需求追踪包与项目接入",
           "status": "active",
           "implements": [
             "96840b50-0dbe-41d9-8805-e7613236017f",
             "1f643127-49d9-4f3a-825c-e550ab7763c7"
           ],
-          "content": "以严格 Sphinx-Needs 构建为唯一图生产者，输出 needs.json；通过 uv run --locked --project requirements --managed-python 启动 Python 和 Sphinx，缺失的托管 Python 或锁定需求依赖由该入口按原生状态补齐，已匹配环境直接复用。"
+          "content": "@lilysandros/requirements-trace 在 Node 中通过 tree-sitter-rst 读取作者正文，由 TypeScript 统一生成双向关系、设计投影、needs.json、HTML 和场景位置。独立包按受检树的 workflow.audit 控制检视与阻断，按 workflow.bdd 控制场景提取、检查、覆盖比较及执行。ArchitectureProject 和 ArchitectureRules 从同一 Git 树构建 LikeC4 模型。ArchitectureFiles 核对文件归属和声明类别，CheckArchitecture 比较实际依赖与声明边。RequirementsSources 将架构、代码和依据关系投影到受审设计。根 CLI 注入术语检查和步骤执行。"
         },
         "83532f07-77d2-4e03-b3c4-8911f7ff3f21": {
           "id": "83532f07-77d2-4e03-b3c4-8911f7ff3f21",
@@ -174,7 +174,7 @@
           "implements": [
             "72555fca-1052-432b-973c-6be41567d823"
           ],
-          "content": "对图中的作者条目与导入条目统一按工作流 trace 计算 orphan/trace_forward/trace_backward/review 缺口，并校验唯一有效解读与发布状态。"
+          "content": "本条只覆盖 RequirementsGaps 缺口引擎，Git 基线和逐项比较见 5c094519-56ea-435e-ac61-8f40bbbf88a5。对图中的作者条目与导入条目统一按工作流 trace 计算 orphan/trace_forward/trace_backward/review 缺口，并校验唯一有效解读与发布状态。"
         },
         "7d208b83-8abe-4c9f-b0f2-377f0b764153": {
           "id": "7d208b83-8abe-4c9f-b0f2-377f0b764153",
@@ -211,7 +211,7 @@
             "72555fca-1052-432b-973c-6be41567d823",
             "dafb89b7-6e64-4997-bcae-9fa77723733c"
           ],
-          "content": "直接从 HEAD 来源图计算欠账基线；没有 HEAD 时历史欠账为空。受检 Git tree 与 HEAD tree 相同时复用本次报告作为基线，其他输入独立读取。未变存量警告，新增欠账与已清偿义务回归阻断；本条目正文、前向依据或标准变化后清偿全部欠账。直接上游变化使证明过期，是否新增仍与 HEAD 的同项义务比较；单独补证明允许部分还债，不遍历历史或维护额外基线账本。工作树 check 调用同一 prune；HEAD/index 与 status 只读并拒绝残留证明。"
+          "content": "直接从 HEAD 来源图计算欠账基线；没有 HEAD 时历史欠账为空。受检 Git tree 与 HEAD tree 相同时复用本次报告作为基线，其他输入独立读取。未变存量警告，新增欠账与已清偿义务回归阻断；本条目正文、前向依据或标准变化后清偿全部欠账。直接上游变化使证明过期，是否新增仍与 HEAD 的同项义务比较；单独补证明允许部分还债，不遍历历史或维护额外基线账本。工作树 verify 调用同一 prune；HEAD/index 与 status 只读并拒绝残留证明。"
         },
         "29765b94-d7ec-4019-b5ec-f1ddb0d8bb5f": {
           "id": "29765b94-d7ec-4019-b5ec-f1ddb0d8bb5f",
@@ -491,7 +491,7 @@
             "96840b50-0dbe-41d9-8805-e7613236017f",
             "0b07fac4-9c91-41e8-b7f0-247a45890dbe"
           ],
-          "content": "RequirementsCli 统一调度原生配置、Sphinx 构图和图查询，Git、WorkspaceTree 与 WorkspaceFiles 提供明确选择的工作树或 Git blob。indexTree 使用任务独占的 index 副本执行原生 write-tree，保持主 index 不变。各层正文的语义检视由正式 audit/record 完成。Sphinx 在读取本轮更新文档前通过官方数据 API 释放其旧节点，支持同一身份在导入与正文间迁移。"
+          "content": "独立包按选定的 Git 树读取配置、RST、绑定和证明，使用独占 index 副本执行 write-tree。每次从受检输入构图，同一 UUID 在导入和作者正文间迁移后只保留当前定义。检视通过 audit 和 record 领取及登记。"
         },
         "d6e795d1-4de2-4998-97d3-6e14b591a65f": {
           "id": "d6e795d1-4de2-4998-97d3-6e14b591a65f",
@@ -522,7 +522,7 @@
             "9ff69cc3-830a-4517-a9db-ae9a137d4ab9",
             "ab563261-5497-473c-a849-a51894e83794"
           ],
-          "content": "根 scripts、CI 和 hooks 调用同一正式准备与检查入口；requirements prepare 使用 uv sync 和项目锁文件建立 requirements/.venv，构图和检查产物进入根 _build。架构文件归属与依赖、配置、受维护环境变量、文本规范、gitlink、参考区冻结和测试指标各由现有责任模块检查。参考区检查随受检树的架构声明执行，主线拒绝重新加入旧产品副本；声明文件只作为输入，不再各自生成空壳实现合同。check:dead-code 在启动官方 Knip 前将仓库目录解析为实体路径，使文件枚举与模块解析使用同一根目录。"
+          "content": "根 scripts、CI 和 hooks 调用同一正式准备与检查入口；pnpm 按根锁文件安装需求追踪包，构图和检查产物进入根 _build。架构文件归属与依赖、配置、受维护环境变量、文本规范、gitlink、参考区冻结和测试指标各由现有责任模块检查。参考区检查随受检树的架构声明执行，主线拒绝重新加入旧产品副本；声明文件只作为输入，不再各自生成空壳实现合同。check:dead-code 在启动官方 Knip 前将仓库目录解析为实体路径，使文件枚举与模块解析使用同一根目录。"
         },
         "2bc177e3-b91f-46d2-8dc0-b62ec08b6125": {
           "id": "2bc177e3-b91f-46d2-8dc0-b62ec08b6125",
@@ -532,7 +532,7 @@
           "implements": [
             "d6418ea2-cb52-4ad3-a819-6e46412a639d"
           ],
-          "content": "Vite、Vitest、Storybook 和 Stryker 采用现有工具原生缓存与沙箱生命周期配置，产物集中于根 _build。tsx 与 Jiti 磁盘缓存关闭；uv 环境使用项目默认位置和系统共享依赖缓存，未引入目录转发或第二失效机制。"
+          "content": "两份 vite.config.mjs 和 vitest.config.mjs 指定根 _build 下独立缓存，Storybook 脚本局部设置 CACHE_DIR。EnvironmentVariables 登记开关，CheckConfiguration 核对根脚本，受控进程禁用 tsx 磁盘缓存，Knip 禁用 Jiti 文件缓存。test/stryker.config.mjs 用 cleanTempDir=always 释放冻结安装的沙箱。独立包在内存解析 RST，在 finally 释放 Cucumber 输入。executable_requirements.test.ts 核对成功、失败和并发结果，任务验收见 18857121-6fbb-4226-b881-af56968dd4ba。"
         },
         "4a91e312-51f2-4f50-a375-7dc4c51e1d7d": {
           "id": "4a91e312-51f2-4f50-a375-7dc4c51e1d7d",
@@ -553,7 +553,7 @@
             "0e304048-d922-4b0c-9fc7-c2e7ab6f7802",
             "745a2cc8-783b-4d62-ad13-3924173cae4b"
           ],
-          "content": "需求集成测试与正式构图检查断链、非法设计目标、真实历史输入及 CLI 退出码；requirements_sources 回归补充双向节点迁移、重复增量构建、独立 HEAD/index 和并发 index 副本释放。需求环境验收在缺少 requirements/.venv 的冷 worktree 中运行构图入口，验证 uv 自动补齐托管 Python 和锁定依赖后仍交付 needs.json。"
+          "content": "需求集成测试与正式构图检查断链、非法设计目标、真实历史输入及 CLI 退出码；requirements_sources 回归补充双向节点迁移、重复构建、独立 HEAD/index 和并发 index 副本释放。在新 worktree 中验证构图和场景检查。RequirementsTreeSteps 在隔离工程切换审计和 BDD，核对待审条目、关闭提示与错误方言诊断。 独立包使用真实 Git 工程验证架构关系、TypeScript 方法与检视投影同树，检查依赖缺边、归属缺失和失效锚点。"
         },
         "efd394fc-3ca1-496a-aba9-43920cb7e87d": {
           "id": "efd394fc-3ca1-496a-aba9-43920cb7e87d",
@@ -666,7 +666,7 @@
           "implements": [
             "8dd6f4e1-0b9c-4bdf-8f5e-23c7d6a12459"
           ],
-          "content": "ExecutableRequirements 通过受控 Sphinx/docutils AST 提取规范步骤，RequirementsSteps 注册统一 Cucumber 步骤并执行真实 WorkspacePaths 校验；提取器保留来源位置，不以文本匹配代替结构化解析。"
+          "content": "独立包的 RequirementsBuilder 通过 tree-sitter-rst 语法树提取设计中的场景及原始行列，ExecutableRequirements 编译并执行 Gherkin。RequirementsBddRunner 装配各领域步骤，ConversionBehaviorSteps 注册路径校验并调用 WorkspacePaths.require，验证成功返回值和失败详情。"
         },
         "c9c2e3f4-5a6b-4789-abcd-ef0123456789": {
           "id": "c9c2e3f4-5a6b-4789-abcd-ef0123456789",
@@ -676,7 +676,7 @@
           "implements": [
             "b8b1d2e3-4f5a-4678-9abc-def012345678"
           ],
-          "content": "executable_requirements 测试调用实际 AST/Gherkin 提取与步骤执行，核对失败来源位置和非法步骤拒绝；可执行步骤只证明其声明的场景，不覆盖任意自然语言合同。"
+          "content": "executable_requirements.test.ts 比较构图与单独提取的块、设计 UUID、行列和场景计量。经实际 CLI 执行中文路径场景，验证 WorkspacePaths 接受合法输入并拒绝非法路径。CRLF、嵌套和普通代码块用于检查来源映射与语言选择。错误方言、语法错误、缺少步骤和错误预期必须被拒绝，运行诊断指向 RST 原行。"
         },
         "963eac0b-f9dd-49d0-89b5-357a35648b1a": {
           "id": "963eac0b-f9dd-49d0-89b5-357a35648b1a",
@@ -857,11 +857,6 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "RequirementsDebt/run"
-          },
-          {
-            "kind": "typescript",
             "relativePath": "test/modules/vscode-frontend/extension.test.ts",
             "selector": "ExtensionBundleTest/unpack"
           }
@@ -873,8 +868,8 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/architecture/ArchitectureProject.ts",
-            "selector": "ArchitectureProject/load"
+            "relativePath": "test/modules/tools/architecture_project.test.ts",
+            "selector": "ArchitectureProjectTest/loads"
           },
           {
             "kind": "typescript",
@@ -1016,8 +1011,8 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/governance/source/typescript-source.ts",
-            "selector": "StaticExemptionTag"
+            "relativePath": "tools/governance/coding/eslint/StructuralRules.ts",
+            "selector": "StructuralRules/exemptRanges"
           },
           {
             "kind": "typescript",
@@ -1124,13 +1119,13 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/architecture/ArchitectureSolver.ts",
-            "selector": "ArchitectureSolver"
+            "relativePath": "test/modules/tools/governance_rules.test.ts",
+            "selector": "GovernanceTest/dependencyBudget"
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/architecture/CheckArchitecture.ts",
-            "selector": "CheckArchitecture/componentViolations"
+            "relativePath": "tools/cli/Cli.ts",
+            "selector": "Cli/architecture"
           }
         ],
         "54dcf5c9-99dc-43a2-b16c-37f6d9e7c2fe": [
@@ -1144,13 +1139,13 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/architecture/CheckArchitecture.ts",
-            "selector": "CheckArchitecture/run"
+            "relativePath": "test/modules/tools/governance_rules.test.ts",
+            "selector": "GovernanceTest/reverseAlignment"
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/architecture/CheckArchitecture.ts",
-            "selector": "CheckArchitecture/componentViolations"
+            "relativePath": "tools/cli/Cli.ts",
+            "selector": "Cli/architecture"
           },
           {
             "kind": "typescript",
@@ -1174,18 +1169,13 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/governance/architecture/derive-rules.ts",
-            "selector": "ArchitectureRules/validateOnboardingViews"
+            "relativePath": "test/modules/tools/architecture_files_rules.test.ts",
+            "selector": "ArchitectureFilesTest"
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/governance/architecture/derive-rules.ts",
-            "selector": "ArchitectureRules/unreachableSourceModules"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/architecture/architecture-files.ts",
-            "selector": "ArchitectureFiles/sourceFolderViolations"
+            "relativePath": "test/bdd/tooling/ArchitectureBehaviorSteps.ts",
+            "selector": "ArchitectureBehaviorSteps/register"
           },
           {
             "kind": "typescript",
@@ -1194,18 +1184,13 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/governance/architecture/architecture-files.ts",
-            "selector": "ArchitectureFiles/codeReferences"
+            "relativePath": "test/modules/tools/architecture_files_rules.test.ts",
+            "selector": "ArchitectureFilesTest/bindings"
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/governance/architecture/architecture-files.ts",
-            "selector": "ArchitectureFiles/matchesRole"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/architecture/architecture-files.ts",
-            "selector": "ArchitectureFiles/matchesPort"
+            "relativePath": "test/modules/tools/architecture_files_rules.test.ts",
+            "selector": "ArchitectureFilesTest/declarationRoles"
           }
         ],
         "d42b2872-7546-446b-ac8a-51b16ba2dac8": [
@@ -1505,11 +1490,6 @@
         "e54cf704-2749-4779-a87e-008b290b6315": [
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/requirements/ExecutableRequirements.ts",
-            "selector": "ExecutableRequirements/execute"
-          },
-          {
-            "kind": "typescript",
             "relativePath": "tools/cli/requirements/RequirementsBddProcess.ts",
             "selector": "RequirementsBddProcess/run"
           },
@@ -1556,8 +1536,8 @@
         "a247735a-08bc-450b-af21-34e992b667e4": [
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/architecture/CheckArchitecture.ts",
-            "selector": "CheckArchitecture"
+            "relativePath": "tools/cli/Cli.ts",
+            "selector": "Cli/architecture"
           },
           {
             "kind": "typescript",
@@ -2310,8 +2290,8 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/architecture/CheckArchitecture.ts",
-            "selector": "CheckArchitecture"
+            "relativePath": "tools/cli/Cli.ts",
+            "selector": "Cli/architecture"
           },
           {
             "kind": "typescript",
@@ -5030,11 +5010,6 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "src/toolkit/workspace/delivery/presentation/views/ProjectViews.ts",
-            "selector": "ProjectViewsService/refresh"
-          },
-          {
-            "kind": "typescript",
             "relativePath": "test/modules/toolkit-host/backendLog.test.ts",
             "selector": "BackendLogTest"
           },
@@ -5589,69 +5564,22 @@
         ],
         "96840b50-0dbe-41d9-8805-e7613236017f": [
           {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsVerdict.ts",
-            "selector": "RequirementsVerdict/check"
+            "kind": "architecture",
+            "element": "tools.cli"
+          },
+          {
+            "kind": "architecture",
+            "element": "tools.architecture"
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "RequirementsDebt/compare"
+            "relativePath": "tools/cli/Cli.ts",
+            "selector": "Cli/architecture"
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsConfig.ts",
-            "selector": "RequirementsStage"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsConfig.ts",
-            "selector": "RequirementsQualityCriterion"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsConfig.ts",
-            "selector": "RequirementsQuality"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsConfig.ts",
-            "selector": "RequirementsConfiguration"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsConfig.ts",
-            "selector": "RequirementsConfig"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsSphinx.ts",
-            "selector": "RequirementsGraphBuild"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsSphinx.ts",
-            "selector": "RequirementsSphinx"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsGraph.ts",
-            "selector": "GraphNeed"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsGraph.ts",
-            "selector": "RequirementsGraph"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsGraph.ts",
-            "selector": "RequirementsGraphReader/load"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsFingerprint.ts",
-            "selector": "RequirementsFingerprint"
+            "relativePath": "test/modules/tools/requirements_sources.test.ts",
+            "selector": "RequirementsSourcesTest"
           },
           {
             "kind": "typescript",
@@ -5667,96 +5595,11 @@
         "e0be7742-fd1d-45bd-9c7f-7bb129150adb": [
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsVerdict.ts",
-            "selector": "VerdictResult"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsVerdict.ts",
-            "selector": "RequirementsVerdict"
-          },
-          {
-            "kind": "typescript",
             "relativePath": "test/modules/tools/requirements_review_store.test.ts",
             "selector": "RequirementsReviewStoreTest"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewProtocol.ts",
-            "selector": "RequirementsReview"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewStore.ts",
-            "selector": "ReviewSnapshot"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewStore.ts",
-            "selector": "ReviewTicket"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewStore.ts",
-            "selector": "ReviewSubject"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewStore.ts",
-            "selector": "ReviewPublication"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewStore.ts",
-            "selector": "RequirementsReviewStore"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "StoredVerdictAxis"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "StoredVerdict"
           }
         ],
         "dafb89b7-6e64-4997-bcae-9fa77723733c": [
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "NativeNeed"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "RelatedNeed"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "NativeContext"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "NativeBrief"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "RequirementsReviewBrief"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "RequirementsReviewSelection"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsReviewBrief.ts",
-            "selector": "RequirementsReviewContext"
-          },
           {
             "kind": "typescript",
             "relativePath": "test/modules/tools/requirements_native.test.ts",
@@ -5764,111 +5607,16 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsSources.ts",
-            "selector": "TextBinding"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsSources.ts",
-            "selector": "ArchitectureBinding"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsSources.ts",
-            "selector": "SourceBinding"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsSources.ts",
-            "selector": "RequirementsSlice"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsSources.ts",
-            "selector": "RequirementsSources"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/architecture/derive-rules.ts",
-            "selector": "ArchitectureReviewTarget"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/source/source-text.ts",
-            "selector": "SourceRange"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/source/source-text.ts",
-            "selector": "SourceFragment"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/source/source-text.ts",
-            "selector": "SourceText"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/source/typescript-source.ts",
-            "selector": "TypeScriptSlice"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/source/typescript-source.ts",
-            "selector": "TypeScriptProjection"
+            "relativePath": "test/modules/tools/architecture_files_rules.test.ts",
+            "selector": "ArchitectureFilesTest/reviewSummaries"
           },
           {
             "kind": "typescript",
             "relativePath": "test/modules/tools/requirements_sources.test.ts",
             "selector": "RequirementsSourcesTest"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/architecture/derive-rules.ts",
-            "selector": "ArchitectureRules/fragments"
           }
         ],
         "72555fca-1052-432b-973c-6be41567d823": [
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsGaps.ts",
-            "selector": "RequirementsGap"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsGaps.ts",
-            "selector": "RequirementsGaps"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "DebtAction"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "DebtSubject"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "DebtReport"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "DebtComparison"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "DebtResolution"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "RequirementsDebt"
-          },
           {
             "kind": "typescript",
             "relativePath": "test/modules/tools/requirements_debt.test.ts",
@@ -5906,11 +5654,6 @@
           }
         ],
         "1f643127-49d9-4f3a-825c-e550ab7763c7": [
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDoctor.ts",
-            "selector": "RequirementsDoctor"
-          },
           {
             "kind": "typescript",
             "relativePath": "tools/cli/checks/CheckConfiguration.ts",
@@ -6771,21 +6514,6 @@
         ],
         "87e9d9b9-b0d3-467c-aba3-0c69eba1dfe0": [
           {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsBddCoverage.ts",
-            "selector": "RequirementsBddCoverage"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsDebt.ts",
-            "selector": "RequirementsDebt/run"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/ExecutableRequirements.ts",
-            "selector": "ExecutableRequirements/parseFiles"
-          },
-          {
             "kind": "architecture",
             "element": "tools.cli"
           }
@@ -6793,38 +6521,8 @@
         "8dd6f4e1-0b9c-4bdf-8f5e-23c7d6a12459": [
           {
             "kind": "typescript",
-            "relativePath": "tools/cli/requirements/ExecutableRequirements.ts",
-            "selector": "SourcePosition"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/ExecutableRequirements.ts",
-            "selector": "GherkinBlock"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/ExecutableRequirements.ts",
-            "selector": "ExtractedBlocks"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/ExecutableRequirements.ts",
-            "selector": "RequirementsBddMode"
-          },
-          {
-            "kind": "typescript",
             "relativePath": "tools/cli/runtime/HostProcess.ts",
             "selector": "HostProcess/output"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/ExecutableRequirements.ts",
-            "selector": "ExecutableRequirements"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementSteps.ts",
-            "selector": "RequirementSteps"
           },
           {
             "kind": "typescript",
@@ -7189,10 +6887,6 @@
         "0d4b9e57-2a18-4c63-8f01-6b5d3e9a2470": [
           {
             "kind": "architecture",
-            "element": "tools.cli.review_binding"
-          },
-          {
-            "kind": "architecture",
             "element": "toolkit.canvas.render.entry"
           },
           {
@@ -7203,11 +6897,6 @@
             "kind": "typescript",
             "relativePath": "tools/governance/coding/eslint/HashComputation.ts",
             "selector": "HashComputation"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/architecture/derive-rules.ts",
-            "selector": "ArchitectureRules"
           },
           {
             "kind": "typescript",
@@ -7413,13 +7102,8 @@
           },
           {
             "kind": "typescript",
-            "relativePath": "tools/governance/architecture/derive-rules.ts",
+            "relativePath": "tools/governance/architecture/ArchitectureLifecycleValidation.ts",
             "selector": "ArchitectureLifecycleValidation"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/governance/architecture/derive-rules.ts",
-            "selector": "ArchitectureRules"
           },
           {
             "kind": "typescript",
@@ -7477,11 +7161,6 @@
             "kind": "typescript",
             "relativePath": "tools/cli/checks/CheckConfiguration.ts",
             "selector": "CheckConfiguration/glossary"
-          },
-          {
-            "kind": "typescript",
-            "relativePath": "tools/cli/requirements/RequirementsCli.ts",
-            "selector": "RequirementsCli/build"
           },
           {
             "kind": "typescript",

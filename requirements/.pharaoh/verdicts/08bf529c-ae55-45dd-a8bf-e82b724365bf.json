@@ -1,25 +1,21 @@
 {
   "axes": {
     "parent_fit": {
-      "score": 3,
-      "reason": "正文只描述 V-model 四类缺口与唯一解读/发布校验，而直接上游设计还包含欠账棘轮、绑定 v1/v2 读取、HEAD 基线等行为合同主体篇幅；implements 边易让读者以为本条覆盖整设计。",
-      "suggestion": "首句标明「仅缺口引擎」并链接同设计下的规范欠账棘轮实现 need（5c094519），或收窄 implements 关系。"
+      "score": 5,
+      "reason": "现已限定在缺口计算，关联同设计下的基线实现，解决原范围歧义。"
     },
     "reasoning": {
-      "score": 4,
-      "reason": "从作者/导入条目统一 trace 推出 orphan/forward/backward/review 与解读唯一性，逻辑成立，但未解释与同设计兄弟实现的分工。",
-      "suggestion": "用一句表格式说明缺口计算 vs 棘轮清偿的职责切分。"
+      "score": 5,
+      "reason": "按工作流计算四类缺口，与 Git 逐项比较分开。"
     },
     "evidence": {
-      "score": 4,
-      "reason": "RequirementsGaps.ts 与 requirements_native/executable 测试可核对缺口分类；设计中的 Gherkin 棘轮场景不由本条单独证明。",
-      "suggestion": "正文点名 RequirementsGaps 入口及覆盖 orphan 的合成用例测试。"
+      "score": 5,
+      "reason": "requirements_native 覆盖唯一有效解读和导入实现的反向缺口，requirements_debt 覆盖历史比较。"
     }
   },
-  "summary": "缺口实现可核对，但与庞大设计范围的关系需在正文显式收窄。",
   "schema": 2,
   "need": "08bf529c-ae55-45dd-a8bf-e82b724365bf",
   "criteria": "quality",
   "criteria_fingerprint": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-  "reviewed_fingerprint": "afa6757c306bcef8ec095a42de2dc5327424dc68864c9d6561ec61cdd54c55cf"
+  "reviewed_fingerprint": "a324f83558a2fe59e654c394e2df3459b61b4939a90b0f6d2625d98d27c9b4b5"
 }

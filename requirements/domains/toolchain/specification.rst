@@ -356,7 +356,7 @@
    :status: active
    :implements: f3cc43c6-d516-4fa9-bba0-c1edf24c3aa7, b7e4a1c9-2d63-4f18-8a75-6c0e9d3b5f24
 
-   已有 Sphinx-Needs implements、TypeScript 官方 AST、LikeC4 解析器、正文指纹和一次性令牌。必要性是同时消除无关全文汇集、跨层关系及解读失真。候选为继续按文件汇集后拆文档，或按结构化对象提取必要正文并共享批次内容；前者不能消除无关正文，选择后者。当前实现和架构锚定需求由 TypeScript 与 LikeC4 覆盖，不为没有实际锚定目标的 Markdown 增加解析与依赖。设计层维护实现与架构锚定，原文、解读、决策依次关联，不另造跨层上下文关系。
+   已有 [需求图] 的 implements、TypeScript 官方 AST、LikeC4 解析器、正文指纹和一次性令牌。必要性是同时消除无关全文汇集、跨层关系及解读失真。候选为继续按文件汇集后拆文档，或按结构化对象提取必要正文并共享批次内容；前者不能消除无关正文，选择后者。当前实现和架构锚定需求由 TypeScript 与 LikeC4 覆盖，不为没有实际锚定目标的 Markdown 增加解析与依赖。设计层维护实现与架构锚定，原文、解读、决策依次关联，不另造跨层上下文关系。
 
    来源登记按原则化 [需求记录] 保留持续有效的语义和必要上下文。维护指南及技能共用同一编写规则，原生 source、Git 差异和全文领取承担正文追踪。正文允许直接重写、合并和消歧，检视核对改写后的目标、范围、条件与验收语义。
 
@@ -402,7 +402,7 @@
 
    audit/status/size 的 --id 可重复传入，按 UUID 去重后只选择指定集合，仍与 --all、--pending 互斥；多条目一次构图、一次领取，共享正文和标准。review 不计算 coverage 的全仓遗漏清单，已声明绑定仍由投影生成严格校验。verify 选择的 Git tree 与 HEAD tree 相同时，本次报告直接作为 HEAD 基线，继续执行相同缺口比较；其他输入各自读取和构图，不以工作树替代 Git 输入。
 
-   pnpm check 执行通用代码检查及一次工作树 verify；check:commit 执行通用代码检查后只对固定 index 执行一次 verify。verify 承担配置、图结构、欠账棘轮、BDD 覆盖棘轮及场景执行。通用代码检查与需求验证分别保留实际失败结果，检查期间 index 变化仍拒绝。
+   pnpm check 执行通用代码检查及一次工作树 verify；check:commit 执行通用代码检查后只对固定 index 执行一次 verify。verify 检查配置、图结构和结构欠账，并按工作流开关执行审计及 BDD。通用代码检查与需求验证分别保留实际失败结果，检查期间 index 变化仍拒绝。
 
    .. code-block:: gherkin
 
@@ -443,7 +443,7 @@
    :status: active
    :implements: c043672f-1ea8-4697-9e3c-19f9dbcad2c7, b7e4a1c9-2d63-4f18-8a75-6c0e9d3b5f24
 
-   已有 Sphinx toctree、Sphinx-Needs needimport、项目 V-model 缺口引擎、检视指纹及项目 receipt 校验，LikeC4 已登记能力域。候选为全量严格门禁、按总数量豁免、按条目和义务收紧；选择最后一种，前两者分别造成旧账永久阻断和新旧抵消。复用现有图与 Git，存量豁免绑定本条目正文、标准及前向依据关系，自身正文或前向依据关系变化时要求该条目全部合格。检视证明有效性与欠账是否新增分别判断：每条关系由下游核对两侧全文；直接上游正文变化使证明过期，已有待检视义务继续警告；已清偿检视义务再次产生则阻断，不能因变化发生在上游而豁免新增欠账。允许正文和前向依据关系未变的条目分步补检视。Sphinx-Needs 承担结构，项目层承担评分与缺口，窄项目协议补足 receipt 和未迁移范围约束。代价是未变旧账继续显式待审，完整合格由专项检视和严格验收证明。
+   已有 RST toctree、needimport、项目 V-model 缺口引擎、检视指纹及项目 receipt 校验，LikeC4 已登记能力域。候选为全量严格门禁、按总数量豁免、按条目和义务收紧；选择最后一种，前两者分别造成旧账永久阻断和新旧抵消。复用现有图与 Git，存量豁免绑定本条目正文、标准及前向依据关系，自身正文或前向依据关系变化时要求该条目全部合格。检视证明有效性与欠账是否新增分别判断：每条关系由下游核对两侧全文；直接上游正文变化使证明过期，已有待检视义务继续警告；已清偿检视义务再次产生则阻断，不能因变化发生在上游而豁免新增欠账。允许正文和前向依据关系未变的条目分步补检视。独立包统一校验结构、评分、缺口与 receipt。代价是未变旧账继续显式待审，完整合格由专项检视和严格验收证明。
 
    「关联」只指本条目声明的依据关系。反向引用不触发上游整项还债。「新增欠账」按条目和义务分别判定：缺失意见、证明过期和缺少领取证明属于同一待检视义务。正式低分以条目和评分轴参与 Git 棘轮；删除意见或使证明过期不能清偿已经登记的偏差。
 
@@ -454,7 +454,7 @@
 
    根目录只保留 index 与原生配置，guide 保存通用规则，domains 保存各能力域现行 RST，sources 保留既有原文，legacy 原样隔离未迁移规范。源码只在 index 导入一次，作者层和 BDD 统一扫描 index、guide 与 domains。
 
-   verify 默认对需求到验证的全部受管条目执行逐项棘轮，--strict 保持全量诊断；debt status 只读列出存量、清偿项和阻断原因。基线直接从当前 HEAD 的原树计算，没有 HEAD 时历史欠账为空，不要求手动初始化或更新账本。从同一 Sphinx-Needs 来源图重建条目自身正文与前向依据关系指纹及评分标准，与受检条目比较；自身正文或前向依据关系变化且仍有欠账时阻断，不能通过补一项依据或意见继续豁免其余欠账。直接上游正文变化使本条目的证明过期：HEAD 已有待检视义务仍按存量处理，HEAD 已清偿的待检视义务重新产生则是新增欠账，必须重新检视。反向引用变化不触发本条目整项还债或检视失效，新增结构缺口仍阻断。正文、前向依据关系和标准未变时，单独补检视证明允许逐项清偿。新增或修改未迁移文件须先完成对应迁移。
+   强制审计时 verify 对需求到验证的全部受管条目执行逐项棘轮，--strict 保持全量诊断；debt status 只读列出存量、清偿项和阻断原因。基线直接从当前 HEAD 的原树计算，没有 HEAD 时历史欠账为空，不要求手动初始化或更新账本。从同一 [需求图] 重建条目自身正文与前向依据关系指纹及评分标准，与受检条目比较；自身正文或前向依据关系变化且仍有欠账时阻断，不能通过补一项依据或意见继续豁免其余欠账。直接上游正文变化使本条目的证明过期：HEAD 已有待检视义务仍按存量处理，HEAD 已清偿的待检视义务重新产生则是新增欠账，必须重新检视。反向引用变化不触发本条目整项还债或检视失效，新增结构缺口仍阻断。正文、前向依据关系和标准未变时，单独补检视证明允许逐项清偿。新增或修改未迁移文件须先完成对应迁移。
 
    独立读取工作树、index 或 HEAD，并始终以当前 HEAD 的正文、关系、评分和领取证明计算历史欠账；不用持久化豁免文件，也不遍历祖先重建额外上限。显式 --base 时另与指定提交比较，不能扩大 HEAD 的豁免。结构缺口按条目、类别和关系区分，同一缺口的 have 值下降也属于增债。欠账比较、图构建与 HEAD/index 检查只读；工作树 verify 与 review 协议会移除已从受检图消失的证明文件和私有凭据，不写欠账账本、不改 HEAD、不自动暂存。临时图构建输入放入根 _build 独占目录；检查结束核对 HEAD 未变。行为测试覆盖未变旧账警告、新增阻断、正文或关联变化要求整项清偿、仅补证明允许部分清偿、HEAD 已清偿义务回归拒绝、无 HEAD 和工作树/index/HEAD 隔离。关系两侧正文变化使旧证明失效，正式登记同样拒绝领取后关联正文变化。
 
@@ -482,7 +482,7 @@
    :status: active
    :implements: e5e699ca-f80d-4dc4-82d1-1025530ade58
 
-   已有 Vite/Vitest cacheDir、Storybook CACHE_DIR 与 builder configLoader、Stryker ignorePatterns 和 cleanTempDir，以及任务 finally 释放。选择这些原生接口，将项目缓存集中至 _build，并从沙箱输入排除宿主 .venv。uv 共享缓存继续支持沙箱内的独立环境，避免复制宿主环境及其已安装字节码。
+   已有 Vite/Vitest cacheDir、Storybook CACHE_DIR 与 builder configLoader、Stryker ignorePatterns 和 cleanTempDir，以及任务 finally 释放。选择这些原生接口，将项目缓存集中至 _build，沙箱从共享 pnpm store 安装锁定依赖。
 
    Knip 内部创建 Jiti，未公开 fsCache 目录参数；JITI_FS_CACHE 只支持布尔开关。tsx 同样没有原生缓存目录配置。选择关闭两者磁盘缓存，保留进程内复用，以额外转译开销换取确定的存储归属。拒绝修改第三方实现、创建加载器或重定向整个系统 Temp。持久依赖缓存按需使用原生 prune，不设置任意过期时间或定时清空。
 
@@ -495,7 +495,7 @@
 
    根 TypeScript 脚本通过 Node 原生 loader 装载 tsx，使用 TSX_DISABLE_CACHE=1。通过 tsx API 加载 TypeScript 的 ESLint、Knip、Vitest 和 Stryker 命令使用同一开关。受控子进程环境固定同一开关，不继承任意外部目录设置。Knip 局部设置 JITI_FS_CACHE=false。这些变量在集中白名单登记，CACHE_DIR 只作用于 Storybook 命令。
 
-   Stryker 排除宿主 requirements/.venv、.gitnexus 和 _build，使用 buildCommand 冻结安装依赖，并在同一沙箱内调用根脚本构建预览和集成测试产物。每次变异测试读取自身生成的构建产物，并由 cleanTempDir=always 释放沙箱。AST、Cucumber、需求图输入和测试夹具使用任务独占目录；finally 只释放自有资源。真实行为验证覆盖正常、异常、并发隔离、原生构建及完整图读取；修改所涉正文和关系后重新领取正式检视。
+   Stryker 排除宿主 .gitnexus 和 _build，使用 buildCommand 冻结安装依赖，并在同一沙箱内调用根脚本构建预览和集成测试产物。每次变异测试读取自身生成的构建产物，并由 cleanTempDir=always 释放沙箱。AST、Cucumber、需求图输入和测试夹具使用任务独占目录；finally 只释放自有资源。真实行为验证覆盖正常、异常、并发隔离、原生构建及完整图读取；修改所涉正文和关系后重新领取正式检视。
 
    .. code-block:: gherkin
 
@@ -520,7 +520,7 @@
 缓存维护
 --------
 
-uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements/.venv 是安装环境，需求图构建产物只进入 _build/requirements/graph。ESLint、tsc、Vite、Vitest、Storybook 和 Sphinx 缓存分别归属根 _build 的用途目录；Prettier 不启用缓存。字节码保留在原生 Python 环境或解释器安装目录内，不重定向字节码目录，不逐次清空依赖字节码。
+pnpm store 使用官方系统位置。需求构建产物进入 _build/requirements 下的独占分组。ESLint、tsc、Vite、Vitest 和 Storybook 缓存分别归属根 _build 的用途目录。Prettier 不启用缓存。
 
 正常和异常结束均释放任务独占输入。强杀、断电残留按需回收，先结束对应任务，再从仓库根执行平台原生命令。下列目标只有可再生的任务临时文件，不包含安装环境、正式证明或持久增量结果。
 
@@ -532,7 +532,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    rm -rf -- ./_build/requirements/inputs ./_build/requirements/gherkin ./_build/requirements/tests ./_build/tests ./_build/testing/stryker-sandbox
 
-持久共享缓存按需使用 uv cache prune 或 pnpm store prune；不在 prepare、检查、测试或 hooks 中自动清空。旧版 node_modules/.vite、node_modules/.vite-temp 和 node_modules/.cache/jiti 在配置迁移后按明确路径移除。系统 Temp 中既有 Jiti/tsx 缓存可能被其他工程共享，只有结束其使用者后才按确认的路径移除，不扫描或批量清理整个 Temp。
+持久共享缓存按需使用 pnpm store prune；不在 prepare、检查、测试或 hooks 中自动清空。旧版 node_modules/.vite、node_modules/.vite-temp 和 node_modules/.cache/jiti 在配置迁移后按明确路径移除。系统 Temp 中既有 Jiti/tsx 缓存可能被其他工程共享，只有结束其使用者后才按确认的路径移除，不扫描或批量清理整个 Temp。
 
 .. interpretation:: 原生目录与单一配置
    :id: be8e9b84-2ef1-4373-85ab-6b1e91e3d060
@@ -546,20 +546,20 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: be8e9b84-2ef1-4373-85ab-6b1e91e3d060, 77acbdab-b642-400b-b35a-5691c3902d64
 
-   恢复 mise 管理和调度，取代 Corepack 与仓内下载器。使用 mise 原生镜像配置、npm 与 HTTP 后端；pnpm、uv、Playwright 各自负责对应依赖的安装与缓存。保留 pnpm 与 uv 锁文件的原生完整性检查；普通检查读取仓内 Schema。
+   恢复 mise 管理和调度，取代 Corepack 与仓内下载器。使用 mise 原生镜像配置、npm 与 HTTP 后端；pnpm、Playwright 各自负责对应依赖的安装与缓存。保留 pnpm 锁文件的原生完整性检查；普通检查读取仓内 Schema。
 
-   worktree 首次消费依赖时不应停在手工安装提示，因此沿用各工具的原生自愈入口：mise 执行前补齐受管工具，pnpm 在根脚本前按锁文件同步 Node 依赖，uv run 按锁文件和托管 Python 建立需求环境。显式 prepare 继续承担统一环境同步，消费入口复用相同工具状态与缓存。
+   worktree 首次消费依赖时不应停在手工安装提示，因此沿用各工具的原生自愈入口：mise 执行前补齐受管工具，pnpm 在根脚本前按锁文件同步 Node 依赖。显式 prepare 继续承担统一环境同步，消费入口复用相同工具状态与缓存。
 
 .. design:: 原生准备入口与完整图验收
    :id: 1f643127-49d9-4f3a-825c-e550ab7763c7
    :status: active
    :implements: a6123954-72ab-4a29-b79c-7eb40db8d859
 
-   根 mise.toml 固定工具版本、下载来源和准备任务，并开启受管工具的执行前自动安装。prepare 冻结安装 pnpm 依赖并设置 Git hooks；prepare:requirements 再同步托管 CPython 和需求环境。prepare:browser 准备 Chromium；最小 Linux 环境可执行系统库准备任务。Java 与 Code Maat 仅是维护性报告任务的工具。CI、容器与本机调用这些任务，Git hooks 复用相同准备。由官方原生发行版提供 mise，Git hooks 使用 Node 入口启动 PATH 中的 mise。
+   根 mise.toml 固定工具版本、下载来源和准备任务，并开启受管工具的执行前自动安装。prepare 冻结安装 pnpm 依赖并设置 Git hooks；prepare:requirements 复用同一准备任务。prepare:browser 准备 Chromium；最小 Linux 环境可执行系统库准备任务。Java 与 Code Maat 仅是维护性报告任务的工具。CI、容器与本机调用这些任务，Git hooks 复用相同准备。由官方原生发行版提供 mise，Git hooks 使用 Node 入口启动 PATH 中的 mise。
 
    CheckConfiguration 核对工具版本、显式来源、冻结安装、hook 拓扑和工作流安装边界。业务工具消费准备好的环境；依赖仍以各自原生缓存和安装状态复用。每个消费入口都调用对应的原生自愈入口，准备好的环境直接短路。
 
-   pnpm 按原生工作区状态短路；显式 uv sync 只准备环境，需求图投影由实际使用者生成。requirements/pyproject.toml 将 test-evidence 声明为默认依赖组，环境准备与 Semgrep 检查选中同一组锁定依赖，交替执行时直接复用安装结果。Git 快照的 Python 项目配置和锁文件均与仓库字节相同时，构图及 Gherkin AST 解析共用仓库的原生 uv 环境。快照配置或锁文件变化时，uv 按快照同步环境，并随该次输入释放。两种情况下 Sphinx 都从所选快照读取文档、配置及导入。CI 缓存 pnpm、uv 和 Chromium 的原生路径。Stryker 启动沙箱后先从 pnpm store 冻结离线安装，再准备需求工具，继续使用独立的 .venv 和共享 uv 缓存。
+   pnpm 依据工作区状态复用锁定依赖。独立包读取所选 Git 快照的配置、正文和投影，构图与场景提取共用一次解析。Stryker 沙箱通过 pnpm store 冻结离线安装。CI 缓存 pnpm 和 Chromium 原生目录。
 
    Windows 根入口先由 mise 建立受管工具环境，再查找 pnpm 的安装路径。pnpm 安装报告写入 stderr，首次检视的待审列表和领取结果可以从 stdout 直接解析。检视按 Git 暂存快照构图，登记读取 stdin，随后可查询已暂存证明的有效状态。
 
@@ -570,9 +570,9 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
         场景: 准备过的工作区再次运行仍使用正式 Git 钩子
           当 对新的 Git 工作区连续执行两次安装生命周期
           那么 安装生命周期成功并保留唯一的仓库钩子入口
-        场景: 需求环境为空时构图入口自动补齐
+        场景: 需求构图仅使用 Node 依赖
           当 在没有需求虚拟环境的 worktree 运行需求构图
-          那么 Sphinx 构图和 Gherkin AST 检查成功且需求环境已建立
+          那么 需求构图和 Gherkin 检查成功且未创建虚拟环境
         场景: 首次检视贯通准备与登记
           当 从无依赖的检出经根入口领取并登记需求检视
           那么 检视命令交付可直接解析的结果且登记通过回读
@@ -582,16 +582,16 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: 1f643127-49d9-4f3a-825c-e550ab7763c7
 
-   mise.toml 负责准备；tools/workspace.mjs 给 Git hooks 引导同一 mise。WorkspaceInstall 配置 Git hooks 与子模块。RequirementsSphinx 通过 uv run 锁定项目、托管 Python 和需求工具，RequirementsCli 的 Sphinx 构图与 ExecutableRequirements 的 AST 解析共用该入口。进程启动前比较两份依赖声明的字节，将 uv 环境所有者与 Sphinx 输入分别传给对应入口。Semgrep 脚本也显式选择托管 Python。根 pnpm workspace 通过 verifyDepsBeforeRun 在 Node 依赖消费前自动同步；维护性报告消费任务交付的 JDK 与 JAR。CheckConfiguration 在工作区检查中读取根 mise 配置及各依赖入口。
+   mise.toml 负责准备，tools/workspace.mjs 引导 Git hooks 使用同一 mise。WorkspaceInstall 配置 Git hooks 与子模块。pnpm 通过 verifyDepsBeforeRun 在消费前同步依赖，需求命令在 Node 内调用独立包。维护性报告使用任务交付的 JDK 与 JAR。CheckConfiguration 检查根 mise 配置和依赖入口。
 
 .. verification:: 安装、根脚本与配置漂移验证
    :id: edfc5f0d-38f6-4037-b6d5-af96fa582d6b
    :status: active
    :implements: 79dcf66a-1d12-4cb4-84af-4e21bde4f14a
 
-   configuration_rules 验证显式镜像、冻结安装、受管工具自动安装和 hook 拓扑的漂移会失败。workflow_rules 解析正式工作流并检查其使用 mise 准备任务。workspace_hook_runtime 通过生产 post-checkout/post-merge 调用 mise 任务，使用真实 pnpm 恢复隔离工程依赖，核对缺失依赖、重复准备及锁文件失配行为，并验证 Git 终态不变。RequirementsTreeSteps 在没有 requirements/.venv 的临时 worktree 经正式 context CLI 执行 Sphinx 构图，再经 bdd lint HEAD 执行 Gherkin AST 检查，并确认 uv 建立锁定环境；ExecutableRequirements 使用无虚拟环境项目验证 AST 入口。再交替执行正式 requirements:prepare、check:test-evidence 和再次准备，核对各次退出码及既有 Semgrep 安装文件身份，确认环境同步复用依赖。
+   configuration_rules 验证显式镜像、冻结安装、受管工具自动安装和 hook 拓扑的漂移会失败。workflow_rules 解析正式工作流并检查其使用 mise 准备任务。workspace_hook_runtime 通过生产 post-checkout/post-merge 调用 mise 任务，使用真实 pnpm 恢复隔离工程依赖，核对缺失依赖、重复准备及锁文件失配行为，并验证 Git 终态不变。RequirementsTreeSteps 在没有虚拟环境的 worktree 通过 context 构图和 bdd lint HEAD 检查场景，确认命令成功且没有创建虚拟环境。
 
-   requirements_debt.test.ts 破坏工作树锁文件后运行真实 HEAD 验证，再暂存同一损坏文件，检查 HEAD 继续按提交锁构图而暂存树返回 uv 的锁解析错误。逐轴棘轮用例在同一进程使用正式命令和真实 Git 树重建欠账，逐次验证低分、降分、撤下证明和纠偏后的结果。requirements_sources.test.ts 通过正式 CLI 进程领取和登记，再复用同一进程内的正式命令入口，逐次构图检查直接上游的名称、标签及状态变化造成的证明失效。
+   requirements_debt.test.ts 破坏工作树 ubproject.toml后运行真实 HEAD 验证，再暂存同一损坏文件，检查 HEAD 继续按提交配置构图而暂存树返回 TOML 解析错误。逐轴棘轮用例在同一进程使用正式命令和真实 Git 树重建欠账，逐次验证低分、降分、撤下证明和纠偏后的结果。requirements_sources.test.ts 通过正式 CLI 进程领取和登记，再复用同一进程内的正式命令入口，逐次构图检查直接上游的名称、标签及状态变化造成的证明失效。
 
 .. interpretation:: 根脚本入口跨操作系统统一
    :id: 5c0010c6-767f-4def-8019-05952962550d
@@ -743,7 +743,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    结论：用同一需求图贯通原文、解读、决策、设计、实现和验证。
    OpenSpec 四工件和强制归档是否保留由其实际价值决定，不能成为额外的重复权威。
-   RST、Sphinx-Needs、项目审计层与下述阈值是方案选择；内部 CLI 统一转接是原文明确要求。
+   RST、结构化解析器、检视协议与下述阈值是方案选择；内部 CLI 统一转接是原文明确要求。
 
 .. source:: 审计低分使用棘轮
    :id: 4f87da28-7355-45f8-908e-36b6766ad491
@@ -759,22 +759,32 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    用户要求 Git 门禁允许保留已经进入基线的低分项。现有意见按条目和评分轴记录偏差，以同一粒度比较可防止用一个轴的改善抵销另一个轴的回退。评分记录、纠偏意见及严格验证继续表达完整现状。
 
+.. interpretation:: 单一实现覆盖完整追踪链
+   :id: f1050879-e529-4c66-897c-4aa3af033e3f
+   :status: active
+   :implements: 0b5a5972-7e7e-4371-92a2-bc9d12cfe976
+
+   从独立安装和消费两个方向核对迁移。构图、上下文、影响分析、检视、证明、欠账比较和可执行规范依赖同一份正文与关系，拆出后应由同一个 npm 包提供。架构图锚定、架构与需求及代码的对齐和审计均依赖同一 Git 输入，应由包统一解析与校验。项目提供模型文件、术语检查和场景执行。清除 Python 直接依赖也涉及开发环境和测试证据检查，原有断言诊断及 Git 输入隔离继续有效。
+
+   审计的可用性和是否阻断验证需要分开控制。关闭时跳过审计，开启时提供检视和诊断，强制时执行审计门禁。BDD 单独控制场景提取、校验、覆盖和执行，两个开关都不改变条目及依据关系。
+
 .. decision:: 统一需求图
    :id: b616041f-b3d5-4fad-80eb-9de1d4b206ce
    :status: active
-   :implements: c20c846a-557e-4fe7-8ed0-ba72f195689e, 620e1c04-a9fe-41c5-b047-173635e5fb85
+   :implements: c20c846a-557e-4fe7-8ed0-ba72f195689e, 620e1c04-a9fe-41c5-b047-173635e5fb85, f1050879-e529-4c66-897c-4aa3af033e3f
 
    已有能力：Git 保存正文变化；LikeC4 是架构权威；旧 SQLite 检视提供源码与架构全文、输入绑定及失效检查，旧 OpenSpec 强制四工件重复描述意图。
 
-   选择：Sphinx-Needs 9.0.0 承载 RST 需求图与关系 schema；Sphinx 9.1.0 构建正式文档；项目层基于 needs.json 提供图查询、影响分析、V-model 缺口和评分检视。
-   三者共用 ubproject.toml 中的类型与关系定义，避免双份配置漂移。
-   uv 锁定文档环境；根 pnpm CLI 为唯一操作入口。
+   选择独立 TypeScript 包 ``@lilysandros/requirements-trace``。复用已有的图查询、检视、Git 基线与 Cucumber 实现，以 tree-sitter-rst 提供指令、字段和正文范围。将节点转换为需求数据并生成 HTML，保留正文、关系、位置与指纹的含义。
+   原有需求格式已包含六层条目、投影和可执行场景。直接复用 ubproject.toml 和 RST 避免迁移作者数据，移除解释器桥接使独立包和项目共用一次解析。
+   pnpm 按锁文件安装 npm 发布版。独立包的 GitHub Actions 在主分支构建、测试和打包，通过 npm 可信发布上传新版本。项目根 CLI 接入架构和需求命令，保留项目专用的生命周期、目录与哈希站点规则。
+   两个开关与工作流放在同一份 ubproject.toml 中。独立包按受检树加载配置，使根 CLI、提交检查与 CI 使用相同语义。普通和严格验证共用缺口比较，严格验证使用空基线。
 
    取舍：继续扩展旧系统需要自研关系图和评分状态；继续强制 OpenSpec 产生重复权威。
    因此先接通新系统并验证真实失效行为，再移除旧门禁和实现；旧规范按能力域渐进迁移。
-   源码及 LikeC4 必要片段的提取、Git 输入绑定由项目层直接消费 Sphinx-Needs 图，不再依赖第三方许可或公开仓库身份。
+   源码及 LikeC4 必要片段的提取、Git 输入绑定由独立包读取 [需求图]，不再依赖第三方许可或公开仓库身份。
    原文差异使用标准 Git，关系影响使用项目 impact，不自研差异算法。
-   完整审计不能通过合并正文、删减覆盖或分片规避限制。环境采用下文原生目录设计，Sphinx 严格构建通过不代表完整检视可用。
+   完整审计不能通过合并正文、删减覆盖或分片规避限制。环境采用下文原生目录设计，严格构建通过不代表完整检视可用。
    复用三个现有评分轴、逐轴阈值和 Git 欠账基线。每轴采用 0 至 5 六个离散档位，4 为合格下限。0 至 3 区分矛盾、核心缺失、关键缺口和局部必需项缺口；4 和 5 都要求必需项全部满足，4 保留编辑性建议。普通验证比较低分义务进退，严格验证使用全量分数。允许事务登记低分，以便保留真实发现和纠偏依据。
 
 .. design:: 文档需求图闭环
@@ -782,20 +792,22 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: b616041f-b3d5-4fad-80eb-9de1d4b206ce
 
-   使用 Sphinx-Needs 定义条目和关系，使用项目 graph/brief/verdict 层提供索引、影响分析和评分检视，标准 Git 提供原文差异；检视记录必须绑定正文及关联上下文指纹。
+   独立包读取 RST、TOML 和绑定，生成 needs.json、HTML 和场景块，并承担索引、影响分析、评分、证明和 Git 欠账比较。检视记录绑定正文及关联上下文指纹。
 
-   本设计的代码锚定覆盖配置与图的读取合同、Sphinx 构图和 CLI 调度入口；不把这些入口调用的通用 Git、文件系统、进程及架构解析器全部纳入正文。图的公开数据合同与操作签名足以表达此处边界，输入解析中间态不因同文件而全部绑定。
+   ``[workflow]`` 中的 ``audit`` 取 ``off``、``on`` 或 ``required``。关闭时不读取评分文件、不领取、不登记、不清理证明。开启时审计问题进入 ``debt status`` 的 ``audit.findings``，验证给出提示。强制时执行下述检视欠账规则。布尔值 ``bdd`` 控制场景提取、校验、覆盖与执行。关闭后代码块保留在文档中，显式 BDD 命令报告跳过。每个 Git 输入使用自己的配置，旧快照缺少开关时沿用强制审计与开启 BDD。结构约束始终生效。
+
+   [Toolkit 仓库] 在 RequirementsCli.run 调用独立包，传入术语检查与 BDD 执行入口。独立包从同一 Git 输入聚合 LikeC4 模型、规范归属和 TypeScript 声明，检视正文直接使用该模型的元素与关系片段。架构命令对照真实模块导入检查依赖边。关闭审计后，缺失的锚定目标与错误的代码声明类别仍使结构检查失败。源码锚定覆盖该调用及集成测试，独立包内部实现由该包的类型声明和行为测试约束。
 
    所有下游条目使用原生 implements 关系指向上游，节点类型表达转换环节。
-   每条 implements 关系由下游条目检视，项目 context 只返回该条目自身及其直接上游全文，不展开下游、兄弟条目或传递闭包。节点自身质量和前向依据一致性在同一次评分中检查，不新增重复检视记录。项目 receipt 绑定自身及直接上游正文和前向依据集合；下游变化不使上游证明过期，检视意见更新也不沿图继续传播。该层直接消费 Sphinx-Needs 图，不另造第二个图解析器。
+   每条 implements 关系由下游条目检视，项目 context 只返回该条目自身及其直接上游全文，不展开下游、兄弟条目或传递闭包。节点自身质量和前向依据一致性在同一次评分中检查，不新增重复检视记录。项目 receipt 绑定自身及直接上游正文和前向依据集合；下游变化不使上游证明过期，检视意见更新也不沿图继续传播。检视与查询使用同一 [需求图]。
    原文直接修改、关系重定向及评分标准变化均要求重新检视。
-   CLI 使用同一套评分标准与阈值。待检视报告保留评分轴、理由与纠偏建议。普通验证按条目和评分轴对照 Git 基线放行存量低分及其改善，阻断新增低分轴、存量轴分数下降和通过撤下有效证明规避偏差。严格验证报告全部低分。达到阈值的编辑性建议保留在正式意见中。评分标准变化按指纹使旧证明过期，历史评分不换算。
+   启用审计时 CLI 使用同一套评分标准与阈值。待检视报告保留评分轴、理由与纠偏建议。强制审计的普通验证按条目和评分轴对照 Git 基线放行存量低分及其改善，阻断新增低分轴、存量轴分数下降和通过撤下有效证明规避偏差。严格验证报告全部低分。达到阈值的编辑性建议保留在正式意见中。评分标准变化按指纹使旧证明过期，历史评分不换算。
    设计层的代码与架构锚定保存在 bindings.json；TypeScript 官方 AST 与既有 LikeC4 解析器定位直接关联对象，按审计收敛设计投影必要片段，经标准 needs.json 与 needimport 进入同一图。元素外声明的直接关系须按结构定位，不能用导入整个模型代替定位。其他层不增加代码锚定或跨层上下文关系。
    程序生成的导入片段只承载受审正文与指纹，不因为生成过程再成为独立语义审计主体。实现状态和行为验收仍须有实际依据，不能以自动生成的描述声明功能完成。该适配层不新增第二个 RST 解析器。
-   每次正式 CLI 调用使用独占输入目录及原生 import_keys 覆盖，结束释放目录；并发检查各自读取自己的正文。
+   每次正式 CLI 调用使用独占输入目录和本次生成的导入文件，结束释放目录；并发检查各自读取自己的正文。
 
-   登记入口先按受检树的配置校验 stdin，校验通过后才生成架构及代码投影并调用 Sphinx。非法登记输入直接交付输入诊断并释放独占目录。
-   Sphinx 在载入 TOML 后通过 config-inited 接入同一独占导入文件，防止默认导入路径覆盖命令行字典子项。
+   登记入口先按受检树的配置校验 stdin，校验通过后才生成架构及代码投影并构图。非法登记输入直接交付输入诊断并释放独占目录。
+   构图、场景提取及绑定校验使用本次调用生成的同一份投影文件。
    正式 verify HEAD 或 verify index 通过原生 Git tree/blob 独立选择全部受审输入；工作树修改不能替代或阻挡 HEAD 判断，检查期间所选 tree 变化直接失败。
    结构、评分标准、正式意见、全部 C4 文件及所绑定源码均纳入该一致性边界，不接受工作树修补替代已提交证明。
    原生 Git 管理合并、重写和意见 JSON 的同树传输。原子领取全文与一次性令牌、事务登记、主体覆盖与快照绑定必须保留；仅替换存储载体不能取消这些审计协议。强制 change/archive 和旧二进制正式账本不再使用。
@@ -810,6 +822,15 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
           而且 将设计投影与直接依据正文分别修改后生成检视简报
           那么 设计投影变化只更新设计自身指纹，直接依据正文变化只更新依据指纹
           而且 两次修改均不改变验证条目的检视简报
+        场景大纲: 审计和 BDD 按独立开关生效
+          当 在隔离工程设置审计为 "<审计>" 和 BDD 为 "<BDD>" 后检查错误方言
+          那么 待审条目为 <条目> 项且方言检查结果为 "<结果>"
+          例子:
+            | 审计     | BDD   | 条目 | 结果      |
+            | off      | false | 0    | fulfilled |
+            | on       | false | 1    | fulfilled |
+            | off      | true  | 0    | rejected  |
+            | required | true  | 1    | rejected  |
 
 
 .. implementation:: 低分诊断进入正式验证和待纠偏清单
@@ -839,11 +860,11 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: 359e5305-fd2c-4f0f-b324-365bad6800fc, b7e4a1c9-2d63-4f18-8a75-6c0e9d3b5f24
 
-   Sphinx-Needs 已提供正文、关联与标准数据；项目 graph/brief/verdict 层承担指纹、评分校验和一次性令牌协议。候选是恢复整套旧治理，或只补图工具缺少的审计协议。选择后者：复用 Node SQLite 事务和密码学随机数保管 worktree 私有领取状态，项目 verdict 保存评分，同树 receipt 保存领取、快照与覆盖证明。正式门禁同时验证两者，不恢复旧图解析器、复杂度算法、二进制正式账本或 OpenSpec 工件流程。
+   独立包读取正文、关联与标准数据，内部 graph/brief/verdict 层承担指纹、评分校验和一次性令牌协议。候选是恢复整套旧治理，或只补图工具缺少的审计协议。选择后者：复用 Node SQLite 事务和密码学随机数保管 worktree 私有领取状态，项目 verdict 保存评分，同树 receipt 保存领取、快照与覆盖证明。正式门禁同时验证两者，不恢复旧图解析器、复杂度算法、二进制正式账本或 OpenSpec 工件流程。
 
    快照记录领取来源，并约束每次命令内部的输入一致性；跨命令有效性由受审内容与标准决定。要求整个暂存区在领取到发布之间完全不变会把无关修改变成重新检视，超出直接关系范围，因此取消这一限制。保留随机令牌、一次消费、内容变化拒绝和事务登记；待发布意见同样按当前受审内容判断是否可发布。
 
-   已有数据库凭据保存快照、指纹及关系覆盖，登记也已自动补齐正式意见的机器字段。选择让领取输出只交付提交所需的条目身份和令牌，提交 schema 只要求实际由检视者填写的评分意见；完整凭据继续由工具校验并写入正式证明。重复传输机器状态及要求模型抄写工具生成字段没有新增检视价值，只增加输入输出 token。
+   已有数据库凭据保存快照、指纹及关系覆盖，登记也已自动补齐正式意见的机器字段。选择让领取输出只交付提交所需的条目身份和令牌，提交 schema 只要求实际由检视者填写的评分意见；完整凭据继续由工具校验并写入正式证明。重复传输机器状态及要求模型抄写工具生成字段没有新增检视价值，只增加输入输出 token。RequirementsReviewStoreTest 核对跨进程单次消费和待发布事务，RequirementsSourcesTest 通过根 CLI 验证领取后正文变化会使证明过期。
 
 .. interpretation:: 使用正式输入抑制审计旁路
    :id: 63384e0e-6daa-482e-8ed2-f6798daea3e2
@@ -958,7 +979,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: 0d7ca088-affe-4548-a689-a516a442c978
 
-   根 README 保留项目定位、安装、检查和文档地图；产品正文由 res/QuillKit 普通文件提供，版本由本仓库提交确定。新增 `.github/pull_request_template.md`，固定变更、验证、追踪、风险四个章节。新增 PullRequestFormat CLI，使用 Zod 读取 GitHub event JSON，校验 Conventional Commits 标题、四章节顺序和非空内容；ci workflow 的 pull_request tools job 调用同一根 script。格式脚本和 CheckConfiguration 同步检查 README 与 GitHub Markdown，格式回归测试覆盖通过和拒绝边界。LikeC4 模型登记模板、CLI、工作流和测试；requirements 继续由 Sphinx 构建，OpenSpec 仅登记待迁移规范。
+   根 README 保留项目定位、安装、检查和文档地图；产品正文由 res/QuillKit 普通文件提供，版本由本仓库提交确定。新增 `.github/pull_request_template.md`，固定变更、验证、追踪、风险四个章节。新增 PullRequestFormat CLI，使用 Zod 读取 GitHub event JSON，校验 Conventional Commits 标题、四章节顺序和非空内容；ci workflow 的 pull_request tools job 调用同一根 script。格式脚本和 CheckConfiguration 同步检查 README 与 GitHub Markdown，格式回归测试覆盖通过和拒绝边界。LikeC4 模型登记模板、CLI、工作流和测试；requirements 继续由独立包构建，OpenSpec 仅登记待迁移规范。
 
    .. code-block:: gherkin
 
@@ -1002,7 +1023,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: 3d79fc70-a490-4d47-855a-afa859515a4b
 
-   验收执行需求结构检查、严格 Sphinx 构建、LikeC4 架构检查、Prettier 格式检查和 PR 格式行为测试。测试验证合法标题与四章节通过，标题不合规、章节缺失、顺序错误和空章节拒绝；外部 null 正文在 schema 边界转为 Option 并拒绝，空格不作为空值。工作流验证 pull_request tools job 调用格式入口。源码实现指向对应 design，文件级测试指向被测 implementation。格式范围核对包含 README 与 GitHub Markdown，与实际 Prettier 脚本一致。旧 OpenSpec 文件删除后不得存在模型或文档引用；HEAD 正式审计读取完整图，仍按实际追踪与检视缺口判定。
+   验收执行需求结构检查、严格需求构建、LikeC4 架构检查、Prettier 格式检查和 PR 格式行为测试。测试验证合法标题与四章节通过，标题不合规、章节缺失、顺序错误和空章节拒绝；外部 null 正文在 schema 边界转为 Option 并拒绝，空格不作为空值。工作流验证 pull_request tools job 调用格式入口。源码实现指向对应 design，文件级测试指向被测 implementation。格式范围核对包含 README 与 GitHub Markdown，与实际 Prettier 脚本一致。旧 OpenSpec 文件删除后不得存在模型或文档引用；HEAD 正式审计读取完整图，仍按实际追踪与检视缺口判定。
 
 .. interpretation:: 公开资料白名单
    :id: ebca3961-c20e-4286-8d60-4e1cb10c468a
@@ -1400,7 +1421,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    模块归属与层级沿用 LikeC4 和 dependency-cruiser，查重沿用 jscpd，测试有效性沿用 Stryker。认知复杂度使用已安装的 SonarJS，圈复杂度使用 ESLint 原生规则。Code Maat 从 Git 提取共同变更；Atom 提供可定位的 TypeScript 定义及使用切片；XState 管理素材任务状态并直接从运行时状态机枚举路径。保留各自的原生证据，避免自研分析算法、单一质量总分以及重复维护状态表。
 
-   uv 负责 Python 项目版本、依赖及环境，Atom 的原生发行物由 pnpm 锁定。开发环境准备入口安装锁定工具，需求命令和报告命令使用该入口准备的同一环境。
+   Atom 的原生发行物和需求追踪包由 pnpm 锁定。MaintainabilityReport.run 在 _build/maintainability 的独占目录保存受检提交、共同变更、复杂度与值流报告，以供对照原始修订。
 
 .. design:: 用 main 的可重复报告跟踪结构与行为
    :id: 8a2edc66-7206-4507-944c-0dca7fbb43f1
@@ -1905,23 +1926,23 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: 79755026-50d8-4620-a694-bea228913c61
 
-   源码文字改动可以使文本断言失败，即使对外行为不变。用 Semgrep 和 SonarJS 报告可程序化识别的源码文本断言和恒真断言。工具、规则和输入固定后，检查结果可复现，并能定位到影响验收的表达式。
+   源码文字改动可以使文本断言失败，即使对外行为不变。用 ESLint 和 SonarJS 报告可程序化识别的源码文本断言和恒真断言。工具、规则和输入固定后，检查结果可复现，并能定位到影响验收的表达式。
 
-.. decision:: 用 Semgrep 补充局部数据流，用 SonarJS 复用断言分析
+.. decision:: 用 ESLint 追踪源码读取和局部赋值，用 SonarJS 检查恒真断言
    :id: 3da92cd6-2ef6-4144-b699-40863a19078a
    :status: active
-   :implements: f6ebb1cf-183b-4ff7-8d13-0088b9f240d5
+   :implements: f6ebb1cf-183b-4ff7-8d13-0088b9f240d5, f1050879-e529-4c66-897c-4aa3af033e3f
 
-   已有 ESLint 检查具名文件读取、生成视图、源码文本匹配和同表达式自证。命名空间读取和后续赋值由 Semgrep 社区版的函数内数据流补充，恒真断言复用 SonarJS 对 Vitest 与 Node 断言的常量分析。复用根 lint 和 uv 锁定环境，Semgrep 使用独立依赖组，随检查安装。Semgrep 的原生规则测试直接验收 YAML 规则和正反样例。
+   根 ESLint 已用 TypeScript 语法树和词法作用域识别文件读取、视图和文本匹配。将模块对象读取及后续赋值纳入同一规则，避免重复遍历和单独的解释器环境。恒真断言继续由 SonarJS 检查。用真实 ESLint 诊断对照原规则的正反例与源码行号。
 
 .. design:: 按源码来源阻断文本检查并按常量语义阻断恒真断言
    :id: b03e388f-d09a-4c1d-859d-f1c1828c3711
    :status: active
    :implements: 3da92cd6-2ef6-4144-b699-40863a19078a
 
-   Semgrep 在测试文件中追踪经 Node 文件模块对象读取的仓库生产源码。规则覆盖静态路径及文件 URL，识别项目 ``src/`` 和 ``tools/`` 下的脚本文件。直接匹配源码文本，或者先从源码计算匹配结果再断言，均报告错误。整段字节相等、解析后的结构、普通测试夹具和业务入口的结果允许断言。SonarJS 的 ``no-trivial-assertions`` 在 LikeC4 测试文件范围以错误执行。
+   根 ESLint 在测试文件中追踪经 Node 文件模块对象读取的仓库生产源码。规则覆盖静态路径及文件 URL，识别项目 ``src/`` 和 ``tools/`` 下的脚本文件。直接匹配源码文本，或者先从源码计算匹配结果再断言，均报告错误。整段字节相等、解析后的结构、普通测试夹具和业务入口的结果允许断言。SonarJS 的 ``no-trivial-assertions`` 在 LikeC4 测试文件范围以错误执行。
 
-   ``check:lint`` 和 ``check:typed`` 经同一 ``check:test-evidence`` 命令运行 Semgrep 扫描。CI 通过 ``test:semgrep`` 运行 Semgrep 原生规则测试。任一工具返回错误时根检查失败。Semgrep 使用版本锁定的社区版执行本机扫描，输入为仓内规则和测试文件，源码内的 ``nosemgrep`` 注释不屏蔽诊断。
+   ``check:lint`` 和 ``check:typed`` 通过根 ESLint 执行同一测试证据规则。规则错误阻断检查。命名空间、默认导入和具名别名按作用域区分，跟踪变量初始化与后续赋值，重新赋值后依据新值判断。
 
    .. code-block:: gherkin
 
@@ -1964,14 +1985,14 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: b03e388f-d09a-4c1d-859d-f1c1828c3711
 
-   根 scripts 从锁定的 uv 依赖组调用 Semgrep，并通过 ESLint 既有测试配置调用 SonarJS。Semgrep 分别标记源码值和文本匹配值，只将后一种传给通用断言匹配器。普通函数的返回值不会继承输入源码标签。
+   TestEvidenceRules 按 ESLint 绑定身份区分文件模块、读取函数、源码值和匹配结果。普通函数调用不传播输入标签。根 lint 统一执行测试证据规则和 SonarJS。
 
 .. verification:: 核对源码断言失败和行为断言保留
    :id: 10b10e37-87bf-495b-b073-c27ff330c7b1
    :status: active
    :implements: 2e2affed-5ead-4c52-a151-62ab6e695ca2
 
-   正式 Gherkin 步骤检查 Node 和 Vitest 恒真断言的错误位置。Semgrep 原生规则测试验证命名空间读取、文件 URL、赋值和文本匹配结果，并核对整段字节、解析结构、普通夹具和真实入口输出没有诊断。原生规则测试与根 lint 使用同一规则和版本。
+   正式 Gherkin 步骤检查 Node 和 Vitest 恒真断言的错误位置。style_rules.test.ts 运行根 ESLint，核对命名空间读取、默认导入、文件 URL、赋值、文本匹配结果的诊断位置，并验证同名遮蔽、重新赋值、整段字节、解析结构、普通夹具和业务结果。
 
 .. interpretation:: 全仓库格式规则和正则豁免平等适用
    :id: a474767a-1c9e-466d-aa43-08e0a0c28892
@@ -2357,7 +2378,7 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
 
    LikeC4 元素用 ``hash`` 声明 SHA-256 或 MD5，分类方法字段指向执行计算的声明，description 写明用途和不可替代的对象。SHA-256 用于检视与绘制的内容指纹，已登记的 MD5 用于执行 SDK 字符串运算。解析拒绝未知算法、缺少方法、非方法引用或空说明。架构与 ESLint 保留每个文件的登记声明。HashComputation 用 TypeScript AST 识别 ``createHash``、``createHmac``、``hashSync``、``crypto.hash`` 和 ``subtle.digest``。架构检查要求每个登记声明内实际调用哈希；同文件内的导入或其他声明中的计算均不能补足。ESLint 检查包括登记文件在内的实现和测试，计算只在登记声明内通过，并禁止注释豁免。
 
-    仓内 Schema 由 CheckConfiguration 读取本地文件；uv、pnpm 锁文件和 mise 发行包使用各自原生完整性检查。检视指纹把条目正文、标准和关系覆盖收进 RequirementsFingerprint。CanvasRenderer 只对本次绘制的资源、字体和调色板算一次指纹。预览缓存键使用实体 revision 与视口等结构化身份。转换依赖使用 GUID 路径与文件 revision。候选匹配比较磁盘字节。Git 状态使用 write-tree。未入库资源和打包字体使用 ``unsaved`` / ``bundled`` / ``build`` 与顺序 GUID。
+    仓内 Schema 由 CheckConfiguration 读取本地文件；pnpm 锁文件和 mise 发行包使用各自原生完整性检查。独立包对条目正文、标准和关系覆盖计算检视指纹。CanvasRenderer 只对本次绘制的资源、字体和调色板算一次指纹。预览缓存键使用实体 revision 与视口等结构化身份。转换依赖使用 GUID 路径与文件 revision。候选匹配比较磁盘字节。Git 状态使用 write-tree。未入库资源和打包字体使用 ``unsaved`` / ``bundled`` / ``build`` 与顺序 GUID。
 
    .. code-block:: gherkin
 
@@ -2376,11 +2397,11 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
           那么 该 ESLint 规则仅在第 1 行报告错误
 
         场景: 同文件只有登记的声明可以使用哈希
-          当 用根 ESLint 的 "toolkit-hash/computation" 检查以下 "tools/cli/requirements/RequirementsFingerprint.ts" 内容
+          当 用根 ESLint 的 "toolkit-hash/computation" 检查以下 "src/toolkit/canvas/render/CanvasRenderer.ts" 内容
             """
             import { createHash as compute } from 'node:crypto'
-            export class RequirementsFingerprint {
-              private static digest(): string {
+            export class CanvasRenderer {
+              public static render(): string {
                 return compute('sha256').digest('hex')
               }
               public static unrelated(): string {
@@ -2430,9 +2451,9 @@ uv 缓存、托管 Python 和 pnpm store 采用官方系统位置；requirements
    :status: active
    :implements: 68298001-a485-4d15-9ef3-4f16c4d5dfc6
 
-   ArchitectureProject 返回所选版本的架构模型和文件清单。归属、配置、结构、重复检测和测试指标接收清单。配置检查消费同一模型并直接使用 ESLint 配置工厂。检查层通过 ESLint 原生规则禁止导入快照加载的值入口，快照类型可作为参数合同。
+   独立包的 ArchitectureProject 返回所选版本的架构模型和文件清单。归属、配置、结构、重复检测和测试指标接收清单。配置检查消费同一模型并直接使用 ESLint 配置工厂。检查层通过 ESLint 原生规则禁止导入快照加载的值入口，快照类型可作为参数合同。
 
-   CheckTask 逐文件读取并构建一棵 TypeScript SourceFile，传给结构、环境变量、路径和导入规则，处理完该文件后释放引用。架构模型只在需求投影或明确请求切片时生成检视目标。需求切片按批共用禁用库和自动类型加载的语法诊断 Program。
+   CheckTask 逐文件读取并构建一棵 TypeScript SourceFile，传给结构、环境变量、路径和导入规则，处理完该文件后释放引用。架构检视目标与模型来自同一次解析。需求切片按批共用禁用库和自动类型加载的语法诊断 Program。
 
    逐文件扫描的词表检查由入口按需提供源码迭代器。工具和测试中的循环体及直接递归应复用对象 schema，构造由外层任务或固定声明持有。
 

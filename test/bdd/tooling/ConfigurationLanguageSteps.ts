@@ -6,7 +6,7 @@ import {
   ConfigurationCheckFixture,
   type ConfigurationCheckResult,
 } from './ConfigurationCheckFixture.ts'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
 
 interface ConfigurationLanguageWorld {
   typescriptVersion: string

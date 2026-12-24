@@ -14,11 +14,14 @@ import { runJscpd } from 'jscpd'
 import ts from 'typescript'
 import type { SpawnSyncReturns } from 'node:child_process'
 import { DuplicateKnowledge } from '../../governance/coding/source/DuplicateKnowledge.ts'
-import { TypeScriptSource } from '../../governance/source/typescript-source.ts'
-import { Git } from '../git/Git.ts'
-import { WorkspaceFiles } from '../workspace/WorkspaceFiles.ts'
-import { WorkspaceTree, type WorkspaceTreeEntry } from '../workspace/WorkspaceTree.ts'
-import type { ArchitectureDeclarations } from '../../governance/architecture/derive-rules.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
+import { Git } from '@lilysandros/requirements-trace/Git'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
+import {
+  WorkspaceTree,
+  type WorkspaceTreeEntry,
+} from '@lilysandros/requirements-trace/WorkspaceTree'
+import type { ArchitectureDeclarations } from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { ReadonlyDeep } from 'type-fest'
 
 interface CloneLocation {

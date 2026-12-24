@@ -5,6 +5,8 @@ description: 阅读需求关系两侧全文，按仓内评分标准登记绑定�
 
 # 需求图检视
 
+先读取受检树 `requirements/ubproject.toml` 中的 `workflow.audit`。`off` 跳过检视，`on` 可按下述流程检视，审计问题仅提示，`required` 强制执行审计欠账检查。`workflow.bdd` 独立控制可执行场景。
+
 先暂存本次受审正文，执行 `pnpm requirements review status --pending` 定位变化。
 执行 `pnpm requirements review audit --id <UUID>`，重复 `--id <UUID>` 可一次领取指定集合；或用 `--pending` 领取全部待审。一次原子输出包含 documents 作者全文表、projections 设计自身投影、reviews.context、完整评分标准、verdict_schema 与各条目的随机一次性 ticket。按 context.anchor 和 context.related 的 UUID 阅读 documents 中的完整正文；当前受审设计在 projections 中的源码与 LikeC4 投影也须实际阅读。投影仅用于所属设计自身检视，设计作为上游时只读取其作者正文。批次内共享正文和自身投影各输出一次，必须核对各条关系。只读 context 或 brief 查询不产生可登记凭据。
 
@@ -18,7 +20,7 @@ description: 阅读需求关系两侧全文，按仓内评分标准登记绑定�
 `pnpm requirements review record --stdin`
 
 令牌绑定受审条目及直接上游正文、所属投影、关系覆盖、评分标准，快照记录领取来源；无关暂存或提交不要求重新领取。每次命令内部固定 HEAD、index、tree 和合并上下文；重新领取替代旧令牌，登记整批校验后事务消费。受审内容变化后重新领取全文、重新评分。发布中断使用 `pnpm requirements review publish` 重试，并按当前受审内容复核。
-不直接编辑 `.pharaoh/verdicts` 或 `.pharaoh/receipts`，不批量套用同一意见，也不以通过结构检查代替检视。原生裸评分缺少领取证明，不能通过正式门禁。引号、换行和反斜杠交给原生序列化器，不得臆造 CLI 限制；转换器或 MCP 封装须有实际复现的入口缺口和用户授权，并仍调用正式 CLI。
+不直接编辑 `.pharaoh/verdicts` 或 `.pharaoh/receipts`，不批量套用同一意见，也不以通过结构检查代替检视。原生裸评分缺少领取证明，在强制审计时计入欠账。引号、换行和反斜杠交给原生序列化器，不得臆造 CLI 限制；转换器或 MCP 封装须有实际复现的入口缺口和用户授权，并仍调用正式 CLI。
 执行 `pnpm requirements:verify`。正式低分按条目和评分轴比较 Git 基线，存量分数可维持或改善，新增低分轴和存量低分轴降分阻断。`review status --pending` 显示评分轴、理由和纠偏动作。基线已经指出的偏差以有效合格复审清偿。缺失、过期和缺少领取证明按需求指南的逐项棘轮处理。使用 `pnpm requirements debt status` 定位存量、阻断原因与已清偿条目，`pnpm requirements verify --strict` 查看全量缺口。
 阈值由 `requirements/ubproject.toml` 定义，未满分建议保存在正式意见中，后续专项检视读取这些建议。
 

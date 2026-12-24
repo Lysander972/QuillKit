@@ -1,7 +1,7 @@
 import ts from 'typescript'
 import { Option } from 'effect'
 import { z } from 'zod'
-import { TypeScriptSource } from '../source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 
 interface EslintBindings {
   readonly constructors: ReadonlySet<string>
@@ -48,7 +48,6 @@ export class ResourceBoundary {
   private static readonly ownedFactories: ReadonlyMap<string, ReadonlySet<string>> = new Map([
     ['tools/cli/checks/TypedCheck.ts', new Set(['open'])],
     ['tools/governance/source/TypeScriptPrograms.ts', new Set(['createIncrementalProgram'])],
-    ['tools/governance/architecture/derive-rules.ts', ResourceBoundary.architectureFactories],
   ])
   private static readonly phaseOwners: ReadonlyMap<string, readonly string[]> = new Map([
     ['script', ['check', 'ci', 'tools']],
@@ -144,10 +143,7 @@ export class ResourceBoundary {
   ): Option.Option<string> {
     if (ResourceBoundary.unownedProgramFactory(relativePath, node))
       return Option.some('自举检查只能从 TypeScriptPrograms 创建 Program')
-    if (
-      relativePath !== 'tools/governance/architecture/derive-rules.ts' &&
-      ResourceBoundary.architectureFactory(node)
-    )
+    if (ResourceBoundary.architectureFactory(node))
       return Option.some('LikeC4 语言服务和模型必须由 ArchitectureRules 构造')
     if (!ts.isCallExpression(node)) return Option.none()
     const owned: Option.Option<ReadonlySet<string>> = Option.fromUndefinedOr(

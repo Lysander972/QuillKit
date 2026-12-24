@@ -5,12 +5,12 @@ import { test } from 'vitest'
 import {
   ArchitectureProject,
   type ArchitectureSnapshot,
-} from '../../../tools/cli/architecture/ArchitectureProject.ts'
-import type { ArchitectureElement } from '../../../tools/governance/architecture/derive-rules.ts'
+} from '@lilysandros/requirements-trace/ArchitectureProject'
+import type { ArchitectureElement } from '@lilysandros/requirements-trace/ArchitectureRules'
 import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { GitFixture } from '../../support/GitFixture.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { CheckTask } from '../../../tools/cli/checks/CheckTask.ts'
 
 /** @anchor architecture-project */

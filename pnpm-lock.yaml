@@ -39,12 +39,6 @@ importers:
       '@cucumber/cucumber':
         specifier: 13.3.0
         version: 13.3.0
-      '@cucumber/gherkin':
-        specifier: 42.0.1
-        version: 42.0.1
-      '@cucumber/messages':
-        specifier: 34.2.1
-        version: 34.2.1
       '@dagrejs/graphlib':
         specifier: 4.0.7
         version: 4.0.7
@@ -54,9 +48,9 @@ importers:
       '@eslint-community/eslint-utils':
         specifier: 4.10.1
         version: 4.10.1(eslint@10.10.0(jiti@2.7.0))
-      '@likec4/language-server':
-        specifier: 1.59.3
-        version: 1.59.3(@azure/identity@4.14.1)(bundle-require@5.1.0(esbuild@0.28.1))(esbuild@0.28.1)
+      '@lilysandros/requirements-trace':
+        specifier: 0.3.0
+        version: 0.3.0(@azure/identity@4.14.1)(graphology-types@0.24.8)
       '@modelcontextprotocol/sdk':
         specifier: 1.31.0
         version: 1.31.0(zod@4.6.4)
@@ -132,9 +126,6 @@ importers:
       esbuild:
         specifier: 0.28.1
         version: 0.28.1
-      escape-string-regexp:
-        specifier: 4.0.0
-        version: 4.0.0
       eslint:
         specifier: 10.10.0
         version: 10.10.0(jiti@2.7.0)
@@ -153,15 +144,6 @@ importers:
       gitnexus:
         specifier: 1.6.12
         version: 1.6.12(@types/node@24.11.1)(graphology-types@0.24.8)(zod@4.6.4)
-      gpt-tokenizer:
-        specifier: 4.0.0
-        version: 4.0.0
-      graphology:
-        specifier: 0.26.0
-        version: 0.26.0(graphology-types@0.24.8)
-      graphology-communities-louvain:
-        specifier: 2.0.2
-        version: 2.0.2(graphology-types@0.24.8)
       happy-dom:
         specifier: 20.14.5
         version: 20.14.5
@@ -2070,6 +2052,11 @@ packages:
 
   '@likec4/log@1.59.3':
     resolution: {integrity: sha512-UfbLGOCTWrydvTx0Uqy8ZvUXN9/3n7VgKQe84R+qQUmBemsycLkJiStINp6mX82ii2G2T26apjkEsMu/isOWig==}
+
+  '@lilysandros/requirements-trace@0.3.0':
+    resolution: {integrity: sha512-pb/oY/uFdWYP7c4xRppBLixUWMjAd75z9i0GEJyiAUznpCAKSDciBYcLpmmjKE7skzuT6JHfuLWX9gLBVfTpTQ==}
+    engines: {node: '>=24.11.0'}
+    hasBin: true
 
   '@logtape/logtape@2.4.1':
     resolution: {integrity: sha512-faEZkjQf5pI8WsnCXbpBInC9SeWqYUNAtLviTLkCI3JLHFkV1bKrfxbIJc96TVqqVjSUz8LYtX0JWKdiBwEpCg==}
@@ -6695,6 +6682,14 @@ packages:
       tree-sitter:
         optional: true
 
+  tree-sitter-rst@0.2.0:
+    resolution: {integrity: sha512-PKhicpBQcQsdt93mIDZiEaZjde1kONsgNwSW9ovTTowSUBVCtC2QfnGUJeK66v4++Trt+BQF1ahwUcJRev9e3g==}
+    peerDependencies:
+      tree-sitter: ^0.22.1
+    peerDependenciesMeta:
+      tree-sitter:
+        optional: true
+
   tree-sitter-ruby@0.23.1:
     resolution: {integrity: sha512-d9/RXgWjR6HanN7wTYhS5bpBQLz1VkH048Vm3CodPGyJVnamXMGb8oEhDypVCBq4QnHui9sTXuJBBP3WtCw5RA==}
     peerDependencies:
@@ -6721,6 +6716,9 @@ packages:
 
   tree-sitter@0.21.1:
     resolution: {integrity: sha512-7dxoA6kYvtgWw80265MyqJlkRl4yawIjO7S5MigytjELkX43fV2WsAXzsNfO7sBpPPCF5Gp0+XzHk0DwLCq3xQ==}
+
+  tree-sitter@0.22.4:
+    resolution: {integrity: sha512-usbHZP9/oxNsUY65MQUsduGRqDHQOou1cagUSwjhoSYAmSahjQDAVsh9s+SlZkn8X8+O1FULRGwHu7AFP3kjzg==}
 
   ts-algebra@2.0.0:
     resolution: {integrity: sha512-FPAhNPFMrkwz76P7cdjdmiShwMynZYN6SgOujD1urY4oNm80Ou9oMdmbR45LotcKOXoy7wSmHkRFE6Mxbrhefw==}
@@ -9157,6 +9155,52 @@ snapshots:
   '@likec4/log@1.59.3':
     dependencies:
       '@logtape/logtape': 2.4.1
+
+  '@lilysandros/requirements-trace@0.3.0(@azure/identity@4.14.1)(graphology-types@0.24.8)':
+    dependencies:
+      '@cucumber/cucumber': 13.3.0
+      '@cucumber/gherkin': 42.0.1
+      '@cucumber/messages': 34.2.1
+      '@dagrejs/graphlib': 4.0.7
+      '@likec4/core': 1.59.3
+      '@likec4/language-server': 1.59.3(@azure/identity@4.14.1)(bundle-require@5.1.0(esbuild@0.28.1))(esbuild@0.28.1)
+      ajv: 8.20.0
+      bundle-require: 5.1.0(esbuild@0.28.1)
+      dependency-cruiser: 18.2.0
+      effect: 4.0.0
+      esbuild: 0.28.1
+      escape-string-regexp: 4.0.0
+      gpt-tokenizer: 4.0.0
+      graphology: 0.26.0(graphology-types@0.24.8)
+      graphology-communities-louvain: 2.0.2(graphology-types@0.24.8)
+      smol-toml: 1.6.1
+      tree-sitter: 0.22.4
+      tree-sitter-rst: 0.2.0(tree-sitter@0.22.4)
+      type-fest: 4.41.0
+      typescript: 6.0.3
+      write-file-atomic: 7.0.0
+      zod: 4.6.4
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - db0
+      - graphology-types
+      - idb-keyval
+      - ioredis
+      - uploadthing
 
   '@logtape/logtape@2.4.1': {}
 
@@ -13714,6 +13758,13 @@ snapshots:
     optionalDependencies:
       tree-sitter: 0.21.1
 
+  tree-sitter-rst@0.2.0(tree-sitter@0.22.4):
+    dependencies:
+      node-addon-api: 8.9.2
+      node-gyp-build: 4.8.4
+    optionalDependencies:
+      tree-sitter: 0.22.4
+
   tree-sitter-ruby@0.23.1(tree-sitter@0.21.1):
     dependencies:
       node-addon-api: 8.9.2
@@ -13737,6 +13788,11 @@ snapshots:
       tree-sitter: 0.21.1
 
   tree-sitter@0.21.1:
+    dependencies:
+      node-addon-api: 8.9.2
+      node-gyp-build: 4.8.4
+
+  tree-sitter@0.22.4:
     dependencies:
       node-addon-api: 8.9.2
       node-gyp-build: 4.8.4

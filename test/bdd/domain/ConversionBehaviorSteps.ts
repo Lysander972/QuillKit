@@ -43,7 +43,7 @@ import {
   CanvasLegacyPositions,
 } from '../../../src/toolkit/canvas/CanvasConverter.ts'
 import { CanvasTsx } from '../../../src/toolkit/canvas/CanvasTsx.ts'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
 import { ScriptBatchSteps } from './ScriptBatchSteps.ts'
 import { CarrierStructureSteps } from './CarrierStructureSteps.ts'
 import { CanvasRenderSteps } from './CanvasRenderSteps.ts'

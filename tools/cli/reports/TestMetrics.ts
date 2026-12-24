@@ -20,18 +20,18 @@ import writeFileAtomic from 'write-file-atomic'
 import {
   ArchitectureProject,
   type ArchitectureSnapshot,
-} from '../architecture/ArchitectureProject.ts'
-import { WorkspaceFiles } from '../workspace/WorkspaceFiles.ts'
-import { Git } from '../git/Git.ts'
-import { ArchitectureFiles } from '../../governance/architecture/architecture-files.ts'
+} from '@lilysandros/requirements-trace/ArchitectureProject'
+import { WorkspaceFiles } from '@lilysandros/requirements-trace/WorkspaceFiles'
+import { Git } from '@lilysandros/requirements-trace/Git'
+import { ArchitectureFiles } from '@lilysandros/requirements-trace/ArchitectureFiles'
 import {
   type ArchitectureDeclarations,
   type ArchitectureElement,
   type ArchitectureGap,
   ArchitectureGapKind,
-} from '../../governance/architecture/derive-rules.ts'
+} from '@lilysandros/requirements-trace/ArchitectureRules'
 import type { ReadonlyDeep } from 'type-fest'
-import { ArchitecturePurpose } from '../../governance/architecture/derive-rules.ts'
+import { ArchitecturePurpose } from '@lilysandros/requirements-trace/ArchitectureRules'
 
 enum CoverageMetric {
   Lines = 'lines',

@@ -3,7 +3,7 @@ import { join, posix } from 'node:path'
 import ts from 'typescript'
 import { Option, Record as EffectRecord } from 'effect'
 import { sdk } from '../../../src/toolkit/sdk_registry/sdk.ts'
-import { TypeScriptSource } from '../../governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 
 /** @anchor sdk-mock-layout */
 export class CheckSdkMocks {

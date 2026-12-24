@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'vitest'
 import type ts from 'typescript'
-import { TypeScriptSource } from '../../../tools/governance/source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import { CognitiveComplexity } from '../../../tools/governance/coding/source/CognitiveComplexity.ts'
 
 export class CognitiveComplexityTest {

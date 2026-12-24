@@ -6,10 +6,10 @@ import { Option } from 'effect'
 import {
   ArchitectureProject,
   type ArchitectureSnapshot,
-} from '../../../tools/cli/architecture/ArchitectureProject.ts'
+} from '@lilysandros/requirements-trace/ArchitectureProject'
 import { expect, test } from 'vitest'
 import { TestMetrics } from '../../../tools/cli/reports/TestMetrics.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import type { FileResult } from 'mutation-testing-report-schema'
 
 /** @anchor phase-three-metrics */

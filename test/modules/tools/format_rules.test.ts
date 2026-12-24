@@ -7,7 +7,7 @@ import type { ExecFileException } from 'node:child_process'
 import type { TestContext } from 'vitest'
 import { z } from 'zod'
 import { Cli } from '../../../tools/cli/Cli.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 
 enum FormatCommand {
   Check = 'format-check',
@@ -112,10 +112,7 @@ model {
           prettier: manifest.prettier,
         }),
       )
-      writeFileSync(
-        join(repositoryFullPath, '.gitignore'),
-        '_build/\nnode_modules/\nrequirements/.venv/\n',
-      )
+      writeFileSync(join(repositoryFullPath, '.gitignore'), '_build/\nnode_modules/\n')
       writeFileSync(join(repositoryFullPath, '.prettierignore'), 'reference/\n')
       Git.run(repositoryFullPath, ['init'], false)
       await verify(repositoryFullPath, samples)

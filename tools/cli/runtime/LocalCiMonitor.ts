@@ -6,7 +6,6 @@ import { Option } from 'effect'
 import { z } from 'zod'
 import type { ChildProcess } from 'node:child_process'
 import { HostProcess, type HostLaunch } from './HostProcess.ts'
-import { Git } from '../git/Git.ts'
 
 interface ProcessSample {
   readonly pid: number
@@ -97,7 +96,7 @@ export class LocalCiMonitor {
       stdio: 'inherit',
       windowsHide: true,
       env: {
-        ...Git.cleanEnv(),
+        ...HostProcess.cleanEnv(),
         NODE_OPTIONS: Option.getOrUndefined(nodeOptions),
         TOOLKIT_LOCAL_CI_HEAP_MIB: Option.getOrUndefined(Option.map(budget.heapMiB, String)),
         TOOLKIT_TEST_MAX_WORKERS: Option.getOrUndefined(workers),

@@ -2,7 +2,7 @@ import { z } from 'zod'
 import {
   ExecutableRequirements,
   type GherkinBlock,
-} from '../../../tools/cli/requirements/ExecutableRequirements.ts'
+} from '@lilysandros/requirements-trace/ExecutableRequirements'
 import { RequirementsSteps } from './RequirementsSteps.ts'
 import { ConversionBehaviorSteps } from '../domain/ConversionBehaviorSteps.ts'
 import { FrontendConfigurationSteps } from '../frontend/FrontendConfigurationSteps.ts'
@@ -11,8 +11,8 @@ import { LanguageBehaviorSteps } from '../frontend/LanguageBehaviorSteps.ts'
 import { RuntimeFileSteps } from '../runtime/RuntimeFileSteps.ts'
 import { RuntimeHostSteps } from '../runtime/RuntimeHostSteps.ts'
 import { EntityScanSteps } from '../runtime/EntityScanSteps.ts'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
-import { CommandDiagnosticsFailure } from '../../../tools/cli/CommandDiagnosticsFailure.ts'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
+import { CommandDiagnosticsFailure } from '@lilysandros/requirements-trace/CommandDiagnosticsFailure'
 import { Option } from 'effect'
 
 const chunks: Buffer[] = []

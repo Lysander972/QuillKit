@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "2e2affed-5ead-4c52-a151-62ab6e695ca2",
-    "token": "73aa0f7d1365119df27f27dcfe34405dcc89a93584e65b3f7ec1005fd4cdcca4",
+    "token": "e027f271b445b0c198f605ea1ee92718292660f7dd370fe5e7e4bd0ed01ec8e1",
     "snapshot": {
-      "head": "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d",
-      "index": "7143499c7ed1bb58a938f24d97e054aee4f9922d",
-      "tree": "7143499c7ed1bb58a938f24d97e054aee4f9922d",
+      "head": "4305bcd04b7b161964e72f3108e3b46f444272f4",
+      "index": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
+      "tree": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
       "parents": [
-        "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d"
+        "4305bcd04b7b161964e72f3108e3b46f444272f4"
       ]
     },
-    "fingerprint": "44e2f773154a0c66d032ee4e83d215dab5049a453db815ff11f6960c1ca21053",
+    "fingerprint": "303129e7aa3eac15c176beb86cb86065639788cde77bb251d8c22f76210b36a2",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "7bf622f305fbbd30791c84375db94e0e6074ae6ed9fb5a9f1c878343531e7e61",
     "subjects": [
@@ -18,16 +18,16 @@
         "id": "2e2affed-5ead-4c52-a151-62ab6e695ca2",
         "type": "implementation",
         "relation": "anchor",
-        "hash": "44e2f773154a0c66d032ee4e83d215dab5049a453db815ff11f6960c1ca21053"
+        "hash": "303129e7aa3eac15c176beb86cb86065639788cde77bb251d8c22f76210b36a2"
       },
       {
         "id": "b03e388f-d09a-4c1d-859d-f1c1828c3711",
         "type": "design",
         "relation": "implements",
-        "hash": "7e2f1a6b0c224a53f8dd2cc6cc016eeffb80d92124f028b7731956733cfd2d7b"
+        "hash": "c8b8bbe15d9e3fd652e4c2b735e9ec8b1364ecc280257b03fb3b33b76fdff463"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现选中锁定扫描和同一个根 ESLint 测试配置，对应两个诊断及正式执行入口。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"SOURCE 和 MATCH 拆分后可作用于不同匹配器，普通解析调用的结果由 taint_assume_safe_functions 保留。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"扫描命令使用短路返回错误，原生规则测试命中赋值传递，正常集合断言在 SonarJS 样例继续通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2e2affed-5ead-4c52-a151-62ab6e695ca2\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"44e2f773154a0c66d032ee4e83d215dab5049a453db815ff11f6960c1ca21053\"\n}\n",
-  "recordedAt": "2026-12-09T12:50:47.875Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"实现明确由 ESLint 跟踪来源，SonarJS 检查恒真断言。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"文件模块、读取函数、文本、匹配值使用不同绑定集合，重新赋值更换来源。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"检查了 collectTestReaders、bindValue 和真实命名空间、URL、重新赋值测试。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"2e2affed-5ead-4c52-a151-62ab6e695ca2\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"303129e7aa3eac15c176beb86cb86065639788cde77bb251d8c22f76210b36a2\"\n}\n",
+  "recordedAt": "2026-12-24T12:04:13.626Z"
 }

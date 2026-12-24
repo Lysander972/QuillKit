@@ -29,24 +29,26 @@
    :status: active
    :implements: 65fd8e61-d5cf-4e75-9e15-e4a88cbced1f, 77acbdab-b642-400b-b35a-5691c3902d64
 
-   已有能力：根 CLI 统一运行需求工具，Sphinx-Needs 保存需求正文，Vitest 执行 TypeScript 行为测试，`_build` 提供独占构建目录。
+   已有能力：根 CLI 统一运行需求工具，RST 保存需求正文，Vitest 执行 TypeScript 行为测试，`_build` 提供独占构建目录。
 
-   选择：使用 Sphinx/docutils AST 收集 RST `code-block:: gherkin` 节点，使用官方 `@cucumber/cucumber` 执行标准 Gherkin；执行接入保留为 CLI 的 TypeScript 入口，避免手写语法和第二规范文件。
+   选择：使用 tree-sitter-rst 语法树收集 RST `code-block:: gherkin` 节点，使用官方 `@cucumber/cucumber` 执行标准 Gherkin；执行接入保留为 CLI 的 TypeScript 入口，避免手写语法和第二规范文件。
 
-   候选：Markdown AST 需要在现行 RST 之外再引入作者格式；独立 feature 文件造成第二规范来源；自研解析器和 runner 违背成熟工具优先原则。因此保留 RST 与 Sphinx-Needs 的原生结构，由窄适配器获取 literal_block 及原始行列，由官方 Cucumber 承担执行。代价是 BDD 依赖正式 prepare 已锁定的文档环境；CLI 内部受控调用该环境，不要求 Agent 主动调用 Python。
+   候选：Markdown AST 需要在现行 RST 之外再引入作者格式；独立 feature 文件造成第二规范来源；自研解析器和 runner 违背成熟工具优先原则。采用独立包从 RST 语法树取得所属设计和原始行列，官方 Cucumber 承担执行。
 
 .. design:: #177 RST Gherkin 执行入口
    :id: 8dd6f4e1-0b9c-4bdf-8f5e-23c7d6a12459
    :status: active
    :implements: 7cb1ca4d-3d65-4b7a-9c7b-0bf8a9f2f236
 
-   在根 CLI 增加 `requirements bdd lint` 与 `requirements bdd run`。命令读取 RST 正文，经 Sphinx/docutils AST 收集 design 节点内语言严格为 `gherkin` 的代码块；`lint` 校验 `# language: zh-CN` 与 Gherkin 语法，`run` 先 lint 再交给官方 Cucumber。解析消息保留文件、需求节点、行列和场景/步骤位置。语法错误、零场景、未定义步骤和断言失败返回非零退出码。
+   ``requirements/ubproject.toml`` 的 ``[workflow]`` 中，``bdd = true`` 启用以下行为。设为 ``false`` 时，构图保留普通代码块，跳过场景提取、校验、覆盖比较与执行，显式 BDD 命令报告跳过。审计模式独立生效。
 
-   标记大小写敏感，`python`、`typescript`、`Gherkin`、缺失语言和普通 literal block 不参与 BDD；RST 指令参数错误由 Sphinx 严格构建拒绝。已识别块必须位于 design 中，第一行严格为 `# language: zh-CN`；无匹配块的自然语言规范继续有效。语法错误、零可执行场景和 undefined、ambiguous、pending、skipped、断言失败均使执行失败，不自动纠正、不重试。
+   在根 CLI 增加 `requirements bdd lint` 与 `requirements bdd run`。命令读取 RST 正文，经 tree-sitter-rst 语法树收集 design 节点内语言严格为 `gherkin` 的代码块；`lint` 校验 `# language: zh-CN` 与 Gherkin 语法，`run` 先 lint 再交给官方 Cucumber。解析消息保留文件、需求节点、行列和场景/步骤位置。语法错误、零场景、未定义步骤和断言失败返回非零退出码。
+
+   标记大小写敏感，`python`、`typescript`、`Gherkin`、缺失语言和普通 literal block 不参与 BDD；RST 指令参数错误由统一解析入口拒绝。已识别块必须位于 design 中，第一行严格为 `# language: zh-CN`；无匹配块的自然语言规范继续有效。语法错误、零可执行场景和 undefined、ambiguous、pending、skipped、断言失败均使执行失败，不自动纠正、不重试。
 
    ``pnpm requirements bdd lint [HEAD|index]`` 和 ``pnpm requirements bdd run [HEAD|index]`` 默认扫描同一作者层全部 RST。HEAD/index 复用需求 CLI 的 Git tree/blob 隔离、源码导入及结束时输入一致性校验。``requirements:check`` 纳入同一 BDD 语法检查，``requirements:verify`` 另执行覆盖棘轮与全部场景。``pnpm test`` 中的 Vitest 测试实际执行规范块，coverage 和 Stryker 使用相同测试入口，步骤直接调用真实领域实现。
 
-   需要需求图的 check、verify 和欠账基线在同次 Sphinx needs 构建中收集 Gherkin AST，图与场景共享同一份文档解析结果。独立 bdd 命令使用同一适配器的 dummy builder 提取选中文档。两种 builder 共用节点识别、来源位置与官方 Gherkin 编译，构建产物随各自独占任务目录释放。
+   需要需求图的 check、verify 和欠账基线在同次构图时收集 Gherkin 代码块。独立 bdd 命令通过相同的 RST 解析器在内存中提取选中文档。两者共用节点识别、来源位置和官方 Gherkin 编译。
 
    Cucumber 执行器在执行非空场景集时加载。解析与语法检查只加载官方 Gherkin 编译器。测试中同一文档的语言筛选合并解析，正例与各类忽略输入共同核对提取结果；同一组步骤状态验证共用一次 AST 提取，逐项实际执行并断言来源诊断。
 
@@ -81,7 +83,7 @@
             | a:b          |
             | code\part    |
 
-   执行输入由正文派生到 `_build/requirements/gherkin/<slot>`，成功和失败均释放，不写入源码树。Sphinx-Needs 原生 Need 节点确定 UUID 和 design 类型；标准 CodeBlock 的内容来源映射确定 RST 行列，官方 Gherkin 消息保存场景与步骤 AST 位置。runner 在 Vitest 所在进程执行，以使真实领域代码计入覆盖率并受到变异；失败报告通过官方消息收集器和 Gherkin 位置工具映射到原 RST 文件、需求 UUID、场景及步骤。
+   执行输入由正文派生到 `_build/requirements/gherkin/<slot>`，成功和失败均释放，不写入源码树。RST 需求指令确定 UUID 和 design 类型；代码块内容的起始位置及缩进确定 RST 行列，官方 Gherkin 消息保存场景与步骤 AST 位置。runner 在 Vitest 所在进程执行，以使真实领域代码计入覆盖率并受到变异；失败报告通过官方消息收集器和 Gherkin 位置工具映射到原 RST 文件、需求 UUID、场景及步骤。
 
    扩展覆盖时，在所属 design 的现行合同中补充 Gherkin。统一步骤注册入口调用该域真实 API，覆盖预期结果、失败和边界行为。使用同一 lint、run、覆盖率及变异入口验证结果与缺陷位置，并登记验收关系。难以形式化的段落继续用自然语言表达。
 
@@ -124,7 +126,7 @@
 
    verify 从 HEAD 重建基线，指定 ``--base`` 时也比较对应提交。保留已有未覆盖项，拒绝新增未覆盖项、仍有效的同一 UUID 场景数减少和整体覆盖率降低。严格验证要求当前应覆盖设计全部有场景。诊断定位设计文件、行和 UUID，并显示覆盖计数；debt status 列出当前待补设计。
 
-   ``pnpm check``、提交及 CI 经既有 verify 执行棘轮和当前全部 Gherkin 场景，保留未定义、歧义、跳过和断言失败的原位置。工作树、index、HEAD 及显式基线沿用需求图现有输入隔离。定向的 bdd lint/run 分别用于检查语法和执行场景。
+   启用 BDD 时，``pnpm check``、提交及 CI 经既有 verify 执行棘轮和当前全部 Gherkin 场景，保留未定义、歧义、跳过和断言失败的原位置。工作树、index、HEAD 及显式基线沿用需求图现有输入隔离。定向的 bdd lint/run 分别用于检查语法和执行场景。
 
    .. code-block:: gherkin
 
@@ -147,9 +149,9 @@
 
    ExecutableRequirements 在正式 AST 扫描时编译 Gherkin。每个场景实例须同时包含动作和结果步骤才计入所属 UUID，场景大纲按编译器展开的 Examples 计数。BddDesign.fromGraph 从作者图排除导入节点与退役设计，并从标签读取 ``bdd-exempt``。有场景的设计始终计入分子和分母，豁免且无场景的设计不计入分母。
 
-   RequirementsDebt 从受检树与 HEAD 取得图和场景计量，``--base`` 可指定比较提交。RequirementsBddCoverage.regressions 按 UUID 匹配，报告新增或退出豁免的未覆盖设计、场景数减少和整体覆盖率下降。逐设计诊断携带文件、行号与 UUID，覆盖率诊断交付前后计数。debt status 只交付计量和缺口。RequirementsCli.verifyStrict 在结构与评分通过后使用空覆盖基线，因此每个当前应覆盖的零场景设计都触发诊断。
+   RequirementsDebt 从受检树与 HEAD 取得图和场景计量，``--base`` 可指定比较提交。RequirementsBddCoverage.regressions 按 UUID 匹配，报告新增或退出豁免的未覆盖设计、场景数减少和整体覆盖率下降。逐设计诊断携带文件、行号与 UUID，覆盖率诊断交付前后计数。debt status 只交付计量和缺口。严格验证由同一 RequirementsDebt.run 入口使用空基线，因此每个当前应覆盖的零场景设计都触发诊断。
 
-   普通与严格 verify 均消费需求图构建时收集的场景，避免为覆盖计量再启动一次 Sphinx。ExecutableRequirements 共用结构校验与官方 Gherkin 编译，并把 Cucumber 的未定义、歧义、跳过和失败结果映射回作者正文位置。工作树、index、HEAD 和比较提交各自使用对应输入，定向 bdd lint/run 复用同一解析与运行入口。
+   普通与严格 verify 均消费需求图构建时收集的场景，避免为覆盖计量再次解析 RST。ExecutableRequirements 共用结构校验与官方 Gherkin 编译，并把 Cucumber 的未定义、歧义、跳过和失败结果映射回作者正文位置。工作树、index、HEAD 和比较提交各自使用对应输入，定向 bdd lint/run 复用同一解析与运行入口。
 
 .. verification:: 验证场景计量、回归和正式门禁
    :id: d585ad7a-fed1-4385-96ee-4b17311d3e19

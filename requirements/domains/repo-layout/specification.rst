@@ -17,7 +17,7 @@
 
    1. [Toolkit 仓库] 按能力分区，资源、命名、测试归属、冻结参考、子模块和依赖方向遵循所属领域合同。文件白名单由 [LikeC4] 定义。
    2. Node 工作区统一使用根 pnpm-lock.yaml 与 tsconfig.json，各成员声明自身直接依赖。
-   3. [需求图] 工具环境由 requirements/uv.lock 锁定，经根 prepare 安装。需求平台的配置与正文集中在 requirements。
+   3. [需求图] 独立包由根 pnpm-lock.yaml 锁定，经根 prepare 安装。需求平台的配置与正文集中在 requirements。
    4. 原子写入测试随对应能力维护，已移除的 SQLite 发布实现及其回归随生命周期退出。
    5. 文档区分 [Toolkit 仓库]、[运行时工作区] 和 [测试夹具]，并采用根术语表的名称。
 
@@ -89,7 +89,7 @@
    :status: active
    :implements: 6b2d9e71-0c4a-4f13-a8e5-1d7c6b3f902e
 
-   根 ``pnpm-workspace.yaml`` 声明 ``nodeLinker: hoisted`` 与 ``dedupeDirectDeps: true``。配置门禁读取同一文件，上述两项缺失或改值即失败。工作区检查用 pnpm 列出的包根生成允许的安装目录：仓库根 ``node_modules`` 以及每个登记包根下的 ``node_modules``。从仓库根遍历普通目录，跳过 ``.git``、``_build``、``.venv``、``.gitnexus`` 和 ``docs/reference``，遇到 ``node_modules`` 只核对其相对路径是否在允许集合中，不进入该目录，也不跟随符号链接。发行包在 ``_build`` 内自备运行时模块，不参与此扫描。
+   根 ``pnpm-workspace.yaml`` 声明 ``nodeLinker: hoisted`` 与 ``dedupeDirectDeps: true``。配置门禁读取同一文件，上述两项缺失或改值即失败。工作区检查用 pnpm 列出的包根生成允许的安装目录：仓库根 ``node_modules`` 以及每个登记包根下的 ``node_modules``。从仓库根遍历普通目录，跳过 ``.git``、``_build``、``.gitnexus`` 和 ``docs/reference``，遇到 ``node_modules`` 只核对其相对路径是否在允许集合中，不进入该目录，也不跟随符号链接。发行包在 ``_build`` 内自备运行时模块，不参与此扫描。
 
    .. code-block:: gherkin
 

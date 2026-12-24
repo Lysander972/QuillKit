@@ -10,7 +10,7 @@ import { expect, test } from 'vitest'
 import { z } from 'zod'
 import { CanvasConverter } from '@quillkit/host/canvas'
 import { CanvasTsx } from '@quillkit/host/canvas/tsx'
-import { ArchitectureProject } from '../../../tools/cli/architecture/ArchitectureProject.ts'
+import { ArchitectureProject } from '@lilysandros/requirements-trace/ArchitectureProject'
 import * as productionTasks from '../../../src/toolkit/workspace/compute/ComputeWorker.ts'
 import {
   WorkspaceCompute,

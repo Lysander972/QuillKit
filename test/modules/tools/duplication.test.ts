@@ -6,10 +6,10 @@ import { test, vi } from 'vitest'
 import {
   ArchitectureProject,
   type ArchitectureSnapshot,
-} from '../../../tools/cli/architecture/ArchitectureProject.ts'
+} from '@lilysandros/requirements-trace/ArchitectureProject'
 import { CheckDuplication } from '../../../tools/cli/checks/CheckDuplication.ts'
 import { EnvironmentVariables } from '../../../tools/cli/runtime/EnvironmentVariables.ts'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 import { DuplicateKnowledge } from '../../../tools/governance/coding/source/DuplicateKnowledge.ts'
 import { GitFixture } from '../../support/GitFixture.ts'
 

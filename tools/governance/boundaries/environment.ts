@@ -2,7 +2,10 @@ import ts from 'typescript'
 import { TypeScriptPrograms } from '../source/TypeScriptPrograms.ts'
 import { posix } from 'node:path'
 import { Option } from 'effect'
-import { StaticExemptionTag, TypeScriptLineTags } from '../source/typescript-source.ts'
+import {
+  StaticExemptionTag,
+  TypeScriptLineTags,
+} from '@lilysandros/requirements-trace/typescript-source'
 
 interface EnvironmentImports {
   readonly processes: Set<ts.Identifier>

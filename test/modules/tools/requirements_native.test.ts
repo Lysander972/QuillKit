@@ -1,36 +1,37 @@
-import { CommandDiagnosticsFailure } from '../../../tools/cli/CommandDiagnosticsFailure.ts'
+import { RequirementsFixture } from '../../bdd/tooling/RequirementsFixture.ts'
+import { CommandDiagnosticsFailure } from '@lilysandros/requirements-trace/CommandDiagnosticsFailure'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { Option } from 'effect'
 import { expect, afterEach, test } from 'vitest'
 import ts from 'typescript'
-import { TypeScriptProjection } from '../../../tools/governance/source/typescript-source.ts'
-import { SourceText } from '../../../tools/governance/source/source-text.ts'
-import type { TypeScriptSlice } from '../../../tools/governance/source/typescript-source.ts'
-import { RequirementsConfig } from '../../../tools/cli/requirements/RequirementsConfig.ts'
-import type { RequirementsConfiguration } from '../../../tools/cli/requirements/RequirementsConfig.ts'
-import { RequirementsDoctor } from '../../../tools/cli/requirements/RequirementsDoctor.ts'
-import { RequirementsFingerprint } from '../../../tools/cli/requirements/RequirementsFingerprint.ts'
-import { RequirementsGaps } from '../../../tools/cli/requirements/RequirementsGaps.ts'
-import type { RequirementsGap } from '../../../tools/cli/requirements/RequirementsGaps.ts'
+import { TypeScriptProjection } from '@lilysandros/requirements-trace/TypeScriptProjection'
+import { SourceText } from '@lilysandros/requirements-trace/source-text'
+import type { TypeScriptSlice } from '@lilysandros/requirements-trace/TypeScriptProjection'
+import { RequirementsConfig } from '@lilysandros/requirements-trace/RequirementsConfig'
+import type { RequirementsConfiguration } from '@lilysandros/requirements-trace/RequirementsConfig'
+import { RequirementsDoctor } from '@lilysandros/requirements-trace/RequirementsDoctor'
+import { RequirementsFingerprint } from '@lilysandros/requirements-trace/RequirementsFingerprint'
+import { RequirementsGaps } from '@lilysandros/requirements-trace/RequirementsGaps'
+import type { RequirementsGap } from '@lilysandros/requirements-trace/RequirementsGaps'
 import {
   RequirementsGraphReader,
   type RequirementsGraph,
-} from '../../../tools/cli/requirements/RequirementsGraph.ts'
-import type { GraphNeed } from '../../../tools/cli/requirements/RequirementsGraph.ts'
+} from '@lilysandros/requirements-trace/RequirementsGraph'
+import type { GraphNeed } from '@lilysandros/requirements-trace/RequirementsGraph'
 import {
   RequirementsReviewBrief,
   RequirementsReviewSelection,
   RequirementsReviewContext,
-} from '../../../tools/cli/requirements/RequirementsReviewBrief.ts'
+} from '@lilysandros/requirements-trace/RequirementsReviewBrief'
 import type {
   NativeBrief,
   NativeContext,
-} from '../../../tools/cli/requirements/RequirementsReviewBrief.ts'
-import { RequirementsVerdict } from '../../../tools/cli/requirements/RequirementsVerdict.ts'
-import type { VerdictResult } from '../../../tools/cli/requirements/RequirementsVerdict.ts'
+} from '@lilysandros/requirements-trace/RequirementsReviewBrief'
+import { RequirementsVerdict } from '@lilysandros/requirements-trace/RequirementsVerdict'
+import type { VerdictResult } from '@lilysandros/requirements-trace/RequirementsVerdict'
 
 /** @anchor cli-boundary */
 export class RequirementsNativeTest {
@@ -48,9 +49,7 @@ export class RequirementsNativeTest {
     RequirementsNativeTest.projects.push(projectFullPath)
     const requirementsFullPath: string = join(projectFullPath, 'requirements')
     mkdirSync(requirementsFullPath)
-    for (const name of ['ubproject.toml', 'quality.toml']) {
-      copyFileSync(join('requirements', name), join(requirementsFullPath, name))
-    }
+    RequirementsFixture.install(projectFullPath)
     return projectFullPath
   }
 

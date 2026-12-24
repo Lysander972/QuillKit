@@ -5,7 +5,7 @@ import ts from 'typescript'
 import { Option } from 'effect'
 import { z } from 'zod'
 import { Failure } from '../../../../src/toolkit/foundation/failures/Failure.ts'
-import { TypeScriptSource } from '../../source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 
 interface FunctionSite {
   readonly identity: string

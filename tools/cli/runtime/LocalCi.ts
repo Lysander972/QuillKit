@@ -15,7 +15,6 @@ export class LocalCi {
   private static readonly stages: readonly (readonly [string, ...string[]])[] = [
     ['check:dead-code'],
     ['check:typed'],
-    ['test:semgrep'],
     ['check:submodules'],
     ['test', '--project=regression'],
   ]

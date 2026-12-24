@@ -2,7 +2,7 @@ import { relative } from 'node:path'
 import { Option } from 'effect'
 import ts from 'typescript'
 import { TypeScriptPrograms } from '../../source/TypeScriptPrograms.ts'
-import { TypeScriptSource } from '../../source/typescript-source.ts'
+import { TypeScriptSource } from '@lilysandros/requirements-trace/typescript-source'
 import type { Rule } from 'eslint'
 
 /** @anchor hash-computation-whitelist */

@@ -1,16 +1,16 @@
 {
   "ticket": {
     "id": "30bc8ff2-4dbd-46bb-ab21-6ce9b7724b04",
-    "token": "0b3ec31cee2835c4bda364a8042428900b6961fdcaec18ed3e75d9909c1ed4c4",
+    "token": "f9c457b0dd7748cba275e3b2aec3c7ae9e6edef11fa3a30f848ea454cc0c0304",
     "snapshot": {
-      "head": "dd7247d0329c050cdd80ac2b15cb27d28e5fd3e5",
-      "index": "b12ed148a7c30c5a7dcc5124aa3081dbbd85a338",
-      "tree": "b12ed148a7c30c5a7dcc5124aa3081dbbd85a338",
+      "head": "4305bcd04b7b161964e72f3108e3b46f444272f4",
+      "index": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
+      "tree": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
       "parents": [
-        "dd7247d0329c050cdd80ac2b15cb27d28e5fd3e5"
+        "4305bcd04b7b161964e72f3108e3b46f444272f4"
       ]
     },
-    "fingerprint": "895dc8bae35b8bf21a04f2ce166faecdb16c8bfd09479636419564a6aefaaaea",
+    "fingerprint": "3196fac79f3f13b4d57d2d29ddd99dc734a01706ab202203d92792031352f607",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
     "coverage": "3f86cd818c76e82c3f73288e9e0e0527a76dd3d28ff0265fed22318d939da64e",
     "subjects": [
@@ -18,10 +18,10 @@
         "id": "30bc8ff2-4dbd-46bb-ab21-6ce9b7724b04",
         "type": "source",
         "relation": "anchor",
-        "hash": "895dc8bae35b8bf21a04f2ce166faecdb16c8bfd09479636419564a6aefaaaea"
+        "hash": "3196fac79f3f13b4d57d2d29ddd99dc734a01706ab202203d92792031352f607"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"来源正文直接表达本次用户要求，范围覆盖所有实际消费受管依赖的入口并明确不局限于单一工具。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"来源明确指出 worktree 缺少受管工具时必须由消费入口自愈，目标、范围和条件完整且无额外推导。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"RequirementsSphinx、ExecutableRequirements、Semgrep 和 pnpm/mise 配置均已按该要求接入自愈，并通过真实入口运行验证。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"30bc8ff2-4dbd-46bb-ab21-6ce9b7724b04\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"895dc8bae35b8bf21a04f2ce166faecdb16c8bfd09479636419564a6aefaaaea\"\n}\n",
-  "recordedAt": "2026-12-11T23:08:50.525Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"要求适用于每个实际消费入口和新 worktree。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"以缺失依赖时自动恢复作为条件，去掉了已退出工具的举例。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"首次检出能否直接执行命令是可观察结果。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"30bc8ff2-4dbd-46bb-ab21-6ce9b7724b04\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"3196fac79f3f13b4d57d2d29ddd99dc734a01706ab202203d92792031352f607\"\n}\n",
+  "recordedAt": "2026-12-24T12:04:13.585Z"
 }

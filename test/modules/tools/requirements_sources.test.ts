@@ -1,3 +1,4 @@
+import { RequirementsFixture } from '../../bdd/tooling/RequirementsFixture.ts'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import type { SpawnSyncReturns } from 'node:child_process'
@@ -11,7 +12,6 @@ import {
   rmSync,
   writeFileSync,
   unlinkSync,
-  symlinkSync,
 } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -21,15 +21,17 @@ import type { ValidateFunction } from 'ajv'
 import { Option } from 'effect'
 import { expect, afterEach, test, vi, type MockInstance } from 'vitest'
 import { z } from 'zod'
-import { Git } from '../../../tools/cli/git/Git.ts'
+import { parse, stringify, type TomlTable } from 'smol-toml'
+import { Git } from '@lilysandros/requirements-trace/Git'
+import { withProject } from '@lilysandros/requirements-trace'
 import { RequirementsCli } from '../../../tools/cli/requirements/RequirementsCli.ts'
 import {
   RequirementsSources,
   type RequirementsInventorySlice,
-} from '../../../tools/cli/requirements/RequirementsSources.ts'
-import { RequirementsSphinx } from '../../../tools/cli/requirements/RequirementsSphinx.ts'
-import type { RequirementsGraphBuild } from '../../../tools/cli/requirements/RequirementsSphinx.ts'
-import { RequirementsReviewStore } from '../../../tools/cli/requirements/RequirementsReviewStore.ts'
+} from '@lilysandros/requirements-trace/RequirementsSources'
+import { RequirementsBuilder } from '@lilysandros/requirements-trace/RequirementsBuilder'
+import type { RequirementsGraphBuild } from '@lilysandros/requirements-trace/RequirementsBuilder'
+import { RequirementsReviewStore } from '@lilysandros/requirements-trace/RequirementsReviewStore'
 import {
   HostProcessRunner,
   PnpmLaunch,
@@ -38,9 +40,9 @@ import {
 import {
   RequirementsGraphReader,
   type RequirementsGraph,
-} from '../../../tools/cli/requirements/RequirementsGraph.ts'
-import { RequirementsReviewContext } from '../../../tools/cli/requirements/RequirementsReviewBrief.ts'
-import type { NativeContext } from '../../../tools/cli/requirements/RequirementsReviewBrief.ts'
+} from '@lilysandros/requirements-trace/RequirementsGraph'
+import { RequirementsReviewContext } from '@lilysandros/requirements-trace/RequirementsReviewBrief'
+import type { NativeContext } from '@lilysandros/requirements-trace/RequirementsReviewBrief'
 
 interface SourceContext {
   readonly anchor: { readonly body: string }
@@ -83,6 +85,15 @@ export class RequirementsSourcesTest {
   private static readonly id: string = '0e304048-d922-4b0c-9fc7-c2e7ab6f7802'
   private static readonly projects: string[] = []
 
+  private static load(
+    rootFullPath: string,
+    revision: Option.Option<string>,
+  ): Promise<RequirementsSources> {
+    return withProject(RequirementsCli.project, (): Promise<RequirementsSources> =>
+      RequirementsSources.load(rootFullPath, revision),
+    )
+  }
+
   private static project(): string {
     mkdirSync(resolve('_build/requirements/tests'), { recursive: true })
     const rootFullPath: string = mkdtempSync(resolve('_build/requirements/tests/sources-'))
@@ -90,23 +101,10 @@ export class RequirementsSourcesTest {
     mkdirSync(join(rootFullPath, 'requirements'))
     mkdirSync(join(rootFullPath, 'tools'))
     mkdirSync(join(rootFullPath, 'tools/architecture'))
-    for (const name of [
-      'ubproject.toml',
-      'quality.toml',
-      'conf.py',
-      'gherkin_extract.py',
-      'pyproject.toml',
-      'uv.lock',
-    ])
-      copyFileSync(join('requirements', name), join(rootFullPath, 'requirements', name))
+    RequirementsFixture.install(rootFullPath)
     copyFileSync('GLOSSARY.toml', join(rootFullPath, 'GLOSSARY.toml'))
     mkdirSync(join(rootFullPath, '_build/requirements'), { recursive: true })
-    symlinkSync(
-      resolve('requirements/.venv'),
-      join(rootFullPath, 'requirements/.venv'),
-      process.platform === 'win32' ? 'junction' : 'dir',
-    )
-    writeFileSync(join(rootFullPath, '.gitignore'), '_build/\nrequirements/.venv/\n')
+    writeFileSync(join(rootFullPath, '.gitignore'), '_build/\n')
     writeFileSync(join(rootFullPath, 'requirements/index.rst'), '.. needimport:: toolkit_sources\n')
     writeFileSync(
       join(rootFullPath, 'requirements/bindings.json'),
@@ -216,12 +214,12 @@ export class RequirementsSourcesTest {
     test('未选源码只提示，未声明规范归属与待迁移范围分别报告', async (): Promise<void> => {
       const rootFullPath: string = RequirementsSourcesTest.project()
       const original: ReturnType<RequirementsSources['coverage']> = (
-        await RequirementsSources.load(rootFullPath, Option.none())
+        await RequirementsSourcesTest.load(rootFullPath, Option.none())
       ).coverage()
       assert.deepEqual(original.unbound, [])
       assert.deepEqual(original.unassigned, [])
       writeFileSync(join(rootFullPath, 'tools/addition.ts'), 'export class Addition {}\n')
-      const sources: RequirementsSources = await RequirementsSources.load(
+      const sources: RequirementsSources = await RequirementsSourcesTest.load(
         rootFullPath,
         Option.none(),
       )
@@ -239,7 +237,7 @@ export class RequirementsSourcesTest {
           "model { extend app { orphan = container 'Orphan' { #tool description 'No contract yet' metadata { sourcePath 'src' files ['src/*.ts'] } } } }\n",
       )
       const unowned: ReturnType<RequirementsSources['coverage']> = (
-        await RequirementsSources.load(rootFullPath, Option.none())
+        await RequirementsSourcesTest.load(rootFullPath, Option.none())
       ).coverage()
       assert.deepEqual(unowned.unassigned, ['app.orphan'])
       assert.ok(!unowned.unbound.includes('tools/architecture/model.c4#app.orphan'))
@@ -251,7 +249,7 @@ export class RequirementsSourcesTest {
         readFileSync(modelFullPath, 'utf8') +
           "model { extend app { old = container 'Pending contract' { #doc description 'Not migrated' metadata { specPath 'requirements/legacy/pending' files ['requirements/legacy/pending/spec.md'] } } } app.orphan -> app.old }\n",
       )
-      const pendingSources: RequirementsSources = await RequirementsSources.load(
+      const pendingSources: RequirementsSources = await RequirementsSourcesTest.load(
         rootFullPath,
         Option.none(),
       )
@@ -276,7 +274,7 @@ export class RequirementsSourcesTest {
           "model { extend app.code { added = container 'Migrated child' { #tool description 'Must be bound' metadata { files ['tools/value.ts'] } } } }\n",
       )
       const migrated: ReturnType<RequirementsSources['coverage']> = (
-        await RequirementsSources.load(rootFullPath, Option.none())
+        await RequirementsSourcesTest.load(rootFullPath, Option.none())
       ).coverage()
       assert.ok(migrated.unbound.includes('tools/architecture/model.c4#app.code.added'))
     })
@@ -288,7 +286,7 @@ export class RequirementsSourcesTest {
         'export class Value { public result(): number { return 17 } }\n' +
           'export class Other { public missing(): string { return "unbound" } }\n',
       )
-      const sources: RequirementsSources = await RequirementsSources.load(
+      const sources: RequirementsSources = await RequirementsSourcesTest.load(
         rootFullPath,
         Option.none(),
       )
@@ -360,16 +358,13 @@ export class RequirementsSourcesTest {
         }),
       )
       const configurationFullPath: string = join(rootFullPath, 'requirements/ubproject.toml')
+      const configuration: TomlTable = parse(readFileSync(configurationFullPath, 'utf8'))
+      const needs: object = z.looseObject({}).parse(configuration.needs)
+      const fields: object = z.looseObject({ fields: z.looseObject({}) }).parse(needs).fields
+      Reflect.deleteProperty(fields, 'anchors')
       writeFileSync(
         configurationFullPath,
-        readFileSync(configurationFullPath, 'utf8').replace(
-          '[needs.fields.anchors]\nschema = {type = "string"}\ndefault = ""\n\n',
-          '',
-        ),
-      )
-      writeFileSync(
-        join(rootFullPath, 'requirements/conf.py'),
-        "project = 'Historical fixture'\nextensions = ['sphinx_needs']\nneeds_from_toml = 'ubproject.toml'\nroot_doc = 'index'\nexclude_patterns = ['.venv/**']\ndef configure_sources(app, config):\n    config.needs_import_keys['toolkit_sources'] = config.toolkit_sources_file\ndef setup(app):\n    app.add_config_value('toolkit_sources_file', '../_build/requirements/sources.json', 'env', types=[str])\n    app.connect('config-inited', configure_sources, priority=20)\n",
+        stringify({ ...configuration, needs: { ...needs, fields } }),
       )
       Git.run(rootFullPath, ['add', 'requirements'])
       Git.run(rootFullPath, [
@@ -379,7 +374,7 @@ export class RequirementsSourcesTest {
         '-m',
         'test: historical format',
       ])
-      const sources: RequirementsSources = await RequirementsSources.load(
+      const sources: RequirementsSources = await RequirementsSourcesTest.load(
         rootFullPath,
         Option.some('HEAD'),
       )
@@ -390,7 +385,7 @@ export class RequirementsSourcesTest {
         RequirementsSourcesTest.id,
       )
       assert.ok(historical.anchor.body.includes('return 17'))
-      const built: RequirementsGraphBuild = await RequirementsSphinx.graph(
+      const built: RequirementsGraphBuild = await RequirementsBuilder.graph(
         rootFullPath,
         rootFullPath,
         '_build/history/needs.json',
@@ -402,7 +397,7 @@ export class RequirementsSourcesTest {
           .need(RequirementsSourcesTest.id)
           .content.includes('return 17'),
       )
-      await assert.rejects(RequirementsSources.load(rootFullPath, Option.none()))
+      await assert.rejects(RequirementsSourcesTest.load(rootFullPath, Option.none()))
     })
 
     test('迁移原文绑定保全 Markdown 全文，Git blob 与工作树各自提供正文', async (): Promise<void> => {
@@ -437,7 +432,7 @@ export class RequirementsSourcesTest {
       const tree: string = Git.run(rootFullPath, ['write-tree'])
       const originalFullPath: string = join(rootFullPath, 'requirements/sources/fixture/spec.md')
       writeFileSync(originalFullPath, original.replaceAll('\n', '\r\n'))
-      const historicalSources: RequirementsSources = await RequirementsSources.load(
+      const historicalSources: RequirementsSources = await RequirementsSourcesTest.load(
         rootFullPath,
         Option.some(tree),
       )
@@ -447,7 +442,7 @@ export class RequirementsSourcesTest {
         '_build/original/needs.json',
         RequirementsSourcesTest.id,
       )
-      const sources: RequirementsSources = await RequirementsSources.load(
+      const sources: RequirementsSources = await RequirementsSourcesTest.load(
         rootFullPath,
         Option.none(),
       )
@@ -1145,7 +1140,7 @@ export class RequirementsSourcesTest {
       }
     })
 
-    test('正式增量构建读取变更后的需求且保留可更新环境', async (): Promise<void> => {
+    test('重复构建读取当前正文并拒绝重复身份', async (): Promise<void> => {
       const rootFullPath: string = RequirementsSourcesTest.project()
       const indexFullPath: string = join(rootFullPath, 'requirements/index.rst')
       writeFileSync(
@@ -1162,19 +1157,21 @@ export class RequirementsSourcesTest {
       )
       assert.equal(await RequirementsCli.run(rootFullPath, ['build', 'incremental']), 0)
       const graph: RequirementsGraph = RequirementsGraphReader.load(
-        join(rootFullPath, '_build/requirements/sphinx/incremental/html/needs.json'),
+        join(rootFullPath, '_build/requirements/incremental/graph/output/needs.json'),
       )
       assert.equal(
         graph.need('b616041f-b3d5-4fad-80eb-9de1d4b206ce').content,
         'Changed decision body.',
       )
-      assert.equal(
-        await RequirementsCli.run(rootFullPath, ['build', 'incremental', '--fresh-env']),
-        0,
+      writeFileSync(
+        indexFullPath,
+        readFileSync(indexFullPath, 'utf8') +
+          '\n.. decision:: Duplicate\n   :id: b616041f-b3d5-4fad-80eb-9de1d4b206ce\n',
       )
+      assert.equal(await RequirementsCli.run(rootFullPath, ['build', 'incremental']), 1)
     })
 
-    test('增量构建在导入与正文之间迁移同一设计身份', async (): Promise<void> => {
+    test('重复构建在导入与正文之间迁移同一设计身份', async (): Promise<void> => {
       const rootFullPath: string = RequirementsSourcesTest.project()
       const indexFullPath: string = join(rootFullPath, 'requirements/index.rst')
       const authoredFullPath: string = join(rootFullPath, 'requirements/authored.rst')
@@ -1205,7 +1202,7 @@ export class RequirementsSourcesTest {
       assert.equal(await RequirementsCli.run(rootFullPath, ['build', 'relocation']), 0)
       const graphFullPath: string = join(
         rootFullPath,
-        '_build/requirements/sphinx/relocation/html/needs.json',
+        '_build/requirements/relocation/graph/output/needs.json',
       )
       assert.ok(
         RequirementsGraphReader.load(graphFullPath)
@@ -1251,7 +1248,7 @@ export class RequirementsSourcesTest {
 
     test('TS 声明与直接 LikeC4 正文进入设计，独占导入位置不改变内容指纹', async (): Promise<void> => {
       const rootFullPath: string = RequirementsSourcesTest.project()
-      const sources: RequirementsSources = await RequirementsSources.load(
+      const sources: RequirementsSources = await RequirementsSourcesTest.load(
         rootFullPath,
         Option.none(),
       )
@@ -1282,7 +1279,7 @@ export class RequirementsSourcesTest {
       '%s 改动使正文指纹变化，隔离输入不互相污染',
       async (change: string): Promise<void> => {
         const rootFullPath: string = RequirementsSourcesTest.project()
-        const originalSources: RequirementsSources = await RequirementsSources.load(
+        const originalSources: RequirementsSources = await RequirementsSourcesTest.load(
           rootFullPath,
           Option.none(),
         )
@@ -1317,7 +1314,7 @@ export class RequirementsSourcesTest {
               "app.code -> app.contract 'Changed dependency'",
             ),
           )
-        const changedSources: RequirementsSources = await RequirementsSources.load(
+        const changedSources: RequirementsSources = await RequirementsSourcesTest.load(
           rootFullPath,
           Option.none(),
         )
@@ -1351,9 +1348,9 @@ export class RequirementsSourcesTest {
         RequirementsSources,
         RequirementsSources,
       ] = await Promise.all([
-        RequirementsSources.load(rootFullPath, Option.some('HEAD')),
-        RequirementsSources.load(rootFullPath, Option.some(indexTree)),
-        RequirementsSources.load(rootFullPath, Option.none()),
+        RequirementsSourcesTest.load(rootFullPath, Option.some('HEAD')),
+        RequirementsSourcesTest.load(rootFullPath, Option.some(indexTree)),
+        RequirementsSourcesTest.load(rootFullPath, Option.none()),
       ])
       await Promise.all([
         headSources.generate('_build/head/needs.json'),

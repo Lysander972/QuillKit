@@ -1,33 +1,39 @@
 {
   "ticket": {
     "id": "3da92cd6-2ef6-4144-b699-40863a19078a",
-    "token": "1a530baa8f8c2c4ebed6106287d3374a2b0c577f86071a66d47d0002c11d2af3",
+    "token": "2806390741503a3170bd8b099b31b0ecc7aa7edccf72710d41939b425c139064",
     "snapshot": {
-      "head": "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d",
-      "index": "7143499c7ed1bb58a938f24d97e054aee4f9922d",
-      "tree": "7143499c7ed1bb58a938f24d97e054aee4f9922d",
+      "head": "4305bcd04b7b161964e72f3108e3b46f444272f4",
+      "index": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
+      "tree": "5b3b78dcc17672b722e7b8802f10d2ced0c78269",
       "parents": [
-        "bb6d6b6860f1417c238eedda7fb84f4d8ef6bd3d"
+        "4305bcd04b7b161964e72f3108e3b46f444272f4"
       ]
     },
-    "fingerprint": "9836d181f04fef89cb199bebb70bf9696bd9bca1dd0db2933ec3b3ccdb3998c3",
+    "fingerprint": "6ccb56aae7c9bda66ccfcd6eb406a428bd312964e12a421b23a3f35134bb39d3",
     "criteria": "1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf",
-    "coverage": "a1a219037755fe3c6eda81989f70f3e2cec6aba18d02f4a1e526b075ebdc83ca",
+    "coverage": "e1e4bf3c6f0b76a98e30b84fdbeef15f2aff1c08d48f2345e0254c72c5e2b165",
     "subjects": [
       {
         "id": "3da92cd6-2ef6-4144-b699-40863a19078a",
         "type": "decision",
         "relation": "anchor",
-        "hash": "9836d181f04fef89cb199bebb70bf9696bd9bca1dd0db2933ec3b3ccdb3998c3"
+        "hash": "6ccb56aae7c9bda66ccfcd6eb406a428bd312964e12a421b23a3f35134bb39d3"
+      },
+      {
+        "id": "f1050879-e529-4c66-897c-4aa3af033e3f",
+        "type": "interpretation",
+        "relation": "implements",
+        "hash": "40fe258a5fd82bb9dbda81ff63ac2a40e0370d42358e81523f0a6079fdb00444"
       },
       {
         "id": "f6ebb1cf-183b-4ff7-8d13-0088b9f240d5",
         "type": "interpretation",
         "relation": "implements",
-        "hash": "527e4bcae6f615de6410fcf31aebf0b62c72a53952b161559c39bf6ad3f5751d"
+        "hash": "7abc39ebee66f1f2afde15474c89b416518e90bdc0a4890feda8acc6ad0e0792"
       }
     ]
   },
-  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"选型同时落实源码来源追踪和恒定条件检测，继续使用可复现的本机检查。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"既有 TestEvidenceRules 收集具名读入口，Semgrep 扩充命名空间及局部赋值，SonarJS 复用已锁定的断言分析。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"根依赖已锁定 SonarJS，Semgrep 版本和解析出的依赖落在 uv 锁中，规则原生测试与门禁读取同一 YAML。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3da92cd6-2ef6-4144-b699-40863a19078a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"9836d181f04fef89cb199bebb70bf9696bd9bca1dd0db2933ec3b3ccdb3998c3\"\n}\n",
-  "recordedAt": "2026-12-09T12:50:47.775Z"
+  "verdict": "{\n  \"axes\": {\n    \"parent_fit\": {\n      \"score\": 5,\n      \"reason\": \"同时响应独立包迁移和源码断言诊断两项直接依据。\"\n    },\n    \"reasoning\": {\n      \"score\": 5,\n      \"reason\": \"在现有词法绑定上扩展模块读取与赋值，保留 SonarJS 的常量分析职责。\"\n    },\n    \"evidence\": {\n      \"score\": 5,\n      \"reason\": \"style_rules 的实际 lintText 区分模块和同名参数，且验证普通解析结果通过。\"\n    }\n  },\n  \"schema\": 2,\n  \"need\": \"3da92cd6-2ef6-4144-b699-40863a19078a\",\n  \"criteria\": \"quality\",\n  \"criteria_fingerprint\": \"1cbf753f329dda1f514cea11e9d703ec92982dc4a3a1c8df5599f78d825438cf\",\n  \"reviewed_fingerprint\": \"6ccb56aae7c9bda66ccfcd6eb406a428bd312964e12a421b23a3f35134bb39d3\"\n}\n",
+  "recordedAt": "2026-12-24T12:04:13.603Z"
 }

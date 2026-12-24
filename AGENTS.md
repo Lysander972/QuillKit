@@ -15,7 +15,7 @@
     - 不确定性必须查明，禁止扩散成无依据的空值防御和一次性特判。不可枚举对象使用白名单，禁止堆黑名单补丁。
     - 测试必须验证真实功能及边界，源码字符检查不能代替行为验证。完整测试纪律见下文「开发与治理」。
     - 开发环境本身也应该具备可复现性和可迁移能力,尤其禁止隐式依赖等反模式的设计
-  - 可追溯性：需求原文、解读、决策、设计及实现验证统一进入 `requirements/` 的 Sphinx-Needs 图，架构权威为 LikeC4。Issue 是原文来源之一；原文允许授权纠偏，由 Git diff 保留变化。旧规范按 `requirements/guide/migration.rst` 逐批迁移，原文件在迁移前保持不动。
+  - 可追溯性：需求原文、解读、决策、设计及实现验证统一进入 `requirements/` 的[需求图]，架构权威为 LikeC4。Issue 是原文来源之一；原文允许授权纠偏，由 Git diff 保留变化。旧规范按 `requirements/guide/migration.rst` 逐批迁移，原文件在迁移前保持不动。
     - 权威顺序：用户明确要求优先于规范正文；散落注释和过程记录不作为规范依据。
     - 必须完整理解用户要求，保持其目标、范围、语义与验收条件一致；严禁断章取义、偷换概念、捏造前提或扩张要求。规范与治理规则必须忠实表达用户授权，严禁以自行写入的文本反向约束用户。规则必须表达通用原则，禁止用具体案例、点名清单或特判堆砌代替；结论必须由完整上下文与直接证据支持，发现歪曲立即纠正。
     - 规范文档和记忆文件只体现终态，历史由 Git 保存，禁止记录进展流水账。
@@ -44,9 +44,9 @@
   - 缓存优化: 使用标准工具原生缓存与增量能力，输入变化须正确失效；严禁自造缓存判定、重复执行体系、分裂缓存，以及为工具限制制造缩写路径或一次性缓存补丁。
   - 时长合理: 超长测试、过高 CPU/内存说明存在低效，低成本优化（如缓存短路）必须做；网络不可靠时换源或代理，严禁死磕等待、挥霍用户时间。AIGC 模型须有可靠选型依据，严禁烧钱使用明显过时模型（如 2024 年模型）。
   - 临时文件要求: 
-    - 构建目录唯一为当前仓库顶层 `_build`，仅在其中划分用途与并发任务的独占子目录；严禁随组件、目录或运行起点分裂。文档工具遵循官方原生布局：uv 项目环境为 `requirements/.venv`，缓存与托管解释器使用系统默认位置，需求图构建只写入 `_build/requirements/graph`；不建立目录重定向、缓存 Junction 或配置转发。tsc、ESLint 使用 `_build` 下各自的官方增量目录，Prettier 不启用缓存；构建与测试产物仍只进入 `_build`。
+    - 构建目录唯一为当前仓库顶层 `_build`，仅在其中划分用途与并发任务的独占子目录；严禁随组件、目录或运行起点分裂。需求追踪由独立 npm 包 `@lilysandros/requirements-trace` 维护，Toolkit 装配项目入口，需求构建写入 `_build/requirements/<分组>/graph`；不建立目录重定向、缓存 Junction 或配置转发。tsc、ESLint 使用 `_build` 下各自的官方增量目录，Prettier 不启用缓存；构建与测试产物仍只进入 `_build`。
     - 测试确实不可避免的少量必要文件（小型文档、输入夹具）可写系统 Temp 独占目录，成功和失败路径均释放；Temp 严禁承载分裂工作区、持久缓存或大量构建产物，除此之外禁止工作区外随意写入。
-    - Vite、Vitest、Storybook 项目缓存使用原生配置进入根 `_build` 的独立用途目录。Jiti 与 tsx 转译磁盘缓存关闭，保留进程内缓存；受控 Node 子进程固定关闭 tsx 磁盘缓存。沙箱不复制宿主 Python 环境或需求图索引，使用共享依赖缓存建立独立环境。硬中断残留通过明确的原生命令回收，不增加启动扫描或自动清理协议；维护方式见 `requirements/domains/toolchain/specification.rst`。
+    - Vite、Vitest、Storybook 项目缓存使用原生配置进入根 `_build` 的独立用途目录。Jiti 与 tsx 转译磁盘缓存关闭，保留进程内缓存；受控 Node 子进程固定关闭 tsx 磁盘缓存。沙箱从 pnpm store 冻结安装，不复制宿主需求图索引。硬中断残留通过明确的原生命令回收，不增加启动扫描或自动清理协议；维护方式见 `requirements/domains/toolchain/specification.rst`。
     - 任务结束后释放临时资源。禁止反复生成、复制大量测试文件（如单次 100 MB 以上）或无意义重试；从源头消除多余写入与计算。
   - CI/CD: CI 使用 GitHub Actions 托管环境并执行同一根 scripts，禁止自制 runner、手改运行态或依赖隐藏状态；事件、并发与审计就绪条件见 [git-workflow「CI 事件与审计就绪」](requirements/sources/git-workflow/spec.md#requirement-ci-事件与审计就绪)。
 4. 语言风格
@@ -67,11 +67,11 @@
     - 通过测试确保功能的可用,测试需要考虑业务的各种边缘case
     - 遇到缓存、并发、时序或偶发失败时，追查失效机制并建立可复现的验证。
     - 测试必须证明声明的行为，配置形状、源码字符、文本存在特判、关键词存在、自证式断言、固定实现字面条件和 mock 调用都不能冒充功能正确性或端到端证据
-    - 行为驱动开发（BDD）：可执行的行为写进所属设计正文，用 Gherkin 描述动作和可观察结果，步骤调用真实入口并断言结果。新增可执行设计随同交付场景，既有覆盖欠账逐步清偿。正式门禁执行场景，并对照 Git 基线阻止设计覆盖和整体覆盖率倒退。非代码或难以形式化的设计按 [可执行规范](requirements/domains/toolchain/executable-specifications.rst) 说明原因。
+    - 行为驱动开发（BDD）：`workflow.bdd = true` 时，可执行的行为写进所属设计正文，用 Gherkin 描述动作和可观察结果，步骤调用真实入口并断言结果。新增可执行设计随同交付场景，既有覆盖欠账逐步清偿。正式门禁执行场景，并对照 Git 基线阻止设计覆盖和整体覆盖率倒退。非代码或难以形式化的设计按 [可执行规范](requirements/domains/toolchain/executable-specifications.rst) 说明原因。
   - 需求追踪与一致性审计:
     - 用户的有效需求整理为保留语义和必要上下文的 [需求记录]，取舍规则见 `requirements/guide/organization.rst`
     - 由原始需求推导出的解读需要被追踪
-    - c4架构图是架构权威;spec是逻辑实现的来源;规范和实现和架构之间均需要锚定和审计
+    - LikeC4 是架构权威，规范约束实现。规范、实现与架构须互相锚定。`requirements/ubproject.toml` 的 `[workflow]` 独立控制审计和 BDD。`audit = "off"` 跳过检视，`"on"` 允许检视并提示问题，`"required"` 强制执行审计欠账检查。`bdd = false` 跳过场景提取、校验、覆盖比较和执行。
     - 需求追踪使用 `.agents/skills/toolkit-decision-workflow/SKILL.md`，内容检视使用 `.agents/skills/review-traceability/SKILL.md`；操作入口见下文「开发与治理」。
     - 检视必须阅读完整正文，检查锚点与内容的一致性。禁止筛取令牌或批量篡改记录；门禁本身的变更须经用户明确授权。发现关联内容矛盾时，报告问题并停止为该项登记通过。
   - 禁止凭空制造"障碍": 阻断须给出规范条款、具体输入、复现命令及实际错误；严禁捏造需求、隐藏状态、历史前提、环境限制或额外审批，以推测作门禁或停止理由。无法复现的阻断立即撤销，修复进入正式实现和可重复测试。
@@ -120,8 +120,8 @@
 - 格式：通过 `node tools/workspace.mjs exec -- pnpm format` 修复，通过 `node tools/workspace.mjs exec -- pnpm check:format` 检查；禁止手工修格式。
 - 测试启动唯一入口：`node tools/workspace.mjs exec -- pnpm --silent test`，可在 `test` 后追加测试文件路径。覆盖率使用 `node tools/workspace.mjs exec -- pnpm --silent run test:coverage`。Windows 下禁止使用 `mise exec -- pnpm test`、`mise run test`、`pnpm exec vitest`、直接执行 `node_modules/vitest` 或任何临时脚本启动测试。正式源码与配置门禁拒绝登记这些旁路，统一启动链负责依赖自愈、资源预算和解释器启动前拒绝。
 - Windows 后台进程必须直接执行原生程序或由 Node 执行工具的 JS 入口。`cmd.exe`、批处理包装器与 `shell` 启动均由正式门禁拒绝，隐藏窗口也不得放行。mise 的 `run` 每项只执行一个原生命令，多步任务使用 `run` 数组，保证原生直接执行优化适用。根脚本中的 pnpm 转发统一经过 `node tools/workspace.mjs exec -- pnpm`；进程约束随 mise 的 `NODE_OPTIONS` 自动装载，运行时在启动前拒绝命令解释器，依赖安装按锁文件自动应用受管修复。验收必须同时运行真实 Windows 嵌套启动、解释器拒绝测试和根 `check`。
-- 测试耗时治理：每次全量测试必须保留 Vitest 和 mise 的逐项耗时报告。耗时测试必须对应真实的构建、需求图、浏览器渲染、Git 操作或外部进程，并在实现与验证中说明工作量。禁止固定 `sleep`、无界轮询、重复构建、重复安装、空转重试和为绕过超时增加等待；优先复用 mise、pnpm、uv、Vitest 的原生缓存、任务锁和自适应并发。发现耗时没有对应实际工作时，先删除等待、旁路和重复入口，再运行全量测试。
-- 检视：按 `.agents/skills/review-traceability/SKILL.md` 暂存受审正文，通过 `node tools/workspace.mjs exec -- pnpm requirements review status --pending` 定位条目，再用 `node tools/workspace.mjs exec -- pnpm requirements review audit --id <UUID>` 领取全文和标准；实际阅读评分后通过 `node tools/workspace.mjs exec -- pnpm requirements review record --stdin` 登记。
+- 测试耗时治理：每次全量测试必须保留 Vitest 和 mise 的逐项耗时报告。耗时测试必须对应真实的构建、需求图、浏览器渲染、Git 操作或外部进程，并在实现与验证中说明工作量。禁止固定 `sleep`、无界轮询、重复构建、重复安装、空转重试和为绕过超时增加等待；优先复用 mise、pnpm、Vitest 的原生缓存、任务锁和自适应并发。发现耗时没有对应实际工作时，先删除等待、旁路和重复入口，再运行全量测试。
+- 启用审计后，按 `.agents/skills/review-traceability/SKILL.md` 暂存受审正文，通过 `node tools/workspace.mjs exec -- pnpm requirements review status --pending` 定位条目，再用 `node tools/workspace.mjs exec -- pnpm requirements review audit --id <UUID>` 领取全文和标准；实际阅读评分后通过 `node tools/workspace.mjs exec -- pnpm requirements review record --stdin` 登记。
 - 验收：运行 `node tools/workspace.mjs exec -- pnpm check`；需求文档变更另运行 `node tools/workspace.mjs exec -- pnpm requirements:build`。审计已提交内容用 `node tools/workspace.mjs exec -- pnpm requirements:verify:head`。
 - 获授权提交时，暂存本次提交所需的源码、需求图与正式检视文件，直接执行 `git commit`。获授权推送时，直接执行 `git push`。钩子由 Git 自动触发。禁止为提交或推送单独运行钩子、预跑或补跑钩子对应的检查命令。钩子失败时，针对实际报错定位原因，修正后直接重试原 Git 操作。
 - 还债：用 `node tools/workspace.mjs exec -- pnpm requirements debt status` 定位，修复后运行 `node tools/workspace.mjs exec -- pnpm requirements verify`；基线直接从 HEAD 计算，无 HEAD 时历史欠账为空，全量诊断用 `node tools/workspace.mjs exec -- pnpm requirements verify --strict`。

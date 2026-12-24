@@ -7,7 +7,7 @@ import type {
   ExecFileOptionsWithStringEncoding,
   Serializable,
 } from 'node:child_process'
-import { Git } from '../git/Git.ts'
+import { Git } from '@lilysandros/requirements-trace/Git'
 
 /** @anchor process-boundary */
 export interface HostLaunch {
@@ -46,7 +46,7 @@ export class HostProcessRunner {
       stdio: [Option.isSome(input) ? 'pipe' : 'inherit', 'inherit', 'inherit', ...ipc],
       windowsHide: true,
       env: {
-        ...Git.cleanEnv(),
+        ...HostProcess.cleanEnv(),
         JITI_FS_CACHE: process.env.JITI_FS_CACHE,
         NODE_OPTIONS: process.env.NODE_OPTIONS,
         TOOLKIT_TEST_MAX_WORKERS: process.env.TOOLKIT_TEST_MAX_WORKERS,
@@ -120,6 +120,17 @@ export class PnpmLaunch {
 export class HostProcess {
   private constructor() {}
 
+  public static cleanEnv(): NodeJS.ProcessEnv {
+    return {
+      ...Git.cleanEnv(),
+      TSX_DISABLE_CACHE: '1',
+      NPM_CONFIG_REGISTRY: process.env.NPM_CONFIG_REGISTRY,
+      PLAYWRIGHT_DOWNLOAD_HOST: process.env.PLAYWRIGHT_DOWNLOAD_HOST,
+      PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: process.env.PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT,
+      TOOLKIT_DUPLICATION_BASE: process.env.TOOLKIT_DUPLICATION_BASE,
+    }
+  }
+
   /** @anchor process-boundary */
   public static output(
     file: string,
@@ -135,7 +146,7 @@ export class HostProcess {
           {
             cwd: options.cwd,
             env: {
-              ...Git.cleanEnv(),
+              ...HostProcess.cleanEnv(),
               JAVA_HOME: Option.getOrUndefined(
                 Option.map(javaFullPath, (fileFullPath: string): string =>
                   dirname(dirname(fileFullPath)),

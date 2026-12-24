@@ -2,7 +2,7 @@ import type {} from '../../../../src/toolkit/foundation/failures/Failure.ts'
 import { unionConstituents } from 'ts-api-utils'
 import { relative } from 'node:path'
 import ts from 'typescript'
-import { StaticExemptionTag } from '../../source/typescript-source.ts'
+import { StaticExemptionTag } from '@lilysandros/requirements-trace/typescript-source'
 import { Option } from 'effect'
 import type { Rule } from 'eslint'
 import {

@@ -1,38 +1,29 @@
-import {
-  appendFile,
-  copyFile,
-  mkdir,
-  mkdtemp,
-  readFile,
-  readdir,
-  rm,
-  symlink,
-  writeFile,
-} from 'node:fs/promises'
+import { RequirementsFixture } from '../../bdd/tooling/RequirementsFixture.ts'
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join, relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { Option } from 'effect'
 import { parse, stringify } from 'smol-toml'
-import type { GherkinBlock } from '../../../tools/cli/requirements/ExecutableRequirements.ts'
-import type { RequirementSteps } from '../../../tools/cli/requirements/RequirementSteps.ts'
-import { ExecutableRequirements } from '../../../tools/cli/requirements/ExecutableRequirements.ts'
+import type { GherkinBlock } from '@lilysandros/requirements-trace/ExecutableRequirements'
+import type { RequirementSteps } from '@lilysandros/requirements-trace/RequirementSteps'
+import { ExecutableRequirements } from '@lilysandros/requirements-trace/ExecutableRequirements'
 import { RequirementsCli } from '../../../tools/cli/requirements/RequirementsCli.ts'
-import { CommandDiagnosticsFailure } from '../../../tools/cli/CommandDiagnosticsFailure.ts'
+import { CommandDiagnosticsFailure } from '@lilysandros/requirements-trace/CommandDiagnosticsFailure'
 import assert from 'node:assert/strict'
-import { RequirementsBddMode } from '../../../tools/cli/requirements/ExecutableRequirements.ts'
+import { RequirementsBddMode } from '@lilysandros/requirements-trace/ExecutableRequirements'
 import {
   BddDesign,
   RequirementsBddCoverage,
-} from '../../../tools/cli/requirements/RequirementsBddCoverage.ts'
+} from '@lilysandros/requirements-trace/RequirementsBddCoverage'
 import { ConversionBehaviorSteps } from '../../bdd/domain/ConversionBehaviorSteps.ts'
 import {
-  RequirementsSphinx,
+  RequirementsBuilder,
   type RequirementsGraphBuild,
-} from '../../../tools/cli/requirements/RequirementsSphinx.ts'
+} from '@lilysandros/requirements-trace/RequirementsBuilder'
 import {
   RequirementsGraphReader,
   type RequirementsGraph,
-} from '../../../tools/cli/requirements/RequirementsGraph.ts'
+} from '@lilysandros/requirements-trace/RequirementsGraph'
 
 export class ExecutableRequirementsTests {
   private constructor() {}
@@ -54,23 +45,7 @@ export class ExecutableRequirementsTests {
     const projectFullPath: string = await mkdtemp(resolve('_build/tests/bdd-'))
     try {
       await mkdir(join(projectFullPath, 'requirements'))
-      await copyFile(
-        'requirements/pyproject.toml',
-        join(projectFullPath, 'requirements/pyproject.toml'),
-      )
-      await copyFile('requirements/uv.lock', join(projectFullPath, 'requirements/uv.lock'))
-      await writeFile(
-        join(projectFullPath, 'requirements/conf.py'),
-        [
-          'extensions = ["sphinx_needs"]',
-          'root_doc = "spec"',
-          'exclude_patterns = [".venv/**"]',
-          'needs_types = [{"directive": "design", "title": "Design", "prefix": "", "color": "#ffffff", "style": "node"}]',
-          'needs_id_regex = "^[0-9a-f-]+$"',
-          'def setup(app):',
-          '    app.add_config_value("toolkit_sources_file", "", "env")',
-        ].join('\n'),
-      )
+      RequirementsFixture.install(projectFullPath)
       await writeFile(join(projectFullPath, 'requirements/spec.rst'), source)
       await check(projectFullPath)
     } finally {
@@ -120,11 +95,13 @@ export class ExecutableRequirementsTests {
           await writeFile(
             join(projectFullPath, 'requirements/ubproject.toml'),
             stringify({
-              ...parse(await readFile('requirements/ubproject.toml', 'utf8')),
+              ...parse(
+                await readFile(join(projectFullPath, 'requirements/ubproject.toml'), 'utf8'),
+              ),
               source: { dir: '.', include: ['spec.rst'] },
             }),
           )
-          const build: RequirementsGraphBuild = await RequirementsSphinx.graph(
+          const build: RequirementsGraphBuild = await RequirementsBuilder.graph(
             repositoryFullPath,
             projectFullPath,
             '_build/requirements/sources.json',
@@ -187,12 +164,7 @@ export class ExecutableRequirementsTests {
           const sourceId: string = '22222222-2222-4222-8222-222222222222'
           const sourceFullPath: string = join(projectFullPath, '_build/inputs/需求 source.json')
           const sourceRelativePath: string = relative(repositoryFullPath, sourceFullPath)
-          await copyFile('requirements/conf.py', join(projectFullPath, 'requirements/conf.py'))
           await writeFile(join(projectFullPath, 'requirements/spec.rst'), ':orphan:\n')
-          await copyFile(
-            'requirements/ubproject.toml',
-            join(projectFullPath, 'requirements/ubproject.toml'),
-          )
           await writeFile(
             join(projectFullPath, 'requirements/index.rst'),
             `Fixture\n=======\n\n.. needimport:: toolkit_sources\n\n.. design:: 测试\n   :id: ${needId}\n   :status: active\n   :implements: ${sourceId}\n\n   .. code-block:: gherkin\n\n${feature
@@ -243,15 +215,6 @@ export class ExecutableRequirementsTests {
         'releases isolated AST and Cucumber directories after %s',
         async (outcome: string): Promise<void> => {
           await fixture(design(feature), async (projectFullPath: string): Promise<void> => {
-            await copyFile(
-              resolve('requirements/gherkin_extract.py'),
-              join(projectFullPath, 'requirements/gherkin_extract.py'),
-            )
-            await symlink(
-              resolve('requirements/.venv'),
-              join(projectFullPath, 'requirements/.venv'),
-              process.platform === 'win32' ? 'junction' : 'dir',
-            )
             const register: (steps: RequirementSteps) => void = (steps: RequirementSteps): void => {
               steps.When('校验工程相对路径 {string}', (projectRelativePath: string): void => {
                 expect(projectRelativePath).toBe('地图/123/code')
@@ -276,29 +239,18 @@ export class ExecutableRequirementsTests {
         },
       )
 
-      it('keeps concurrent AST tasks isolated and releases both directories', async (): Promise<void> => {
+      it('parses concurrent inputs in memory without creating build directories', async (): Promise<void> => {
         await Promise.all(
           [feature, feature + '\n功能: 重复功能'].map(
             async (source: string, index: number): Promise<void> => {
               await fixture(design(source), async (projectFullPath: string): Promise<void> => {
-                await copyFile(
-                  resolve('requirements/gherkin_extract.py'),
-                  join(projectFullPath, 'requirements/gherkin_extract.py'),
-                )
-                await symlink(
-                  resolve('requirements/.venv'),
-                  join(projectFullPath, 'requirements/.venv'),
-                  process.platform === 'win32' ? 'junction' : 'dir',
-                )
                 const result: Promise<unknown> = ExecutableRequirements.parseFiles(
                   projectFullPath,
                   ['requirements/spec.rst'],
                 )
                 if (index === 0) await expect(result).resolves.toHaveProperty('blocks.length', 1)
                 else await expect(result).rejects.toThrow('requirements/spec.rst:')
-                expect(await readdir(join(projectFullPath, '_build/requirements/gherkin'))).toEqual(
-                  [],
-                )
+                expect(await readdir(projectFullPath)).toEqual(['requirements'])
               })
             },
           ),
@@ -356,10 +308,6 @@ export class ExecutableRequirementsTests {
             .join('') +
           '\n普通文本::\n\n   # language: zh-CN\n   功能: 示例\n'
         await fixture(source, async (projectFullPath: string): Promise<void> => {
-          await appendFile(
-            join(projectFullPath, 'requirements/conf.py'),
-            '\nhighlight_language = "gherkin"\n',
-          )
           expect(
             (
               await ExecutableRequirements.parseFiles(

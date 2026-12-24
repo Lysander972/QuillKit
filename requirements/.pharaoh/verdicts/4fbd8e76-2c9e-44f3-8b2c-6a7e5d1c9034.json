@@ -2,18 +2,17 @@
   "axes": {
     "parent_fit": {
       "score": 5,
-      "reason": "验证覆盖 toolchain 可执行规范门禁。"
+      "reason": "验证范围对应代码块提取、Cucumber 执行及位置报告。"
     },
     "reasoning": {
       "score": 5,
-      "reason": "识别/执行/定位错误三层验收合理。"
+      "reason": "输入从表格、Examples 到零场景和未定义步骤，分别覆盖语法和运行边界。"
     },
     "evidence": {
       "score": 5,
-      "reason": "正文指向正式入口与 bdd 执行链。"
+      "reason": "测试实际运行 Doc String、表格和错误步骤并断言 RST 行号与失败状态。"
     }
   },
-  "summary": "可执行规范识别与执行验收。",
   "schema": 2,
   "need": "4fbd8e76-2c9e-44f3-8b2c-6a7e5d1c9034",
   "criteria": "quality",
