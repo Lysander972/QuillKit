@@ -49,8 +49,8 @@ importers:
         specifier: 4.10.1
         version: 4.10.1(eslint@10.10.0(jiti@2.7.0))
       '@lilysandros/requirements-trace':
-        specifier: 0.4.0
-        version: 0.4.0(@azure/identity@4.14.1)(graphology-types@0.24.8)
+        specifier: 0.4.3
+        version: 0.4.3(@azure/identity@4.14.1)(graphology-types@0.24.8)
       '@modelcontextprotocol/sdk':
         specifier: 1.31.0
         version: 1.31.0(zod@4.6.4)
@@ -2053,8 +2053,8 @@ packages:
   '@likec4/log@1.59.3':
     resolution: {integrity: sha512-UfbLGOCTWrydvTx0Uqy8ZvUXN9/3n7VgKQe84R+qQUmBemsycLkJiStINp6mX82ii2G2T26apjkEsMu/isOWig==}
 
-  '@lilysandros/requirements-trace@0.4.0':
-    resolution: {integrity: sha512-afiHrNoM6cNeKqZoUrTTI0mELul7Cjp4MTPjLrcbNIkLvASxTiU4VH/3flVV0js0rbC4BHIrTStr3TpgOJAdSg==}
+  '@lilysandros/requirements-trace@0.4.3':
+    resolution: {integrity: sha512-cjcWC+hglzPQDyYePIWMAtoJjWfcpZaIk8CIeCHlzg9sGdTwEUgkQLaUzadfzRC1vDS/h/6jO22AE6DwkbnaKw==}
     engines: {node: '>=24.11.0'}
     hasBin: true
 
@@ -9156,7 +9156,7 @@ snapshots:
     dependencies:
       '@logtape/logtape': 2.4.1
 
-  '@lilysandros/requirements-trace@0.4.0(@azure/identity@4.14.1)(graphology-types@0.24.8)':
+  '@lilysandros/requirements-trace@0.4.3(@azure/identity@4.14.1)(graphology-types@0.24.8)':
     dependencies:
       '@cucumber/cucumber': 13.3.0
       '@cucumber/gherkin': 42.0.1
