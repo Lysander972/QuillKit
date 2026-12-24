@@ -206,23 +206,23 @@ ToolsTooling_bdd: {
 ToolsTesting: {
   label: "测试夹具"
 }
+ToolsCli: {
+  label: "CLI 与进程边界"
+}
 ToolsScript_bdd: {
   label: "脚本与 Canvas 行为验证步骤"
 }
 ToolsFrontend_bdd: {
   label: "前端行为验证步骤"
 }
-ToolsRuntime_bdd: {
-  label: "工作区运行时行为验证步骤"
-}
-ToolsCli: {
-  label: "CLI 与进程边界"
-}
 ToolsCoding: {
   label: "Java 风格规则"
 }
+ToolsRuntime_bdd: {
+  label: "工作区运行时行为验证步骤"
+}
 ToolsArchitecture: {
-  label: "架构模型解析"
+  label: "项目架构与工具链约束"
 }
 ToolsRequirement_documents: {
   label: "新版需求图与文档环境"
@@ -234,10 +234,7 @@ ToolsTest_metrics: {
 ToolsCli -> ToolsArchitecture
 ToolsCli -> ToolsCoding
 ToolsTooling_bdd -> ToolsCli: "执行工具命令"
-ToolsScript_bdd -> ToolsCli: "使用可执行场景步骤合同"
-ToolsRuntime_bdd -> ToolsCli: "使用可执行场景步骤合同"
 ToolsTests -> ToolsCli
-ToolsTesting -> ToolsCli
 ToolsHooks -> ToolsCli
 ToolsTooling_bdd -> ToolsScript_bdd: "注册领域场景"
 ToolsTooling_bdd -> ToolsFrontend_bdd: "注册前端场景"

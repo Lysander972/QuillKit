@@ -75,21 +75,18 @@ graph TB
   ToolsHooks@{ shape: rectangle, label: "Git 钩子转发" }
   ToolsTooling_bdd@{ shape: rectangle, label: "工具行为验证步骤" }
   ToolsTesting@{ shape: rectangle, label: "测试夹具" }
+  ToolsCli@{ shape: rectangle, label: "CLI 与进程边界" }
   ToolsScript_bdd@{ shape: rectangle, label: "脚本与 Canvas 行为验证步骤" }
   ToolsFrontend_bdd@{ shape: rectangle, label: "前端行为验证步骤" }
-  ToolsRuntime_bdd@{ shape: rectangle, label: "工作区运行时行为验证步骤" }
-  ToolsCli@{ shape: rectangle, label: "CLI 与进程边界" }
   ToolsCoding@{ shape: rectangle, label: "Java 风格规则" }
-  ToolsArchitecture@{ shape: rectangle, label: "架构模型解析" }
+  ToolsRuntime_bdd@{ shape: rectangle, label: "工作区运行时行为验证步骤" }
+  ToolsArchitecture@{ shape: rectangle, label: "项目架构与工具链约束" }
   ToolsRequirement_documents@{ shape: rectangle, label: "新版需求图与文档环境" }
   ToolsTest_metrics@{ shape: rectangle, label: "模块测试指标基线" }
   ToolsCli -.-> ToolsArchitecture
   ToolsCli -.-> ToolsCoding
   ToolsTooling_bdd -. "\`执行工具命令\`" .-> ToolsCli
-  ToolsScript_bdd -. "\`使用可执行场景步骤合同\`" .-> ToolsCli
-  ToolsRuntime_bdd -. "\`使用可执行场景步骤合同\`" .-> ToolsCli
   ToolsTests -.-> ToolsCli
-  ToolsTesting -.-> ToolsCli
   ToolsHooks -.-> ToolsCli
   ToolsTooling_bdd -. "\`注册领域场景\`" .-> ToolsScript_bdd
   ToolsTooling_bdd -. "\`注册前端场景\`" .-> ToolsFrontend_bdd

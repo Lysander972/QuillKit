@@ -718,6 +718,16 @@ var e=e=>{switch(e){case`index`:return`digraph {
         width=4.445];
     tests -> testing [arrowhead=normal,
         likec4_id=ma3eft,
+        minlen=1,
+        style=dashed];
+    cli [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">CLI 与进程边界</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">接入独立 TypeScript 需求追踪包的 LikeC4<BR/>解析、架构对齐和代码锚定，提供术语校验和项目步骤执行。装配项目检查、格式修复、GitNexus<BR/>开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载<BR/>TypeScript，通过 esbuild Node API 打包，GitNexus<BR/>只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由</FONT></TD></TR></TABLE>>,
+        likec4_id="tools.cli",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    tests -> cli [arrowhead=normal,
+        likec4_id="5qyg9",
         style=dashed];
     script_bdd [height=2.5,
         label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">脚本与 Canvas 行为验证步骤</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">通过真实领域入口验证脚本来源、分析、语义装配、Lint 和 Canvas CPU<BR/>首帧，由根 BDD 执行器统一注册。</FONT></TD></TR></TABLE>>,
@@ -729,6 +739,15 @@ var e=e=>{switch(e){case`index`:return`digraph {
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">验证领域步骤的失败诊断</FONT></TD></TR></TABLE>>,
         likec4_id="1pp51ul",
         style=dashed];
+    coding [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Java 风格规则</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用<BR/>ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。</FONT></TD></TR></TABLE>>,
+        likec4_id="tools.coding",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    tests -> coding [arrowhead=normal,
+        likec4_id="1k7n45j",
+        style=dashed];
     runtime_bdd [height=2.5,
         label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工作区运行时行为验证步骤</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">用真实工作区及 Host 组合根验证生命周期、编辑候选、持久化结果和工作区计算池。</FONT></TD></TR></TABLE>>,
         likec4_id="tools.runtime_bdd",
@@ -739,26 +758,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">执行 SDK 模拟的真实 MCP 行为场景</FONT></TD></TR></TABLE>>,
         likec4_id="3ycs6m",
         style=dashed];
-    cli [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">CLI 与进程边界</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部<BR/>CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node<BR/>API 打包，GitNexus<BR/>只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由<BR/>Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。</FONT></TD></TR></TABLE>>,
-        likec4_id="tools.cli",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
-    tests -> cli [arrowhead=normal,
-        likec4_id="5qyg9",
-        style=dashed];
-    coding [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Java 风格规则</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用<BR/>ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。</FONT></TD></TR></TABLE>>,
-        likec4_id="tools.coding",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
-    tests -> coding [arrowhead=normal,
-        likec4_id="1k7n45j",
-        style=dashed];
     architecture [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">架构模型解析</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">解析聚合 C4 和 TypeScript<BR/>源码，提供文件归属、模块依赖、工具链边界与检视投影。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">项目架构与工具链约束</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">使用独立需求追踪包的 LikeC4 模型和代码锚定，检查项目领域、生命周期与工具资源边界。</FONT></TD></TR></TABLE>>,
         likec4_id="tools.architecture",
         likec4_level=0,
         margin="0.223,0.223",
@@ -776,6 +777,10 @@ var e=e=>{switch(e){case`index`:return`digraph {
         likec4_id=zneixo,
         minlen=1,
         style=dashed];
+    tooling_bdd -> cli [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">执行工具命令</FONT></TD></TR></TABLE>>,
+        likec4_id="17y6q3t",
+        style=dashed];
     tooling_bdd -> script_bdd [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">注册领域场景</FONT></TD></TR></TABLE>>,
         likec4_id="111gkil",
@@ -791,36 +796,17 @@ var e=e=>{switch(e){case`index`:return`digraph {
         likec4_id="5n2r6k",
         minlen=1,
         style=dashed];
-    tooling_bdd -> runtime_bdd [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">注册运行时场景</FONT></TD></TR></TABLE>>,
-        likec4_id=aehoj2,
-        style=dashed];
-    tooling_bdd -> cli [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">执行工具命令</FONT></TD></TR></TABLE>>,
-        likec4_id="17y6q3t",
-        style=dashed];
     tooling_bdd -> coding [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">验证代码规则</FONT></TD></TR></TABLE>>,
         likec4_id="19vcnwn",
         style=dashed];
+    tooling_bdd -> runtime_bdd [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">注册运行时场景</FONT></TD></TR></TABLE>>,
+        likec4_id=aehoj2,
+        style=dashed];
     tooling_bdd -> architecture [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">验证架构规则</FONT></TD></TR></TABLE>>,
         likec4_id=ry4nwa,
-        style=dashed];
-    testing -> cli [arrowhead=normal,
-        likec4_id="1d3hwu2",
-        style=dashed];
-    script_bdd -> runtime_bdd [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用场景独占工程目录</FONT></TD></TR></TABLE>>,
-        likec4_id="1s6vxo9",
-        style=dashed];
-    script_bdd -> cli [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">使用可执行场景步骤合同</FONT></TD></TR></TABLE>>,
-        likec4_id=alxkvy,
-        style=dashed];
-    runtime_bdd -> cli [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">使用可执行场景步骤合同</FONT></TD></TR></TABLE>>,
-        likec4_id="1jlvez1",
         style=dashed];
     cli -> coding [arrowhead=normal,
         likec4_id=wrjcuc,
@@ -828,11 +814,15 @@ var e=e=>{switch(e){case`index`:return`digraph {
     cli -> architecture [arrowhead=normal,
         likec4_id=ukxjw9,
         style=dashed];
+    script_bdd -> runtime_bdd [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用场景独占工程目录</FONT></TD></TR></TABLE>>,
+        likec4_id="1s6vxo9",
+        style=dashed];
     coding -> architecture [arrowhead=normal,
         likec4_id=krg9p3,
         style=dashed];
     requirement_documents [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">新版需求图与文档环境</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">原文、解读、决策及关系共用 Sphinx-Needs TOML；uv 锁定正式文档环境。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">新版需求图与文档环境</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">独立需求追踪包从 RST 与 TOML 构图，读取随 Git<BR/>同树传输的检视意见和领取证明。</FONT></TD></TR></TABLE>>,
         likec4_id="tools.requirement_documents",
         likec4_level=0,
         margin="0.223,0.223",
@@ -5484,7 +5474,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
             style=filled
         ];
         cli [height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">CLI 与进程边界</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部<BR/>CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node<BR/>API 打包，GitNexus<BR/>只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由<BR/>Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">CLI 与进程边界</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">接入独立 TypeScript 需求追踪包的 LikeC4<BR/>解析、架构对齐和代码锚定，提供术语校验和项目步骤执行。装配项目检查、格式修复、GitNexus<BR/>开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载<BR/>TypeScript，通过 esbuild Node API 打包，GitNexus<BR/>只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由</FONT></TD></TR></TABLE>>,
             likec4_id="tools.cli",
             likec4_level=1,
             margin="0.223,0.223",
@@ -9540,249 +9530,227 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="4137pt" height="2103pt"
- viewBox="0.00 0.00 4137.00 2103.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 2088.25)">
+<svg width="3929pt" height="1479pt"
+ viewBox="0.00 0.00 3929.00 1479.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1464.45)">
 <!-- tests -->
 <g id="node1" class="node">
 <title>tests</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2776.42,-2073.2 2404.57,-2073.2 2404.57,-1893.2 2776.42,-1893.2 2776.42,-2073.2"/>
-<text xml:space="preserve" text-anchor="start" x="2540.49" y="-1986.2" font-family="Arial" font-size="20.00" fill="#eff6ff">自身回归测试</text>
-<text xml:space="preserve" text-anchor="start" x="2424.63" y="-1963.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">验证治理规则与真实 CLI 行为；夹具隔离，不改产品源码。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2545.62,-1449.4 2173.77,-1449.4 2173.77,-1269.4 2545.62,-1269.4 2545.62,-1449.4"/>
+<text xml:space="preserve" text-anchor="start" x="2309.69" y="-1362.4" font-family="Arial" font-size="20.00" fill="#eff6ff">自身回归测试</text>
+<text xml:space="preserve" text-anchor="start" x="2193.83" y="-1339.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">验证治理规则与真实 CLI 行为；夹具隔离，不改产品源码。</text>
 </g>
 <!-- tooling_bdd -->
 <g id="node2" class="node">
 <title>tooling_bdd</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1766.34,-1750.4 1388.66,-1750.4 1388.66,-1570.4 1766.34,-1570.4 1766.34,-1750.4"/>
-<text xml:space="preserve" text-anchor="start" x="1510.82" y="-1663.4" font-family="Arial" font-size="20.00" fill="#eff6ff">工具行为验证步骤</text>
-<text xml:space="preserve" text-anchor="start" x="1408.71" y="-1640.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">注册需求图中的可执行场景，验证工具、产品及各领域行为。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2089.53,-1126.6 1711.86,-1126.6 1711.86,-946.6 2089.53,-946.6 2089.53,-1126.6"/>
+<text xml:space="preserve" text-anchor="start" x="1834.02" y="-1039.6" font-family="Arial" font-size="20.00" fill="#eff6ff">工具行为验证步骤</text>
+<text xml:space="preserve" text-anchor="start" x="1731.91" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">注册需求图中的可执行场景，验证工具、产品及各领域行为。</text>
 </g>
 <!-- testing -->
 <g id="node3" class="node">
 <title>testing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3086.52,-1750.4 2766.48,-1750.4 2766.48,-1570.4 3086.52,-1570.4 3086.52,-1750.4"/>
-<text xml:space="preserve" text-anchor="start" x="2893.16" y="-1663.4" font-family="Arial" font-size="20.00" fill="#eff6ff">测试夹具</text>
-<text xml:space="preserve" text-anchor="start" x="2793.97" y="-1640.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供隔离 Git 行为夹具；不承载正式检视状态。</text>
-</g>
-<!-- script_bdd -->
-<g id="node4" class="node">
-<title>script_bdd</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2424.19,-1427.6 1964.8,-1427.6 1964.8,-1247.6 2424.19,-1247.6 2424.19,-1427.6"/>
-<text xml:space="preserve" text-anchor="start" x="2080.02" y="-1349.6" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本与 Canvas 行为验证步骤</text>
-<text xml:space="preserve" text-anchor="start" x="1984.86" y="-1326.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过真实领域入口验证脚本来源、分析、语义装配、Lint 和 Canvas CPU</text>
-<text xml:space="preserve" text-anchor="start" x="2093.23" y="-1308.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">首帧，由根 BDD 执行器统一注册。</text>
-</g>
-<!-- runtime_bdd -->
-<g id="node5" class="node">
-<title>runtime_bdd</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1752.94,-1104.8 1236.06,-1104.8 1236.06,-924.8 1752.94,-924.8 1752.94,-1104.8"/>
-<text xml:space="preserve" text-anchor="start" x="1394.48" y="-1017.8" font-family="Arial" font-size="20.00" fill="#eff6ff">工作区运行时行为验证步骤</text>
-<text xml:space="preserve" text-anchor="start" x="1256.12" y="-994.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">用真实工作区及 Host 组合根验证生命周期、编辑候选、持久化结果和工作区计算池。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2519.72,-1126.6 2199.68,-1126.6 2199.68,-946.6 2519.72,-946.6 2519.72,-1126.6"/>
+<text xml:space="preserve" text-anchor="start" x="2326.36" y="-1039.6" font-family="Arial" font-size="20.00" fill="#eff6ff">测试夹具</text>
+<text xml:space="preserve" text-anchor="start" x="2227.17" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供隔离 Git 行为夹具；不承载正式检视状态。</text>
 </g>
 <!-- cli -->
-<g id="node6" class="node">
+<g id="node4" class="node">
 <title>cli</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2516.35,-782 1988.64,-782 1988.64,-602 2516.35,-602 2516.35,-782"/>
-<text xml:space="preserve" text-anchor="start" x="2192.48" y="-731" font-family="Arial" font-size="20.00" fill="#eff6ff">CLI 与进程边界</text>
-<text xml:space="preserve" text-anchor="start" x="2009.94" y="-708" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部</text>
-<text xml:space="preserve" text-anchor="start" x="2076.59" y="-690" font-family="Arial" font-size="15.00" fill="#bfdbfe">CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node</text>
-<text xml:space="preserve" text-anchor="start" x="2188.73" y="-672" font-family="Arial" font-size="15.00" fill="#bfdbfe">API 打包，GitNexus</text>
-<text xml:space="preserve" text-anchor="start" x="2008.7" y="-654" font-family="Arial" font-size="15.00" fill="#bfdbfe">只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由</text>
-<text xml:space="preserve" text-anchor="start" x="2067.45" y="-636" font-family="Arial" font-size="15.00" fill="#bfdbfe">Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="589.39,-803.8 0,-803.8 0,-623.8 589.39,-623.8 589.39,-803.8"/>
+<text xml:space="preserve" text-anchor="start" x="234.68" y="-752.8" font-family="Arial" font-size="20.00" fill="#eff6ff">CLI 与进程边界</text>
+<text xml:space="preserve" text-anchor="start" x="166.74" y="-729.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">接入独立 TypeScript 需求追踪包的 LikeC4</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-711.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析、架构对齐和代码锚定，提供术语校验和项目步骤执行。装配项目检查、格式修复、GitNexus</text>
+<text xml:space="preserve" text-anchor="start" x="122.14" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载</text>
+<text xml:space="preserve" text-anchor="start" x="128.38" y="-675.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">TypeScript，通过 esbuild Node API 打包，GitNexus</text>
+<text xml:space="preserve" text-anchor="start" x="50.9" y="-657.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由</text>
+</g>
+<!-- script_bdd -->
+<g id="node5" class="node">
+<title>script_bdd</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2565.39,-803.8 2106,-803.8 2106,-623.8 2565.39,-623.8 2565.39,-803.8"/>
+<text xml:space="preserve" text-anchor="start" x="2221.22" y="-725.8" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本与 Canvas 行为验证步骤</text>
+<text xml:space="preserve" text-anchor="start" x="2126.06" y="-702.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过真实领域入口验证脚本来源、分析、语义装配、Lint 和 Canvas CPU</text>
+<text xml:space="preserve" text-anchor="start" x="2234.43" y="-684.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">首帧，由根 BDD 执行器统一注册。</text>
 </g>
 <!-- coding -->
-<g id="node7" class="node">
+<g id="node6" class="node">
 <title>coding</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2928.45,-481 2466.55,-481 2466.55,-301 2928.45,-301 2928.45,-481"/>
-<text xml:space="preserve" text-anchor="start" x="2640.26" y="-403" font-family="Arial" font-size="20.00" fill="#eff6ff">Java 风格规则</text>
-<text xml:space="preserve" text-anchor="start" x="2486.6" y="-380" font-family="Arial" font-size="15.00" fill="#bfdbfe">根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用</text>
-<text xml:space="preserve" text-anchor="start" x="2510.38" y="-362" font-family="Arial" font-size="15.00" fill="#bfdbfe">ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1234.65,-481 772.75,-481 772.75,-301 1234.65,-301 1234.65,-481"/>
+<text xml:space="preserve" text-anchor="start" x="946.45" y="-403" font-family="Arial" font-size="20.00" fill="#eff6ff">Java 风格规则</text>
+<text xml:space="preserve" text-anchor="start" x="792.8" y="-380" font-family="Arial" font-size="15.00" fill="#bfdbfe">根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用</text>
+<text xml:space="preserve" text-anchor="start" x="816.57" y="-362" font-family="Arial" font-size="15.00" fill="#bfdbfe">ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。</text>
+</g>
+<!-- runtime_bdd -->
+<g id="node7" class="node">
+<title>runtime_bdd</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3044.13,-481 2527.26,-481 2527.26,-301 3044.13,-301 3044.13,-481"/>
+<text xml:space="preserve" text-anchor="start" x="2685.68" y="-394" font-family="Arial" font-size="20.00" fill="#eff6ff">工作区运行时行为验证步骤</text>
+<text xml:space="preserve" text-anchor="start" x="2547.31" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">用真实工作区及 Host 组合根验证生命周期、编辑候选、持久化结果和工作区计算池。</text>
 </g>
 <!-- architecture -->
 <g id="node8" class="node">
 <title>architecture</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2705.09,-180 2339.91,-180 2339.91,0 2705.09,0 2705.09,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2472.49" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">架构模型解析</text>
-<text xml:space="preserve" text-anchor="start" x="2439.56" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析聚合 C4 和 TypeScript</text>
-<text xml:space="preserve" text-anchor="start" x="2359.97" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">源码，提供文件归属、模块依赖、工具链边界与检视投影。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1976.56,-180 1418.83,-180 1418.83,0 1976.56,0 1976.56,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1614.35" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">项目架构与工具链约束</text>
+<text xml:space="preserve" text-anchor="start" x="1438.89" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">使用独立需求追踪包的 LikeC4 模型和代码锚定，检查项目领域、生命周期与工具资源边界。</text>
 </g>
 <!-- hooks -->
 <g id="node9" class="node">
 <title>hooks</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="321,-2073.2 0,-2073.2 0,-1893.2 321,-1893.2 321,-2073.2"/>
-<text xml:space="preserve" text-anchor="start" x="111.6" y="-1986.2" font-family="Arial" font-size="20.00" fill="#eff6ff">Git 钩子转发</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-1963.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">纯转发薄壳：零判定逻辑，全部判定经唯一入口 cli</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="455.19,-1449.4 134.2,-1449.4 134.2,-1269.4 455.19,-1269.4 455.19,-1449.4"/>
+<text xml:space="preserve" text-anchor="start" x="245.8" y="-1362.4" font-family="Arial" font-size="20.00" fill="#eff6ff">Git 钩子转发</text>
+<text xml:space="preserve" text-anchor="start" x="154.25" y="-1339.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">纯转发薄壳：零判定逻辑，全部判定经唯一入口 cli</text>
 </g>
 <!-- frontend_bdd -->
 <g id="node10" class="node">
 <title>frontend_bdd</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1855.1,-1427.6 1299.89,-1427.6 1299.89,-1247.6 1855.1,-1247.6 1855.1,-1427.6"/>
-<text xml:space="preserve" text-anchor="start" x="1510.82" y="-1340.6" font-family="Arial" font-size="20.00" fill="#eff6ff">前端行为验证步骤</text>
-<text xml:space="preserve" text-anchor="start" x="1319.95" y="-1317.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过真实前端入口验证配置计划、日志、工具统计和预览场景，由根 BDD 执行器统一注册。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1477.3,-803.8 922.09,-803.8 922.09,-623.8 1477.3,-623.8 1477.3,-803.8"/>
+<text xml:space="preserve" text-anchor="start" x="1133.02" y="-716.8" font-family="Arial" font-size="20.00" fill="#eff6ff">前端行为验证步骤</text>
+<text xml:space="preserve" text-anchor="start" x="942.15" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过真实前端入口验证配置计划、日志、工具统计和预览场景，由根 BDD 执行器统一注册。</text>
 </g>
 <!-- requirement_documents -->
 <g id="node11" class="node">
 <title>requirement_documents</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4106.45,-2073.2 3614.55,-2073.2 3614.55,-1893.2 4106.45,-1893.2 4106.45,-2073.2"/>
-<text xml:space="preserve" text-anchor="start" x="3777.15" y="-1986.2" font-family="Arial" font-size="20.00" fill="#eff6ff">新版需求图与文档环境</text>
-<text xml:space="preserve" text-anchor="start" x="3634.6" y="-1963.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">原文、解读、决策及关系共用 Sphinx&#45;Needs TOML；uv 锁定正式文档环境。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3857.36,-1449.4 3518.04,-1449.4 3518.04,-1269.4 3857.36,-1269.4 3857.36,-1449.4"/>
+<text xml:space="preserve" text-anchor="start" x="3604.35" y="-1371.4" font-family="Arial" font-size="20.00" fill="#eff6ff">新版需求图与文档环境</text>
+<text xml:space="preserve" text-anchor="start" x="3538.09" y="-1348.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">独立需求追踪包从 RST 与 TOML 构图，读取随 Git</text>
+<text xml:space="preserve" text-anchor="start" x="3593.93" y="-1330.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">同树传输的检视意见和领取证明。</text>
 </g>
 <!-- test_metrics -->
 <g id="node12" class="node">
 <title>test_metrics</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4071.43,-1750.4 3649.56,-1750.4 3649.56,-1570.4 4071.43,-1570.4 4071.43,-1750.4"/>
-<text xml:space="preserve" text-anchor="start" x="3793.82" y="-1663.4" font-family="Arial" font-size="20.00" fill="#eff6ff">模块测试指标基线</text>
-<text xml:space="preserve" text-anchor="start" x="3669.62" y="-1640.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">显式 record 写入的官方覆盖率与变异实测基线，check 只读比较。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3898.63,-1126.6 3476.76,-1126.6 3476.76,-946.6 3898.63,-946.6 3898.63,-1126.6"/>
+<text xml:space="preserve" text-anchor="start" x="3621.02" y="-1039.6" font-family="Arial" font-size="20.00" fill="#eff6ff">模块测试指标基线</text>
+<text xml:space="preserve" text-anchor="start" x="3496.82" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">显式 record 写入的官方覆盖率与变异实测基线，check 只读比较。</text>
 </g>
 <!-- tests&#45;&gt;tooling_bdd -->
 <g id="edge1" class="edge">
 <title>tests&#45;&gt;tooling_bdd</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2404.75,-1938.65C2293.72,-1911.29 2150.36,-1873.6 2025.14,-1833.2 1942.45,-1806.52 1852.77,-1773.04 1775.54,-1742.73"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1776.95,-1740.46 1769.01,-1740.16 1775.03,-1745.35 1776.95,-1740.46"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2025.14,-1810.4 2025.14,-1833.2 2159.5,-1833.2 2159.5,-1810.4 2025.14,-1810.4"/>
-<text xml:space="preserve" text-anchor="start" x="2028.14" y="-1816.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证工具场景和配置夹具</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2232.45,-1269.47C2171.38,-1226.79 2098.18,-1175.62 2036.09,-1132.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2037.93,-1130.31 2030.27,-1128.16 2034.92,-1134.61 2037.93,-1130.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2143.96,-1186.6 2143.96,-1209.4 2278.32,-1209.4 2278.32,-1186.6 2143.96,-1186.6"/>
+<text xml:space="preserve" text-anchor="start" x="2146.96" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证工具场景和配置夹具</text>
 </g>
 <!-- tests&#45;&gt;testing -->
 <g id="edge2" class="edge">
 <title>tests&#45;&gt;testing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2683.65,-1893.27C2727.89,-1851.02 2780.84,-1800.47 2825.99,-1757.36"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2827.66,-1759.4 2831.27,-1752.32 2824.03,-1755.6 2827.66,-1759.4"/>
-</g>
-<!-- tests&#45;&gt;script_bdd -->
-<g id="edge3" class="edge">
-<title>tests&#45;&gt;script_bdd</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2493.48,-1893.43C2452.71,-1852.64 2406.99,-1801.92 2373.14,-1750.4 2307.83,-1651 2256.9,-1523.76 2226.42,-1437.2"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2228.93,-1436.45 2223.98,-1430.23 2223.98,-1438.18 2228.93,-1436.45"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2373.14,-1649 2373.14,-1671.8 2507.5,-1671.8 2507.5,-1649 2373.14,-1649"/>
-<text xml:space="preserve" text-anchor="start" x="2376.14" y="-1654.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证领域步骤的失败诊断</text>
-</g>
-<!-- tests&#45;&gt;runtime_bdd -->
-<g id="edge4" class="edge">
-<title>tests&#45;&gt;runtime_bdd</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2404.81,-1961.92C1998.81,-1912.98 1055.95,-1772.62 901.68,-1510.4 840.14,-1405.79 249.67,-1901.25 1017.5,-1164.8 1074.35,-1110.27 1150.88,-1075.68 1225.98,-1053.74"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1226.68,-1056.27 1233.17,-1051.69 1225.24,-1051.22 1226.68,-1056.27"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="901.68,-1487.6 901.68,-1510.4 1111.5,-1510.4 1111.5,-1487.6 901.68,-1487.6"/>
-<text xml:space="preserve" text-anchor="start" x="904.68" y="-1493.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行 SDK 模拟的真实 MCP 行为场景</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2359.7,-1269.47C2359.7,-1228.27 2359.7,-1179.16 2359.7,-1136.77"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2362.32,-1136.96 2359.7,-1129.46 2357.07,-1136.96 2362.32,-1136.96"/>
 </g>
 <!-- tests&#45;&gt;cli -->
-<g id="edge5" class="edge">
+<g id="edge3" class="edge">
 <title>tests&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2586.8,-1893.52C2576.31,-1706.96 2536.89,-1263.21 2392.5,-924.8 2372.82,-878.67 2345.23,-830.74 2319.74,-790.51"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2322.05,-789.25 2315.8,-784.34 2317.62,-792.07 2322.05,-789.25"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2174.03,-1350.43C1762.9,-1331.58 801.77,-1280.44 672.7,-1209.4 588.59,-1163.11 439.16,-942.84 355.59,-812.38"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="357.81,-810.99 351.56,-806.08 353.39,-813.82 357.81,-810.99"/>
+</g>
+<!-- tests&#45;&gt;script_bdd -->
+<g id="edge4" class="edge">
+<title>tests&#45;&gt;script_bdd</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2471.9,-1269.52C2512.36,-1230.51 2553.29,-1181.15 2574.7,-1126.6 2603.92,-1052.13 2605.87,-1020.27 2574.7,-946.6 2552.48,-894.11 2511.92,-847.66 2470.44,-810.39"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2472.31,-808.54 2464.95,-805.54 2468.83,-812.48 2472.31,-808.54"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2597.35,-1025.2 2597.35,-1048 2731.71,-1048 2731.71,-1025.2 2597.35,-1025.2"/>
+<text xml:space="preserve" text-anchor="start" x="2600.35" y="-1031" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证领域步骤的失败诊断</text>
 </g>
 <!-- tests&#45;&gt;coding -->
-<g id="edge6" class="edge">
+<g id="edge5" class="edge">
 <title>tests&#45;&gt;coding</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2776.07,-1971.18C2974.67,-1948.17 3261.5,-1877.52 3261.5,-1661.4 3261.5,-1661.4 3261.5,-1661.4 3261.5,-691 3261.5,-535.25 3091.52,-460.39 2938.19,-424.55"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2938.97,-422.04 2931.07,-422.92 2937.8,-427.16 2938.97,-422.04"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2174.06,-1319.32C1805.79,-1237.36 1006.21,-1035.8 866.7,-803.8 807.04,-704.6 868.33,-576.15 926.88,-489.29"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="928.94,-490.93 931.01,-483.25 924.61,-487.96 928.94,-490.93"/>
+</g>
+<!-- tests&#45;&gt;runtime_bdd -->
+<g id="edge6" class="edge">
+<title>tests&#45;&gt;runtime_bdd</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2545.39,-1287.8C2621.39,-1250.4 2704.11,-1197.31 2758.7,-1126.6 2897.42,-946.9 2859.62,-850.56 2848.7,-623.8 2846.92,-586.87 2848.94,-577.04 2840.7,-541 2836.89,-524.37 2831.71,-507.08 2826.05,-490.42"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2828.6,-489.77 2823.66,-483.55 2823.64,-491.49 2828.6,-489.77"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2861.42,-863.8 2861.42,-886.6 3071.24,-886.6 3071.24,-863.8 2861.42,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="2864.42" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行 SDK 模拟的真实 MCP 行为场景</text>
 </g>
 <!-- tests&#45;&gt;architecture -->
 <g id="edge7" class="edge">
 <title>tests&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2776.06,-1965.71C2918.22,-1947.52 3116.19,-1909.92 3274.5,-1833.2 3382.71,-1780.76 3483.5,-1781.64 3483.5,-1661.4 3483.5,-1661.4 3483.5,-1661.4 3483.5,-390 3483.5,-230.67 2995.79,-146.61 2715.25,-111.43"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2715.72,-108.85 2707.95,-110.53 2715.07,-114.06 2715.72,-108.85"/>
-</g>
-<!-- tooling_bdd&#45;&gt;script_bdd -->
-<g id="edge9" class="edge">
-<title>tooling_bdd&#45;&gt;script_bdd</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1748.55,-1570.47C1831.22,-1527.48 1930.44,-1475.89 2014.28,-1432.3"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2015.25,-1434.75 2020.7,-1428.96 2012.83,-1430.1 2015.25,-1434.75"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1904.5,-1487.6 1904.5,-1510.4 1980.51,-1510.4 1980.51,-1487.6 1904.5,-1487.6"/>
-<text xml:space="preserve" text-anchor="start" x="1907.5" y="-1493.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">注册领域场景</text>
-</g>
-<!-- tooling_bdd&#45;&gt;runtime_bdd -->
-<g id="edge11" class="edge">
-<title>tooling_bdd&#45;&gt;runtime_bdd</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1388.92,-1604.93C1302.13,-1569.37 1207.39,-1513.22 1156.82,-1427.6 1116.13,-1358.72 1119.55,-1318.39 1156.82,-1247.6 1186.69,-1190.86 1237.41,-1145.33 1290.6,-1110.16"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1291.75,-1112.54 1296.61,-1106.25 1288.89,-1108.13 1291.75,-1112.54"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1156.82,-1326.2 1156.82,-1349 1244.5,-1349 1244.5,-1326.2 1156.82,-1326.2"/>
-<text xml:space="preserve" text-anchor="start" x="1159.82" y="-1332" font-family="Arial" font-size="14.00" fill="#c9c9c9">注册运行时场景</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2545.6,-1334.21C2822.41,-1292.91 3310.7,-1197.42 3310.7,-1037.6 3310.7,-1037.6 3310.7,-1037.6 3310.7,-390 3310.7,-256.9 2450.64,-158.75 1986.56,-115.48"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1987.08,-112.9 1979.37,-114.81 1986.6,-118.12 1987.08,-112.9"/>
 </g>
 <!-- tooling_bdd&#45;&gt;cli -->
-<g id="edge12" class="edge">
+<g id="edge9" class="edge">
 <title>tooling_bdd&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1388.87,-1630.38C1276.13,-1601.22 1146.18,-1543.08 1100.5,-1427.6 1017.24,-1217.12 1012.43,-1075.29 1181.5,-924.8 1297.52,-821.53 1701.29,-755.69 1978.52,-721.55"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1978.61,-724.18 1985.73,-720.66 1977.97,-718.97 1978.61,-724.18"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1045.26,-1164.8 1045.26,-1187.6 1121.27,-1187.6 1121.27,-1164.8 1045.26,-1164.8"/>
-<text xml:space="preserve" text-anchor="start" x="1048.26" y="-1170.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行工具命令</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1712.14,-997.94C1438.18,-943.21 927.1,-841.12 599.3,-775.64"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="600.01,-773.11 592.14,-774.21 598.98,-778.26 600.01,-773.11"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1145.85,-863.8 1145.85,-886.6 1221.86,-886.6 1221.86,-863.8 1145.85,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="1148.85" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行工具命令</text>
+</g>
+<!-- tooling_bdd&#45;&gt;script_bdd -->
+<g id="edge10" class="edge">
+<title>tooling_bdd&#45;&gt;script_bdd</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2021.29,-946.67C2079.04,-904.07 2148.26,-853.03 2207.02,-809.69"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2208.33,-811.99 2212.81,-805.43 2205.21,-807.77 2208.33,-811.99"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2131.24,-863.8 2131.24,-886.6 2207.25,-886.6 2207.25,-863.8 2131.24,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="2134.24" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">注册领域场景</text>
 </g>
 <!-- tooling_bdd&#45;&gt;coding -->
-<g id="edge13" class="edge">
+<g id="edge12" class="edge">
 <title>tooling_bdd&#45;&gt;coding</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1766.33,-1632.33C1999.1,-1595.41 2376.58,-1522.82 2479.5,-1427.6 2745.75,-1181.27 2731,-699 2710.3,-491.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2712.93,-491.09 2709.56,-483.9 2707.71,-491.63 2712.93,-491.09"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2705.38,-1003.4 2705.38,-1026.2 2781.4,-1026.2 2781.4,-1003.4 2705.38,-1003.4"/>
-<text xml:space="preserve" text-anchor="start" x="2708.38" y="-1009.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证代码规则</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1839.15,-946.68C1772.42,-855.65 1658.46,-714.96 1532.7,-623.8 1445.77,-560.79 1339.02,-509.93 1244.23,-472.09"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1245.26,-469.68 1237.32,-469.36 1243.33,-474.56 1245.26,-469.68"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1721.85,-702.4 1721.85,-725.2 1797.87,-725.2 1797.87,-702.4 1721.85,-702.4"/>
+<text xml:space="preserve" text-anchor="start" x="1724.85" y="-708.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证代码规则</text>
+</g>
+<!-- tooling_bdd&#45;&gt;runtime_bdd -->
+<g id="edge13" class="edge">
+<title>tooling_bdd&#45;&gt;runtime_bdd</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2089.47,-965.51C2108.08,-958.97 2126.72,-952.57 2144.7,-946.6 2354.31,-876.99 2455.88,-950.83 2620.7,-803.8 2711.64,-722.67 2753.2,-584.51 2771.67,-490.81"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2774.2,-491.58 2773.03,-483.72 2769.04,-490.59 2774.2,-491.58"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2733.62,-702.4 2733.62,-725.2 2821.3,-725.2 2821.3,-702.4 2733.62,-702.4"/>
+<text xml:space="preserve" text-anchor="start" x="2736.62" y="-708.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">注册运行时场景</text>
 </g>
 <!-- tooling_bdd&#45;&gt;architecture -->
 <g id="edge14" class="edge">
 <title>tooling_bdd&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1388.81,-1647.79C1052.06,-1621.86 382.5,-1544.42 382.5,-1338.6 382.5,-1338.6 382.5,-1338.6 382.5,-390 382.5,-194.35 1803.61,-119.02 2329.69,-97.83"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2329.63,-100.46 2337.02,-97.54 2329.42,-95.21 2329.63,-100.46"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="382.5,-842 382.5,-864.8 458.51,-864.8 458.51,-842 382.5,-842"/>
-<text xml:space="preserve" text-anchor="start" x="385.5" y="-847.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证架构规则</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1885.7,-946.98C1871.24,-863.41 1848.14,-734.76 1824.7,-623.8 1792.56,-471.71 1749.68,-296.59 1722.88,-189.88"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1725.45,-189.34 1721.07,-182.71 1720.36,-190.62 1725.45,-189.34"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1811.42,-541 1811.42,-563.8 1887.43,-563.8 1887.43,-541 1811.42,-541"/>
+<text xml:space="preserve" text-anchor="start" x="1814.42" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证架构规则</text>
 </g>
 <!-- tooling_bdd&#45;&gt;frontend_bdd -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>tooling_bdd&#45;&gt;frontend_bdd</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1577.5,-1570.47C1577.5,-1529.27 1577.5,-1480.16 1577.5,-1437.77"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1580.12,-1437.96 1577.5,-1430.46 1574.87,-1437.96 1580.12,-1437.96"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1577.5,-1487.6 1577.5,-1510.4 1653.51,-1510.4 1653.51,-1487.6 1577.5,-1487.6"/>
-<text xml:space="preserve" text-anchor="start" x="1580.5" y="-1493.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">注册前端场景</text>
-</g>
-<!-- testing&#45;&gt;cli -->
-<g id="edge15" class="edge">
-<title>testing&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2952.39,-1570.65C2990.16,-1421.43 3041.53,-1117.7 2900.5,-924.8 2813.98,-806.47 2661.58,-748.32 2526.3,-719.85"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2527.01,-717.31 2519.14,-718.37 2525.95,-722.46 2527.01,-717.31"/>
-</g>
-<!-- script_bdd&#45;&gt;runtime_bdd -->
-<g id="edge16" class="edge">
-<title>script_bdd&#45;&gt;runtime_bdd</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2000.44,-1247.67C1906.36,-1204.55 1793.39,-1152.78 1698.09,-1109.1"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1699.29,-1106.77 1691.38,-1106.03 1697.11,-1111.54 1699.29,-1106.77"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1865.49,-1164.8 1865.49,-1187.6 1988.18,-1187.6 1988.18,-1164.8 1865.49,-1164.8"/>
-<text xml:space="preserve" text-anchor="start" x="1868.49" y="-1170.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用场景独占工程目录</text>
-</g>
-<!-- script_bdd&#45;&gt;cli -->
-<g id="edge17" class="edge">
-<title>script_bdd&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2202.5,-1247.79C2213.26,-1128.38 2232.34,-916.73 2243.56,-792.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2246.15,-792.66 2244.21,-784.95 2240.92,-792.18 2246.15,-792.66"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2231.15,-1003.4 2231.15,-1026.2 2365.51,-1026.2 2365.51,-1003.4 2231.15,-1003.4"/>
-<text xml:space="preserve" text-anchor="start" x="2234.15" y="-1009.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用可执行场景步骤合同</text>
-</g>
-<!-- runtime_bdd&#45;&gt;cli -->
-<g id="edge18" class="edge">
-<title>runtime_bdd&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1704.64,-924.87C1806.71,-881.66 1929.33,-829.77 2032.66,-786.04"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2033.61,-788.49 2039.49,-783.15 2031.56,-783.65 2033.61,-788.49"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1896.23,-842 1896.23,-864.8 2030.58,-864.8 2030.58,-842 1896.23,-842"/>
-<text xml:space="preserve" text-anchor="start" x="1899.23" y="-847.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用可执行场景步骤合同</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1712.06,-961.24C1655.88,-938.21 1594.44,-912.16 1538.68,-886.6 1485.92,-862.42 1429.39,-834.57 1377.92,-808.43"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1379.27,-806.17 1371.4,-805.11 1376.89,-810.85 1379.27,-806.17"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1538.68,-863.8 1538.68,-886.6 1614.7,-886.6 1614.7,-863.8 1538.68,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="1541.68" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">注册前端场景</text>
 </g>
 <!-- cli&#45;&gt;coding -->
-<g id="edge19" class="edge">
+<g id="edge15" class="edge">
 <title>cli&#45;&gt;coding</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2384.81,-602.1C2439.03,-565.67 2501.85,-523.46 2556.9,-486.47"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2558.04,-488.87 2562.8,-482.5 2555.11,-484.51 2558.04,-488.87"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M489.85,-623.94C548.6,-597.23 613.26,-567.89 672.7,-541 712.65,-522.93 755.33,-503.67 796.32,-485.21"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="797.34,-487.63 803.1,-482.16 795.18,-482.84 797.34,-487.63"/>
 </g>
 <!-- cli&#45;&gt;architecture -->
-<g id="edge20" class="edge">
+<g id="edge16" class="edge">
 <title>cli&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2285.88,-602.02C2316.48,-522.27 2364.11,-402.54 2411.5,-301 2428.79,-263.95 2449.33,-224.11 2468.02,-189.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2470.31,-190.46 2471.55,-182.61 2465.69,-187.98 2470.31,-190.46"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M360.53,-623.95C435.98,-528.81 568.61,-380.82 717.7,-301 932.47,-186.01 1205.46,-133.99 1408.74,-110.45"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1408.81,-113.08 1415.96,-109.63 1408.21,-107.87 1408.81,-113.08"/>
+</g>
+<!-- script_bdd&#45;&gt;runtime_bdd -->
+<g id="edge17" class="edge">
+<title>script_bdd&#45;&gt;runtime_bdd</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2460.45,-623.87C2520.19,-581.27 2591.79,-530.23 2652.59,-486.89"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2654.04,-489.08 2658.63,-482.59 2651,-484.8 2654.04,-489.08"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2574.19,-541 2574.19,-563.8 2696.88,-563.8 2696.88,-541 2574.19,-541"/>
+<text xml:space="preserve" text-anchor="start" x="2577.19" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用场景独占工程目录</text>
 </g>
 <!-- coding&#45;&gt;architecture -->
-<g id="edge21" class="edge">
+<g id="edge18" class="edge">
 <title>coding&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2645.47,-301.1C2624.71,-265.64 2600.75,-224.71 2579.53,-188.44"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2582.06,-187.58 2576.01,-182.43 2577.53,-190.23 2582.06,-187.58"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1210.04,-301.1C1295.72,-264.19 1395.17,-221.34 1481.83,-184"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1482.62,-186.52 1488.47,-181.14 1480.54,-181.7 1482.62,-186.52"/>
 </g>
 <!-- hooks&#45;&gt;cli -->
 <g id="edge8" class="edge">
 <title>hooks&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M160.5,-1893.35C160.5,-1828.95 160.5,-1739.79 160.5,-1661.4 160.5,-1661.4 160.5,-1661.4 160.5,-1013.8 160.5,-928.61 174.84,-889.59 245.5,-842 385.84,-747.48 1462.98,-710.69 1978.81,-698.38"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1978.55,-701.01 1985.98,-698.21 1978.42,-695.77 1978.55,-701.01"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M294.7,-1269.59C294.7,-1150.18 294.7,-938.53 294.7,-814.03"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="297.32,-814.26 294.7,-806.76 292.07,-814.26 297.32,-814.26"/>
 </g>
 <!-- requirement_documents&#45;&gt;test_metrics -->
 </g>
@@ -14608,13 +14576,13 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="1426pt" height="736pt"
- viewBox="0.00 0.00 1426.00 736.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="1457pt" height="736pt"
+ viewBox="0.00 0.00 1457.00 736.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 721.45)">
 <g id="clust1" class="cluster">
 <title>cluster_tools</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="796,-433.2 796,-698.4 1388,-698.4 1388,-433.2 796,-433.2"/>
-<text xml:space="preserve" text-anchor="start" x="804" y="-685.5" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">自举检查工具</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="765,-433.2 765,-698.4 1419,-698.4 1419,-433.2 765,-433.2"/>
+<text xml:space="preserve" text-anchor="start" x="773" y="-685.5" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">自举检查工具</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_toolkit</title>
@@ -14629,13 +14597,13 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- cli -->
 <g id="node1" class="node">
 <title>cli</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1355.85,-645.2 828.15,-645.2 828.15,-465.2 1355.85,-465.2 1355.85,-645.2"/>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1386.7,-645.2 797.3,-645.2 797.3,-465.2 1386.7,-465.2 1386.7,-645.2"/>
 <text xml:space="preserve" text-anchor="start" x="1031.99" y="-594.2" font-family="Arial" font-size="20.00" fill="#eff6ff">CLI 与进程边界</text>
-<text xml:space="preserve" text-anchor="start" x="849.44" y="-571.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部</text>
-<text xml:space="preserve" text-anchor="start" x="916.09" y="-553.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node</text>
-<text xml:space="preserve" text-anchor="start" x="1028.23" y="-535.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">API 打包，GitNexus</text>
-<text xml:space="preserve" text-anchor="start" x="848.2" y="-517.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由</text>
-<text xml:space="preserve" text-anchor="start" x="906.95" y="-499.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。</text>
+<text xml:space="preserve" text-anchor="start" x="964.05" y="-571.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">接入独立 TypeScript 需求追踪包的 LikeC4</text>
+<text xml:space="preserve" text-anchor="start" x="817.36" y="-553.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析、架构对齐和代码锚定，提供术语校验和项目步骤执行。装配项目检查、格式修复、GitNexus</text>
+<text xml:space="preserve" text-anchor="start" x="919.45" y="-535.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载</text>
+<text xml:space="preserve" text-anchor="start" x="925.69" y="-517.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">TypeScript，通过 esbuild Node API 打包，GitNexus</text>
+<text xml:space="preserve" text-anchor="start" x="848.2" y="-499.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由</text>
 </g>
 <!-- semantic -->
 <g id="node2" class="node">
@@ -14658,7 +14626,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- cli&#45;&gt;semantic -->
 <g id="edge1" class="edge">
 <title>cli&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M828.28,-487.58C738.73,-459.34 640.11,-421.82 556,-374.4 504.38,-345.3 453.41,-304.33 411.8,-266.78"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M797.59,-477.64C716.61,-450.73 630.6,-416.46 556,-374.4 504.38,-345.3 453.41,-304.33 411.8,-266.78"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="413.7,-264.96 406.38,-261.85 410.16,-268.84 413.7,-264.96"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="610.2,-382.4 610.2,-405.2 742.23,-405.2 742.23,-382.4 610.2,-382.4"/>
 <text xml:space="preserve" text-anchor="start" x="613.2" y="-388.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">校验仓库内的静态 SDK</text>

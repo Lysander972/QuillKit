@@ -393,6 +393,11 @@ skinparam rectangle<<ToolsTesting>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<ToolsCli>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<ToolsScript_bdd>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -403,17 +408,12 @@ skinparam rectangle<<ToolsFrontend_bdd>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolsRuntime_bdd>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
-skinparam rectangle<<ToolsCli>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
 skinparam rectangle<<ToolsCoding>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<ToolsRuntime_bdd>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -437,22 +437,19 @@ rectangle "==自身回归测试\\n\\n验证治理规则与真实 CLI 行为；�
 rectangle "==Git 钩子转发\\n\\n纯转发薄壳：零判定逻辑，全部判定经唯一入口 cli" <<ToolsHooks>> as ToolsHooks
 rectangle "==工具行为验证步骤\\n\\n注册需求图中的可执行场景，验证工具、产品及各领域行为。" <<ToolsTooling_bdd>> as ToolsTooling_bdd
 rectangle "==测试夹具\\n\\n提供隔离 Git 行为夹具；不承载正式检视状态。" <<ToolsTesting>> as ToolsTesting
+rectangle "==CLI 与进程边界\\n\\n接入独立 TypeScript 需求追踪包的 LikeC4 解析、架构对齐和代码锚定，提供术语校验和项目步骤执行。装配项目检查、格式修复、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。" <<ToolsCli>> as ToolsCli
 rectangle "==脚本与 Canvas 行为验证步骤\\n\\n通过真实领域入口验证脚本来源、分析、语义装配、Lint 和 Canvas CPU 首帧，由根 BDD 执行器统一注册。" <<ToolsScript_bdd>> as ToolsScript_bdd
 rectangle "==前端行为验证步骤\\n\\n通过真实前端入口验证配置计划、日志、工具统计和预览场景，由根 BDD 执行器统一注册。" <<ToolsFrontend_bdd>> as ToolsFrontend_bdd
-rectangle "==工作区运行时行为验证步骤\\n\\n用真实工作区及 Host 组合根验证生命周期、编辑候选、持久化结果和工作区计算池。" <<ToolsRuntime_bdd>> as ToolsRuntime_bdd
-rectangle "==CLI 与进程边界\\n\\n装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。" <<ToolsCli>> as ToolsCli
 rectangle "==Java 风格规则\\n\\n根 ESLint 配置通过 javaStyle 预设声明类型、受检异常与可空约束，使用 ESLint 报告。另检查业务 Wasm 禁令、源码复杂度和重复知识。" <<ToolsCoding>> as ToolsCoding
-rectangle "==架构模型解析\\n\\n解析聚合 C4 和 TypeScript 源码，提供文件归属、模块依赖、工具链边界与检视投影。" <<ToolsArchitecture>> as ToolsArchitecture
-rectangle "==新版需求图与文档环境\\n\\n原文、解读、决策及关系共用 Sphinx-Needs TOML；uv 锁定正式文档环境。" <<ToolsRequirement_documents>> as ToolsRequirement_documents
+rectangle "==工作区运行时行为验证步骤\\n\\n用真实工作区及 Host 组合根验证生命周期、编辑候选、持久化结果和工作区计算池。" <<ToolsRuntime_bdd>> as ToolsRuntime_bdd
+rectangle "==项目架构与工具链约束\\n\\n使用独立需求追踪包的 LikeC4 模型和代码锚定，检查项目领域、生命周期与工具资源边界。" <<ToolsArchitecture>> as ToolsArchitecture
+rectangle "==新版需求图与文档环境\\n\\n独立需求追踪包从 RST 与 TOML 构图，读取随 Git 同树传输的检视意见和领取证明。" <<ToolsRequirement_documents>> as ToolsRequirement_documents
 rectangle "==模块测试指标基线\\n\\n显式 record 写入的官方覆盖率与变异实测基线，check 只读比较。" <<ToolsTest_metrics>> as ToolsTest_metrics
 
 ToolsCli .[#8D8D8D,thickness=2].> ToolsArchitecture
 ToolsCli .[#8D8D8D,thickness=2].> ToolsCoding
 ToolsTooling_bdd .[#8D8D8D,thickness=2].> ToolsCli : <color:#8D8D8D>执行工具命令
-ToolsScript_bdd .[#8D8D8D,thickness=2].> ToolsCli : <color:#8D8D8D>使用可执行场景步骤合同
-ToolsRuntime_bdd .[#8D8D8D,thickness=2].> ToolsCli : <color:#8D8D8D>使用可执行场景步骤合同
 ToolsTests .[#8D8D8D,thickness=2].> ToolsCli
-ToolsTesting .[#8D8D8D,thickness=2].> ToolsCli
 ToolsHooks .[#8D8D8D,thickness=2].> ToolsCli
 ToolsTooling_bdd .[#8D8D8D,thickness=2].> ToolsScript_bdd : <color:#8D8D8D>注册领域场景
 ToolsTooling_bdd .[#8D8D8D,thickness=2].> ToolsFrontend_bdd : <color:#8D8D8D>注册前端场景
@@ -3024,7 +3021,7 @@ rectangle "自举检查工具" <<Tools>> as Tools {
   skinparam RectangleFontColor<<Tools>> #3b82f6
   skinparam RectangleBorderStyle<<Tools>> dashed
 
-  rectangle "==CLI 与进程边界\\n\\n装配项目检查、格式修复、需求图检视、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。" <<ToolsCli>> as ToolsCli
+  rectangle "==CLI 与进程边界\\n\\n接入独立 TypeScript 需求追踪包的 LikeC4 解析、架构对齐和代码锚定，提供术语校验和项目步骤执行。装配项目检查、格式修复、GitNexus 开发分析和 Node 产物打包。内部 CLI 在 Node 进程内装载 TypeScript，通过 esbuild Node API 打包，GitNexus 只从本地开发依赖按白名单转发，后台进程隐藏窗口并交还输出和退出状态。语法排版由 Prettier 与 LikeC4 执行，文件编码及换行由共享文本策略决定。" <<ToolsCli>> as ToolsCli
 }
 rectangle "QuillKit" <<Toolkit>> as Toolkit {
   skinparam RectangleBorderColor<<Toolkit>> #3b82f6
